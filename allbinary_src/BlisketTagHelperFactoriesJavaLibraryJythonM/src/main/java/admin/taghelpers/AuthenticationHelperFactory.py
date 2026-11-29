@@ -1,0 +1,86 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.taghelpers
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.admin.taghelpers.TagHelperFactory import TagHelperFactory
+
+
+@java_inherited_overloads
+class AuthenticationHelperFactory(TagHelperFactory):
+    def _java_defaults(self):
+        vars(self).setdefault("logUtil", None)
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+    
+
+    def __init__(self):
+        AuthenticationHelperFactory._java_defaults(self)
+        super(AuthenticationHelperFactory, self).__init__()
+        AuthenticationHelperFactory._init_fields(self)
+    
+
+    # throws LicensingException
+    # Java overloaded method with the same parameter count: Python keeps the last definition
+    def getInstance_j2_1(self, hashMap, pageContext):
+        from ab.admin.taghelpers.AuthenticationHelper import AuthenticationHelper
+        from ab.java.util.HashMap import HashMap
+        from ab.org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            return AuthenticationHelper(hashMap, pageContext)
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.GET_INSTANCE, e)
+            return None
+    
+
+    # throws LicensingException
+    # Java overloaded method with the same parameter count: Python keeps the last definition
+    def getInstance_j2_2(self, hashMap, httpServletRequest):
+        from ab.admin.taghelpers.AuthenticationHelper import AuthenticationHelper
+        from ab.java.util.HashMap import HashMap
+        from ab.org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            return AuthenticationHelper(hashMap, httpServletRequest)
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.GET_INSTANCE, e)
+            return None
+
+    def getInstance(self, *args):
+        if len(args) == 2 and True and not isinstance(args[0], (basestring, list, int, long, float)) and (args[1] is None or any(base.__name__ == "PageContext" for base in type(args[1]).__mro__)):
+            return AuthenticationHelperFactory.__dict__["getInstance_j2_1"].__get__(self, AuthenticationHelperFactory)(*args)
+        if len(args) == 2:
+            return AuthenticationHelperFactory.__dict__["getInstance_j2_2"].__get__(self, AuthenticationHelperFactory)(*args)
+        implementation = AuthenticationHelperFactory.__dict__.get("getInstance_j" + unicode(len(args)))
+        if implementation is not None: return implementation.__get__(self, AuthenticationHelperFactory)(*args)
+        return super(AuthenticationHelperFactory, self).getInstance(*args)
+# from java.util.HashMap import HashMap
+# from javax.servlet.http.HttpServletRequest import HttpServletRequest
+# from javax.servlet.jsp.PageContext import PageContext
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+
+

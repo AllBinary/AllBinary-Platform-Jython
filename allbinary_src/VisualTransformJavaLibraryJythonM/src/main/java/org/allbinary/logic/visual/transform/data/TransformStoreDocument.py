@@ -1,0 +1,85 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.data
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.org.allbinary.logic.visual.transform.data.TransformHttpRequestDocument import TransformHttpRequestDocument
+
+
+@java_inherited_overloads
+class TransformStoreDocument(TransformHttpRequestDocument):
+    def _java_defaults(self):
+        vars(self).setdefault("logUtil", None)
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+
+    def __init__(self, *args):
+        if len(args) == 2:
+            TransformStoreDocument._constructor2(self, *args)
+        elif len(args) == 1:
+            TransformStoreDocument._constructor1(self, *args)
+    
+
+    def _constructor2(self, pageContext, weblisketSession):
+        TransformStoreDocument._java_defaults(self)
+        from ab.org.allbinary.business.context.modules.storefront.StoreFrontViewFactory import StoreFrontViewFactory
+        from ab.org.allbinary.logic.communication.http.request.RequestParams import RequestParams
+        from ab.org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        super(TransformStoreDocument, self).__init__(pageContext, weblisketSession)
+        TransformStoreDocument._init_fields(self)
+        try:
+            storeName = weblisketSession.getStoreName()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                self.logUtil.putF("Using Session StoreName: " + storeName, self, self.commonStrings.CONSTRUCTOR)
+            self.getBaseNode().appendChild(StoreFrontViewFactory.getInstance(storeName).toXmlNode(self.getDoc()))
+            self.getBaseNode().appendChild(RequestParams(pageContext.getRequest()).toXmlNode(self.getDoc()))
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
+            raise e
+    
+
+    def _constructor1(self, searchRequest):
+        TransformStoreDocument._java_defaults(self)
+        from ab.org.allbinary.business.context.modules.storefront.StoreFrontViewFactory import StoreFrontViewFactory
+        from ab.org.allbinary.logic.control.search.SearchRequest import SearchRequest
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        super(TransformStoreDocument, self).__init__(searchRequest)
+        TransformStoreDocument._init_fields(self)
+        try:
+            self.getBaseNode().appendChild(StoreFrontViewFactory.getInstance(searchRequest.getStoreFront().getName()).toXmlNode(self.getDoc()))
+            self.getBaseNode().appendChild(searchRequest.getParams().getParamsNode(self.getDoc()))
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
+            raise e
+# from javax.servlet.http.HttpServletRequest import HttpServletRequest
+# from javax.servlet.jsp.PageContext import PageContext
+# from org.allbinary.business.context.modules.storefront.StoreFrontViewFactory import StoreFrontViewFactory
+# from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
+# from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.control.search.SearchRequest import SearchRequest
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+
+

@@ -1,0 +1,59 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.taghelpers
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.admin.taghelpers.TagHelperFactory import TagHelperFactory
+
+
+@java_inherited_overloads
+class WorkFlowRequestHelperFactory(TagHelperFactory):
+    def _java_defaults(self):
+        vars(self).setdefault("logUtil", None)
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+    
+
+    def __init__(self):
+        WorkFlowRequestHelperFactory._java_defaults(self)
+        super(WorkFlowRequestHelperFactory, self).__init__()
+        WorkFlowRequestHelperFactory._init_fields(self)
+    
+
+    # throws LicensingException
+    def getInstance(self, hashMap, pageContext):
+        from ab.admin.taghelpers.WorkFlowHelper import WorkFlowHelper
+        from ab.java.util.HashMap import HashMap
+        from ab.org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            return WorkFlowHelper(hashMap, pageContext)
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.GET_INSTANCE, e)
+            return None
+# from java.util.HashMap import HashMap
+# from javax.servlet.jsp.PageContext import PageContext
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+
+

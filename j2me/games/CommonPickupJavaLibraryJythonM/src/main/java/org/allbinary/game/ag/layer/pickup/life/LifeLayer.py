@@ -1,0 +1,53 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.ag.layer.pickup.life
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_bases
+from ab.org.allbinary.game.ag.life.LifeVisitorInterface import LifeVisitorInterface
+from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+
+
+@java_inherited_overloads
+class LifeLayer(object):
+    __metaclass__ = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_with_bases"]).java_class_with_bases(java_bases(AllBinaryLayer, LifeVisitorInterface))
+    
+
+    def __init__(self):
+        from ab.org.allbinary.graphics.PointFactory import PointFactory
+        from ab.org.allbinary.graphics.Rectangle import Rectangle
+        from ab.org.allbinary.logic.string.StringUtil import StringUtil
+        from ab.org.allbinary.view.ViewPosition import ViewPosition
+        super(LifeLayer, self).__init__(StringUtil.getInstance().EMPTY_STRING, Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0), ViewPosition.getInstanceD())
+    
+
+    def paint(self, graphics):
+        from ab.javax.microedition.lcdui.Graphics import Graphics
+        pass
+    
+
+    def visit(self, lifeInterface):
+        from ab.org.allbinary.game.ag.life.Life import Life
+        lifeInterface.add(((int(1) + 32768) % 65536 - 32768))
+# from javax.microedition.lcdui.Graphics import Graphics
+# from org.allbinary.game.ag.life.Life import Life
+# from org.allbinary.graphics.PointFactory import PointFactory
+# from org.allbinary.graphics.Rectangle import Rectangle
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.view.ViewPosition import ViewPosition
+
+

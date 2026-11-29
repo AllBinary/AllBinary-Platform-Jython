@@ -1,0 +1,77 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.canvas
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+
+
+class Grid(object):
+
+    def _init_fields(self):
+        if "grid" not in vars(self): self.grid = None
+        self.isGridOn = True
+        self.isGridPossible = False
+        self.zoom = 3
+        self.isChanged = True
+
+    def __init__(self, *args):
+        if len(args) == 0:
+            Grid._constructor0(self, *args)
+        elif len(args) == 1:
+            Grid._constructor1(self, *args)
+    
+
+    def _constructor0(self):
+        Grid._init_fields(self)
+    
+
+    def _constructor1(self, grid):
+        Grid._init_fields(self)
+        self.grid = grid.grid
+        self.showGrid(grid.isGridOn)
+        self.isGridPossible = grid.isGridPossible
+        self.setZoom(grid.getZoom())
+    
+
+    def isGridOn(self):
+        return self.isGridOn
+    
+
+    def isGridPossible(self):
+        return self.isGridPossible
+    
+
+    def getGrid(self):
+        from ab.org.allbinary.graphics.GPoint import GPoint
+        return self.grid
+    
+
+    def getZoom(self):
+        return self.zoom
+    
+
+    def showGrid(self, value):
+        self.isGridOn = value
+    
+
+    def setZoom(self, zoom):
+        self.zoom = zoom
+        if self.zoom < 1:
+            zoom = 1
+        self.isChanged = True
+# from org.allbinary.graphics.GPoint import GPoint
+
+

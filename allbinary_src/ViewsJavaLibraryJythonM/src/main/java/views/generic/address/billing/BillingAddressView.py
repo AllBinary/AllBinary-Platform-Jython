@@ -1,0 +1,98 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.generic.address.billing
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_super_call
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_bases
+from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+from ab.views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
+
+
+@java_inherited_overloads
+class BillingAddressView(object):
+    __metaclass__ = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_with_bases"]).java_class_with_bases(java_bases(HttpStoreComponentView, DomNodeInterface))
+    def _java_defaults(self):
+        vars(self).setdefault("logUtil", None)
+        vars(self).setdefault("request", None)
+        vars(self).setdefault("streetAddress", None)
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+        if "request" not in vars(self): self.request = None
+        if "streetAddress" not in vars(self): self.streetAddress = None
+    
+
+    def __init__(self, transformInfoInterface):
+        BillingAddressView._java_defaults(self)
+        from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+        super(BillingAddressView, self).__init__(transformInfoInterface)
+        BillingAddressView._init_fields(self)
+        self.request = self.getPageContext().getRequest()
+    
+
+    def getRequest(self):
+        return self.request
+    
+
+    # throws Exception
+    def toXmlNode(self, document):
+        from ab.org.allbinary.business.user.address.StreetAddressData import StreetAddressData
+        from ab.org.w3c.dom.Document import Document
+        from ab.org.w3c.dom.Node import Node
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            formNode = document.createElement(StreetAddressData.FORM)
+            formNode.appendChild(self.streetAddress.toXmlNode(document))
+            return formNode
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR):
+                self.logUtil.put(self.commonStrings.FAILURE, self, "toXmlNode", e)
+            raise e
+    
+
+    def addDomNodeInterfaces(self):
+        from ab.views.generic.address.StatesView import StatesView
+        self.addDomNodeInterface(self)
+        self.addDomNodeInterface(StatesView())
+    
+
+    # throws Exception
+    def view(self):
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            self.addDomNodeInterfaces()
+            return java_super_call(super(BillingAddressView, self), "view")
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            raise e
+# from javax.servlet.http.HttpServletRequest import HttpServletRequest
+# from org.allbinary.business.user.address.StreetAddress import StreetAddress
+# from org.allbinary.business.user.address.StreetAddressData import StreetAddressData
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+# from org.w3c.dom.Document import Document
+# from org.w3c.dom.Node import Node
+# from views.generic.address.StatesView import StatesView
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+
+

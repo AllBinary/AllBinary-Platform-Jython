@@ -1,0 +1,47 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class GameInfoData(object):
+    instance = None
+
+    def _init_fields(self):
+        self.GAME_TYPE = "GAME_TYPE"
+        self.GAME_MODE = "GAME_MODE"
+        self.PLAYER_TYPE = "PLAYER_TYPE"
+        self.HIGHEST_LEVEL = "HIGHEST_LEVEL"
+        self.CURRENT_LEVEL = "CURRENT_LEVEL"
+        self.SOFTWARE_INFORMATION = "SOFTWARE_INFORMATION"
+    
+
+    @staticmethod
+    def getInstance():
+        return GameInfoData.instance
+    
+
+    def __init__(self):
+        GameInfoData._init_fields(self)
+
+
+def _GameInfoData_instance():
+    return GameInfoData()
+
+lazy_static(GameInfoData, "instance", _GameInfoData_instance)
+

@@ -1,0 +1,148 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.business</groupId>
+    <artifactId>BlisketJavaLibraryPJython</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>BlisketJavaLibraryPJython</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+
+    
+    </dependencies>
+    <modules>
+
+        <!--
+        <module>../../j2me/AllBinaryJ2MELibraryP</module>
+        -->
+        <!--
+        <module>../data/DataJavaLibraryJythonM</module>
+        -->
+
+        <module>../licensing/TestServiceClientInfoJavaLibraryJythonM</module>        
+
+        <module>../data/DataTableInterfacesJythonM</module>
+        
+        <module>../QueueJavaLibraryJythonM</module>
+        
+        <!--
+        <module>../TokenizerJavaLibraryJythonM</module>
+        -->
+
+        <module>../logging/LogConfigTypeFreeblisketJavaLibraryJythonM</module>
+
+        <module>../JavaUtilLibraryJythonM</module>
+        <module>../NullInitInfoJavaLibraryJythonM</module>        
+        <module>../InitInfoJavaLibraryJythonM</module>
+        <module>../PreLoaderHttpJavaLibraryJythonM</module>
+        
+        <module>../TagsBaseJavaLibraryJythonM</module>
+        <module>../CustomLoaderJavaLibraryJythonM</module>
+        
+        <!--
+        <module>../logic/data/file/FileJ2SEJavaLibraryJythonM</module>
+        <module>../logic/data/file/FileJavaLibraryJythonM</module>
+        -->
+
+        <module>../data/SQLAllBinaryJavaLibraryJythonM</module>
+
+        <!--
+        <module>../licensing/FileLicenseInitInfoJavaLibraryJythonM</module>
+        -->
+
+        <module>../DocumentObjectModelJavaLibraryJythonM</module>
+
+        <module>../VisualStyleJavaLibraryJythonM</module>
+
+        <module>../ConfigurationJavaLibraryJythonM</module>
+
+        <module>../VisualTransformBaseJavaLibraryJythonM</module>
+
+        <module>../CategoryBaseJavaLibraryJythonM</module>
+        <module>../CategoryJavaLibraryJythonM</module>
+
+        <module>../UserJavaLibraryJythonM</module>
+
+        <module>../PaymentGatewayBaseJavaLibraryJythonM</module>
+
+        <module>../data/vo/EntitiesBlisketVOJavaLibraryJythonM</module>
+        <module>../PaymentGatewayJavaLibraryJythonM</module>
+        <module>../data/vo/EntitiesOrderHistoryVOJavaLibraryJythonM</module>
+        <module>../data/vo/EntityPaymentGatewayVOJavaLibraryJythonM</module>
+        <module>../data/vo/EntityStoreFrontVOJavaLibraryJythonM</module>
+
+        <module>../data/EntitiesBlisketBaseInterfacesJavaLibraryJythonM</module>
+        <module>../data/EntitiesBlisketBaseJavaLibraryJythonM</module>
+        
+        <module>../data/EntitiesAdvertisementBaseJavaLibraryJythonM</module>
+        <module>../data/EntityOrderHistoryJavaLibraryJythonM</module>
+        <module>../data/EntityPaymentGatewayJavaLibraryJythonM</module>
+        <module>../data/EntityVisualTransformJavaLibraryJythonM</module>
+        <module>../data/EntityUserJavaLibraryJythonM</module>
+        <module>../data/EntityWorkflowJavaLibraryJythonM</module>
+
+        <module>../SMTPConfigurationJavaLibraryJythonM</module>
+        <module>../SMTPBaseJavaLibraryJythonM</module>
+
+        <module>../VisualTransformJavaLibraryJythonM</module>
+
+        <module>../../replace_these_stub_projects/allbinary_src/YourRuntimeEnvironmentJavaLibraryJythonM</module>
+        <module>../GatewayJavaLibraryJythonM</module>
+        
+        <module>../WorkflowBaseJavaLibraryJythonM</module>
+        <module>../WorkflowJavaLibraryJythonM</module>
+
+        <module>../IdGeneratorUsingFilesJavaLibraryJythonM</module>
+        <module>../BlisketPreVOJavaLibraryJythonM</module>
+
+        <!-- 
+        EntitiesOrderHistoryVOJavaLibrary
+        UserJavaLibrary
+        -->
+        
+        <module>../BlisketVOJavaLibraryJythonM</module>
+
+        <module>../UserCommerceJavaLibraryJythonM</module>
+
+        <module>../CustomizerValidatorsJavaLibraryJythonM</module>
+
+        <!-- 
+        AllBinaryCacheForShiftOneJavaLibrary
+        AllBinaryJSECacheJavaLibrary
+        ColorJavaLibrary
+        ImageJavaLibrary
+        -->
+        
+        <module>../logic/data/file/FileMediaJ2SEJavaLibraryJythonM</module>
+        <module>../BlisketBaseJavaLibraryJythonM</module>
+
+        <module>../logging/LoggingGAEAllJythonM</module>
+        <module>../BlisketJavaLibraryJythonM</module>
+        
+    </modules>
+
+</project>
+

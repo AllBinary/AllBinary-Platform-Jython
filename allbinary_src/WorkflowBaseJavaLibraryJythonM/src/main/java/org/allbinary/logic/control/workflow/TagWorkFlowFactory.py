@@ -1,0 +1,104 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.control.workflow
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class TagWorkFlowFactory(object):
+    instance = None
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+    
+
+    @staticmethod
+    def getInstance_j0():
+        return TagWorkFlowFactory.instance
+    
+
+    def __init__(self):
+        TagWorkFlowFactory._init_fields(self)
+    
+
+    # throws Exception, LicensingException
+    def getInstance_j3(self, abeClientInformation, propertiesHashMap, pageContext):
+        from ab.java.util.HashMap import HashMap
+        from ab.org.allbinary.business.DynamicObjectData import DynamicObjectData
+        from ab.org.allbinary.logic.string.StringMaker import StringMaker
+        from ab.org.allbinary.logic.system.loader.AbeFactory import AbeFactory
+        from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
+        from ab.org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            workFlowClassName = propertiesHashMap.get(DynamicObjectData.NAME)
+            params = [None] * (2)
+            classes = [None] * (2)
+            classes[0] = type(propertiesHashMap)
+            classes[1] = AbeFactory.getInstance().getClass(abeClientInformation, "javax.servlet.jsp.PageContext")
+            params[0] = propertiesHashMap
+            params[1] = pageContext
+            return AbeFactory.getInstance().getInstance(abeClientInformation, workFlowClassName, classes, params)
+        except LicensingException as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                workFlowClassName = propertiesHashMap.get(DynamicObjectData.NAME)
+                stringBuffer = StringMaker()
+                stringBuffer.append("Failed To Get Instance: ")
+                stringBuffer.append(workFlowClassName)
+                stringBuffer.append("->")
+                stringBuffer.append(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(TagWorkFlowFactory.instance)))
+                commonStrings = CommonStrings.getInstance()
+                self.logUtil.put(unicode(stringBuffer), self, commonStrings.GET_INSTANCE, e)
+            raise e
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                workFlowClassName = propertiesHashMap.get(DynamicObjectData.NAME)
+                stringBuffer = StringMaker()
+                stringBuffer.append("Failed To Get Instance: ")
+                stringBuffer.append(workFlowClassName)
+                stringBuffer.append("->")
+                stringBuffer.append(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(TagWorkFlowFactory.instance)))
+                commonStrings = CommonStrings.getInstance()
+                self.logUtil.put(unicode(stringBuffer), self, commonStrings.GET_INSTANCE, e)
+            raise e
+
+    def getInstance(self=None, *args):
+        if self is None and not args: return TagWorkFlowFactory.getInstance_j0()
+        implementation = TagWorkFlowFactory.__dict__.get("getInstance_j" + unicode(len(args)))
+        if implementation is not None: return implementation.__get__(self, TagWorkFlowFactory)(*args)
+        return super(TagWorkFlowFactory, self).getInstance(*args)
+# from java.util.HashMap import HashMap
+# from javax.servlet.jsp.PageContext import PageContext
+# from org.allbinary.business.DynamicObjectData import DynamicObjectData
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.system.loader.AbeFactory import AbeFactory
+# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
+# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+# from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+
+
+def _TagWorkFlowFactory_instance():
+    return TagWorkFlowFactory()
+
+lazy_static(TagWorkFlowFactory, "instance", _TagWorkFlowFactory_instance)
+

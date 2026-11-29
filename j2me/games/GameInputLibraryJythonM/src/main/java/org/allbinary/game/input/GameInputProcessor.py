@@ -1,0 +1,74 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class GameInputProcessor(object):
+    instance = None
+    
+
+    @staticmethod
+    def getInstance():
+        return GameInputProcessor.instance
+    
+
+    def __init__(self):
+        pass
+    
+
+    # throws Exception
+    def processEvent(self, allbinaryLayerManager, gameKeyEvent):
+        from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
+        from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+        pass
+    
+
+    # throws Exception
+    def processReleasedEvent(self, allbinaryLayerManager, gameKeyEvent):
+        from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
+        from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+        pass
+    
+
+    # throws Exception
+    def processAnalog(self, allbinaryLayerManager, gameKeyEvent, analogValue):
+        from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
+        from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+        pass
+    
+
+    # throws Exception
+    def process(self, allbinaryLayerManager, keyAsInteger):
+        from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+        pass
+    
+
+    # throws Exception
+    def processReleased(self, allbinaryLayerManager, keyAsInteger):
+        from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+        pass
+# from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
+# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+
+
+def _GameInputProcessor_instance():
+    return GameInputProcessor()
+
+lazy_static(GameInputProcessor, "instance", _GameInputProcessor_instance)
+

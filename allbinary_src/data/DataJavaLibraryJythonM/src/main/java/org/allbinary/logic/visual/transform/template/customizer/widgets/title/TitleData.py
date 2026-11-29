@@ -1,0 +1,45 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.customizer.widgets.title
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class TitleData(object):
+    instance = None
+
+    def _init_fields(self):
+        self.NAME = "TITLE_NAME"
+        self.TEXT = "TITLE_TEXT"
+        self.VIEWNAMEKEY = "Title"
+        self.MAXLEN = 255
+    
+
+    @staticmethod
+    def getInstance():
+        return TitleData.instance
+    
+
+    def __init__(self):
+        TitleData._init_fields(self)
+
+
+def _TitleData_instance():
+    return TitleData()
+
+lazy_static(TitleData, "instance", _TitleData_instance)
+

@@ -1,0 +1,64 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+
+
+class ImageUnifierProperties(object):
+
+    def _init_fields(self):
+        if "rows" not in vars(self): self.rows = None
+        if "columns" not in vars(self): self.columns = None
+        if "imageUnifierCell" not in vars(self): self.imageUnifierCell = None
+    
+
+    def __init__(self):
+        ImageUnifierProperties._init_fields(self)
+    
+
+    def getWidth(self):
+        return int(self.getColumns()) * int(self.getImageUnifierCell().getWidth())
+    
+
+    def getHeight(self):
+        return int(self.getRows()) * int(self.getImageUnifierCell().getHeight())
+    
+
+    def getRows(self):
+        return self.rows
+    
+
+    def setRows(self, rows):
+        self.rows = rows
+    
+
+    def getColumns(self):
+        return self.columns
+    
+
+    def setColumns(self, columns):
+        self.columns = columns
+    
+
+    def getImageUnifierCell(self):
+        return self.imageUnifierCell
+    
+
+    def setImageUnifierCell(self, imageUnifierCell):
+        self.imageUnifierCell = imageUnifierCell
+
+

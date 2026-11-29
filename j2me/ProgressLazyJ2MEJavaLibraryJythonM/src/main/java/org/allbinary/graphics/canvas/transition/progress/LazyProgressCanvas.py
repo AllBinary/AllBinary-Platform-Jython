@@ -1,0 +1,69 @@
+# -*- coding: utf-8 -*-
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.canvas.transition.progress
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_super_call
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.org.allbinary.graphics.canvas.transition.progress.ProgressCanvas import ProgressCanvas
+
+
+@java_inherited_overloads
+class LazyProgressCanvas(ProgressCanvas):
+    
+
+    def __init__(self, title, backgroundBasicColor, foregroundBasicColor):
+        from ab.org.allbinary.graphics.color.BasicColor import BasicColor
+        super(LazyProgressCanvas, self).__init__(title, backgroundBasicColor, foregroundBasicColor)
+    
+
+    def start(self):
+        java_super_call(super(LazyProgressCanvas, self), "start")
+        self.hasPainted = False
+    
+
+    def end(self):
+        from ab.org.allbinary.image.ImageCacheFactory import ImageCacheFactory
+        try:
+            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.END_METHOD_NAME)
+            self.endActual()
+            self.paintable = self.GAUGE_PAINTABLE
+            ImageCacheFactory.getInstance().runTask()
+            ImageCacheFactory.getInstance().progressEnded()
+        except Exception as e:
+            self.logUtil.putF(self.commonStrings.EXCEPTION, self, self.commonStrings.END_METHOD_NAME)
+    
+
+    def inGame(self):
+        from ab.org.allbinary.canvas.Processor import Processor
+        self.inGameProcessor = Processor.getInstance()
+    
+
+    def endFromInitialLazyLoadingComplete(self):
+        from ab.org.allbinary.graphics.paint.NullPaintable import NullPaintable
+        java_super_call(super(LazyProgressCanvas, self), "endFromInitialLazyLoadingComplete")
+        self.paintable = NullPaintable.getInstance()
+    
+
+    def endIfPaintedSinceStart(self):
+        if self.paintable == self.GAUGE_PAINTABLE and self.hasPainted:
+            self.endFromInitialLazyLoadingComplete()
+# from org.allbinary.canvas.Processor import Processor
+# from org.allbinary.graphics.color.BasicColor import BasicColor
+# from org.allbinary.graphics.paint.NullPaintable import NullPaintable
+# from org.allbinary.image.ImageCacheFactory import ImageCacheFactory
+
+

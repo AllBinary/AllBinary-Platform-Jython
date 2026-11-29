@@ -1,0 +1,66 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.media.graphics.geography.map.racetrack
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+from ab.org.allbinary.media.graphics.geography.map.racetrack.BasePathFindingInfoFactory import BasePathFindingInfoFactory
+
+
+@java_inherited_overloads
+class PathFindingInfoFactory(BasePathFindingInfoFactory):
+    instance = None
+    
+
+    @staticmethod
+    def getInstance():
+        return PathFindingInfoFactory.instance
+    
+
+    def __init__(self):
+        super(PathFindingInfoFactory, self).__init__()
+    
+
+    # throws Exception
+    def getInstancePathFindingInfo(self, geographicMapInterface, graphArray):
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
+        from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
+        from ab.org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory import RaceTrackRoadsGeographicMapCellHistoryFactory
+        from ab.org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
+        from ab.org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase import PathFindingNodeCostInfoFactoryBase
+        from ab.org.allbinary.util.BasicArrayListS import BasicArrayListS
+        commonStrings = CommonStrings.getInstance()
+        PreLogUtil.put(commonStrings.START, self, commonStrings.GET_INSTANCE)
+        pathFindingInfo = PathFindingInfo(PathFindingNodeCostInfoFactoryBase(), BasicArrayListS(1), BasicArrayListS(1))
+        RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance().init()
+        self.init(geographicMapInterface, pathFindingInfo, graphArray)
+        return pathFindingInfo
+# from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
+# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
+# from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory import RaceTrackRoadsGeographicMapCellHistoryFactory
+# from org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
+# from org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase import PathFindingNodeCostInfoFactoryBase
+# from org.allbinary.util.BasicArrayListS import BasicArrayListS
+
+
+def _PathFindingInfoFactory_instance():
+    return PathFindingInfoFactory()
+
+lazy_static(PathFindingInfoFactory, "instance", _PathFindingInfoFactory_instance)
+

@@ -1,0 +1,44 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package bundle.input.automation.robot
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.bundle.input.automation.robot.InputAutomationRobotServiceInterface import InputAutomationRobotServiceInterface
+
+
+class InputAutomationRobotService(InputAutomationRobotServiceInterface):
+
+    def _init_fields(self):
+        if "inputRobotInterfaceArray" not in vars(self): self.inputRobotInterfaceArray = None
+    
+
+    def __init__(self, inputRobotInterfaceArray):
+        from ab.org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
+        InputAutomationRobotService._init_fields(self)
+        self.setInputRobotInterfaceArray(inputRobotInterfaceArray)
+    
+
+    def getInputRobotInterfaceArray(self):
+        from ab.org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
+        return self.inputRobotInterfaceArray
+    
+
+    def setInputRobotInterfaceArray(self, inputRobotInterfaceArray):
+        from ab.org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
+        self.inputRobotInterfaceArray = inputRobotInterfaceArray
+# from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
+
+

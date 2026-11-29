@@ -1,0 +1,163 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.taghelpers
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+import datetime
+from ab.admin.taghelpers.ModifyTable import ModifyTable
+
+
+@java_inherited_overloads
+class XmlOptionItemsRequestHelper(ModifyTable):
+    def _java_defaults(self):
+        vars(self).setdefault("logUtil", None)
+        vars(self).setdefault("basicItemData", None)
+        vars(self).setdefault("request", None)
+        vars(self).setdefault("id", None)
+        vars(self).setdefault("xmlFileStatus", None)
+        vars(self).setdefault("optionXmlFile", None)
+        vars(self).setdefault("timeEntered", None)
+        vars(self).setdefault("lastModified", None)
+
+    def _init_fields(self):
+        from ab.org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+        self.basicItemData = BasicItemData.getInstance()
+        if "request" not in vars(self): self.request = None
+        if "id" not in vars(self): self.id = None
+        if "xmlFileStatus" not in vars(self): self.xmlFileStatus = None
+        if "optionXmlFile" not in vars(self): self.optionXmlFile = None
+        if "timeEntered" not in vars(self): self.timeEntered = None
+        if "lastModified" not in vars(self): self.lastModified = None
+    
+
+    def __init__(self, hashMap, pageContext):
+        XmlOptionItemsRequestHelper._java_defaults(self)
+        from ab.java.util.HashMap import HashMap
+        super(XmlOptionItemsRequestHelper, self).__init__()
+        XmlOptionItemsRequestHelper._init_fields(self)
+        self.request = pageContext.getRequest()
+        self.getFormData()
+    
+
+    def getFormData(self):
+        from ab.org.allbinary.business.entry.EntryData import EntryData
+        from ab.org.allbinary.business.user.commerce.inventory.item.option.XmlOptionItemData import XmlOptionItemData
+        self.id = self.request.getParameter(self.basicItemData.ID)
+        self.xmlFileStatus = self.request.getParameter(XmlOptionItemData.XML_FILE_STATUS)
+        self.optionXmlFile = self.request.getParameter(XmlOptionItemData.OPTION_XML_FILE)
+        self.timeEntered = self.request.getParameter(EntryData.getInstance().TIMECREATED)
+        self.lastModified = self.request.getParameter(EntryData.getInstance().LASTMODIFIED)
+    
+
+    def getHashMap(self):
+        from ab.java.util.HashMap import HashMap
+        from ab.org.allbinary.business.entry.EntryData import EntryData
+        from ab.org.allbinary.business.user.commerce.inventory.item.option.XmlOptionItemData import XmlOptionItemData
+        from ab.org.allbinary.logic.StdUtil import StdUtil
+        values = StdUtil.getInstance().createHashMap()
+        values.put(self.basicItemData.ID, self.id)
+        values.put(XmlOptionItemData.XML_FILE_STATUS, self.xmlFileStatus)
+        values.put(XmlOptionItemData.OPTION_XML_FILE, self.optionXmlFile)
+        calendar = datetime.datetime.now()
+        time = unicode(unicode(int(calendar.getTimeInMillis())))
+        values.put(EntryData.getInstance().LASTMODIFIED, time)
+        return values
+    
+
+    def insert(self):
+        from ab.org.allbinary.util.BasicArrayList import BasicArrayList
+        from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
+        from ab.org.allbinary.data.tables.user.commerce.inventory.item.options.XmlOptionItemsEntityFactory import XmlOptionItemsEntityFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            calendar = datetime.datetime.now()
+            time = unicode(unicode(int(calendar.getTimeInMillis())))
+            values = BasicArrayListD()
+            values.add(self.id)
+            values.add(self.xmlFileStatus)
+            values.add(self.optionXmlFile)
+            values.add(time)
+            values.add(time)
+            XmlOptionItemsEntityFactory.getInstance().getXmlOptionItemsEntityInstance().insert(values)
+            success = "Successfully inserted " + self.id + " into items table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                self.logUtil.putF(success, self, "insert()")
+            return success
+        except Exception as e:
+            error = "Failed to insert " + self.id + " into items table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, "inserts()", e)
+            return error
+    
+
+    def delete(self):
+        from ab.org.allbinary.data.tables.user.commerce.inventory.item.options.XmlOptionItemsEntityFactory import XmlOptionItemsEntityFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            XmlOptionItemsEntityFactory.getInstance().getXmlOptionItemsEntityInstance().delete(self.id)
+            success = "Successfully deleted"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                self.logUtil.putF(success, self, "delete()")
+            return success
+        except Exception as e:
+            error = "Failed to delete"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, "delete()", e)
+            return error
+    
+
+    def update(self):
+        from ab.java.util.HashMap import HashMap
+        from ab.org.allbinary.data.tables.user.commerce.inventory.item.options.XmlOptionItemsEntityFactory import XmlOptionItemsEntityFactory
+        from ab.org.allbinary.logic.string.StringMaker import StringMaker
+        from ab.org.allbinary.string.CommonSeps import CommonSeps
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            success = "Update Successful"
+            values = self.getHashMap()
+            XmlOptionItemsEntityFactory.getInstance().getXmlOptionItemsEntityInstance().update(values)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                self.logUtil.putF(unicode(StringMaker().append(self.id).append(CommonSeps.getInstance().SPACE).append(success)), self, "update()")
+            return success
+        except Exception as e:
+            error = "Failed to update: " + self.id
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, "update()", e)
+            return error
+# from java.util.Calendar import Calendar
+# from java.util.HashMap import HashMap
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+# from javax.servlet.http.HttpServletRequest import HttpServletRequest
+# from javax.servlet.jsp.PageContext import PageContext
+# from org.allbinary.business.entry.EntryData import EntryData
+# from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
+# from org.allbinary.business.user.commerce.inventory.item.option.XmlOptionItemData import XmlOptionItemData
+# from org.allbinary.data.tables.user.commerce.inventory.item.options.XmlOptionItemsEntityFactory import XmlOptionItemsEntityFactory
+# from org.allbinary.logic.StdUtil import StdUtil
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.string.CommonSeps import CommonSeps
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+
+

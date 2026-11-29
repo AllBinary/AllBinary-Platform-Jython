@@ -1,0 +1,114 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.admin.workflow
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_super_call
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_bases
+from ab.org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
+from ab.views.admin.workflow.WorkFlowView import WorkFlowView
+
+
+@java_inherited_overloads
+class EditValidationView(object):
+    __metaclass__ = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_with_bases"]).java_class_with_bases(java_bases(WorkFlowView, ValidationComponentInterface))
+    def _java_defaults(self):
+        vars(self).setdefault("logUtil", None)
+        vars(self).setdefault("workFlowName", None)
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+        if "workFlowName" not in vars(self): self.workFlowName = None
+    
+
+    def __init__(self, transformInfoInterface):
+        EditValidationView._java_defaults(self)
+        from ab.org.allbinary.logic.control.workflow.WorkFlowData import WorkFlowData
+        from ab.org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
+        from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+        super(EditValidationView, self).__init__(transformInfoInterface)
+        EditValidationView._init_fields(self)
+        httpTransformInfoInterface = self.getTransformInfoInterface()
+        self.workFlowName = httpTransformInfoInterface.getPageContext().getRequest().getParameter(WorkFlowData.getInstance().NAME)
+    
+
+    def isValid(self):
+        from ab.org.allbinary.data.tables.workflow.WorkFlowEntityFactory import WorkFlowEntityFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            if self.workFlowName is None:
+                return False
+            if WorkFlowEntityFactory.getInstance().create2().get(self.workFlowName, self.getTransformInfoInterface().getStoreName()) is None:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    self.logUtil.putF("WorkFlow does not exist.", self, self.commonStrings.IS_VALID)
+                return False
+            return True
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                self.logUtil.put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
+            return False
+    
+
+    def validationInfo(self):
+        from ab.org.allbinary.data.tables.workflow.WorkFlowEntityFactory import WorkFlowEntityFactory
+        from ab.org.allbinary.logic.string.StringMaker import StringMaker
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            stringBuffer = StringMaker()
+            if self.workFlowName is None:
+                stringBuffer.append("WorkFlow name is invalid<br />")
+            if WorkFlowEntityFactory.getInstance().create2().get(self.workFlowName, self.getTransformInfoInterface().getStoreName()) is None:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    self.logUtil.putF("WorkFlow does not exist.", self, "validationInfo()")
+                stringBuffer.append("WorkFlow does not exist<br />")
+            return unicode(stringBuffer)
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            return "Error Validating Form"
+    
+
+    def toValidationInfoDoc(self):
+        from ab.org.w3c.dom.Document import Document
+        return None
+    
+
+    def toValidationInfoNode(self, document):
+        from ab.org.w3c.dom.Document import Document
+        from ab.org.w3c.dom.Node import Node
+        return None
+    
+
+    # throws Exception
+    def getTransformInfoInterface(self):
+        from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+        return java_super_call(super(EditValidationView, self), "getTransformInfoInterface")
+# from org.allbinary.data.tables.workflow.WorkFlowEntityFactory import WorkFlowEntityFactory
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.control.workflow.WorkFlowData import WorkFlowData
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
+# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+# from org.w3c.dom.Document import Document
+# from org.w3c.dom.Node import Node
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+
+

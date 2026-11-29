@@ -1,0 +1,72 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.item
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+
+
+class ItemView(object):
+
+    def _init_fields(self):
+        if "itemInterface" not in vars(self): self.itemInterface = None
+        if "vector" not in vars(self): self.vector = None
+    
+
+    def __init__(self, itemInterface, vector):
+        from ab.org.allbinary.util.BasicArrayList import BasicArrayList
+        ItemView._init_fields(self)
+        self.itemInterface = itemInterface
+        self.vector = vector
+    
+
+    # throws Exception
+    def toXmlNode(self, document):
+        from ab.org.allbinary.business.user.commerce.inventory.item.ItemData import ItemData
+        from ab.org.allbinary.business.user.commerce.inventory.item.BasicItemView import BasicItemView
+        from ab.java.util.HashMap import HashMap
+        from ab.java.util.Set import Set
+        from ab.org.allbinary.business.user.address.StreetAddressData import StreetAddressData
+        from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
+        from ab.org.allbinary.logic.string.StringUtil import StringUtil
+        from ab.org.w3c.dom.Document import Document
+        from ab.org.w3c.dom.Node import Node
+        hashMap = self.itemInterface.toHashMap()
+        keySet = hashMap.keySet()
+        node = document.createElement(ItemData.ITEM)
+        basicItemView = BasicItemView(self.itemInterface, self.vector)
+        node.appendChild(basicItemView.toXmlNode(document))
+        stringUtil = StringUtil.getInstance()
+        nameArray = keySet.toArray()
+        size = len(nameArray)
+        for index in range(0, size):
+            name = nameArray[index]
+            value = hashMap.get(name)
+            value = stringUtil.getNonNull(value)
+            node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
+        shippingAddressNode = document.createElement(StreetAddressData.NAME)
+        shippingAddressNode.appendChild(self.itemInterface.getShippingAddress().toXmlNode(document))
+        return node
+# from java.util.HashMap import HashMap
+# from java.util.Set import Set
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+# from org.allbinary.business.user.address.StreetAddressData import StreetAddressData
+# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.w3c.dom.Document import Document
+# from org.w3c.dom.Node import Node
+
+

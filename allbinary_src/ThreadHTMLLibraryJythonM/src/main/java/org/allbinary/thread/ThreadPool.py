@@ -1,0 +1,180 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.thread
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_predicate
+import threading
+
+
+class ThreadPool(object):
+    NORMAL_PRIORITY = 5
+    _lock = threading.RLock()
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
+        self.logUtil = LogUtil.getInstance()
+        self.commonStrings = CommonStrings.getInstance()
+        self.NULL_RUNNABLE = NullRunnable.getInstance()
+        self.threadPoolStrings = ThreadPoolStrings.getInstance()
+        self.threadObjectUtil = ThreadObjectUtil.getInstance()
+        if "isAlive" not in vars(self): self.isAlive = False
+        self.taskQueue = BasicArrayListD()
+        if "numThreads" not in vars(self): self.numThreads = 0
+        if "runningTask" not in vars(self): self.runningTask = False
+        self.currentPriorityRunnable = self.threadObjectUtil.NULL_PRIORITY_RUNNABLE
+    
+
+    def __init__(self, poolName, numThreads, priority):
+        ThreadPool._init_fields(self)
+    
+
+    # throws Exception
+    def runAPriorityTask(self):
+        if not (java_predicate(self.currentPriorityRunnable, "isDone")):
+            self.currentPriorityRunnable.run()
+        else:
+            runnable = self.getTask()
+            if runnable == self.NULL_RUNNABLE:
+                return
+            self.currentPriorityRunnable = runnable
+            if not (self.currentPriorityRunnable == self.threadObjectUtil.NULL_PRIORITY_RUNNABLE):
+                self.currentPriorityRunnable.reset()
+                self.currentPriorityRunnable.run()
+    
+
+    # throws Exception
+    def runATask(self):
+        runnable = self.getTask()
+        if runnable is not None:
+            runnable.run()
+    
+
+    def init(self):
+        from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
+        if not (self.isAlive):
+            self.isAlive = True
+            self.taskQueue = BasicArrayListD()
+    
+
+    def runTaskWithPriority(self, task):
+        with self._lock:
+            return ThreadPool.__dict__["_runTaskWithPriority_unlocked"].__get__(self, ThreadPool)(task)
+
+    def _runTaskWithPriority_unlocked(self, task):
+        if not (self.isAlive):
+            self.init()
+        if task is not None:
+            size = self.taskQueue.size()
+            runnable = None
+            lowerPriorityRunnable = self.threadObjectUtil.NULL_PRIORITY_RUNNABLE
+            for index in range(0, size):
+                runnable = self.taskQueue.get(index)
+                if runnable.getPriority() > task.getPriority():
+                    lowerPriorityRunnable = runnable
+                    break
+            if lowerPriorityRunnable == self.threadObjectUtil.NULL_PRIORITY_RUNNABLE:
+                self.taskQueue.add(task)
+            else:
+                index = self.taskQueue.indexOf(lowerPriorityRunnable)
+                self.taskQueue.addAt(index, task)
+    
+
+    def runTask(self, task):
+        with self._lock:
+            return ThreadPool.__dict__["_runTask_unlocked"].__get__(self, ThreadPool)(task)
+
+    def _runTask_unlocked(self, task):
+        if not (self.isAlive):
+            self.init()
+        if task is not None:
+            self.taskQueue.add(task)
+    
+
+    # throws InterruptedException
+    def getTask(self):
+        with self._lock:
+            return ThreadPool.__dict__["_getTask_unlocked"].__get__(self, ThreadPool)()
+
+    def _getTask_unlocked(self):
+        if java_predicate(self.taskQueue, "isEmpty"):
+            return self.NULL_RUNNABLE
+        return self.taskQueue.removeAt(0)
+    
+
+    def clear(self):
+        with self._lock:
+            return ThreadPool.__dict__["_clear_unlocked"].__get__(self, ThreadPool)()
+
+    def _clear_unlocked(self):
+        self.taskQueue.clear()
+    
+
+    def close(self):
+        with self._lock:
+            return ThreadPool.__dict__["_close_unlocked"].__get__(self, ThreadPool)()
+
+    def _close_unlocked(self):
+        if self.isAlive:
+            self.isAlive = False
+            self.taskQueue.clear()
+            self.currentPriorityRunnable = self.threadObjectUtil.NULL_PRIORITY_RUNNABLE
+    
+
+    def join(self):
+        self.isAlive = False
+        self.taskQueue.clear()
+        self.currentPriorityRunnable = self.threadObjectUtil.NULL_PRIORITY_RUNNABLE
+    
+
+    def isBusy(self):
+        if not (self.isAlive):
+            return False
+        if self.taskQueue.size() > 0:
+            return True
+        if self.runningTask:
+            return True
+        return False
+    
+
+    def threadStarted(self):
+        pass
+    
+
+    def threadStopped(self):
+        if self.numThreads == 1:
+            self.isAlive = False
+            self.taskQueue.clear()
+            self.currentPriorityRunnable = self.threadObjectUtil.NULL_PRIORITY_RUNNABLE
+    
+
+    def startTask(self, task):
+        pass
+    
+
+    def completedTask(self, task):
+        pass
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+from ab.org.allbinary.thread.NullRunnable import NullRunnable
+from ab.org.allbinary.thread.ThreadPoolStrings import ThreadPoolStrings
+from ab.org.allbinary.thread.ThreadObjectUtil import ThreadObjectUtil
+
+

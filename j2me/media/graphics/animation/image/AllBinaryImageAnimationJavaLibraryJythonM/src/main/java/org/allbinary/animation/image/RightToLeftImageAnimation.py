@@ -1,0 +1,80 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.animation.image
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_super_call
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.org.allbinary.animation.image.ImageSegmentAnimation import ImageSegmentAnimation
+
+
+@java_inherited_overloads
+class RightToLeftImageAnimation(ImageSegmentAnimation):
+    def _java_defaults(self):
+        vars(self).setdefault("startWidth", 0)
+        vars(self).setdefault("currentWidth", 0)
+        vars(self).setdefault("anchor", 0)
+
+    def _init_fields(self):
+        from ab.org.allbinary.graphics.Anchor import Anchor
+        if "startWidth" not in vars(self): self.startWidth = 0
+        if "currentWidth" not in vars(self): self.currentWidth = 0
+        self.anchor = Anchor.TOP_LEFT
+    
+
+    def __init__(self, image, animationBehavior):
+        RightToLeftImageAnimation._java_defaults(self)
+        from ab.javax.microedition.lcdui.Image import Image
+        from ab.org.allbinary.animation.AnimationBehavior import AnimationBehavior
+        from ab.org.allbinary.logic.math.PrimitiveIntUtil import PrimitiveIntUtil
+        super(RightToLeftImageAnimation, self).__init__(image, PrimitiveIntUtil.getArrayInstance(), animationBehavior)
+        RightToLeftImageAnimation._init_fields(self)
+        self.setFrame(self.getSize() - 1)
+    
+
+    def nextFrame(self):
+        java_super_call(super(RightToLeftImageAnimation, self), "previousFrame")
+        self.update()
+    
+
+    def previousFrame(self):
+        java_super_call(super(RightToLeftImageAnimation, self), "nextFrame")
+        self.update()
+    
+
+    def setFrame(self, index):
+        java_super_call(super(RightToLeftImageAnimation, self), "setFrame", index)
+        self.update()
+    
+
+    def update(self):
+        self.startWidth = java_divide(self.getDrawWidth() * self.getFrame(), self.getSize())
+        self.currentWidth = self.getDrawWidth() - self.startWidth
+    
+
+    def paintXY(self, graphics, x, y):
+        from ab.javax.microedition.lcdui.Graphics import Graphics
+        from ab.javax.microedition.lcdui.game.Sprite import Sprite
+        graphics.drawRegion(self.getImage(), self.startWidth, self.getStartY(), self.currentWidth, self.getDrawHeight(), Sprite.TRANS_NONE, x + self.startWidth, y, self.anchor)
+# from javax.microedition.lcdui.Graphics import Graphics
+# from javax.microedition.lcdui.Image import Image
+# from javax.microedition.lcdui.game.Sprite import Sprite
+# from org.allbinary.animation.AnimationBehavior import AnimationBehavior
+# from org.allbinary.graphics.Anchor import Anchor
+# from org.allbinary.logic.math.PrimitiveIntUtil import PrimitiveIntUtil
+
+

@@ -1,0 +1,84 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.animation
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class VectorAnimationUtil(object):
+    instance = None
+    
+
+    @staticmethod
+    def getInstance():
+        return VectorAnimationUtil.instance
+    
+
+    def __init__(self):
+        pass
+    
+
+    def toAnimationArrayFromListOfPointListWithPointsPerFrame(self, vector, pointsPerFrame):
+        from ab.org.allbinary.util.BasicArrayList import BasicArrayList
+        size = vector.size()
+        points = [[[0] * (2) for _ in range(pointsPerFrame)] for _ in range(size)]
+        nextBasicArrayList = None
+        framePoints = None
+        for index in range(0, size):
+            nextBasicArrayList = vector.objectArray[index]
+            framePoints = self.toFrameArrayFromPointBasicArrayList(nextBasicArrayList)
+            for pointIndex in range(0, len(framePoints)):
+                points[index][pointIndex][0] = framePoints[pointIndex][0]
+                points[index][pointIndex][1] = framePoints[pointIndex][1]
+        return points
+    
+
+    def toAnimationArrayFromListOfPointList(self, vector):
+        from ab.org.allbinary.util.BasicArrayList import BasicArrayList
+        size = vector.size()
+        points = [[[0] * (0) for _ in range(0)] for _ in range(size)]
+        nextBasicArrayList = None
+        framePoints = None
+        for index in range(0, size):
+            nextBasicArrayList = vector.objectArray[index]
+            framePoints = self.toFrameArrayFromPointBasicArrayList(nextBasicArrayList)
+            points[index] = [[0] * (2) for _ in range(len(framePoints))]
+            for pointIndex in range(0, len(framePoints)):
+                points[index][pointIndex][0] = framePoints[pointIndex][0]
+                points[index][pointIndex][1] = framePoints[pointIndex][1]
+        return points
+    
+
+    def toFrameArrayFromPointBasicArrayList(self, list_):
+        from ab.org.allbinary.graphics.GPoint import GPoint
+        from ab.org.allbinary.util.BasicArrayList import BasicArrayList
+        points = [[0] * (2) for _ in range(list_.size())]
+        size = list_.size()
+        for index in range(0, size):
+            nextPoint = list_.objectArray[index]
+            points[index][0] = nextPoint.getX()
+            points[index][1] = nextPoint.getY()
+        return points
+# from org.allbinary.graphics.GPoint import GPoint
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+
+
+def _VectorAnimationUtil_instance():
+    return VectorAnimationUtil()
+
+lazy_static(VectorAnimationUtil, "instance", _VectorAnimationUtil_instance)
+

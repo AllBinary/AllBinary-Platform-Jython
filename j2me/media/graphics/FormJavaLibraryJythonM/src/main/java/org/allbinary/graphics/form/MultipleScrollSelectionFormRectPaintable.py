@@ -1,0 +1,44 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.form
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.org.allbinary.graphics.paint.Paintable import Paintable
+
+
+@java_inherited_overloads
+class MultipleScrollSelectionFormRectPaintable(Paintable):
+    def _java_defaults(self):
+        vars(self).setdefault("multipleScrollSelectionForm", None)
+
+    def _init_fields(self):
+        if "multipleScrollSelectionForm" not in vars(self): self.multipleScrollSelectionForm = None
+    
+
+    def __init__(self, multipleScrollSelectionForm):
+        MultipleScrollSelectionFormRectPaintable._java_defaults(self)
+        super(MultipleScrollSelectionFormRectPaintable, self).__init__()
+        MultipleScrollSelectionFormRectPaintable._init_fields(self)
+        self.multipleScrollSelectionForm = multipleScrollSelectionForm
+    
+
+    def paint(self, graphics):
+        from ab.javax.microedition.lcdui.Graphics import Graphics
+        self.multipleScrollSelectionForm.fillRect(graphics)
+# from javax.microedition.lcdui.Graphics import Graphics
+
+

@@ -1,0 +1,66 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static_block
+
+
+class ImageComparisonResultCacheSingleton(object):
+    cacheInterface = None
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+    
+
+    @staticmethod
+    def _static_init():
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.logic.util.cache.CacheInterfaceFactory import CacheInterfaceFactory
+        from ab.org.allbinary.logic.util.cache.CachePolicyFactory import CachePolicyFactory
+        from ab.org.allbinary.logic.util.cache.CacheTypeFactory import CacheTypeFactory
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        logUtil = LogUtil.getInstance()
+        commonStrings = CommonStrings.getInstance()
+        STATIC_BLOCK = "Static Block"
+        instance = "ImageComparisonCacheSingleton"
+        try:
+            logUtil.putF(commonStrings.START, instance, STATIC_BLOCK)
+            ImageComparisonResultCacheSingleton.cacheInterface = CacheInterfaceFactory.getInstance(CacheTypeFactory.getInstance().CACHE, CachePolicyFactory.getInstance().ONE_MINUTE_FIVE_MAX)
+            logUtil.putF(commonStrings.END, instance, STATIC_BLOCK)
+        except Exception as e:
+            logUtil.put(commonStrings.EXCEPTION, instance, STATIC_BLOCK, e)
+    
+
+    def __init__(self):
+        ImageComparisonResultCacheSingleton._init_fields(self)
+    
+
+    @staticmethod
+    def getInstance():
+        from ab.org.allbinary.logic.util.cache.CacheInterface import CacheInterface
+        return ImageComparisonResultCacheSingleton.cacheInterface
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.util.cache.CacheInterface import CacheInterface
+# from org.allbinary.logic.util.cache.CacheInterfaceFactory import CacheInterfaceFactory
+# from org.allbinary.logic.util.cache.CachePolicyFactory import CachePolicyFactory
+# from org.allbinary.logic.util.cache.CacheTypeFactory import CacheTypeFactory
+# from org.allbinary.string.CommonStrings import CommonStrings
+
+
+lazy_static_block(ImageComparisonResultCacheSingleton, ("cacheInterface", ), ImageComparisonResultCacheSingleton._static_init)
+

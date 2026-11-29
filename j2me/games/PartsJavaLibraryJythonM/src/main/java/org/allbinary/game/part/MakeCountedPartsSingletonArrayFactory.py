@@ -1,0 +1,84 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.part
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class MakeCountedPartsSingletonArrayFactory(object):
+    instance = None
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+        self.logUtil = LogUtil.getInstance()
+        self.list_ = BasicArrayListUtil.getInstance().getImmutableInstance()
+
+    def __init__(self):
+        MakeCountedPartsSingletonArrayFactory._init_fields(self)
+    
+
+    @staticmethod
+    def getInstance():
+        return MakeCountedPartsSingletonArrayFactory.instance
+    
+
+    # throws Exception
+    def getUpdated(self, partInterfaceArray):
+        from ab.org.allbinary.game.part.CountedLayerInterfaceFactoryPart import CountedLayerInterfaceFactoryPart
+        from ab.org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory import CountedPickedUpLayerInterfaceFactory
+        from ab.org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactoryPool import CountedPickedUpLayerInterfaceFactoryPool
+        from ab.org.allbinary.logic.string.StringMaker import StringMaker
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        from ab.org.allbinary.util.BasicArrayList import BasicArrayList
+        from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
+        self.list_ = BasicArrayListD()
+        for index in range(0, len(partInterfaceArray)):
+            self.list_.add(partInterfaceArray[index])
+        countedBasicArrayList = CountedPickedUpLayerInterfaceFactoryPool.getInstance().getList()
+        layerInterfaceFactoryInterface = None
+        size = countedBasicArrayList.size()
+        for index in range(0, size):
+            layerInterfaceFactoryInterface = countedBasicArrayList.objectArray[index]
+            self.list_.add(CountedLayerInterfaceFactoryPart(0, layerInterfaceFactoryInterface))
+        stringBuffer = StringMaker()
+        stringBuffer.append("Total Parts: ")
+        stringBuffer.appendint(self.list_.size())
+        stringBuffer.append(" Counted: ")
+        stringBuffer.appendint(countedBasicArrayList.size())
+        commonStrings = CommonStrings.getInstance()
+        self.logUtil.putF(unicode(stringBuffer), self, commonStrings.GET_INSTANCE)
+        newPartInterfaceArray = [None] * (self.list_.size())
+        newSize = len(newPartInterfaceArray)
+        for index in range(0, newSize):
+            newPartInterfaceArray[index] = self.list_.get(index)
+        return newPartInterfaceArray
+# from org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory import CountedPickedUpLayerInterfaceFactory
+# from org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactoryPool import CountedPickedUpLayerInterfaceFactoryPool
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+# from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+
+
+def _MakeCountedPartsSingletonArrayFactory_instance():
+    return MakeCountedPartsSingletonArrayFactory()
+
+lazy_static(MakeCountedPartsSingletonArrayFactory, "instance", _MakeCountedPartsSingletonArrayFactory_instance)
+

@@ -1,0 +1,70 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.security
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+import threading
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class AbKeys(object):
+    instance = None
+    _lock = threading.RLock()
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+    
+
+    @staticmethod
+    def getInstance():
+        return AbKeys.instance
+    
+
+    def __init__(self):
+        AbKeys._init_fields(self)
+    
+
+    # throws LicensingException
+    def getKey(self, abeClientInformation, keyName):
+        with self._lock:
+            return AbKeys.__dict__["_getKey_unlocked"].__get__(self, AbKeys)(abeClientInformation, keyName)
+
+    def _getKey_unlocked(self, abeClientInformation, keyName):
+        from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
+        from ab.org.allbinary.logic.system.security.licensing.AbeLicenseInterfaceFactory import AbeLicenseInterfaceFactory
+        from ab.org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+        try:
+            self.logUtil.putF("Getting Key: " + keyName, self, "getKey")
+            if ((keyName > "DirectX 8") - (keyName < "DirectX 8")) == 0 or ((keyName > "DirectX") - (keyName < "DirectX")) == 0 or ((keyName > "Low Level") - (keyName < "Low Level")) == 0 or ((keyName > "System Drivers") - (keyName < "System Drivers")) == 0:
+                return "Temp For Input Library"
+            return AbeLicenseInterfaceFactory.getInstance().getLicenseInstance(abeClientInformation).getKey(keyName)
+        except LicensingException as e:
+            raise e
+        except Exception as e:
+            self.logUtil.put("Licensing Failure", self, "getKey()", e)
+            raise LicensingException("Unknown License Failure")
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
+# from org.allbinary.logic.system.security.licensing.AbeLicenseInterfaceFactory import AbeLicenseInterfaceFactory
+# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+
+
+def _AbKeys_instance():
+    return AbKeys()
+
+lazy_static(AbKeys, "instance", _AbKeys_instance)
+

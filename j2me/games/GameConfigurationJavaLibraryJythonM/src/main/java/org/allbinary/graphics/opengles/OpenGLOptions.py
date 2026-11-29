@@ -1,0 +1,48 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+
+
+class OpenGLOptions(object):
+    
+
+    def init(self):
+        from ab.org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
+        from ab.org.allbinary.game.configuration.feature.Features import Features
+        from ab.org.allbinary.game.configuration.feature.GameFeatureChoiceGroups import GameFeatureChoiceGroups
+        from ab.org.allbinary.util.BasicArrayList import BasicArrayList
+        from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
+        openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+        if Features.getInstance().isFeature(openGLFeatureFactory.OPENGL_OPTIONS):
+            openGLMultipleList = BasicArrayListD()
+            openGLMultipleList.add(openGLFeatureFactory.OPENGL)
+            GameFeatureChoiceGroups.getMultipleInstance().add("OpenGL (Complete Restart)", openGLMultipleList)
+            openGLVersionSelectorMultipleList = BasicArrayListD()
+            openGLVersionSelectorMultipleList.add(openGLFeatureFactory.OPENGL_AUTO_SELECT)
+            openGLVersionSelectorMultipleList.add(openGLFeatureFactory.OPENGL_MINIMUM)
+            GameFeatureChoiceGroups.getExclusiveInstance().add("OpenGL Version Selector", openGLVersionSelectorMultipleList)
+            openGLImageColorMultipleList = BasicArrayListD()
+            openGLImageColorMultipleList.add(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
+            openGLImageColorMultipleList.add(openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888)
+            GameFeatureChoiceGroups.getExclusiveInstance().add("OpenGL Image Color RGBA", openGLImageColorMultipleList)
+# from org.allbinary.game.configuration.feature.Features import Features
+# from org.allbinary.game.configuration.feature.GameFeatureChoiceGroups import GameFeatureChoiceGroups
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+
+

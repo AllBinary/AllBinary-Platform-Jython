@@ -1,0 +1,76 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>GameJ2MEOptionalLibraryPOMJython</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>GameJ2MEOptionalLibraryPOMJython</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+        
+        <module>../../ProgressLazyJ2MEJavaLibraryJythonM</module>
+        <!--
+                <module>../../games/GameScoresBaseHTMLLibraryJythonM</module>
+                <module>../../games/GameScoresJ2MEJavaLibraryJythonM</module>
+                <module>../../../allbinary_src/licensing/RemoteXmlRpcJavaLibraryJythonM</module>
+                <module>../../games/GameScoresLocalLibraryJythonM</module>
+                <module>../../games/GameScoresRemoteAndLocalLibraryJythonM</module>
+        -->
+<!-- in GameJ2MELibraryPOM <module>../../media/graphics/ImageCacheJ2MEJavaLibraryJythonM</module>-->
+        <module>../../media/graphics/ImageCacheLazyJ2MEJavaLibraryJythonM</module>
+        <!--        <module>../../media/graphics/ImageCacheOpenGLESJavaLibraryJythonM</module>-->
+        <module>../../media/graphics/LazyGameResourceNoneJavaLibraryJythonM</module>
+
+<!-- in GameJ2MELibraryPOM <module>../../../graphics/opengl/OpenGLNoneJavaLibraryJythonM</module>-->
+
+        <!--
+                <module>../../../graphics/opengl/OpenGLESJavaLibraryJythonM</module>
+        -->
+
+<!-- in GameJ2MELibraryPOM <module>../../input/JSEGyroSensorJavaLibraryJythonM</module>-->
+        <!--        
+                <module>../../ProgressJ2MEJavaLibraryJythonM</module>
+        -->
+        <!--        
+                //At some point the GameInput libraries were here
+        -->
+        
+        <!--
+        ../../
+        <module>../../../../work/j2me/media/graphics/FormJMEJavaLibraryJythonM</module>
+        -->
+        <!--
+        ../../
+        <module>../../../../work/j2me/media/graphics/FormJSEJavaLibraryJythonM</module>
+        -->
+
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryJythonM</module>
+<!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryJythonM</module>-->
+        <module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryJythonM</module>
+
+        <!--
+                <module>../../../../work/j2me/ScreenCaptureAndroidJavaLibraryJythonM</module>
+        -->
+    </modules>
+
+</project>
+

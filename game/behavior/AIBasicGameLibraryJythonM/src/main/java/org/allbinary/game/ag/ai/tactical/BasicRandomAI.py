@@ -1,0 +1,86 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.ag.ai.tactical
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.org.allbinary.game.ai.BasicAI import BasicAI
+
+
+@java_inherited_overloads
+class BasicRandomAI(BasicAI):
+    def _java_defaults(self):
+        vars(self).setdefault("i_random", 0)
+        vars(self).setdefault("inputProbability", None)
+        vars(self).setdefault("visitor", None)
+        vars(self).setdefault("keyArray", None)
+        vars(self).setdefault("myRandomFactory", None)
+
+    def _init_fields(self):
+        from ab.javax.microedition.lcdui.Canvas import Canvas
+        from ab.org.allbinary.game.rand.MyRandomFactory import MyRandomFactory
+        self.i_random = 0
+        if "inputProbability" not in vars(self): self.inputProbability = None
+        if "visitor" not in vars(self): self.visitor = None
+        self.keyArray = [Canvas.UP, Canvas.DOWN, Canvas.LEFT, Canvas.RIGHT, Canvas.KEY_NUM1, Canvas.KEY_NUM7, Canvas.KEY_NUM9]
+        self.myRandomFactory = MyRandomFactory.getInstance()
+    
+
+    def __init__(self, ownerLayerInterface, gameInput, inputProbability, visitor):
+        BasicRandomAI._java_defaults(self)
+        from ab.org.allbinary.game.ag.ai.InputProbability import InputProbability
+        from ab.org.allbinary.game.input.GameInput import GameInput
+        from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+        from ab.org.allbinary.logic.util.visitor.Visitor import Visitor
+        super(BasicRandomAI, self).__init__(ownerLayerInterface, gameInput)
+        BasicRandomAI._init_fields(self)
+        self.inputProbability = inputProbability
+        self.visitor = visitor
+    
+
+    # throws Exception
+    def processAI(self, allBinaryLayerManager):
+        from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+        from ab.org.allbinary.time.GameTickTimeDelayHelperFactory import GameTickTimeDelayHelperFactory
+        if self.inputProbability.getTimeDelayHelper().isTime(GameTickTimeDelayHelperFactory.getInstance().startTime):
+            self.i_random = self.myRandomFactory.getAbsoluteNextInt(self.inputProbability.getMax())
+            repeat = False
+            repeatLikelyhoodIntegerArray = self.inputProbability.getRepeatLikelyhoodIntegerArray()
+            if self.getLastKey() != -1 and int(repeatLikelyhoodIntegerArray[self.getLastKey()]) >= self.i_random:
+                repeat = True
+            if not (repeat):
+                likelyhoodIntegerArray = self.inputProbability.getLikelyhoodIntegerArray()
+                self.i_random = self.myRandomFactory.getAbsoluteNextInt(self.inputProbability.getMax())
+                size = len(self.keyArray)
+                likelyhoodIntegerKeyArray = None
+                for index in range(0, size):
+                    key = self.keyArray[index]
+                    likelyhoodIntegerKeyArray = likelyhoodIntegerArray[key]
+                    if len(likelyhoodIntegerArray) >= key and likelyhoodIntegerKeyArray[0] is not None:
+                        if self.i_random >= int(likelyhoodIntegerKeyArray[0]) and self.i_random < int(likelyhoodIntegerKeyArray[1]):
+                            self.setLastKey(key)
+                            break
+            self.visitor.visit(self)
+# from javax.microedition.lcdui.Canvas import Canvas
+# from org.allbinary.game.ag.ai.InputProbability import InputProbability
+# from org.allbinary.game.input.GameInput import GameInput
+# from org.allbinary.game.rand.MyRandomFactory import MyRandomFactory
+# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+# from org.allbinary.logic.util.visitor.Visitor import Visitor
+# from org.allbinary.time.GameTickTimeDelayHelperFactory import GameTickTimeDelayHelperFactory
+
+

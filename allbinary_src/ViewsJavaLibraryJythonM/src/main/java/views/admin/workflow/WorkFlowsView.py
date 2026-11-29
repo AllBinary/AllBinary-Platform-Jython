@@ -1,0 +1,96 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.admin.workflow
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_super_call
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_bases
+from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+from ab.views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
+
+
+@java_inherited_overloads
+class WorkFlowsView(object):
+    __metaclass__ = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_with_bases"]).java_class_with_bases(java_bases(HttpStoreComponentView, DomNodeInterface))
+    def _java_defaults(self):
+        vars(self).setdefault("logUtil", None)
+        vars(self).setdefault("workFlowsVector", None)
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+        if "workFlowsVector" not in vars(self): self.workFlowsVector = None
+    
+
+    def __init__(self, transformInfoInterface):
+        WorkFlowsView._java_defaults(self)
+        from ab.org.allbinary.data.tables.workflow.WorkFlowEntityFactory import WorkFlowEntityFactory
+        from ab.org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+        from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+        super(WorkFlowsView, self).__init__(transformInfoInterface)
+        WorkFlowsView._init_fields(self)
+        self.workFlowsVector = WorkFlowEntityFactory.getInstance().create2().get(self.getWeblisketSession().getStoreName())
+    
+
+    def addDomNodeInterfaces(self):
+        self.addDomNodeInterface(self)
+    
+
+    # throws Exception
+    def view(self):
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            self.addDomNodeInterfaces()
+            return java_super_call(super(WorkFlowsView, self), "view")
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            raise e
+    
+
+    def toXmlNode(self, document):
+        from ab.org.allbinary.logic.control.workflow.WorkFlowData import WorkFlowData
+        from ab.org.allbinary.logic.control.workflow.WorkFlowInterface import WorkFlowInterface
+        from ab.org.w3c.dom.Document import Document
+        from ab.org.w3c.dom.Node import Node
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            node = document.createElement(WorkFlowData.getInstance().WORKFLOWS)
+            size = self.workFlowsVector.size()
+            for index in range(0, size):
+                workFlowInterface = self.workFlowsVector.get(index)
+            return node
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, "toXmlNode()", e)
+            return None
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+# from org.allbinary.data.tables.workflow.WorkFlowEntityFactory import WorkFlowEntityFactory
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.control.workflow.WorkFlowData import WorkFlowData
+# from org.allbinary.logic.control.workflow.WorkFlowInterface import WorkFlowInterface
+# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+# from org.w3c.dom.Document import Document
+# from org.w3c.dom.Node import Node
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+
+

@@ -1,0 +1,53 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2022 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+# 
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.displayable.screen
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class AboutPaintableFactory(object):
+    instance = None
+
+    def _init_fields(self):
+        from ab.org.allbinary.graphics.paint.NullPaintable import NullPaintable
+        from ab.org.allbinary.graphics.paint.Paintable import Paintable
+        self.paintableArray = [NullPaintable.getInstance()]
+    
+
+    @staticmethod
+    def getInstance():
+        return AboutPaintableFactory.instance
+    
+
+    def __init__(self):
+        from ab.org.allbinary.game.paint.AboutPaintable import AboutPaintable
+        from ab.org.allbinary.logic.string.StringUtil import StringUtil
+        AboutPaintableFactory._init_fields(self)
+        INFO = ["Built with the", "AllBinary Platform", StringUtil.getInstance().EMPTY_STRING, "Comments or Questions:", "support@allbinary.com"]
+        DEVELOPERS = ["Developed By:", "Travis Berthelot"]
+        self.paintableArray = AboutPaintable.getInstance(INFO, DEVELOPERS).getPaintableArrayInstance()
+# from org.allbinary.game.paint.AboutPaintable import AboutPaintable
+# from org.allbinary.graphics.paint.NullPaintable import NullPaintable
+# from org.allbinary.graphics.paint.Paintable import Paintable
+# from org.allbinary.logic.string.StringUtil import StringUtil
+
+
+def _AboutPaintableFactory_instance():
+    return AboutPaintableFactory()
+
+lazy_static(AboutPaintableFactory, "instance", _AboutPaintableFactory_instance)
+

@@ -1,0 +1,42 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.tracking
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+from ab.org.allbinary.layer.AllBinaryLayerCircularPool import AllBinaryLayerCircularPool
+
+
+@java_inherited_overloads
+class GenericTrackingLayerCircularStaticPool(AllBinaryLayerCircularPool):
+    SINGLETON = None
+    
+
+    def __init__(self):
+        super(GenericTrackingLayerCircularStaticPool, self).__init__()
+    
+
+    @staticmethod
+    def getInstance():
+        return GenericTrackingLayerCircularStaticPool.SINGLETON
+
+
+def _GenericTrackingLayerCircularStaticPool_SINGLETON():
+    return GenericTrackingLayerCircularStaticPool()
+
+lazy_static(GenericTrackingLayerCircularStaticPool, "SINGLETON", _GenericTrackingLayerCircularStaticPool_SINGLETON)
+

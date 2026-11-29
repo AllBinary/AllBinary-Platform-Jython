@@ -1,0 +1,55 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.image
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class PreResourceImageUtil(object):
+    instance = None
+    
+
+    @staticmethod
+    def getInstance():
+        return PreResourceImageUtil.instance
+    
+
+    def encapsulate(self, image):
+        from ab.javax.microedition.lcdui.Image import Image
+        return image
+    
+
+    def updateGL(self, gl, image):
+        from ab.javax.microedition.khronos.opengles.GL import GL
+        from ab.javax.microedition.lcdui.Image import Image
+        pass
+    
+
+    def update(self, graphics, image):
+        from ab.javax.microedition.lcdui.Graphics import Graphics
+        from ab.javax.microedition.lcdui.Image import Image
+        pass
+# from javax.microedition.khronos.opengles.GL import GL
+# from javax.microedition.lcdui.Graphics import Graphics
+# from javax.microedition.lcdui.Image import Image
+
+
+def _PreResourceImageUtil_instance():
+    return PreResourceImageUtil()
+
+lazy_static(PreResourceImageUtil, "instance", _PreResourceImageUtil_instance)
+

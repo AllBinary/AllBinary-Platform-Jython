@@ -1,0 +1,45 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.canvas
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class Processor(object):
+    SINGLETON = None
+    
+
+    @staticmethod
+    def getInstance():
+        return Processor.SINGLETON
+    
+
+    # throws Exception
+    def process(self):
+        pass
+    
+
+    # throws Exception
+    def processt(self, timeDelta):
+        pass
+
+
+def _Processor_SINGLETON():
+    return Processor()
+
+lazy_static(Processor, "SINGLETON", _Processor_SINGLETON)
+

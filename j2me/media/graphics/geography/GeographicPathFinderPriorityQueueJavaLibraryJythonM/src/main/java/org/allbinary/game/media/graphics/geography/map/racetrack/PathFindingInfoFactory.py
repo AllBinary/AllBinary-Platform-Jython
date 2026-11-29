@@ -1,0 +1,119 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.media.graphics.geography.map.racetrack
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_super_call
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+from ab.org.allbinary.media.graphics.geography.map.racetrack.BasePathFindingInfoFactory import BasePathFindingInfoFactory
+
+
+#1.4.2
+@java_inherited_overloads
+class PathFindingInfoFactory(BasePathFindingInfoFactory):
+    instance = None
+    MAX = 32768
+    def _java_defaults(self):
+        vars(self).setdefault("pathFindingInfo", None)
+        vars(self).setdefault("pathFinder", None)
+
+    def _init_fields(self):
+        if "pathFindingInfo" not in vars(self): self.pathFindingInfo = None
+        if "pathFinder" not in vars(self): self.pathFinder = None
+    
+
+    @staticmethod
+    def getInstance():
+        return PathFindingInfoFactory.instance
+    
+
+    @staticmethod
+    def initMax(max):
+        PathFindingInfoFactory.MAX = max
+    
+
+    def __init__(self):
+        PathFindingInfoFactory._java_defaults(self)
+        from ab.org.allbinary.media.graphics.geography.pathfinding.PathFinder import PathFinder
+        from ab.org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
+        from ab.org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactory import PathFindingNodeCostInfoFactory
+        from ab.org.allbinary.util.BasicArrayListS import BasicArrayListS
+        super(PathFindingInfoFactory, self).__init__()
+        PathFindingInfoFactory._init_fields(self)
+        self.pathFindingInfo = PathFindingInfo(PathFindingNodeCostInfoFactory(PathFindingInfoFactory.MAX), BasicArrayListS(1), BasicArrayListS(1))
+        self.pathFinder = PathFinder()
+    
+
+    # throws Exception
+    def getInstancePathFindingInfo(self, geographicMapInterface, mapArray):
+        from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
+        from ab.org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory import RaceTrackRoadsGeographicMapCellHistoryFactory
+        from ab.org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
+        from ab.org.allbinary.util.BasicArrayListS import BasicArrayListS
+        pathFindingInfo = PathFindingInfo(self.pathFindingInfo.getPathFindingNodeCostInfoFactoryInterface(), BasicArrayListS(1), BasicArrayListS(1))
+        RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance().init()
+        self.init(geographicMapInterface, pathFindingInfo, mapArray)
+        self.pathFinder.init(geographicMapInterface)
+        pathFindingInfo.setPathFinder(self.pathFinder)
+        return pathFindingInfo
+    
+
+    # throws Exception
+    def init(self, geographicMapInterface, pathFindingInfo, mapArray):
+        from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
+        from ab.org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
+        java_super_call(super(PathFindingInfoFactory, self), "init", geographicMapInterface, pathFindingInfo, mapArray)
+        self.buildPathFindingNodes(geographicMapInterface, pathFindingInfo, mapArray)
+    
+
+    # throws Exception
+    def buildPathFindingNodesForCellPosition(self, geographicMapInterface, pathFindingInfo, mapArray, cellPosition):
+        from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
+        from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+        from ab.org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
+        pass
+    
+
+    # throws Exception
+    def buildPathFindingNodes(self, geographicMapInterface, pathFindingInfo, mapArray):
+        from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
+        from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
+        from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
+        from ab.org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
+        geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
+        allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
+        totalColumns = allBinaryTiledLayer.getColumns()
+        totalRows = allBinaryTiledLayer.getRows()
+        for column in range(0, totalColumns):
+            for row in range(0, totalRows):
+                self.buildPathFindingNodesForCellPosition(geographicMapInterface, pathFindingInfo, mapArray, geographicMapCellPositionFactory.getAt(column, row))
+# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
+# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
+# from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
+# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+# from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory import RaceTrackRoadsGeographicMapCellHistoryFactory
+# from org.allbinary.media.graphics.geography.pathfinding.PathFinder import PathFinder
+# from org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
+# from org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactory import PathFindingNodeCostInfoFactory
+# from org.allbinary.util.BasicArrayListS import BasicArrayListS
+
+
+def _PathFindingInfoFactory_instance():
+    return PathFindingInfoFactory()
+
+lazy_static(PathFindingInfoFactory, "instance", _PathFindingInfoFactory_instance)
+

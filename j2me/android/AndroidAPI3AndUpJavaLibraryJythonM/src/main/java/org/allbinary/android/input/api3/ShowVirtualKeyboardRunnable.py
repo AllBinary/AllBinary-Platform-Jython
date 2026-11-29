@@ -1,0 +1,61 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.android.input.api3
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+
+
+class ShowVirtualKeyboardRunnable(object):
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+        if "activity" not in vars(self): self.activity = None
+    
+
+    def __init__(self, activity):
+        from ab.android.app.Activity import Activity
+        ShowVirtualKeyboardRunnable._init_fields(self)
+        self.activity = activity
+    
+
+    def run(self):
+        from ab.android.content.Context import Context
+        from ab.android.view.View import View
+        from ab.android.view.inputmethod.InputMethodManager import InputMethodManager
+        from ab.org.allbinary.android.activity.ViewCompositeInterface import ViewCompositeInterface
+        from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        try:
+            inputMethodManager = self.activity.getSystemService(Context.INPUT_METHOD_SERVICE)
+            viewCompositeInterface = self.activity
+            if viewCompositeInterface is None:
+                ForcedLogUtil.log("Activity Null", self)
+            view = viewCompositeInterface.getView()
+            inputMethodManager.toggleSoftInputFromWindow(view.getWindowToken(), InputMethodManager.SHOW_FORCED, 0)
+        except Exception as e:
+            commonStrings = CommonStrings.getInstance()
+            self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
+# from android.app.Activity import Activity
+# from android.content.Context import Context
+# from android.view.View import View
+# from android.view.inputmethod.InputMethodManager import InputMethodManager
+# from org.allbinary.android.activity.ViewCompositeInterface import ViewCompositeInterface
+# from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.string.CommonStrings import CommonStrings
+
+

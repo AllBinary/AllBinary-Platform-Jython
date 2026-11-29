@@ -1,0 +1,137 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.shipping
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static_block
+
+
+class ShippingMethodsFactory(object):
+    SHIPPINGMETHODSFILEPATHSTRING = None
+    SHIPPINGMETHODSFILENAME = "shippingMethods.xml"
+
+    def _init_fields(self):
+        if "defaultShippingMethodInterface" not in vars(self): self.defaultShippingMethodInterface = None
+        if "document" not in vars(self): self.document = None
+        if "shippingVector" not in vars(self): self.shippingVector = None
+    
+
+    @staticmethod
+    def _static_init():
+        from ab.org.allbinary.logic.io.path.AbPathData import AbPathData
+        from ab.org.allbinary.logic.string.StringMaker import StringMaker
+        stringBuffer = StringMaker()
+        sep = AbPathData.getInstance().SEPARATOR
+        stringBuffer.append(sep)
+        stringBuffer.append("generic")
+        stringBuffer.append(sep)
+        stringBuffer.append("shipping")
+        stringBuffer.append(sep)
+        ShippingMethodsFactory.SHIPPINGMETHODSFILEPATHSTRING = unicode(stringBuffer)
+    
+
+    def __init__(self, abeClientInformation, storeFrontInterface):
+        from ab.org.allbinary.business.user.commerce.shipping.ShippingMethodsData import ShippingMethodsData
+        from ab.org.allbinary.business.user.commerce.shipping.ShippingMethodData import ShippingMethodData
+        from ab.org.allbinary.business.user.commerce.shipping.ShippingMethodData import ShippingMethodData
+        from ab.org.allbinary.business.user.commerce.shipping.ShippingMethodData import ShippingMethodData
+        from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
+        from ab.org.allbinary.business.DynamicObjectData import DynamicObjectData
+        from ab.org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
+        from ab.org.allbinary.business.user.commerce.shipping.modules.BasicWeightShippingModuleView import BasicWeightShippingModuleView
+        from ab.org.allbinary.business.user.commerce.shipping.modules.NoShippingModuleView import NoShippingModuleView
+        from ab.org.allbinary.business.user.commerce.shipping.modules.ShippingInterface import ShippingInterface
+        from ab.org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
+        from ab.org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
+        from ab.org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
+        from ab.org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
+        from ab.org.allbinary.globals.URLGLOBALS import URLGLOBALS
+        from ab.org.allbinary.logic.control.crypt.file.CryptFileReader import CryptFileReader
+        from ab.org.allbinary.logic.io.path.AbPath import AbPath
+        from ab.org.allbinary.logic.io.path.AbPathData import AbPathData
+        from ab.org.allbinary.logic.string.StringMaker import StringMaker
+        from ab.org.allbinary.logic.system.loader.AbeFactory import AbeFactory
+        from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
+        from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData import TransformInfoObjectConfigData
+        from ab.org.w3c.dom.Node import Node
+        from ab.org.w3c.dom.NodeList import NodeList
+        ShippingMethodsFactory._init_fields(self)
+        stringBuffer = StringMaker()
+        sep = AbPathData.getInstance().SEPARATOR
+        stringBuffer.append(URLGLOBALS.getMainPath())
+        stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)
+        stringBuffer.append(storeFrontInterface.getName())
+        stringBuffer.append(sep)
+        stringBuffer.append(ShippingMethodsFactory.SHIPPINGMETHODSFILEPATHSTRING)
+        abPath = AbPath(unicode(stringBuffer), ShippingMethodsFactory.SHIPPINGMETHODSFILENAME)
+        data = CryptFileReader(TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(abPath)
+        self.document = DomDocumentHelper.create(data)
+        self.shippingVector = BasicArrayListD()
+        nodeList = self.document.getElementsByTagName(ShippingMethodsData.NAME)
+        for index in range(0, nodeList.getLength()):
+            node = nodeList.item(index)
+            shippingMethodNodeChildren = node.getChildNodes()
+            shippingMethodNameNode = DomSearchHelper.getNode(ShippingMethodData.NAME, shippingMethodNodeChildren)
+            classNameNode = DomSearchHelper.getNode(DynamicObjectData.NAME, shippingMethodNameNode.getChildNodes())
+            shippingMethodClassName = DomNodeHelper.getTextNodeValue(classNameNode)
+            shippingMethodInterface = AbeFactory.getInstance().getInstance(abeClientInformation, shippingMethodClassName)
+            self.shippingVector.add(shippingMethodInterface)
+            defaultShippingMethodNameNode = DomSearchHelper.getNode(ShippingMethodData.DEFAULT, shippingMethodNameNode.getChildNodes())
+            defaultShippingMethodNameNodeValue = DomNodeHelper.getTextNodeValue(defaultShippingMethodNameNode)
+            if defaultShippingMethodNameNodeValue is not None and ((defaultShippingMethodNameNodeValue > ShippingMethodData.DEFAULT) - (defaultShippingMethodNameNodeValue < ShippingMethodData.DEFAULT)) == 0:
+                self.defaultShippingMethodInterface = shippingMethodInterface
+        if self.shippingVector.size() < 1:
+            self.defaultShippingMethodInterface = BasicWeightShippingModuleView()
+            self.shippingVector.add(self.defaultShippingMethodInterface)
+            self.shippingVector.add(NoShippingModuleView())
+    
+
+    # throws Exception
+    def getInstance(self):
+        from ab.org.allbinary.util.BasicArrayList import BasicArrayList
+        return self.shippingVector
+    
+
+    def getDefaultInstance(self):
+        from ab.org.allbinary.business.user.commerce.shipping.modules.ShippingInterface import ShippingInterface
+        return self.defaultShippingMethodInterface
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+# from org.allbinary.business.DynamicObjectData import DynamicObjectData
+# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
+# from org.allbinary.business.user.commerce.shipping.modules.BasicWeightShippingModuleView import BasicWeightShippingModuleView
+# from org.allbinary.business.user.commerce.shipping.modules.NoShippingModuleView import NoShippingModuleView
+# from org.allbinary.business.user.commerce.shipping.modules.ShippingInterface import ShippingInterface
+# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
+# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
+# from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
+# from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
+# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
+# from org.allbinary.logic.StdUtil import StdUtil
+# from org.allbinary.logic.control.crypt.file.CryptFileReader import CryptFileReader
+# from org.allbinary.logic.io.path.AbPath import AbPath
+# from org.allbinary.logic.io.path.AbPathData import AbPathData
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.system.loader.AbeFactory import AbeFactory
+# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
+# from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData import TransformInfoObjectConfigData
+# from org.w3c.dom.Document import Document
+# from org.w3c.dom.Node import Node
+# from org.w3c.dom.NodeList import NodeList
+
+
+lazy_static_block(ShippingMethodsFactory, ("SHIPPINGMETHODSFILEPATHSTRING", ), ShippingMethodsFactory._static_init)
+

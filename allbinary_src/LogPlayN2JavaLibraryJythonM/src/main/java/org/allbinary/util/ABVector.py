@@ -1,0 +1,170 @@
+# -*- coding: utf-8 -*-
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2026 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.util
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_equals
+from ab.java.lang.JavaRuntimeStatic import java_super_call
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.util.Vector import Vector
+
+
+@java_inherited_overloads
+class ABVector(Vector):
+
+    def __init__(self):
+        super(ABVector, self).__init__()
+    
+
+    def ensureCapacity(self, minCapacity):
+        java_super_call(super(ABVector, self), "ensureCapacity", minCapacity)
+    
+
+    def capacity(self):
+        return java_super_call(super(ABVector, self), "capacity")
+    
+
+    def size(self):
+        return java_super_call(super(ABVector, self), "size")
+    
+
+    def isEmpty(self):
+        return java_super_call(super(ABVector, self), "isEmpty")
+    
+
+    def contains(self, obj):
+        return java_super_call(super(ABVector, self), "contains", obj)
+    
+
+    def indexOf(self, obj):
+        return java_super_call(super(ABVector, self), "indexOf", obj)
+    
+
+    def lastIndexOf(self, obj):
+        return java_super_call(super(ABVector, self), "lastIndexOf", obj)
+    
+
+    def elementAt(self, index):
+        return java_super_call(super(ABVector, self), "elementAt", index)
+    
+
+    def firstElement(self):
+        return java_super_call(super(ABVector, self), "firstElement")
+    
+
+    def lastElement(self):
+        return java_super_call(super(ABVector, self), "lastElement")
+    
+
+    def setElementAt(self, obj, index):
+        java_super_call(super(ABVector, self), "setElementAt", obj, index)
+    
+
+    def removeElementAt(self, index):
+        java_super_call(super(ABVector, self), "removeElementAt", index)
+    
+
+    def addElement(self, obj):
+        java_super_call(super(ABVector, self), "addElement", obj)
+    
+
+    def insertElementAt(self, obj, index):
+        java_super_call(super(ABVector, self), "insertElementAt", obj, index)
+    
+
+    def removeElement(self, obj):
+        return java_super_call(super(ABVector, self), "removeElement", obj)
+    
+
+    def removeAllElements(self):
+        java_super_call(super(ABVector, self), "removeAllElements")
+    
+
+    def clone(self):
+        return java_super_call(super(ABVector, self), "clone")
+    
+
+    def toArray(self):
+        return java_super_call(super(ABVector, self), "toArray")
+    
+
+    def set(self, index, element):
+        return java_super_call(super(ABVector, self), "set", index, element)
+    
+
+    def add_j1(self, element):
+        return java_super_call(super(ABVector, self), "add", element)
+    
+
+    # Java overloaded method with the same parameter count: Python keeps the last definition
+    def remove_j1_1(self, obj):
+        return java_super_call(super(ABVector, self), "remove", obj)
+    
+
+    def add_j2(self, index, element):
+        java_super_call(super(ABVector, self), "add", index, element)
+
+    def add(self, *args):
+        implementation = ABVector.__dict__.get("add_j" + unicode(len(args)))
+        if implementation is not None: return implementation.__get__(self, ABVector)(*args)
+        return super(ABVector, self).add(*args)
+    
+
+    # Java overloaded method with the same parameter count: Python keeps the last definition
+    def remove_j1_2(self, index):
+        return java_super_call(super(ABVector, self), "remove", index)
+
+    def remove(self, *args):
+        if len(args) == 1 and True:
+            return ABVector.__dict__["remove_j1_1"].__get__(self, ABVector)(*args)
+        if len(args) == 1:
+            return ABVector.__dict__["remove_j1_2"].__get__(self, ABVector)(*args)
+        implementation = ABVector.__dict__.get("remove_j" + unicode(len(args)))
+        if implementation is not None: return implementation.__get__(self, ABVector)(*args)
+        return super(ABVector, self).remove(*args)
+    
+
+    def clear(self):
+        java_super_call(super(ABVector, self), "clear")
+    
+
+    def equals(self, obj):
+        return java_super_call(super(ABVector, self), "equals", obj)
+
+    def __eq__(self, other):
+        return self.equals(other)
+    
+
+    def hashCode(self):
+        return java_super_call(super(ABVector, self), "hashCode")
+
+    def __hash__(self):
+        return self.hashCode()
+    
+
+    def toString(self):
+        return java_super_call(super(ABVector, self), "toString")
+
+    def __str__(self):
+        return self.toString()
+    
+
+    def removeRange(self, fromIndex, toIndex):
+        java_super_call(super(ABVector, self), "removeRange", fromIndex, toIndex)
+# from jsinterop.annotations.JsType import JsType
+
+

@@ -1,0 +1,44 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class PlayerTypesFactory(object):
+    SINGLETON = None
+
+    def _init_fields(self):
+        self.PLAYER_TYPE_ONE = PlayerType("Player Type One", 0)
+        self.PLAYER_TYPE_TWO = PlayerType("Player Type Two", 1)
+        self.PLAYER_TYPE_THREE = PlayerType("Player Type Three", 2)
+
+    def __init__(self):
+        PlayerTypesFactory._init_fields(self)
+    
+
+    @staticmethod
+    def getInstance():
+        return PlayerTypesFactory.SINGLETON
+from ab.org.allbinary.game.PlayerType import PlayerType
+
+
+def _PlayerTypesFactory_SINGLETON():
+    return PlayerTypesFactory()
+
+lazy_static(PlayerTypesFactory, "SINGLETON", _PlayerTypesFactory_SINGLETON)
+

@@ -1,0 +1,47 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.thread
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+from ab.org.allbinary.thread.ARunnable import ARunnable
+
+
+@java_inherited_overloads
+class NullRunnable(ARunnable):
+    instance = None
+    
+
+    @staticmethod
+    def getInstance():
+        from ab.jsinterop.annotations.JsMethod import JsMethod
+        return NullRunnable.instance
+    
+
+    def __init__(self):
+        from ab.jsinterop.annotations.JsConstructor import JsConstructor
+        super(NullRunnable, self).__init__()
+# from jsinterop.annotations.JsType import JsType
+# from jsinterop.annotations.JsMethod import JsMethod
+# from jsinterop.annotations.JsConstructor import JsConstructor
+
+
+def _NullRunnable_instance():
+    return NullRunnable()
+
+lazy_static(NullRunnable, "instance", _NullRunnable_instance)
+

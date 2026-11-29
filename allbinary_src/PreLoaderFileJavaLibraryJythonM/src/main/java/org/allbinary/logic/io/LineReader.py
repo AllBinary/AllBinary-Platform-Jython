@@ -1,0 +1,84 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.logic.io
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+
+
+class LineReader(object):
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        self.logUtil = LogUtil.getInstance()
+        self.commonStrings = CommonStrings.getInstance()
+        if "fileName" not in vars(self): self.fileName = None
+        if "string" not in vars(self): self.string = None
+        self.index = 0
+        if "idFile" not in vars(self): self.idFile = None
+        if "idData" not in vars(self): self.idData = None
+    
+
+    def __init__(self, fileName):
+        from ab.org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
+        LineReader._init_fields(self)
+        try:
+            bytes = [0] * (100000)
+            self.fileName = fileName
+            self.idFile = AbFileInputStream(fileName)
+            self.idFile.read(bytes)
+            self.string = bytes(bytes).decode()
+        except Exception as e:
+            self.logUtil.put("File: " + fileName, self, "LineReader", e)
+            if True:
+                pass
+    
+
+    def hasNext(self):
+        from ab.org.allbinary.string.CommonSeps import CommonSeps
+        try:
+            nextIndex = self.string.find(CommonSeps.getInstance().NEW_LINE, self.index)
+            if nextIndex == -1:
+                return False
+            return True
+        except Exception as e:
+            self.logUtil.put(self.commonStrings.EXCEPTION, self, "hasNext", e)
+            if True:
+                pass
+            return False
+    
+
+    # throws Exception
+    def next(self):
+        from ab.org.allbinary.string.CommonSeps import CommonSeps
+        try:
+            nextIndex = self.string.find(CommonSeps.getInstance().NEW_LINE, self.index)
+            if nextIndex == -1:
+                raise Exception("next() should have been called first")
+            temp = self.string[self.index:nextIndex]
+            self.index = nextIndex + 1
+            return temp
+        except Exception as e:
+            self.logUtil.put(self.commonStrings.EXCEPTION, self, "next", e)
+            if True:
+                pass
+            raise e
+# from java.io.DataInputStream import DataInputStream
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.string.CommonSeps import CommonSeps
+# from org.allbinary.string.CommonStrings import CommonStrings
+
+

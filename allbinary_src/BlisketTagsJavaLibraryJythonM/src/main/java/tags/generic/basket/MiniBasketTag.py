@@ -1,0 +1,58 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package tags.generic.basket
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_super_call
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.tags.StoreValidationTransformTag import StoreValidationTransformTag
+
+
+@java_inherited_overloads
+class MiniBasketTag(StoreValidationTransformTag):
+    
+
+    def __init__(self):
+        super(MiniBasketTag, self).__init__()
+    
+
+    # throws JspTagException
+    def doStartTag(self):
+        from ab.org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
+        from ab.org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+        from ab.org.allbinary.globals.GLOBALS2 import GLOBALS2
+        try:
+            self.setName("Mini Basket View")
+            self.setObjectFile("views.generic.basket.mini.ValidationView")
+            if self.getCommand() is not None:
+                if self.getCommand().compareTo(GLOBALS2.VIEW) == 0:
+                    pass
+                else:
+                    raise Exception("No Such View Command: " + unicode(self.getCommand()))
+                return java_super_call(super(MiniBasketTag, self), "doStartTag")
+            raise Exception("Command Null")
+        except LicensingException as e:
+            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
+            return self.SKIP_BODY
+        except Exception as e:
+            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
+            return self.SKIP_BODY
+# from javax.servlet.jsp.JspTagException import JspTagException
+# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
+# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+# from org.allbinary.globals.GLOBALS2 import GLOBALS2
+
+

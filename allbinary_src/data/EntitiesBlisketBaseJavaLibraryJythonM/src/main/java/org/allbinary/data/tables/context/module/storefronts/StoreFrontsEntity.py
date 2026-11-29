@@ -1,0 +1,189 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.data.tables.context.module.storefronts
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_super_call
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_bases
+from ab.org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
+from ab.org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityInterface import StoreFrontsEntityInterface
+
+
+@java_inherited_overloads
+class StoreFrontsEntity(object):
+    __metaclass__ = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_with_bases"]).java_class_with_bases(java_bases(AbSqlBean, StoreFrontsEntityInterface))
+    def _java_defaults(self):
+        vars(self).setdefault("logUtil", None)
+        vars(self).setdefault("tableName", None)
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+        self.tableName = "storefronts"
+    
+
+    def __init__(self):
+        StoreFrontsEntity._java_defaults(self)
+        from ab.org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
+        super(StoreFrontsEntity, self).__init__(UserDbInitInfo())
+        StoreFrontsEntity._init_fields(self)
+        self.setTableName(self.tableName)
+    
+
+    def insert(self, values):
+        from ab.org.allbinary.util.BasicArrayList import BasicArrayList
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            java_super_call(super(StoreFrontsEntity, self), "insert", values)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                self.logUtil.putF(self.commonStrings.SUCCESS, self, self.INSERT)
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                self.logUtil.put(self.commonStrings.FAILURE, self, self.INSERT, e)
+    
+
+    def delete(self, value):
+        from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            java_super_call(super(StoreFrontsEntity, self), "deleteWhere", StoreFrontData.getInstance().NAME, value)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                self.logUtil.putF(self.commonStrings.SUCCESS, self, self.commonStrings.delete)
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
+    
+
+    # throws Exception
+    def getStoreFrontInterface(self, name):
+        from ab.java.util.HashMap import HashMap
+        from ab.org.allbinary.business.context.modules.storefront.StoreFront import StoreFront
+        from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
+        from ab.org.allbinary.logic.StdUtil import StdUtil
+        keysAndValues = StdUtil.getInstance().createHashMap()
+        keysAndValues.put(StoreFrontData.getInstance().NAME, name)
+        storeHashMap = java_super_call(super(StoreFrontsEntity, self), "getRow", keysAndValues)
+        if storeHashMap is not None:
+            return StoreFront(storeHashMap)
+        else:
+            return StoreFront()
+    
+
+    def getStoreFrontNames(self):
+        from ab.org.allbinary.util.BasicArrayList import BasicArrayList
+        from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
+        storeFrontNames = java_super_call(super(StoreFrontsEntity, self), "getColumn", StoreFrontData.getInstance().NAME)
+        return storeFrontNames
+    
+
+    def update(self, updatedValues):
+        from ab.java.util.HashMap import HashMap
+        from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
+        java_super_call(super(StoreFrontsEntity, self), "updateWhere", StoreFrontData.getInstance().NAME, updatedValues.get(StoreFrontData.getInstance().NAME), updatedValues)
+    
+
+    def createTableStatement(self):
+        from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
+        from ab.org.allbinary.business.entry.EntryData import EntryData
+        from ab.org.allbinary.logic.string.StringMaker import StringMaker
+        storeFrontData = StoreFrontData.getInstance()
+        stringBuffer = StringMaker()
+        stringBuffer.append(self.sqlStrings.CREATE_TABLE)
+        stringBuffer.append(self.tableName)
+        stringBuffer.append(self.sqlStrings.START)
+        stringBuffer.append(storeFrontData.NAME)
+        stringBuffer.append(self.sqlTypeStrings.SIXTY_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.HOMEHOSTNAME)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.HOMEHOSTNAMEPATH)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.HOSTNAME)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.HOSTNAMEPATH)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.TESTHOMEHOSTNAME)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.TESTHOMEHOSTNAMEPATH)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.TESTHOSTNAME)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.TESTHOSTNAMEPATH)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.IMAGEPATH)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.STATICPATH)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.CATEGORYPATH)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.INVENTORYCONTROL)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.CONFIGURATION)
+        stringBuffer.append(self.sqlTypeStrings.BLOB_NOT_NULL)
+        stringBuffer.append(storeFrontData.SUBSTORES)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.TAGLOCATION)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.PACKAGELOCATION)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.FTP)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.FTPPATH)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.FTPUSERNAME)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.FTPPASSWORD)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.TESTFTP)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.TESTFTPPATH)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.TESTFTPUSERNAME)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(storeFrontData.TESTFTPPASSWORD)
+        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(EntryData.getInstance().TIMECREATED)
+        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(EntryData.getInstance().getInstance().LASTMODIFIED)
+        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(self.sqlStrings.PRIMARY_KEY)
+        stringBuffer.append(storeFrontData.NAME)
+        stringBuffer.append(self.sqlStrings.END)
+        return unicode(stringBuffer)
+    
+
+    def createTable(self):
+        return java_super_call(super(StoreFrontsEntity, self), "createTable", self.createTableStatement())
+    
+
+    def dropTable(self):
+        return java_super_call(super(StoreFrontsEntity, self), "dropTable")
+# from java.util.HashMap import HashMap
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+# from org.allbinary.business.context.modules.storefront.StoreFront import StoreFront
+# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
+# from org.allbinary.business.entry.EntryData import EntryData
+# from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
+# from org.allbinary.logic.StdUtil import StdUtil
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+
+

@@ -1,0 +1,75 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.score.displayable
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+import time
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.org.allbinary.thread.ARunnable import ARunnable
+
+
+@java_inherited_overloads
+class HighScoreRunnable(ARunnable):
+    def _java_defaults(self):
+        vars(self).setdefault("highScoresCanvas", None)
+
+    def _init_fields(self):
+        if "highScoresCanvas" not in vars(self): self.highScoresCanvas = None
+    
+
+    def __init__(self, highScoresCanvas):
+        HighScoreRunnable._java_defaults(self)
+        super(HighScoreRunnable, self).__init__()
+        HighScoreRunnable._init_fields(self)
+        self.highScoresCanvas = highScoresCanvas
+    
+
+    def run(self):
+        from ab.org.allbinary.J2MEUtil import J2MEUtil
+        from ab.org.allbinary.logic.ABSystemWrapper import ABSystemWrapper
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.logic.string.StringMaker import StringMaker
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        commonStrings = CommonStrings.getInstance()
+        logUtil = LogUtil.getInstance()
+        highScoresCanvas = self.highScoresCanvas
+        try:
+            isHTML = java_predicate(J2MEUtil, "isHTML")
+            if not (isHTML):
+                while not (highScoresCanvas.hasPainted):
+                    pass
+                highScoresCanvas.hasPainted = False
+            stringMaker = StringMaker()
+            systemWrapper = ABSystemWrapper.getInstance()
+            currentTimeMillis = systemWrapper.currentTimeMillis()
+            logUtil.putF(unicode(stringMaker.append("HighScoresCanvas - Request repaint to be sure: ").appendlong(currentTimeMillis)), self, commonStrings.RUN)
+            highScoresCanvas.repaintBehavior.onChangeRepaint(highScoresCanvas)
+            if not (isHTML):
+                while not (highScoresCanvas.hasPainted):
+                    pass
+            stringMaker.delete(0, stringMaker.length())
+            logUtil.putF(unicode(stringMaker.append("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ").appendlong(currentTimeMillis)), self, commonStrings.RUN)
+            highScoresCanvas.executeUpdate()
+        except Exception as e:
+            logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
+# from org.allbinary.J2MEUtil import J2MEUtil
+# from org.allbinary.logic.ABSystemWrapper import ABSystemWrapper
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.string.CommonStrings import CommonStrings
+
+

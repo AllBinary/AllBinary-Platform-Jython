@@ -1,0 +1,148 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.audio
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+import threading
+
+
+#J2SEMediaMIDPMinimalJavaLibrary
+class AllBinaryMediaManager(object):
+    THIS = "AllBinaryMediaManagerPC"
+    CREATE_PLAYER = "createPlayer"
+    _lock = threading.RLock()
+    
+
+    def __init__(self):
+        pass
+    
+
+    @staticmethod
+    def isMuted():
+        return False
+    
+
+    @staticmethod
+    def setMuted(aMuted):
+        pass
+    
+
+    @staticmethod
+    def update():
+        return True
+    
+
+    # throws Exception
+    @staticmethod
+    def init(soundsFactoryInterface):
+        from ab.org.allbinary.media.audio.Sounds import Sounds
+        from ab.org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        logUtil = LogUtil.getInstance()
+        commonString = CommonStrings.getInstance()
+        logUtil.putF(commonString.START, AllBinaryMediaManager.THIS, commonString.INIT)
+        ProgressCanvasFactory.getInstance().addNormalPortion(50, "Media Manager")
+        Sounds(soundsFactoryInterface).init()
+    
+
+    # throws Exception
+    @staticmethod
+    def shutdown(soundsFactoryInterface):
+        from ab.org.allbinary.media.audio.Sounds import Sounds
+        from ab.org.allbinary.media.audio.Sounds import Sounds
+        from ab.org.allbinary.TsUtil import TsUtil
+        Sounds(soundsFactoryInterface).stopAll()
+        Sounds(soundsFactoryInterface).closeAll()
+        TsUtil.getInstance().gc()
+    
+
+    # throws Exception
+    @staticmethod
+    def createPlayer(resource):
+        from ab.org.allbinary.media.audio.NoPlayer import NoPlayer
+        from ab.org.allbinary.media.audio.PCClipWavPlayer import PCClipWavPlayer
+        from ab.org.allbinary.media.audio.NoPlayer import NoPlayer
+        from ab.java.io.BufferedInputStream import BufferedInputStream
+        from ab.java.io.ByteArrayInputStream import ByteArrayInputStream
+        from ab.java.io.InputStream import InputStream
+        from ab.javax.microedition.media.Manager import Manager
+        from ab.javax.microedition.media.Player import Player
+        from ab.org.allbinary.audio.AudioContentTypeDataFactory import AudioContentTypeDataFactory
+        from ab.org.allbinary.data.resource.ResourceUtil import ResourceUtil
+        from ab.org.allbinary.game.configuration.feature.Features import Features
+        from ab.org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
+        from ab.org.allbinary.logic.NullUtil import NullUtil
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        if resource.startswith(Manager.TONE_DEVICE_LOCATOR):
+            return AllBinaryMediaManager.createPlayerFromInputStream(ByteArrayInputStream(NullUtil.getInstance().NULL_BYTE_ARRAY), AudioContentTypeDataFactory.getInstance().MIME_AUDIO_TONE.getName())
+        elif Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND):
+            try:
+                inputStream = ResourceUtil.getInstance().getResourceAsStream(resource)
+                bufferedInputStream = BufferedInputStream(inputStream)
+                return PCClipWavPlayer(bufferedInputStream)
+            except Exception as e:
+                logUtil = LogUtil.getInstance()
+                commonString = CommonStrings.getInstance()
+                logUtil.put(commonString.EXCEPTION, AllBinaryMediaManager.THIS, AllBinaryMediaManager.CREATE_PLAYER, e)
+                return NoPlayer.NO_PLAYER
+        else:
+            return NoPlayer.NO_PLAYER
+    
+
+    # throws IOException, MediaException
+    @staticmethod
+    def createPlayerFromInputStream(stream, type_):
+        from ab.java.io.InputStream import InputStream
+        from ab.javax.microedition.media.MediaException import MediaException
+        from ab.javax.microedition.media.Player import Player
+        raise MediaException("No Impl")
+    
+
+    # throws MediaException
+    @staticmethod
+    def playTone(frequency, time, volume):
+        with AllBinaryMediaManager._lock:
+            return AllBinaryMediaManager._playTone_unlocked(frequency, time, volume)
+
+    @staticmethod
+    def _playTone_unlocked(frequency, time, volume):
+        from ab.javax.microedition.media.MediaException import MediaException
+        raise MediaException("No Impl")
+    
+
+    @staticmethod
+    def isInitialized():
+        return True
+# from java.io.BufferedInputStream import BufferedInputStream
+# from java.io.ByteArrayInputStream import ByteArrayInputStream
+# from java.io.IOException import IOException
+# from java.io.InputStream import InputStream
+# from javax.microedition.media.Manager import Manager
+# from javax.microedition.media.MediaException import MediaException
+# from javax.microedition.media.Player import Player
+# from org.allbinary.TsUtil import TsUtil
+# from org.allbinary.audio.AudioContentTypeDataFactory import AudioContentTypeDataFactory
+# from org.allbinary.data.resource.ResourceUtil import ResourceUtil
+# from org.allbinary.game.configuration.feature.Features import Features
+# from org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
+# from org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
+# from org.allbinary.logic.NullUtil import NullUtil
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.string.CommonStrings import CommonStrings
+
+

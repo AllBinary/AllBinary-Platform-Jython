@@ -1,0 +1,53 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.time
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+from ab.org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+
+
+@java_inherited_overloads
+class NoTimeDelayHelper(TimeDelayHelper):
+    SINGLETON = None
+    
+
+    def __init__(self):
+        super(NoTimeDelayHelper, self).__init__(0)
+    
+
+    def isTimeTNT(self):
+        return True
+    
+
+    def isTimeSinceTNT(self, delay):
+        return True
+    
+
+    def isTime(self, currentTime):
+        return True
+    
+
+    def isTimeSince(self, delay, currentTime):
+        return True
+
+
+def _NoTimeDelayHelper_SINGLETON():
+    return NoTimeDelayHelper()
+
+lazy_static(NoTimeDelayHelper, "SINGLETON", _NoTimeDelayHelper_SINGLETON)
+

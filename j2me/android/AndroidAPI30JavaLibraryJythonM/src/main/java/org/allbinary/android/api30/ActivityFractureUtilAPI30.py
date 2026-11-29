@@ -1,0 +1,58 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.android.api30
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+from ab.org.allbinary.android.api5.ActivityFractureUtilAPI5 import ActivityFractureUtilAPI5
+
+
+@java_inherited_overloads
+class ActivityFractureUtilAPI30(ActivityFractureUtilAPI5):
+    instance30 = None
+
+    def __init__(self):
+        super(ActivityFractureUtilAPI30, self).__init__()
+    
+
+    @staticmethod
+    def getInstance():
+        return ActivityFractureUtilAPI30.instance30
+    
+
+    def setFullScreen(self, activity):
+        from ab.android.app.Activity import Activity
+        from ab.android.view.Window import Window
+        from ab.androidx.core.view.WindowCompat import WindowCompat
+        from ab.androidx.core.view.WindowInsetsCompat import WindowInsetsCompat
+        from ab.androidx.core.view.WindowInsetsControllerCompat import WindowInsetsControllerCompat
+        window = activity.getWindow()
+        windowInsetsController = WindowCompat.getInsetsController(window, window.getDecorView())
+        windowInsetsController.hide(WindowInsetsCompat.Type.systemBars())
+        windowInsetsController.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE)
+# from android.app.Activity import Activity
+# from android.view.Window import Window
+# from androidx.core.view.WindowCompat import WindowCompat
+# from androidx.core.view.WindowInsetsCompat import WindowInsetsCompat
+# from androidx.core.view.WindowInsetsControllerCompat import WindowInsetsControllerCompat
+
+
+def _ActivityFractureUtilAPI30_instance30():
+    return ActivityFractureUtilAPI30()
+
+lazy_static(ActivityFractureUtilAPI30, "instance30", _ActivityFractureUtilAPI30_instance30)
+

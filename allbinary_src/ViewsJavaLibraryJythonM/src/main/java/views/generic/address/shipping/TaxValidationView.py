@@ -1,0 +1,84 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.generic.address.shipping
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_super_call
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_bases
+from ab.org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
+from ab.views.generic.address.shipping.ShippingAddressView import ShippingAddressView
+
+
+@java_inherited_overloads
+class TaxValidationView(object):
+    __metaclass__ = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_with_bases"]).java_class_with_bases(java_bases(ShippingAddressView, ValidationComponentInterface))
+    
+
+    def __init__(self, transformInfoInterface):
+        from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+        super(TaxValidationView, self).__init__(transformInfoInterface)
+    
+
+    def isValid(self):
+        from ab.org.allbinary.util.BasicArrayList import BasicArrayList
+        from ab.org.allbinary.business.user.address.ShippingAddressData import ShippingAddressData
+        from ab.org.allbinary.business.user.address.StreetAddress import StreetAddress
+        from ab.org.allbinary.data.tables.user.address.shipping.ShippingAddressesEntity import ShippingAddressesEntity
+        billingAddressesEntity = ShippingAddressesEntity(self.getWeblisketSession().getUserName())
+        streetAddressList = billingAddressesEntity.get()
+        if streetAddressList is None:
+            return False
+        size = streetAddressList.size()
+        for index in range(0, size):
+            aStreetAddress = streetAddressList.get(index)
+            if aStreetAddress.getName().compareTo(ShippingAddressData.TAX) == 0:
+                self.streetAddress = aStreetAddress
+                return True
+        return False
+    
+
+    def validationInfo(self):
+        from ab.org.allbinary.logic.string.StringUtil import StringUtil
+        return StringUtil.getInstance().EMPTY_STRING
+    
+
+    def toValidationInfoDoc(self):
+        from ab.org.w3c.dom.Document import Document
+        return None
+    
+
+    def toValidationInfoNode(self, document):
+        from ab.org.w3c.dom.Document import Document
+        from ab.org.w3c.dom.Node import Node
+        return None
+    
+
+    # throws Exception
+    def getTransformInfoInterface(self):
+        from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+        return java_super_call(super(TaxValidationView, self), "getTransformInfoInterface")
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+# from org.allbinary.business.user.address.ShippingAddressData import ShippingAddressData
+# from org.allbinary.business.user.address.StreetAddress import StreetAddress
+# from org.allbinary.data.tables.user.address.shipping.ShippingAddressesEntity import ShippingAddressesEntity
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+# from org.w3c.dom.Document import Document
+# from org.w3c.dom.Node import Node
+
+

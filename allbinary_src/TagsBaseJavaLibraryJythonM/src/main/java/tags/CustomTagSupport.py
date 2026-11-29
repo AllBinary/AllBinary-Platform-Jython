@@ -1,0 +1,41 @@
+# -*- coding: utf-8 -*-
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package tags
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+# from javax.servlet.jsp.tagext.TagSupport import TagSupport
+
+
+@java_inherited_overloads
+class CustomTagSupport(TagSupport):
+    def _java_defaults(self):
+        vars(self).setdefault("commonStrings", None)
+        vars(self).setdefault("tagStrings", None)
+
+    def _init_fields(self):
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        self.commonStrings = CommonStrings.getInstance()
+        self.tagStrings = TagStrings.getInstance()
+
+    def __init__(self):
+        CustomTagSupport._java_defaults(self)
+        super(CustomTagSupport, self).__init__()
+        CustomTagSupport._init_fields(self)
+# from org.allbinary.string.CommonStrings import CommonStrings
+from ab.tags.TagStrings import TagStrings
+
+

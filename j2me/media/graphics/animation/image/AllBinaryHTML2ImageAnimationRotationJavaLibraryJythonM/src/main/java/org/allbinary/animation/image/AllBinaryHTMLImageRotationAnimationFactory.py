@@ -1,0 +1,88 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.animation.image
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.org.allbinary.animation.image.BaseImageAnimationFactory import BaseImageAnimationFactory
+
+
+@java_inherited_overloads
+class AllBinaryHTMLImageRotationAnimationFactory(BaseImageAnimationFactory):
+    def _java_defaults(self):
+        vars(self).setdefault("angleIncrement", 0)
+
+    def _init_fields(self):
+        if "angleIncrement" not in vars(self): self.angleIncrement = 0
+    
+
+    # throws Exception
+    @staticmethod
+    def createFactoryADXY(image, width, height, dx, dy, angleIncrement, animationBehaviorFactory):
+        from ab.javax.microedition.lcdui.Image import Image
+        from ab.org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
+        htmlImageRotationAnimationFactory = AllBinaryHTMLImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory)
+        htmlImageRotationAnimationFactory.init(dx, dy)
+        return htmlImageRotationAnimationFactory
+    
+
+    def __init__(self, image, width, height, angleIncrement, animationBehaviorFactory):
+        AllBinaryHTMLImageRotationAnimationFactory._java_defaults(self)
+        from ab.javax.microedition.lcdui.Image import Image
+        from ab.org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
+        from ab.org.allbinary.logic.math.PrimitiveIntUtil import PrimitiveIntUtil
+        super(AllBinaryHTMLImageRotationAnimationFactory, self).__init__(image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory)
+        AllBinaryHTMLImageRotationAnimationFactory._init_fields(self)
+        self.angleIncrement = angleIncrement
+    
+
+    def init(self, dx, dy):
+        self.animationFactoryInitializationVisitor.dx = dx
+        self.animationFactoryInitializationVisitor.dy = dy
+        self.animationFactoryInitializationVisitor.originalDx = dx
+        self.animationFactoryInitializationVisitor.originalDy = dy
+    
+
+    # throws Exception
+    def getInstance(self, instanceId):
+        from ab.org.allbinary.animation.image.AllBinaryHTMLImageRotationAnimation import AllBinaryHTMLImageRotationAnimation
+        from ab.org.allbinary.animation.image.AllBinaryAdjustedHTMLImageRotationAnimation import AllBinaryAdjustedHTMLImageRotationAnimation
+        from ab.javax.microedition.lcdui.Image import Image
+        from ab.org.allbinary.animation.Animation import Animation
+        from ab.org.allbinary.media.image.ImageCopyUtil import ImageCopyUtil
+        from ab.org.allbinary.math.AngleFactory import AngleFactory
+        from ab.org.allbinary.math.AngleInfo import AngleInfo
+        scaledImage = self.animationFactoryImageScaleUtil.createImage(self.getImage(), self.animationFactoryInitializationVisitor.width, self.animationFactoryInitializationVisitor.height, self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
+        copyOfScaledImage = ImageCopyUtil.getInstance().createImage(scaledImage)
+        if self.animationFactoryInitializationVisitor.dx != 0 or self.animationFactoryInitializationVisitor.dy != 0:
+            self.animationFactoryImageScaleUtil.processAdjust(self)
+            return AllBinaryAdjustedHTMLImageRotationAnimation(scaledImage, copyOfScaledImage, AngleInfo.getInstance(self.getAngleIncrement()), AngleFactory.getInstance().TOTAL_ANGLE, self.animationFactoryInitializationVisitor.dx, self.animationFactoryInitializationVisitor.dy, self.animationBehaviorFactory.getOrCreateInstance())
+        else:
+            return AllBinaryHTMLImageRotationAnimation(scaledImage, copyOfScaledImage, AngleInfo.getInstance(self.angleIncrement), AngleFactory.getInstance().TOTAL_ANGLE, self.animationBehaviorFactory.getOrCreateInstance())
+    
+
+    def getAngleIncrement(self):
+        return self.angleIncrement
+# from javax.microedition.lcdui.Image import Image
+# from org.allbinary.animation.Animation import Animation
+# from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
+# from org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
+# from org.allbinary.logic.math.PrimitiveIntUtil import PrimitiveIntUtil
+# from org.allbinary.media.image.ImageCopyUtil import ImageCopyUtil
+# from org.allbinary.math.AngleFactory import AngleFactory
+# from org.allbinary.math.AngleInfo import AngleInfo
+
+

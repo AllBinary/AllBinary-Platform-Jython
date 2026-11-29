@@ -1,0 +1,42 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.content
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class NotificationUtil(object):
+    SINGLETON = None
+    
+
+    @staticmethod
+    def getInstance():
+        return NotificationUtil.SINGLETON
+    
+
+    def notify(self, command, resource, message):
+        from ab.javax.microedition.lcdui.Command import Command
+        pass
+# from javax.microedition.lcdui.Command import Command
+
+
+def _NotificationUtil_SINGLETON():
+    return NotificationUtil()
+
+lazy_static(NotificationUtil, "SINGLETON", _NotificationUtil_SINGLETON)
+

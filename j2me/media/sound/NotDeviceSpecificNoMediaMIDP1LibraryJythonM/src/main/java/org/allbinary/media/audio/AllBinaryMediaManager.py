@@ -1,0 +1,125 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.audio
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+import threading
+
+
+#NotDeviceSpecificNoMediaMIDP1Library
+class AllBinaryMediaManager(object):
+    THIS = "AllBinaryMediaManagerNoMediaMIDP1"
+    _lock = threading.RLock()
+    
+
+    def __init__(self):
+        pass
+    
+
+    @staticmethod
+    def isMuted():
+        return False
+    
+
+    @staticmethod
+    def setMuted(aMuted):
+        pass
+    
+
+    @staticmethod
+    def update():
+        return True
+    
+
+    # throws Exception
+    @staticmethod
+    def init(soundsFactoryInterface):
+        from ab.org.allbinary.media.audio.Sounds import Sounds
+        from ab.org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        logUtil = LogUtil.getInstance()
+        commonString = CommonStrings.getInstance()
+        logUtil.putF(commonString.START, AllBinaryMediaManager.THIS, commonString.INIT)
+        ProgressCanvasFactory.getInstance().addNormalPortion(50, "Media Manager")
+        Sounds(soundsFactoryInterface).init()
+    
+
+    # throws Exception
+    @staticmethod
+    def shutdown(soundsFactoryInterface):
+        from ab.org.allbinary.media.audio.Sounds import Sounds
+        from ab.org.allbinary.media.audio.Sounds import Sounds
+        from ab.org.allbinary.TsUtil import TsUtil
+        Sounds(soundsFactoryInterface).stopAll()
+        Sounds(soundsFactoryInterface).closeAll()
+        TsUtil.getInstance().gc()
+    
+
+    @staticmethod
+    def createPlayerFromInputStream(stream, type_):
+        from ab.org.allbinary.media.audio.NoPlayer import NoPlayer
+        from ab.java.io.InputStream import InputStream
+        from ab.javax.microedition.media.Player import Player
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        logUtil = LogUtil.getInstance()
+        commonString = CommonStrings.getInstance()
+        logUtil.putF(commonString.START, AllBinaryMediaManager.THIS, "creatPlayer(InputStream)")
+        return NoPlayer.NO_PLAYER
+    
+
+    @staticmethod
+    def createPlayer(locator):
+        from ab.org.allbinary.media.audio.NoPlayer import NoPlayer
+        from ab.javax.microedition.media.Player import Player
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        logUtil = LogUtil.getInstance()
+        commonString = CommonStrings.getInstance()
+        logUtil.putF(commonString.START, AllBinaryMediaManager.THIS, "creatPlayer(locator)")
+        return NoPlayer.NO_PLAYER
+    
+
+    @staticmethod
+    def playTone(frequency, time, volume):
+        with AllBinaryMediaManager._lock:
+            return AllBinaryMediaManager._playTone_unlocked(frequency, time, volume)
+
+    @staticmethod
+    def _playTone_unlocked(frequency, time, volume):
+        pass
+    
+
+    @staticmethod
+    def getSupportedContentTypes(protocol):
+        from ab.org.allbinary.logic.string.StringUtil import StringUtil
+        return StringUtil.getInstance().getArrayInstance()
+    
+
+    @staticmethod
+    def getSupportedProtocols(content_type):
+        from ab.org.allbinary.logic.string.StringUtil import StringUtil
+        return StringUtil.getInstance().getArrayInstance()
+# from java.io.InputStream import InputStream
+# from javax.microedition.media.Player import Player
+# from org.allbinary.TsUtil import TsUtil
+# from org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.string.CommonStrings import CommonStrings
+
+

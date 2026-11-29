@@ -1,0 +1,45 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2022 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+# 
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.displayable.screen
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class AboutPaintableFactory(object):
+    instance = None
+
+    def _init_fields(self):
+        from ab.org.allbinary.graphics.paint.NullPaintable import NullPaintable
+        from ab.org.allbinary.graphics.paint.Paintable import Paintable
+        self.paintableArray = [NullPaintable.getInstance()]
+
+    def __init__(self):
+        AboutPaintableFactory._init_fields(self)
+    
+
+    @staticmethod
+    def getInstance():
+        return AboutPaintableFactory.instance
+# from org.allbinary.graphics.paint.NullPaintable import NullPaintable
+# from org.allbinary.graphics.paint.Paintable import Paintable
+
+
+def _AboutPaintableFactory_instance():
+    return AboutPaintableFactory()
+
+lazy_static(AboutPaintableFactory, "instance", _AboutPaintableFactory_instance)
+

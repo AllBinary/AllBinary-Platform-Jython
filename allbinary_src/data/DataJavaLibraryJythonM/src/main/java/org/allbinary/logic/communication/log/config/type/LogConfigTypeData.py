@@ -1,0 +1,43 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log.config.type
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class LogConfigTypeData(object):
+    instance = None
+
+    def _init_fields(self):
+        self.NAME = "LOG_CONFIG_TYPE_NAME"
+        self.DESCRIPTION = "LOG_CONFIG_TYPE_DESCRIPTION"
+    
+
+    @staticmethod
+    def getInstance():
+        return LogConfigTypeData.instance
+    
+
+    def __init__(self):
+        LogConfigTypeData._init_fields(self)
+
+
+def _LogConfigTypeData_instance():
+    return LogConfigTypeData()
+
+lazy_static(LogConfigTypeData, "instance", _LogConfigTypeData_instance)
+

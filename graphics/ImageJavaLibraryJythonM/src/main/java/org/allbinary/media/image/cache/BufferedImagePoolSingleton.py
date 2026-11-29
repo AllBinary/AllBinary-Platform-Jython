@@ -1,0 +1,63 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.cache
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static_block
+
+
+class BufferedImagePoolSingleton(object):
+    poolInterface = None
+    
+
+    @staticmethod
+    def _static_init():
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.logic.util.cache.CachePolicyFactory import CachePolicyFactory
+        from ab.org.allbinary.logic.util.cache.PoolInterfaceFactory import PoolInterfaceFactory
+        from ab.org.allbinary.logic.util.cache.PoolTypeFactory import PoolTypeFactory
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        logUtil = LogUtil.getInstance()
+        commonStrings = CommonStrings.getInstance()
+        STATIC_BLOCK = "Static Block"
+        instance = "BufferedImagePoolSingleton"
+        try:
+            logUtil.putF(commonStrings.START, instance, STATIC_BLOCK)
+            BufferedImagePoolSingleton.poolInterface = PoolInterfaceFactory.getInstance(BufferedImageCacheableFactory(), PoolTypeFactory.getInstance().VECTOR_POOL, CachePolicyFactory.getInstance().MAX_TIME_THOUSAND_MAX)
+            logUtil.putF(commonStrings.END, instance, STATIC_BLOCK)
+        except Exception as e:
+            logUtil.put(commonStrings.EXCEPTION, instance, STATIC_BLOCK, e)
+    
+
+    def __init__(self):
+        pass
+    
+
+    @staticmethod
+    def getInstance():
+        from ab.org.allbinary.logic.util.cache.PoolInterface import PoolInterface
+        return BufferedImagePoolSingleton.poolInterface
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.util.cache.CachePolicyFactory import CachePolicyFactory
+# from org.allbinary.logic.util.cache.PoolInterface import PoolInterface
+# from org.allbinary.logic.util.cache.PoolInterfaceFactory import PoolInterfaceFactory
+# from org.allbinary.logic.util.cache.PoolTypeFactory import PoolTypeFactory
+# from org.allbinary.string.CommonStrings import CommonStrings
+from ab.org.allbinary.media.image.cache.BufferedImageCacheableFactory import BufferedImageCacheableFactory
+
+
+lazy_static_block(BufferedImagePoolSingleton, ("poolInterface", ), BufferedImagePoolSingleton._static_init)
+

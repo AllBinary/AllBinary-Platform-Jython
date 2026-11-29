@@ -1,0 +1,102 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.generator
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class TransformGeneratorUtil(object):
+    instance = None
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+    
+
+    @staticmethod
+    def getInstance():
+        return TransformGeneratorUtil.instance
+    
+
+    def __init__(self):
+        TransformGeneratorUtil._init_fields(self)
+    
+
+    # throws Exception
+    # Java overloaded method with the same parameter count: Python keeps the last definition
+    def generate_j3_1(self, abeClientInformation, transformInfoInterface, ownerTransformInfoInterface):
+        from ab.org.allbinary.logic.io.InputOutputTypeData import InputOutputTypeData
+        from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
+        from ab.org.allbinary.logic.visual.transform.TransformFactory import TransformFactory
+        from ab.org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
+        from ab.org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
+        from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+        from ab.org.allbinary.logic.visual.transform.info.objectConfig.generator.StoreFileGenerator import StoreFileGenerator
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                self.logUtil.putF("Generating View: " + transformInfoInterface.getName(), self, "generate()")
+            componentInterface = TransformFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface.getName(), ownerTransformInfoInterface)
+            result = componentInterface.view()
+            httpTransformInfoInterface = componentInterface.getTransformInfoInterface()
+            inputOutputTypeData = InputOutputTypeData.getInstance()
+            if result.find("<HTML>") >= 0:
+                httpTransformInfoInterface.getPropertiesHashMap().put(inputOutputTypeData.NAME, inputOutputTypeData.DEFAULT)
+            else:
+                httpTransformInfoInterface.getPropertiesHashMap().put(inputOutputTypeData.NAME, inputOutputTypeData.DEFAULT_FRAGMENT)
+            StoreFileGenerator(componentInterface.getTransformInfoInterface()).process(result)
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                self.logUtil.put("Failed to generate a view", self, "generate()", e)
+            raise e
+    
+
+    # throws Exception
+    # Java overloaded method with the same parameter count: Python keeps the last definition
+    def generate_j3_2(self, abeClientInformation, transformInfoDomNode, ownerTransformInfoInterface):
+        from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
+        from ab.org.allbinary.logic.visual.transform.info.TransformInfoDomNode import TransformInfoDomNode
+        from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+        self.generate(abeClientInformation, transformInfoDomNode.getTransformInfoInterface(), ownerTransformInfoInterface)
+
+    def generate(self, *args):
+        if len(args) == 3 and True and (args[0] is None or any(base.__name__ == "AbeClientInformationInterface" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "TransformInfoInterface" for base in type(args[1]).__mro__)) and (args[2] is None or any(base.__name__ == "TransformInfoInterface" for base in type(args[2]).__mro__)):
+            return TransformGeneratorUtil.__dict__["generate_j3_1"].__get__(self, TransformGeneratorUtil)(*args)
+        if len(args) == 3:
+            return TransformGeneratorUtil.__dict__["generate_j3_2"].__get__(self, TransformGeneratorUtil)(*args)
+        implementation = TransformGeneratorUtil.__dict__.get("generate_j" + unicode(len(args)))
+        if implementation is not None: return implementation.__get__(self, TransformGeneratorUtil)(*args)
+        return super(TransformGeneratorUtil, self).generate(*args)
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.io.InputOutputTypeData import InputOutputTypeData
+# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
+# from org.allbinary.logic.visual.transform.TransformFactory import TransformFactory
+# from org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
+# from org.allbinary.logic.visual.transform.info.TransformInfoDomNode import TransformInfoDomNode
+# from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
+# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+# from org.allbinary.logic.visual.transform.info.objectConfig.generator.StoreFileGenerator import StoreFileGenerator
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+
+
+def _TransformGeneratorUtil_instance():
+    return TransformGeneratorUtil()
+
+lazy_static(TransformGeneratorUtil, "instance", _TransformGeneratorUtil_instance)
+

@@ -1,0 +1,112 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.os
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.System import System
+import threading
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class OperatingSystemFactory(object):
+    instance = None
+    _lock = threading.RLock()
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        self.logUtil = LogUtil.getInstance()
+        self.commonStrings = CommonStrings.getInstance()
+        self.genericOperatingSystem = NoOperatingSystem.NO_OPERATING_SYSTEM
+        self.hasDetected = False
+    
+
+    @staticmethod
+    def getInstance():
+        return OperatingSystemFactory.instance
+    
+
+    def __init__(self):
+        OperatingSystemFactory._init_fields(self)
+    
+
+    def getOperatingSystemInstance(self):
+        with self._lock:
+            return OperatingSystemFactory.__dict__["_getOperatingSystemInstance_unlocked"].__get__(self, OperatingSystemFactory)()
+
+    def _getOperatingSystemInstance_unlocked(self):
+        from ab.org.allbinary.logic.system.os.OperatingSystems import OperatingSystems
+        from ab.org.allbinary.logic.system.os.SystemProperties import SystemProperties
+        from ab.org.allbinary.logic.system.os.NoOperatingSystem import NoOperatingSystem
+        from ab.org.allbinary.logic.communication.log.Log import Log
+        from ab.org.allbinary.logic.communication.log.LogFactory import LogFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        from ab.org.allbinary.logic.string.StringMaker import StringMaker
+        from ab.org.allbinary.logic.string.StringUtil import StringUtil
+        from ab.org.allbinary.logic.system.os.linux.LinuxOperatingSystemFactory import LinuxOperatingSystemFactory
+        from ab.org.allbinary.logic.system.os.solaris.SolarisOperatingSystemFactory import SolarisOperatingSystemFactory
+        from ab.org.allbinary.logic.system.os.windows.WindowsOperatingSystemFactory import WindowsOperatingSystemFactory
+        try:
+            operatingSystems = OperatingSystems.getInstance()
+            systemProperties = SystemProperties.getInstance()
+            osName = systemProperties.getName()
+            osArch = systemProperties.getArch()
+            osVersion = systemProperties.getVersion()
+            if not (self.hasDetected):
+                self.logUtil.putF("osName: " + osName, self, self.commonStrings.GET_INSTANCE)
+                self.hasDetected = True
+                if osName.find(operatingSystems.LINUX) >= 0:
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
+                        self.logUtil.putF("Found a Linux OS", self, self.commonStrings.GET_INSTANCE)
+                    self.genericOperatingSystem = LinuxOperatingSystemFactory.getInstance().getOperatingSystemInstance()
+                elif osName.find(operatingSystems.WINDOWS) >= 0:
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
+                        self.logUtil.putF("Found a Windows OS", self, self.commonStrings.GET_INSTANCE)
+                    self.genericOperatingSystem = WindowsOperatingSystemFactory.getInstance().getOperatingSystemInstance()
+                elif osName.find(operatingSystems.SOLARIS) >= 0:
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
+                        self.logUtil.putF("Found a Solaris OS", self, self.commonStrings.GET_INSTANCE)
+                    self.genericOperatingSystem = SolarisOperatingSystemFactory.getInstance().getOperatingSystemInstance()
+                else:
+                    raise Exception(unicode(StringMaker().append("OS Not Supported: ").append(osName)))
+                log = LogFactory.getInstanceF(unicode(StringMaker().append("OperatingSystem Info: ").append(StringUtil.getInstance().toString(self.genericOperatingSystem))), self, self.commonStrings.GET_INSTANCE)
+                print(unicode(log))
+                self.logUtil.putL(log)
+            return self.genericOperatingSystem
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.GET_INSTANCE, e)
+            return NoOperatingSystem.NO_OPERATING_SYSTEM
+# from org.allbinary.logic.communication.log.Log import Log
+# from org.allbinary.logic.communication.log.LogFactory import LogFactory
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.logic.system.os.linux.LinuxOperatingSystemFactory import LinuxOperatingSystemFactory
+# from org.allbinary.logic.system.os.solaris.SolarisOperatingSystemFactory import SolarisOperatingSystemFactory
+# from org.allbinary.logic.system.os.windows.WindowsOperatingSystemFactory import WindowsOperatingSystemFactory
+# from org.allbinary.string.CommonStrings import CommonStrings
+from ab.org.allbinary.logic.system.os.NoOperatingSystem import NoOperatingSystem
+
+
+def _OperatingSystemFactory_instance():
+    return OperatingSystemFactory()
+
+lazy_static(OperatingSystemFactory, "instance", _OperatingSystemFactory_instance)
+

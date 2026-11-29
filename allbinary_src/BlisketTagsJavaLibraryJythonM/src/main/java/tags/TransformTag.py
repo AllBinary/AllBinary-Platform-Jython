@@ -1,0 +1,112 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package tags
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.tags.transform.info.TransformInfoTag import TransformInfoTag
+
+
+@java_inherited_overloads
+class TransformTag(TransformInfoTag):
+    def _java_defaults(self):
+        vars(self).setdefault("logUtil", None)
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+
+    def __init__(self, *args):
+        if len(args) == 0:
+            TransformTag._constructor0(self, *args)
+        elif len(args) == 1:
+            TransformTag._constructor1(self, *args)
+    
+
+    def _constructor0(self):
+        TransformTag._java_defaults(self)
+        from ab.taghelpers.ViewHelperFactory import ViewHelperFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        super(TransformTag, self).__init__(ViewHelperFactory())
+        TransformTag._init_fields(self)
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
+    
+
+    def _constructor1(self, tagHelperFactoryInterface):
+        TransformTag._java_defaults(self)
+        from ab.admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        super(TransformTag, self).__init__(tagHelperFactoryInterface)
+        TransformTag._init_fields(self)
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
+    
+
+    # throws Exception
+    def view(self):
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            result = type(self.getHelper()).getMethod("view", None).invoke(self.getHelper(), None)
+            return result
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            raise e
+    
+
+    # throws JspTagException
+    def doStartTag(self):
+        from ab.org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
+        from ab.org.allbinary.logic.string.StringMaker import StringMaker
+        from ab.org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+                self.logUtil.putF("Creating with: \n" + unicode(self.getPropertiesHashMap()), self, self.tagStrings.DO_START_TAG)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+                stringBuffer = StringMaker()
+                stringBuffer.append("ViewTag Start For: ")
+                stringBuffer.append(self.getName())
+                stringBuffer.append("\nViewFile: ")
+                stringBuffer.append(self.getObjectFile())
+                self.logUtil.putF(unicode(stringBuffer), self, self.tagStrings.DO_START_TAG)
+            self.setHelper()
+            self.pageContext.getOut().print_(self.view())
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+                self.logUtil.putF("Tag End", self, self.tagStrings.DO_START_TAG)
+            return self.SKIP_BODY
+        except LicensingException as e:
+            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
+            return self.SKIP_BODY
+        except Exception as e:
+            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
+            return self.SKIP_BODY
+# from javax.servlet.jsp.JspTagException import JspTagException
+# from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
+# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+# from taghelpers.ViewHelperFactory import ViewHelperFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+
+

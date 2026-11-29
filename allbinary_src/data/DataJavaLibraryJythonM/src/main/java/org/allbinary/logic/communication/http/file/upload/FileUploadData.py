@@ -1,0 +1,43 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.file.upload
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class FileUploadData(object):
+    instance = None
+
+    def _init_fields(self):
+        self.FILE = "download_file_permissions.xml"
+        self.UPLOAD_TO_FILE_PATH = "FILE_UPLOAD_UPLOAD_TO_FILE_PATH"
+        self.FILE_DATA = "FILE_UPLOAD_FILE_DATA"
+
+    def __init__(self):
+        FileUploadData._init_fields(self)
+    
+
+    @staticmethod
+    def getInstance():
+        return FileUploadData.instance
+
+
+def _FileUploadData_instance():
+    return FileUploadData()
+
+lazy_static(FileUploadData, "instance", _FileUploadData_instance)
+

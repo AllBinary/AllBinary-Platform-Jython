@@ -1,0 +1,47 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.file.upload
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class HttpFilePermissionsUtil(object):
+    instance = None
+    
+
+    @staticmethod
+    def getInstance():
+        return HttpFilePermissionsUtil.instance
+    
+
+    # throws Exception
+    def create(self, path):
+        from ab.org.allbinary.logic.io.file.AbFile import AbFile
+        from ab.org.allbinary.logic.io.path.AbPath import AbPath
+        file = AbFile.createAbFileFromAbPath(path)
+        if not (java_predicate(file, "isFile")):
+            file.createNewFile()
+# from org.allbinary.logic.io.file.AbFile import AbFile
+# from org.allbinary.logic.io.path.AbPath import AbPath
+
+
+def _HttpFilePermissionsUtil_instance():
+    return HttpFilePermissionsUtil()
+
+lazy_static(HttpFilePermissionsUtil, "instance", _HttpFilePermissionsUtil_instance)
+

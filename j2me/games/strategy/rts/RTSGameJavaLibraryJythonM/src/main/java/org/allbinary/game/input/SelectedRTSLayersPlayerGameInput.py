@@ -1,0 +1,319 @@
+# -*- coding: utf-8 -*-
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.org.allbinary.game.input.PlayerGameInput import PlayerGameInput
+
+
+@java_inherited_overloads
+class SelectedRTSLayersPlayerGameInput(PlayerGameInput):
+    def _java_defaults(self):
+        vars(self).setdefault("inputProcessorArray", None)
+        vars(self).setdefault("list_", None)
+        vars(self).setdefault("isSingleKeyProcessing", False)
+        vars(self).setdefault("selectedRTSLayersList", None)
+        vars(self).setdefault("preSelectedRTSLayersList", None)
+        vars(self).setdefault("paintSelectedRTSLayersList", None)
+        vars(self).setdefault("rtsPlayerLayerInterface", None)
+        vars(self).setdefault("selectRTSLayerVisitorInterface", None)
+        vars(self).setdefault("upgradeGameNotificationEvent", None)
+        vars(self).setdefault("noMoneyGameNotificationEvent", None)
+        vars(self).setdefault("downgradeGameNotificationEvent", None)
+
+    def _init_fields(self):
+        from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
+        from ab.org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+        from ab.org.allbinary.game.configuration.feature.Features import Features
+        from ab.org.allbinary.game.configuration.feature.InputFeatureFactory import InputFeatureFactory
+        self.inputProcessorArray = [None] * (InputFactory.getInstance().MAX)
+        if "list_" not in vars(self): self.list_ = None
+        self.isSingleKeyProcessing = Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) or Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS)
+        self.selectedRTSLayersList = BasicArrayListD()
+        self.preSelectedRTSLayersList = BasicArrayListD()
+        self.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance().getImmutableInstance()
+        if "rtsPlayerLayerInterface" not in vars(self): self.rtsPlayerLayerInterface = None
+        if "selectRTSLayerVisitorInterface" not in vars(self): self.selectRTSLayerVisitorInterface = None
+        if "upgradeGameNotificationEvent" not in vars(self): self.upgradeGameNotificationEvent = None
+        if "noMoneyGameNotificationEvent" not in vars(self): self.noMoneyGameNotificationEvent = None
+        if "downgradeGameNotificationEvent" not in vars(self): self.downgradeGameNotificationEvent = None
+    
+
+    def __init__(self, towerInfoPaintable, rtsPlayerLayerInterface, list_, playerInputId, selectRTSLayerVisitorFactoryInterface):
+        SelectedRTSLayersPlayerGameInput._java_defaults(self)
+        from ab.org.allbinary.game.layer.RTSGameStrings import RTSGameStrings
+        from ab.org.allbinary.game.layer.RTSLayerInfoPaintable import RTSLayerInfoPaintable
+        from ab.org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
+        from ab.org.allbinary.util.BasicArrayList import BasicArrayList
+        from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
+        from ab.org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
+        from ab.org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
+        from ab.org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
+        from ab.org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
+        super(SelectedRTSLayersPlayerGameInput, self).__init__(list_, BasicArrayListD(), playerInputId)
+        SelectedRTSLayersPlayerGameInput._init_fields(self)
+        self.initInputProcessors()
+        self.rtsPlayerLayerInterface = rtsPlayerLayerInterface
+        self.list_ = list_
+        self.selectRTSLayerVisitorInterface = selectRTSLayerVisitorFactoryInterface.create(self)
+        smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
+        basicColorFactory = BasicColorFactory.getInstance()
+        self.upgradeGameNotificationEvent = GameNotificationEvent(self, RTSGameStrings.getInstance().UPGRADE, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
+        self.noMoneyGameNotificationEvent = GameNotificationEvent(self, RTSGameStrings.getInstance().NO_MONEY, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
+        self.downgradeGameNotificationEvent = GameNotificationEvent(self, RTSGameStrings.getInstance().DOWNGRADE, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
+    
+
+    # throws Exception
+    def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager):
+        from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
+        from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
+        from ab.org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
+        geographicMapCompositeInterface = allBinaryGameLayerManager
+        geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]
+        self.upgradeGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
+        self.noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
+        self.downgradeGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
+    
+
+    def isSelected(self, rtsLayer):
+        from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
+        if self.selectedRTSLayersList.contains(rtsLayer):
+            return True
+        else:
+            return False
+    
+
+    # throws Exception
+    def upgrade(self):
+        from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
+        from ab.org.allbinary.game.layer.capital.Capital import Capital
+        from ab.org.allbinary.media.audio.UpgradeSound import UpgradeSound
+        from ab.org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
+        from ab.org.allbinary.media.audio.ErrorSound import ErrorSound
+        anyChanged = False
+        for index in range(self.selectedRTSLayersList.size() - 1, 0 - 1, -1):
+            rtsLayer = self.selectedRTSLayersList.get(index)
+            if java_predicate(rtsLayer, "isUpgradeable"):
+                capital = self.rtsPlayerLayerInterface.getCapital()
+                upgradeCost = rtsLayer.getUpgradeCost()
+                if upgradeCost <= capital.getTotalMoney():
+                    anyChanged = True
+                    self.rtsPlayerLayerInterface.add(UpgradeSound.getInstance())
+                    rtsLayer.upgrade()
+                    capital.removeMoney(upgradeCost)
+                    if not (self.rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()):
+                        GameNotificationEventHandler.getInstance().fireEvent(self.upgradeGameNotificationEvent)
+                else:
+                    self.rtsPlayerLayerInterface.add(ErrorSound.getInstance())
+                    if not (self.rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()):
+                        GameNotificationEventHandler.getInstance().fireEvent(self.noMoneyGameNotificationEvent)
+        if anyChanged:
+            rtsPlayerGameInput = (self.rtsPlayerLayerInterface.getPlayerGameInput())
+            rtsPlayerGameInput.updatePaintable()
+    
+
+    # throws Exception
+    def downgrade(self):
+        from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
+        from ab.org.allbinary.game.layer.capital.Capital import Capital
+        from ab.org.allbinary.media.audio.DowngradeSound import DowngradeSound
+        from ab.org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
+        anyChanged = False
+        index = self.selectedRTSLayersList.size()
+        while True:
+            index = index - 1
+            if not (index >= 0): break
+            rtsLayer = self.selectedRTSLayersList.get(index)
+            if java_predicate(rtsLayer, "isDowngradeable"):
+                anyChanged = True
+                self.rtsPlayerLayerInterface.add(DowngradeSound.getInstance())
+                downgradeCost = rtsLayer.getDowngradeCost()
+                rtsLayer.downgrade()
+                capital = self.rtsPlayerLayerInterface.getCapital()
+                capital.addMoney(downgradeCost)
+                if not (self.rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()):
+                    GameNotificationEventHandler.getInstance().fireEvent(self.downgradeGameNotificationEvent)
+        if anyChanged:
+            rtsPlayerGameInput = (self.rtsPlayerLayerInterface.getPlayerGameInput())
+            rtsPlayerGameInput.updatePaintable()
+    
+
+    def initInputProcessors(self):
+        from ab.org.allbinary.game.input.SelectedRTSLayersPlayerUpgradeGameInputProcessor import SelectedRTSLayersPlayerUpgradeGameInputProcessor
+        from ab.org.allbinary.game.input.SelectedRTSLayersPlayerDowngradeGameInputProcessor import SelectedRTSLayersPlayerDowngradeGameInputProcessor
+        from ab.org.allbinary.game.input.GameInputProcessorUtil import GameInputProcessorUtil
+        from ab.javax.microedition.lcdui.Canvas import Canvas
+        self.inputProcessorArray[Canvas.KEY_NUM1] = SelectedRTSLayersPlayerUpgradeGameInputProcessor(self)
+        self.inputProcessorArray[Canvas.KEY_NUM3] = SelectedRTSLayersPlayerDowngradeGameInputProcessor(self)
+        GameInputProcessorUtil.init(self.inputProcessorArray)
+    
+
+    # throws Exception
+    def processInputKey(self, key):
+        from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
+        from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
+        if self.selectedRTSLayersList is not None:
+            self.inputProcessorArray[key].processEvent(AllBinaryGameLayerManager.getNullInstance(), GameKeyEvent.NONE)
+    
+
+    # throws Exception
+    def processInput(self, layerManager):
+        from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
+        from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+        try:
+            size = self.list_.size()
+            key = 0
+            for index in range(0, size):
+                gameKeyEvent = self.list_.get(index)
+                key = gameKeyEvent.getKey()
+                self.processInputKey(key)
+            if self.isSingleKeyProcessing:
+                self.clear()
+            else:
+                self.update()
+        except Exception as e:
+            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.PROCESS_INPUT, e)
+    
+
+    def getSelectedBasicArrayList(self):
+        from ab.org.allbinary.util.BasicArrayList import BasicArrayList
+        return self.selectedRTSLayersList
+    
+
+    def addSelectedRTSLayer(self, selectedLayer):
+        from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
+        from ab.org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+        from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
+        self.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance().getImmutableInstance()
+        if selectedLayer == CollidableDestroyableDamageableLayer.getNullInstance():
+            self.deselectAll()
+            self.selectedRTSLayersList.clear()
+        else:
+            if not (self.selectedRTSLayersList.contains(selectedLayer)):
+                self.selectedRTSLayersList.add(selectedLayer)
+        self.paintSelectedRTSLayersList = self.selectedRTSLayersList
+    
+
+    def setSelectedRTSLayer(self, selectedLayer):
+        from ab.org.allbinary.util.BasicArrayList import BasicArrayList
+        from ab.org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+        from ab.org.allbinary.logic.string.StringMaker import StringMaker
+        from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
+        stringBuffer = StringMaker()
+        stringBuffer.append("Selected Layer: ")
+        if selectedLayer is not None:
+            stringBuffer.append(selectedLayer.getName())
+        self.logUtil.putF(unicode(stringBuffer), self, "setSelectedRTSLayer")
+        self.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance().getImmutableInstance()
+        self.selectRTSLayerVisitorInterface.visit(selectedLayer)
+        self.deselectAll()
+        if self.selectedRTSLayersList.size() > 0:
+            self.getPreSelectedRTSLayersList().clear()
+            tempList = self.getPreSelectedRTSLayersList()
+            self.preSelectedRTSLayersList = self.selectedRTSLayersList
+            self.selectedRTSLayersList = tempList
+            self.logUtil.putF(unicode(StringMaker().append("Preselected: ").append(unicode(self.preSelectedRTSLayersList))), self, "setSelectedRTSLayer")
+        if selectedLayer != CollidableDestroyableDamageableLayer.getNullInstance():
+            self.selectedRTSLayersList.add(selectedLayer)
+        self.paintSelectedRTSLayersList = self.selectedRTSLayersList
+    
+
+    def getLastSelectedRtsLayer(self):
+        from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
+        if java_predicate(self, "isAnyRTSLayerSelected"):
+            return self.selectedRTSLayersList.get(self.selectedRTSLayersList.size() - 1)
+        else:
+            return CollidableDestroyableDamageableLayer.getNullInstance()
+    
+
+    def selectAllPreselected(self):
+        from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
+        from ab.org.allbinary.logic.string.StringMaker import StringMaker
+        stringBuffer = StringMaker()
+        stringBuffer.append("Select all Preselected: ")
+        stringBuffer.append(unicode(self.preSelectedRTSLayersList))
+        self.logUtil.putF(unicode(stringBuffer), self, "selectAllPreselected")
+        for index in range(self.preSelectedRTSLayersList.size() - 1, 0 - 1, -1):
+            rtsLayer = self.preSelectedRTSLayersList.get(index)
+            rtsLayer.select()
+    
+
+    def deselectAllPreselected(self):
+        from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
+        from ab.org.allbinary.logic.string.StringMaker import StringMaker
+        stringBuffer = StringMaker()
+        stringBuffer.append("Deselect all Preselected: ")
+        stringBuffer.append(unicode(self.preSelectedRTSLayersList))
+        self.logUtil.putF(unicode(stringBuffer), self, "deselectAllPreselected")
+        for index in range(self.preSelectedRTSLayersList.size() - 1, 0 - 1, -1):
+            rtsLayer = self.preSelectedRTSLayersList.get(index)
+            rtsLayer.deselect()
+        self.preSelectedRTSLayersList.clear()
+    
+
+    def deselectAll(self):
+        from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
+        for index in range(self.selectedRTSLayersList.size() - 1, 0 - 1, -1):
+            rtsLayer = self.selectedRTSLayersList.get(index)
+            rtsLayer.deselect()
+    
+
+    def isAnyRTSLayerSelected(self):
+        if self.selectedRTSLayersList.size() == 0:
+            return False
+        return True
+    
+
+    def getPaintSelectedRTSLayersList(self):
+        from ab.org.allbinary.util.BasicArrayList import BasicArrayList
+        return self.paintSelectedRTSLayersList
+    
+
+    def getPreSelectedRTSLayersList(self):
+        from ab.org.allbinary.util.BasicArrayList import BasicArrayList
+        return self.preSelectedRTSLayersList
+# from javax.microedition.lcdui.Canvas import Canvas
+# from org.allbinary.game.layer.RTSGameStrings import RTSGameStrings
+# from org.allbinary.game.layer.RTSLayer import RTSLayer
+# from org.allbinary.game.layer.RTSLayerInfoPaintable import RTSLayerInfoPaintable
+# from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
+# from org.allbinary.game.layer.capital.Capital import Capital
+# from org.allbinary.media.audio.DowngradeSound import DowngradeSound
+# from org.allbinary.media.audio.UpgradeSound import UpgradeSound
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+# from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
+# from org.allbinary.game.configuration.feature.Features import Features
+# from org.allbinary.game.configuration.feature.InputFeatureFactory import InputFeatureFactory
+# from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
+# from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
+# from org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
+# from org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
+# from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
+# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
+# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+# from org.allbinary.logic.util.visitor.Visitor import Visitor
+# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
+# from org.allbinary.media.audio.ErrorSound import ErrorSound
+# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
+# from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
+from ab.org.allbinary.game.input.InputFactory import InputFactory
+
+

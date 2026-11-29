@@ -1,0 +1,46 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.configuration.feature
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class MainFeatureFactory(object):
+    instance = None
+
+    def _init_fields(self):
+        self.FULL_SCREEN = Feature("Full Screen")
+        self.TITLE_BAR = Feature("Title Bar")
+        self.STATIC = Feature("Static Dependent Feature")
+        self.LOAD_ONDEMAND = Feature("Load OnDemand")
+        self.LOAD_ALL = Feature("Load All")
+
+    def __init__(self):
+        MainFeatureFactory._init_fields(self)
+    
+
+    @staticmethod
+    def getInstance():
+        return MainFeatureFactory.instance
+from ab.org.allbinary.game.configuration.feature.Feature import Feature
+
+
+def _MainFeatureFactory_instance():
+    return MainFeatureFactory()
+
+lazy_static(MainFeatureFactory, "instance", _MainFeatureFactory_instance)
+

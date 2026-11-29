@@ -1,0 +1,48 @@
+# -*- coding: utf-8 -*-
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.graphics
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class GraphicsStrings(object):
+    instance = None
+
+    def _init_fields(self):
+        self.ANIMATION = "animation"
+        self.ANGLE = "angle"
+        self.MOVEMENT_ANGLE = "movement_angle"
+        self.ROTATION = "rotation"
+        self.OPACITY = "opacity"
+        self.HTML = "HTML"
+        self.WIDTH = "width"
+        self.HEIGHT = "height"
+
+    def __init__(self):
+        GraphicsStrings._init_fields(self)
+    
+
+    @staticmethod
+    def getInstance():
+        return GraphicsStrings.instance
+
+
+def _GraphicsStrings_instance():
+    return GraphicsStrings()
+
+lazy_static(GraphicsStrings, "instance", _GraphicsStrings_instance)
+

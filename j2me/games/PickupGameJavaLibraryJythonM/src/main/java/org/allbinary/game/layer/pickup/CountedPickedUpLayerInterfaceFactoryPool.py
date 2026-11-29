@@ -1,0 +1,56 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.pickup
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class CountedPickedUpLayerInterfaceFactoryPool(object):
+    SINGLETON = None
+
+    def _init_fields(self):
+        if "list_" not in vars(self): self.list_ = None
+    
+
+    def __init__(self):
+        from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
+        CountedPickedUpLayerInterfaceFactoryPool._init_fields(self)
+        self.list_ = BasicArrayListD()
+    
+
+    def getList(self):
+        from ab.org.allbinary.util.BasicArrayList import BasicArrayList
+        return self.list_
+    
+
+    @staticmethod
+    def getInstance():
+        return CountedPickedUpLayerInterfaceFactoryPool.SINGLETON
+    
+
+    @staticmethod
+    def init():
+        CountedPickedUpLayerInterfaceFactoryPool.SINGLETON = CountedPickedUpLayerInterfaceFactoryPool()
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+
+
+def _CountedPickedUpLayerInterfaceFactoryPool_SINGLETON():
+    return CountedPickedUpLayerInterfaceFactoryPool()
+
+lazy_static(CountedPickedUpLayerInterfaceFactoryPool, "SINGLETON", _CountedPickedUpLayerInterfaceFactoryPool_SINGLETON)
+

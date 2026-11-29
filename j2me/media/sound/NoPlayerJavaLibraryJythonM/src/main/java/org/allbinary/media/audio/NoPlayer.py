@@ -1,0 +1,59 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.audio
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+from ab.org.allbinary.media.audio.BasicPlayer import BasicPlayer
+
+
+@java_inherited_overloads
+class NoPlayer(BasicPlayer):
+    NO_PLAYER = None
+    
+
+    def __init__(self):
+        super(NoPlayer, self).__init__()
+    
+
+    def close(self):
+        pass
+    
+
+    def getContentType(self):
+        from ab.org.allbinary.logic.string.StringUtil import StringUtil
+        return StringUtil.getInstance().NULL_STRING
+    
+
+    def getControl(self, controlType):
+        from ab.org.allbinary.media.audio.NullControl import NullControl
+        from ab.javax.microedition.media.Control import Control
+        return NullControl()
+    
+
+    def getControls(self):
+        from ab.javax.microedition.media.Control import Control
+        return [None] * (0)
+# from javax.microedition.media.Control import Control
+# from org.allbinary.logic.string.StringUtil import StringUtil
+
+
+def _NoPlayer_NO_PLAYER():
+    return NoPlayer()
+
+lazy_static(NoPlayer, "NO_PLAYER", _NoPlayer_NO_PLAYER)
+

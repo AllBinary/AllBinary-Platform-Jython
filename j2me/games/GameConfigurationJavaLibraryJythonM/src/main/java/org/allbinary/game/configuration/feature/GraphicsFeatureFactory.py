@@ -1,0 +1,53 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.configuration.feature
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class GraphicsFeatureFactory(object):
+    instance = None
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.string.StringUtil import StringUtil
+        self.NONE = GraphicsFeature(StringUtil.getInstance().NULL_STRING)
+        self.TRANSPARENT_IMAGE_CREATION = GraphicsFeature("Transparent Image Creation")
+        self.IMAGE_GRAPHICS = GraphicsFeature("Image Graphics")
+        self.IMAGE_ROTATION_ON_THE_FLY = GraphicsFeature("Image Rotated On The Fly")
+        self.IMAGE_TO_ARRAY_GRAPHICS = GraphicsFeature("Image To Array Graphics")
+        self.SPRITE_QUARTER_ROTATION_GRAPHICS = GraphicsFeature("Sprite Quarter Rotation Graphics")
+        self.SPRITE_FULL_GRAPHICS = GraphicsFeature("Sprite Full Rotation Graphics")
+        self.VECTOR_GRAPHICS = GraphicsFeature("BasicArrayList Graphics")
+        self.VECTOR_TO_IMAGE_GRAPHICS = GraphicsFeature("BasicArrayList To Image Graphics")
+    
+
+    @staticmethod
+    def getInstance():
+        return GraphicsFeatureFactory.instance
+    
+
+    def __init__(self):
+        GraphicsFeatureFactory._init_fields(self)
+# from org.allbinary.logic.string.StringUtil import StringUtil
+from ab.org.allbinary.game.configuration.feature.GraphicsFeature import GraphicsFeature
+
+
+def _GraphicsFeatureFactory_instance():
+    return GraphicsFeatureFactory()
+
+lazy_static(GraphicsFeatureFactory, "instance", _GraphicsFeatureFactory_instance)
+

@@ -1,0 +1,46 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.displayable.canvas
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_super_call
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.org.allbinary.graphics.form.ScrollCurrentSelectionForm import ScrollCurrentSelectionForm
+
+
+@java_inherited_overloads
+class PreGameScrollSelectionForm(ScrollCurrentSelectionForm):
+    
+
+    def __init__(self, title, items, formPaintableFactory, backgroundBasicColor, foregroundBasicColor):
+        from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+        from ab.org.allbinary.graphics.color.BasicColor import BasicColor
+        from ab.org.allbinary.graphics.form.ItemPaintableFactory import ItemPaintableFactory
+        super(PreGameScrollSelectionForm, self).__init__(title, items, formPaintableFactory, 0, 3, False, backgroundBasicColor, foregroundBasicColor)
+    
+
+    # throws Exception
+    def init(self, rectangle):
+        from ab.org.allbinary.graphics.Rectangle import Rectangle
+        from ab.org.allbinary.graphics.form.FormTypeFactory import FormTypeFactory
+        java_super_call(super(PreGameScrollSelectionForm, self), "init", rectangle, FormTypeFactory.getInstance().TEMP_HORIZONTAL_FORM)
+# from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+# from org.allbinary.graphics.Rectangle import Rectangle
+# from org.allbinary.graphics.color.BasicColor import BasicColor
+# from org.allbinary.graphics.form.FormTypeFactory import FormTypeFactory
+# from org.allbinary.graphics.form.ItemPaintableFactory import ItemPaintableFactory
+
+

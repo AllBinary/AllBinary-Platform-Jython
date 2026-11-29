@@ -1,0 +1,174 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.animation.compound
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_bases
+from ab.org.allbinary.animation.RotationAnimation import RotationAnimation
+from ab.org.allbinary.animation.compound.CompoundAnimationInterface import CompoundAnimationInterface
+
+
+@java_inherited_overloads
+class CompoundRotationAnimation(object):
+    __metaclass__ = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_with_bases"]).java_class_with_bases(java_bases(RotationAnimation, CompoundAnimationInterface))
+    def _java_defaults(self):
+        vars(self).setdefault("animationInterfaceArray", None)
+
+    def _init_fields(self):
+        if "animationInterfaceArray" not in vars(self): self.animationInterfaceArray = None
+    
+
+    def __init__(self, animationInterfaceArray, animationBehavior):
+        CompoundRotationAnimation._java_defaults(self)
+        from ab.org.allbinary.animation.AnimationBehavior import AnimationBehavior
+        from ab.org.allbinary.math.AngleFactory import AngleFactory
+        from ab.org.allbinary.math.AngleInfo import AngleInfo
+        from ab.org.allbinary.util.CircularIndexUtil import CircularIndexUtil
+        super(CompoundRotationAnimation, self).__init__(AngleInfo.getInstance(AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), animationBehavior)
+        CompoundRotationAnimation._init_fields(self)
+        self.animationInterfaceArray = animationInterfaceArray
+        self.circularIndexUtil = CircularIndexUtil.createInstance(len(self.animationInterfaceArray))
+    
+
+    def setFrame(self, index):
+        self.animationInterfaceArray[self.circularIndexUtil.getIndex()].setFrame(index)
+    
+
+    def getFrame(self):
+        return self.animationInterfaceArray[self.circularIndexUtil.getIndex()].getFrame()
+    
+
+    # throws Exception
+    def getAnimationSize(self):
+        return self.animationInterfaceArray[self.circularIndexUtil.getIndex()].getAnimationSize()
+    
+
+    def getSize(self):
+        return self.animationInterfaceArray[self.circularIndexUtil.getIndex()].getSize()
+    
+
+    def previousFrame(self):
+        self.animationInterfaceArray[self.circularIndexUtil.getIndex()].previousFrame()
+    
+
+    # throws Exception
+    def nextFrame(self):
+        self.animationInterfaceArray[self.circularIndexUtil.getIndex()].nextFrame()
+    
+
+    def previousRotation(self):
+        self.animationInterfaceArray[self.circularIndexUtil.getIndex()].previousRotation()
+    
+
+    def nextRotation(self):
+        self.animationInterfaceArray[self.circularIndexUtil.getIndex()].nextRotation()
+    
+
+    def setSequence(self, sequence):
+        pass
+    
+
+    def getSequence(self):
+        from ab.org.allbinary.logic.math.PrimitiveIntUtil import PrimitiveIntUtil
+        return PrimitiveIntUtil.getArrayInstance()
+    
+
+    def paintXY(self, graphics, x, y):
+        from ab.javax.microedition.lcdui.Graphics import Graphics
+        self.animationInterfaceArray[self.circularIndexUtil.getIndex()].paintXY(graphics, x, y)
+    
+
+    def paintThreedXYZ(self, graphics, x, y, z):
+        from ab.javax.microedition.lcdui.Graphics import Graphics
+        self.animationInterfaceArray[self.circularIndexUtil.getIndex()].paintThreedXYZ(graphics, x, y, z)
+    
+
+    def getCurrentAnimation(self):
+        from ab.org.allbinary.animation.IndexedAnimation import IndexedAnimation
+        return self.animationInterfaceArray[self.circularIndexUtil.getIndex()]
+    
+
+    def nextAnimation(self):
+        frame = self.getFrame()
+        self.circularIndexUtil.next()
+        self.setFrame(frame)
+    
+
+    def previousAnimation(self):
+        frame = self.getFrame()
+        self.circularIndexUtil.previous()
+        self.setFrame(frame)
+    
+
+    def setAnimation(self, index):
+        frame = self.getFrame()
+        self.circularIndexUtil.setIndex(index)
+        self.setFrame(frame)
+    
+
+    def setFrameByDirection(self, direction):
+        from ab.org.allbinary.direction.Direction import Direction
+        self.animationInterfaceArray[self.circularIndexUtil.getIndex()].setFrameByDirection(direction)
+    
+
+    def setFrameToAngle(self, angle):
+        from ab.org.allbinary.math.Angle import Angle
+        self.animationInterfaceArray[self.circularIndexUtil.getIndex()].setFrameToAngle(angle)
+    
+
+    def adjustFrameToAngle(self, newAngle):
+        from ab.org.allbinary.math.Angle import Angle
+        self.adjustFrame(newAngle.getValue())
+    
+
+    def adjustFrame(self, angle):
+        self.animationInterfaceArray[self.circularIndexUtil.getIndex()].adjustFrame(angle)
+    
+
+    def getAngleInfoP(self):
+        from ab.org.allbinary.math.AngleInfo import AngleInfo
+        return self.animationInterfaceArray[self.circularIndexUtil.getIndex()].getAngleInfoP()
+    
+
+    def getAnimationInterfaceArray(self):
+        return self.animationInterfaceArray
+    
+
+    def setAnimationInterfaceArray(self, animationInterfaceArray):
+        self.animationInterfaceArray = animationInterfaceArray
+    
+
+    # throws Exception
+    def set(self, gl):
+        from ab.javax.microedition.khronos.opengles.GL import GL
+        index = len(self.animationInterfaceArray)
+        while True:
+            index = index - 1
+            if not (index >= 0): break
+            self.animationInterfaceArray[index].set(gl)
+# from javax.microedition.khronos.opengles.GL import GL
+# from javax.microedition.lcdui.Graphics import Graphics
+# from org.allbinary.animation.AnimationBehavior import AnimationBehavior
+# from org.allbinary.animation.IndexedAnimation import IndexedAnimation
+# from org.allbinary.direction.Direction import Direction
+# from org.allbinary.logic.math.PrimitiveIntUtil import PrimitiveIntUtil
+# from org.allbinary.math.Angle import Angle
+# from org.allbinary.math.AngleFactory import AngleFactory
+# from org.allbinary.math.AngleInfo import AngleInfo
+# from org.allbinary.util.CircularIndexUtil import CircularIndexUtil
+
+

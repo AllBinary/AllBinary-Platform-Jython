@@ -1,0 +1,89 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.input.event
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+import threading
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class GameKeyEventHandler(object):
+    instance = None
+    _lock = threading.RLock()
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        self.logUtil = LogUtil.getInstance()
+        self.commonStrings = CommonStrings.getInstance()
+        self.pressGameKeyEventHandler = PressGameKeyEventHandler.getInstance()
+        self.upGameKeyEventHandler = UpGameKeyEventHandler.getInstance()
+        self.downGameKeyEventHandler = DownGameKeyEventHandler.getInstance()
+
+    def __init__(self):
+        GameKeyEventHandler._init_fields(self)
+    
+
+    @staticmethod
+    def getInstance():
+        return GameKeyEventHandler.instance
+    
+
+    def removeAllListeners(self):
+        with self._lock:
+            return GameKeyEventHandler.__dict__["_removeAllListeners_unlocked"].__get__(self, GameKeyEventHandler)()
+
+    def _removeAllListeners_unlocked(self):
+        self.pressGameKeyEventHandler.removeAllListeners()
+        self.upGameKeyEventHandler.removeAllListeners()
+        self.downGameKeyEventHandler.removeAllListeners()
+    
+
+    def addListenerForPlayer(self, eventListenerInterface, playerInputId):
+        from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
+        self.logUtil.putF(unicode(eventListenerInterface), self, self.commonStrings.ADD_LISTENER)
+        self.pressGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface)
+        self.upGameKeyEventHandler.getInstanceForPlayer(playerInputId).addListenerSingleThreaded(eventListenerInterface)
+        self.downGameKeyEventHandler.getInstanceForPlayer(playerInputId).addListenerSingleThreaded(eventListenerInterface)
+    
+
+    def addListener(self, eventListenerInterface):
+        from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
+        self.logUtil.putF(unicode(eventListenerInterface), self, self.commonStrings.ADD_LISTENER)
+        self.pressGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface)
+        self.upGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface)
+        self.downGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface)
+    
+
+    def removeListener(self, eventListenerInterface):
+        from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
+        self.logUtil.putF(unicode(eventListenerInterface), self, self.commonStrings.REMOVE_LISTENER)
+        self.pressGameKeyEventHandler.removeListenerSingleThreaded(eventListenerInterface)
+        self.upGameKeyEventHandler.removeListenerSingleThreaded(eventListenerInterface)
+        self.downGameKeyEventHandler.removeListenerSingleThreaded(eventListenerInterface)
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
+# from org.allbinary.string.CommonStrings import CommonStrings
+from ab.org.allbinary.game.input.event.PressGameKeyEventHandler import PressGameKeyEventHandler
+from ab.org.allbinary.game.input.event.UpGameKeyEventHandler import UpGameKeyEventHandler
+from ab.org.allbinary.game.input.event.DownGameKeyEventHandler import DownGameKeyEventHandler
+
+
+def _GameKeyEventHandler_instance():
+    return GameKeyEventHandler()
+
+lazy_static(GameKeyEventHandler, "instance", _GameKeyEventHandler_instance)
+

@@ -1,0 +1,47 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.configuration
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class GameSpeed(object):
+    instance = None
+    
+
+    def getSpeed(self):
+        from ab.org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
+        speedGameConfiguration = GameConfigurationCentral.getInstance().SPEED
+        return (int(speedGameConfiguration.getMaxValue()) - int(speedGameConfiguration.getValue()) + 1)
+    
+
+    def getDelay(self):
+        from ab.org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
+        speedGameConfiguration = GameConfigurationCentral.getInstance().SPEED
+        return 19 * (int(speedGameConfiguration.getMaxValue()) - int(speedGameConfiguration.getValue()))
+    
+
+    @staticmethod
+    def getInstance():
+        return GameSpeed.instance
+
+
+def _GameSpeed_instance():
+    return GameSpeed()
+
+lazy_static(GameSpeed, "instance", _GameSpeed_instance)
+

@@ -1,0 +1,98 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.servlet
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+# from javax.servlet.http.HttpServlet import HttpServlet
+
+
+@java_inherited_overloads
+class ImageServlet(HttpServlet):
+    def _java_defaults(self):
+        vars(self).setdefault("logUtil", None)
+        vars(self).setdefault("commonStrings", None)
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        self.logUtil = LogUtil.getInstance()
+        self.commonStrings = CommonStrings.getInstance()
+
+    def __init__(self):
+        ImageServlet._java_defaults(self)
+        super(ImageServlet, self).__init__()
+        ImageServlet._init_fields(self)
+    
+
+    # throws ServletException, IOException
+    def processRequest(self, request, response):
+        from ab.org.allbinary.servlet.BlisketServletUtil import BlisketServletUtil
+        from ab.java.io.ByteArrayOutputStream import ByteArrayOutputStream
+        from ab.java.io.InputStream import InputStream
+        from ab.org.allbinary.globals.URLGLOBALS import URLGLOBALS
+        from ab.org.allbinary.logic.io.CloudStreamUtil import CloudStreamUtil
+        from ab.org.allbinary.logic.io.StreamUtil import StreamUtil
+        from ab.org.allbinary.logic.io.file.AbFile import AbFile
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        inputStream = None
+        try:
+            BlisketServletUtil.getInstance().init(request)
+            requestURI = request.getRequestURI()
+            file = AbFile.createAbFile(unicode(URLGLOBALS.getWebappPath()) + requestURI)
+            inputStream = CloudStreamUtil.getInstance().getFileLocal(file)
+            outputStream = ByteArrayOutputStream(8000)
+            byteArray = StreamUtil.getInstance().getByteArray(inputStream, outputStream, [0] * (16384))
+            response.setContentType("image/jpeg;charset=utf-8")
+            response.getOutputStream().write(byteArray)
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, "processRequest()", e)
+        finally:
+            StreamUtil.getInstance().close(response.getOutputStream())
+            if not (StreamUtil.getInstance().close(inputStream)):
+                response.sendError(HttpServletResponse.SC_NOT_FOUND)
+    
+
+    # throws ServletException, IOException
+    def doGet(self, request, response):
+        self.processRequest(request, response)
+    
+
+    # throws ServletException, IOException
+    def doPost(self, request, response):
+        self.processRequest(request, response)
+    
+
+    def getServletInfo(self):
+        return "Serves Up Image"
+# from java.io.ByteArrayOutputStream import ByteArrayOutputStream
+# from java.io.IOException import IOException
+# from java.io.InputStream import InputStream
+# from javax.servlet.ServletException import ServletException
+# from javax.servlet.http.HttpServletRequest import HttpServletRequest
+# from javax.servlet.http.HttpServletResponse import HttpServletResponse
+# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.io.CloudStreamUtil import CloudStreamUtil
+# from org.allbinary.logic.io.StreamUtil import StreamUtil
+# from org.allbinary.logic.io.file.AbFile import AbFile
+# from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+
+

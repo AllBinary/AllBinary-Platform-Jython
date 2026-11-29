@@ -1,0 +1,48 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.animation
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
+
+
+class AnimationInterfaceFactoryInterfaceComposite(AnimationInterfaceFactoryInterface):
+
+    def _init_fields(self):
+        if "animationInterfaceFactoryInterfaceArray" not in vars(self): self.animationInterfaceFactoryInterfaceArray = None
+    
+
+    def __init__(self, basicAnimationInterfaceFactoryInterfaceArray):
+        AnimationInterfaceFactoryInterfaceComposite._init_fields(self)
+        self.animationInterfaceFactoryInterfaceArray = basicAnimationInterfaceFactoryInterfaceArray
+    
+
+    # throws Exception
+    def getInstance(self, instanceId):
+        from ab.org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
+        return NullAnimationFactory.getFactoryInstance().getInstance(0)
+    
+
+    def getAnimationInterfaceFactoryInterfaceArray(self):
+        return self.animationInterfaceFactoryInterfaceArray
+    
+
+    def setInitialScale(self, scaleProperties):
+        from ab.org.allbinary.media.ScaleProperties import ScaleProperties
+        pass
+# from org.allbinary.media.ScaleProperties import ScaleProperties
+
+

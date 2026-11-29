@@ -1,0 +1,135 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.admin.inventory.download
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_super_call
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_bases
+from ab.org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
+from ab.views.admin.inventory.download.DownloadableInventoryItemView import DownloadableInventoryItemView
+
+
+@java_inherited_overloads
+class EditValidationView(object):
+    __metaclass__ = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_with_bases"]).java_class_with_bases(java_bases(DownloadableInventoryItemView, ValidationComponentInterface))
+    def _java_defaults(self):
+        vars(self).setdefault("downloadItemId", None)
+
+    def _init_fields(self):
+        if "downloadItemId" not in vars(self): self.downloadItemId = None
+    
+
+    def __init__(self, transformInfoInterface):
+        EditValidationView._java_defaults(self)
+        from ab.org.allbinary.logic.string.StringUtil import StringUtil
+        from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+        super(EditValidationView, self).__init__(transformInfoInterface, StringUtil.getInstance().EMPTY_STRING)
+        EditValidationView._init_fields(self)
+        self.getFormData()
+    
+
+    # throws Exception
+    def getFormData(self):
+        from ab.java.util.HashMap import HashMap
+        from ab.org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
+        from ab.org.allbinary.logic.communication.http.request.RequestParams import RequestParams
+        hashMap = RequestParams(self.request).toHashMap()
+        if hashMap is None:
+            raise Exception("No Request Params Found")
+        self.id = hashMap.get(self.basicItemData.ID)
+        self.downloadItemId = hashMap.get(DownloadItemData.ID)
+    
+
+    # throws Exception
+    def isValid(self):
+        from ab.org.allbinary.util.BasicArrayList import BasicArrayList
+        from ab.org.allbinary.business.user.commerce.inventory.item.download.DownloadableItem import DownloadableItem
+        from ab.org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
+        from ab.org.allbinary.data.tables.user.commerce.inventory.item.downloads.DownloadItemsEntity import DownloadItemsEntity
+        from ab.org.allbinary.data.tables.user.commerce.inventory.item.downloads.DownloadItemsEntityFactory import DownloadItemsEntityFactory
+        from ab.org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+        if self.id is None or not (StringValidationUtil.getInstance().isNumber(self.id)):
+            return False
+        self.itemInterface = InventoryEntityFactory.getInstance().getInventoryEntityInstance().getItem(self.id)
+        if self.itemInterface is None:
+            return False
+        downloadable = int(self.itemInterface.getDownloads())
+        if downloadable != 0:
+            downloadItemsEntity = DownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance()
+            vector = downloadItemsEntity.getForItem(self.id, self.downloadItemId)
+            if vector.size() != 1:
+                return False
+            self.downloadableItem = vector.get(0)
+        else:
+            return False
+        return True
+    
+
+    def toValidationInfoDoc(self):
+        from ab.org.w3c.dom.Document import Document
+        return None
+    
+
+    def toValidationInfoNode(self, document):
+        from ab.org.w3c.dom.Document import Document
+        from ab.org.w3c.dom.Node import Node
+        return None
+    
+
+    # throws MoneyException
+    def validationInfo(self):
+        from ab.org.allbinary.business.user.commerce.money.MoneyException import MoneyException
+        from ab.org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
+        from ab.org.allbinary.logic.string.StringMaker import StringMaker
+        from ab.org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+        stringBuffer = StringMaker()
+        if self.id is None or not (StringValidationUtil.getInstance().isNumber(self.id)):
+            stringBuffer.append("Id is not valid.<br />")
+        if InventoryEntityFactory.getInstance().getInventoryEntityInstance().getItem(self.id) is None:
+            stringBuffer.append("Item does not exist.<br />")
+        downloadable = int(self.itemInterface.getDownloads())
+        if downloadable != 0:
+            if self.downloadableItem is None:
+                stringBuffer.append("DownloadableItem does not exist for item.<br />")
+        else:
+            stringBuffer.append("Item should not have DownloadableItem.<br />")
+        return unicode(stringBuffer)
+    
+
+    # throws Exception
+    def getTransformInfoInterface(self):
+        from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+        return java_super_call(super(EditValidationView, self), "getTransformInfoInterface")
+# from java.util.HashMap import HashMap
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+# from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
+# from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
+# from org.allbinary.business.user.commerce.inventory.item.download.DownloadableItem import DownloadableItem
+# from org.allbinary.business.user.commerce.money.MoneyException import MoneyException
+# from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
+# from org.allbinary.data.tables.user.commerce.inventory.item.downloads.DownloadItemsEntity import DownloadItemsEntity
+# from org.allbinary.data.tables.user.commerce.inventory.item.downloads.DownloadItemsEntityFactory import DownloadItemsEntityFactory
+# from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+# from org.w3c.dom.Document import Document
+# from org.w3c.dom.Node import Node
+
+

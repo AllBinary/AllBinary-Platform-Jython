@@ -1,0 +1,58 @@
+# -*- coding: utf-8 -*-
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles.shader
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+from ab.org.allbinary.graphics.opengles.shader.ShaderComposite import ShaderComposite
+
+
+@java_inherited_overloads
+class NullShaderComposite(ShaderComposite):
+    instance = None
+    
+
+    @staticmethod
+    def getInstance():
+        return NullShaderComposite.instance
+    
+
+    def __init__(self, requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor):
+        from ab.org.allbinary.graphics.opengles.NullOpenGLProcessorFactory import NullOpenGLProcessorFactory
+        from ab.org.allbinary.graphics.opengles.OpenGLProcessor import OpenGLProcessor
+        super(NullShaderComposite, self).__init__(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
+        self.useProgramShaderOpenGLProcessor = NullOpenGLProcessorFactory.getInstance()
+# from javax.microedition.khronos.opengles.GL10 import GL10
+# from org.allbinary.graphics.opengles.NullOpenGLProcessorFactory import NullOpenGLProcessorFactory
+# from org.allbinary.graphics.opengles.OpenGLCapabilities import OpenGLCapabilities
+# from org.allbinary.graphics.opengles.OpenGLProcessor import OpenGLProcessor
+
+
+def _NullShaderComposite_instance():
+    from ab.org.allbinary.graphics.opengles.shader.Shader import Shader
+    from ab.org.allbinary.graphics.opengles.shader.Shader import Shader
+    from ab.org.allbinary.graphics.opengles.shader.CompositeShaderUpdater import CompositeShaderUpdater
+    from ab.org.allbinary.graphics.opengles.shader.ShaderInitializer import ShaderInitializer
+    from ab.org.allbinary.graphics.opengles.shader.ModelViewProjection import ModelViewProjection
+    from ab.javax.microedition.khronos.opengles.GL10 import GL10
+    from ab.org.allbinary.graphics.opengles.NullOpenGLProcessorFactory import NullOpenGLProcessorFactory
+    from ab.org.allbinary.graphics.opengles.OpenGLCapabilities import OpenGLCapabilities
+    return _JavaListenerN65746(OpenGLCapabilities.getInstance().VERSION_2_0, [Shader(), Shader()], CompositeShaderUpdater.getInstance(), ShaderInitializer.getInstance(), ModelViewProjection.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance())
+            
+
+lazy_static(NullShaderComposite, "instance", _NullShaderComposite_instance)
+

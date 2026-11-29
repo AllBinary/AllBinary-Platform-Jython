@@ -1,0 +1,43 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.media
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class MediaTypeData(object):
+    instance = None
+
+    def _init_fields(self):
+        self.RESIZABLE_MEDIA = "RESIZABLE_MEDIA"
+        self.NOT_RESIZABLE_MEDIA = "NOT_RESIZABLE_MEDIA"
+    
+
+    @staticmethod
+    def getInstance():
+        return MediaTypeData.instance
+    
+
+    def __init__(self):
+        MediaTypeData._init_fields(self)
+
+
+def _MediaTypeData_instance():
+    return MediaTypeData()
+
+lazy_static(MediaTypeData, "instance", _MediaTypeData_instance)
+

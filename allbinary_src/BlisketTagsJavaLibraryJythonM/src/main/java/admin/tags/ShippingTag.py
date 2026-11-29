@@ -1,0 +1,107 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.tags
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.tags.CustomTagSupport import CustomTagSupport
+
+
+@java_inherited_overloads
+class ShippingTag(CustomTagSupport):
+    def _java_defaults(self):
+        vars(self).setdefault("logUtil", None)
+        vars(self).setdefault("command", None)
+        vars(self).setdefault("storeName", None)
+        vars(self).setdefault("propertiesHashMap", None)
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+        if "command" not in vars(self): self.command = None
+        if "storeName" not in vars(self): self.storeName = None
+        if "propertiesHashMap" not in vars(self): self.propertiesHashMap = None
+    
+
+    def __init__(self):
+        ShippingTag._java_defaults(self)
+        super(ShippingTag, self).__init__()
+        ShippingTag._init_fields(self)
+    
+
+    def setCommand(self, command):
+        self.command = command
+    
+
+    def setStoreName(self, value):
+        self.storeName = value
+    
+
+    # throws LicensingException
+    def setShippingType(self):
+        from ab.admin.taghelpers.ShippingHelperFactory import ShippingHelperFactory
+        from ab.org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            anyType = ShippingHelperFactory().getInstance(self.propertiesHashMap, self.pageContext)
+            addressHelperClass = type(anyType)
+            method = addressHelperClass.getMethod("setShippingType", None)
+            result = method.invoke(anyType, None)
+            return result
+        except LicensingException as e:
+            raise e
+        except Exception as e:
+            error = "Failed to view Shipping Type"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, "setShippingType()", e)
+            return error
+    
+
+    # throws JspTagException
+    def doStartTag(self):
+        from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
+        from ab.org.allbinary.logic.StdUtil import StdUtil
+        from ab.org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
+        from ab.org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+        from ab.org.allbinary.globals.GLOBALS2 import GLOBALS2
+        try:
+            if self.command is not None:
+                self.propertiesHashMap = StdUtil.getInstance().createHashMap()
+                self.propertiesHashMap.put(StoreFrontData.getInstance().NAME, self.storeName)
+                if ((self.command > GLOBALS2.SETSHIPPINGTYPE) - (self.command < GLOBALS2.SETSHIPPINGTYPE)) == 0:
+                    self.setShippingType()
+            return self.SKIP_BODY
+        except LicensingException as e:
+            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
+            return self.SKIP_BODY
+        except Exception as e:
+            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
+            return self.SKIP_BODY
+# from java.lang.reflect.Method import Method
+# from java.util.HashMap import HashMap
+# from javax.servlet.jsp.JspTagException import JspTagException
+# from admin.taghelpers.ShippingHelperFactory import ShippingHelperFactory
+# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
+# from org.allbinary.logic.StdUtil import StdUtil
+# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+# from org.allbinary.globals.GLOBALS2 import GLOBALS2
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+
+

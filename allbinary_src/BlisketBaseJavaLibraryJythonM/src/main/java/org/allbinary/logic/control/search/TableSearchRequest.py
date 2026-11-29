@@ -1,0 +1,97 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.control.search
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+
+
+class TableSearchRequest(object):
+
+    def _init_fields(self):
+        if "xslFile" not in vars(self): self.xslFile = None
+        if "pageName" not in vars(self): self.pageName = None
+        if "contentType" not in vars(self): self.contentType = None
+        if "keywords" not in vars(self): self.keywords = None
+        if "searchParams" not in vars(self): self.searchParams = None
+    
+
+    def __init__(self, keywords, searchParams, xslFile, contentType):
+        TableSearchRequest._init_fields(self)
+        self.keywords = keywords
+        self.searchParams = searchParams
+        self.xslFile = xslFile
+        self.pageName = self.pageName
+        self.contentType = contentType
+    
+
+    def setKeywords(self, value):
+        self.keywords = value
+    
+
+    def setParams(self, searchParams):
+        self.searchParams = searchParams
+    
+
+    def setXslFile(self, value):
+        self.xslFile = value
+    
+
+    def setFileBaseName(self, value):
+        self.pageName = value
+    
+
+    def setContentType(self, value):
+        self.contentType = value
+    
+
+    def getKeywords(self):
+        return self.keywords
+    
+
+    def getParams(self):
+        return self.searchParams
+    
+
+    # throws Exception
+    def getXslFile(self):
+        from ab.org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
+        from ab.org.allbinary.globals.URLGLOBALS import URLGLOBALS
+        path = unicode(URLGLOBALS.getMainPath() + FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH) + self.xslFile
+        return path
+    
+
+    def getFileBaseName(self):
+        return self.pageName
+    
+
+    def getContentType(self):
+        return self.contentType
+    
+
+    # throws Exception
+    def getFileBaseNameNode(self, document):
+        from ab.org.allbinary.logic.control.search.SearchData import SearchData
+        from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
+        from ab.org.w3c.dom.Document import Document
+        from ab.org.w3c.dom.Node import Node
+        return ModDomHelper.createNameValueNodes(document, SearchData.FILENAME, self.getFileBaseName())
+# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
+# from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
+# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
+# from org.w3c.dom.Document import Document
+# from org.w3c.dom.Node import Node
+
+

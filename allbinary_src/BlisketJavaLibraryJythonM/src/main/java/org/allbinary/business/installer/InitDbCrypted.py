@@ -1,0 +1,223 @@
+# -*- coding: utf-8 -*-
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.business.installer
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.org.allbinary.logic.communication.sql.AbDatabaseManagement import AbDatabaseManagement
+
+
+#Warning you must have sql root access
+@java_inherited_overloads
+class InitDbCrypted(AbDatabaseManagement):
+    def _java_defaults(self):
+        vars(self).setdefault("logUtil", None)
+        vars(self).setdefault("userDbInitInfo", None)
+        vars(self).setdefault("inventoryDbInitInfo", None)
+        vars(self).setdefault("historyDbInitInfo", None)
+        vars(self).setdefault("staticpagesDbInitInfo", None)
+        vars(self).setdefault("logDbInitInfo", None)
+        vars(self).setdefault("SQL_FILE", None)
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+        if "userDbInitInfo" not in vars(self): self.userDbInitInfo = None
+        if "inventoryDbInitInfo" not in vars(self): self.inventoryDbInitInfo = None
+        if "historyDbInitInfo" not in vars(self): self.historyDbInitInfo = None
+        if "staticpagesDbInitInfo" not in vars(self): self.staticpagesDbInitInfo = None
+        if "logDbInitInfo" not in vars(self): self.logDbInitInfo = None
+        self.SQL_FILE = "initWeblisket.sql"
+    
+
+    def __init__(self, databaseConnectionInfoInterface):
+        InitDbCrypted._java_defaults(self)
+        from ab.org.allbinary.business.init.db.DatabaseConnectionInfoInterface import DatabaseConnectionInfoInterface
+        from ab.org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
+        super(InitDbCrypted, self).__init__(databaseConnectionInfoInterface)
+        InitDbCrypted._init_fields(self)
+    
+
+    def addUsers(self):
+        from ab.org.allbinary.business.init.db.HistoryDbInitInfo import HistoryDbInitInfo
+        from ab.org.allbinary.business.init.db.InventoryDbInitInfo import InventoryDbInitInfo
+        from ab.org.allbinary.business.init.db.LogDbInitInfo import LogDbInitInfo
+        from ab.org.allbinary.business.init.db.StaticPagesDbInitInfo import StaticPagesDbInitInfo
+        from ab.org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
+        try:
+            self.logUtil.putF(self.commonStrings.START, self, self.METHOD_ADD_USERS)
+            self.userDbInitInfo = UserDbInitInfo()
+            self.inventoryDbInitInfo = InventoryDbInitInfo()
+            self.historyDbInitInfo = HistoryDbInitInfo()
+            self.staticpagesDbInitInfo = StaticPagesDbInitInfo()
+            self.logDbInitInfo = LogDbInitInfo()
+            CUSTOMERDB = self.userDbInitInfo.getName()
+            CUSTOMERDBUSER = self.userDbInitInfo.getUserName()
+            CUSTOMERDBPASSWORD = self.userDbInitInfo.getPassword()
+            if not (self.addDbUser(CUSTOMERDB, CUSTOMERDBUSER, CUSTOMERDBPASSWORD)):
+                self.logUtil.putF(unicode(self.UNABLE_TO_CREATE_USER) + CUSTOMERDBUSER, self, self.METHOD_ADD_USERS)
+                return False
+            INVENTORYDB = self.inventoryDbInitInfo.getName()
+            INVENTORYDBUSER = self.inventoryDbInitInfo.getUserName()
+            INVENTORYDBPASSWORD = self.inventoryDbInitInfo.getPassword()
+            if not (self.addDbUser(INVENTORYDB, INVENTORYDBUSER, INVENTORYDBPASSWORD)):
+                self.logUtil.putF(unicode(self.UNABLE_TO_CREATE_USER) + INVENTORYDBUSER, self, self.METHOD_ADD_USERS)
+                return False
+            HISTORYDB = self.historyDbInitInfo.getName()
+            HISTORYDBUSER = self.historyDbInitInfo.getUserName()
+            HISTORYDBPASSWORD = self.historyDbInitInfo.getPassword()
+            if not (self.addDbUser(HISTORYDB, HISTORYDBUSER, HISTORYDBPASSWORD)):
+                self.logUtil.putF(unicode(self.UNABLE_TO_CREATE_USER) + HISTORYDBUSER, self, self.METHOD_ADD_USERS)
+                return False
+            STATICPAGESDB = self.staticpagesDbInitInfo.getName()
+            STATICPAGESDBUSER = self.staticpagesDbInitInfo.getUserName()
+            STATICPAGESDBPASSWORD = self.staticpagesDbInitInfo.getPassword()
+            if not (self.addDbUser(STATICPAGESDB, STATICPAGESDBUSER, STATICPAGESDBPASSWORD)):
+                self.logUtil.putF(unicode(self.UNABLE_TO_CREATE_USER) + STATICPAGESDBUSER, self, self.METHOD_ADD_USERS)
+                return False
+            LOGDB = self.logDbInitInfo.getName()
+            LOGDBUSER = self.logDbInitInfo.getUserName()
+            LOGDBPASSWORD = self.logDbInitInfo.getPassword()
+            if not (self.addDbUser(LOGDB, LOGDBUSER, LOGDBPASSWORD)):
+                self.logUtil.putF(unicode(self.UNABLE_TO_CREATE_USER) + LOGDBUSER, self, self.METHOD_ADD_USERS)
+                return False
+            self.logUtil.putF(self.commonStrings.END, self, self.METHOD_ADD_USERS)
+            return True
+        except Exception as e:
+            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.METHOD_ADD_USERS, e)
+            return True
+    
+
+    def addDatabases(self):
+        from ab.org.allbinary.business.init.db.HistoryDbInitInfo import HistoryDbInitInfo
+        from ab.org.allbinary.business.init.db.InventoryDbInitInfo import InventoryDbInitInfo
+        from ab.org.allbinary.business.init.db.LogDbInitInfo import LogDbInitInfo
+        from ab.org.allbinary.business.init.db.StaticPagesDbInitInfo import StaticPagesDbInitInfo
+        from ab.org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
+        from ab.org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
+        from ab.org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
+        from ab.org.allbinary.logic.io.file.AbFile import AbFile
+        from ab.org.allbinary.logic.io.file.FileFactory import FileFactory
+        try:
+            self.logUtil.putF(self.commonStrings.START, self, self.METHOD_ADD_DATABASES)
+            self.userDbInitInfo = UserDbInitInfo()
+            self.inventoryDbInitInfo = InventoryDbInitInfo()
+            self.historyDbInitInfo = HistoryDbInitInfo()
+            self.staticpagesDbInitInfo = StaticPagesDbInitInfo()
+            self.logDbInitInfo = LogDbInitInfo()
+            CUSTOMERDB = self.userDbInitInfo.getName()
+            if not (self.addDb(CUSTOMERDB)):
+                self.logUtil.putF(unicode(self.UNABLE_TO_CREATE_DATABASE) + CUSTOMERDB, self, self.METHOD_ADD_DATABASES)
+                return False
+            INVENTORYDB = self.inventoryDbInitInfo.getName()
+            if not (self.addDb(INVENTORYDB)):
+                self.logUtil.putF(unicode(self.UNABLE_TO_CREATE_DATABASE) + INVENTORYDB, self, self.METHOD_ADD_DATABASES)
+                return False
+            HISTORYDB = self.historyDbInitInfo.getName()
+            if not (self.addDb(HISTORYDB)):
+                self.logUtil.putF(unicode(self.UNABLE_TO_CREATE_DATABASE) + HISTORYDB, self, self.METHOD_ADD_DATABASES)
+                return False
+            STATICPAGESDB = self.staticpagesDbInitInfo.getName()
+            if not (self.addDb(STATICPAGESDB)):
+                self.logUtil.putF(unicode(self.UNABLE_TO_CREATE_DATABASE) + STATICPAGESDB, self, self.METHOD_ADD_DATABASES)
+                return False
+            LOGDB = self.logDbInitInfo.getName()
+            if not (self.addDb(LOGDB)):
+                self.logUtil.putF(unicode(self.UNABLE_TO_CREATE_DATABASE) + LOGDB, self, self.METHOD_ADD_DATABASES)
+                return False
+            file = FileFactory.getInstance().getInstance(self.SQL_FILE)
+            file.createNewFile()
+            idOutData = DataOutputStreamFactory.getInstance().getInstanceForAbFile(file)
+            idOutData.writeBytes(unicode(self.sqlCommandLog))
+            return True
+        except Exception as e:
+            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.METHOD_ADD_DATABASES, e)
+            return True
+    
+
+    def addTables(self):
+        from ab.org.allbinary.business.init.InitInfoEntity import InitInfoEntity
+        from ab.org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory import StoreFrontsEntityFactory
+        from ab.org.allbinary.data.tables.log.LogTableEntityFactory import LogTableEntityFactory
+        from ab.org.allbinary.data.tables.staticpages.StaticPagesEntityFactory import StaticPagesEntityFactory
+        from ab.org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder import TransformInfoEntityBuilder
+        from ab.org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
+        from ab.org.allbinary.data.tables.user.address.billing.BillingAddressesEntityFactory import BillingAddressesEntityFactory
+        from ab.org.allbinary.data.tables.user.address.shipping.ShippingAddressesEntityFactory import ShippingAddressesEntityFactory
+        from ab.org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
+        from ab.org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory import OrderHistoryEntityFactory
+        from ab.org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntityFactory import OrderItemsEntityFactory
+        from ab.org.allbinary.data.tables.user.commerce.money.payment.PaymentEntityFactory import PaymentEntityFactory
+        from ab.org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityFactory import PaymentGatewayEntityFactory
+        from ab.org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionEntityFactory import TransactionEntityFactory
+        from ab.org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionResultEntityFactory import TransactionResultEntityFactory
+        from ab.org.allbinary.data.tables.user.quoterequest.QuoteRequestEntityFactory import QuoteRequestEntityFactory
+        from ab.org.allbinary.logic.string.StringMaker import StringMaker
+        try:
+            stringBuffer = StringMaker()
+            self.logUtil.putF(self.commonStrings.START, self, self.METHOD_ADD_TABLES)
+            stringBuffer.append(UserEntityFactory.getInstance().createTable())
+            stringBuffer.append(StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance().createTable())
+            stringBuffer.append(BillingAddressesEntityFactory.getInstance().getInstance(self.stringUtil.EMPTY_STRING).createTable())
+            stringBuffer.append(ShippingAddressesEntityFactory.getInstance().getInstance(self.stringUtil.EMPTY_STRING).createTable())
+            stringBuffer.append(PaymentEntityFactory.getInstance().getPaymentEntityInstance().createTable())
+            stringBuffer.append(QuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance().createTable())
+            stringBuffer.append(OrderHistoryEntityFactory.getInstance().createTable())
+            stringBuffer.append(OrderItemsEntityFactory.getInstance().createTable())
+            stringBuffer.append(TransactionEntityFactory.getInstance().getTransactionEntityInstance().createTable())
+            stringBuffer.append(TransactionResultEntityFactory.getInstance().getTransactionResultEntityInstance().createTable())
+            stringBuffer.append(PaymentGatewayEntityFactory.getInstance().createTable())
+            stringBuffer.append(InventoryEntityFactory.getInstance().getInventoryEntityInstance().createTable())
+            stringBuffer.append(InitInfoEntity().createTable())
+            stringBuffer.append(LogTableEntityFactory.getInstance().getLogTableEntityInstance().createTable())
+            stringBuffer.append(StaticPagesEntityFactory.getInstance().getStaticPagesEntityInstance().createTable())
+            stringBuffer.append(TransformInfoEntityBuilder.getInstance().createTable())
+            self.logUtil.putF(unicode(self.ADD_TABLES_RESULTS_LABEL) + unicode(stringBuffer), self, self.METHOD_ADD_TABLES)
+            return True
+        except Exception as e:
+            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.METHOD_ADD_TABLES, e)
+            return False
+# from org.allbinary.business.init.InitInfoEntity import InitInfoEntity
+# from org.allbinary.business.init.db.DatabaseConnectionInfoInterface import DatabaseConnectionInfoInterface
+# from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
+# from org.allbinary.business.init.db.HistoryDbInitInfo import HistoryDbInitInfo
+# from org.allbinary.business.init.db.InventoryDbInitInfo import InventoryDbInitInfo
+# from org.allbinary.business.init.db.LogDbInitInfo import LogDbInitInfo
+# from org.allbinary.business.init.db.StaticPagesDbInitInfo import StaticPagesDbInitInfo
+# from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
+# from org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory import StoreFrontsEntityFactory
+# from org.allbinary.data.tables.log.LogTableEntityFactory import LogTableEntityFactory
+# from org.allbinary.data.tables.staticpages.StaticPagesEntityFactory import StaticPagesEntityFactory
+# from org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder import TransformInfoEntityBuilder
+# from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
+# from org.allbinary.data.tables.user.address.billing.BillingAddressesEntityFactory import BillingAddressesEntityFactory
+# from org.allbinary.data.tables.user.address.shipping.ShippingAddressesEntityFactory import ShippingAddressesEntityFactory
+# from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
+# from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory import OrderHistoryEntityFactory
+# from org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntityFactory import OrderItemsEntityFactory
+# from org.allbinary.data.tables.user.commerce.money.payment.PaymentEntityFactory import PaymentEntityFactory
+# from org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityFactory import PaymentGatewayEntityFactory
+# from org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionEntityFactory import TransactionEntityFactory
+# from org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionResultEntityFactory import TransactionResultEntityFactory
+# from org.allbinary.data.tables.user.quoterequest.QuoteRequestEntityFactory import QuoteRequestEntityFactory
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
+# from org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
+# from org.allbinary.logic.io.file.AbFile import AbFile
+# from org.allbinary.logic.io.file.FileFactory import FileFactory
+# from org.allbinary.logic.string.StringMaker import StringMaker
+
+

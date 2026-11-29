@@ -1,0 +1,59 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_super_call
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.org.allbinary.game.input.mapping.PersistentInputMapping import PersistentInputMapping
+
+
+@java_inherited_overloads
+class J2MEGameInputMapping(PersistentInputMapping):
+    
+
+    def __init__(self):
+        from ab.org.allbinary.game.configuration.persistance.GamePersistanceStrings import GamePersistanceStrings
+        super(J2MEGameInputMapping, self).__init__(GamePersistanceStrings.getInstance().SAVED_INPUT_CONFIGURATION_RECORD_ID)
+    
+
+    # throws Exception
+    def init(self, abeClientInformation):
+        from ab.org.allbinary.game.input.J2MEKeyFactory import J2MEKeyFactory
+        from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
+        self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.INIT)
+        J2MEKeyFactory.getInstance().init()
+        java_super_call(super(J2MEGameInputMapping, self), "init", abeClientInformation)
+        if self.getTotalMapped() == 0 or java_predicate(self, "isDefaultNew"):
+            self.getInputMapping().addMapping(self.getDefault())
+            self.save(abeClientInformation)
+    
+
+    def isDelete(self, input):
+        from ab.org.allbinary.game.input.GameKeyFactory import GameKeyFactory
+        if input == GameKeyFactory.getInstance().GAME_D:
+            return True
+        else:
+            return False
+    
+
+    def isSystemInput(self, input):
+        return False
+# from org.allbinary.game.configuration.persistance.GamePersistanceStrings import GamePersistanceStrings
+# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
+
+

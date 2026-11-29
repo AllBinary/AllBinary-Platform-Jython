@@ -1,0 +1,73 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.org.allbinary.logic.system.security.licensing.ClientInformation import ClientInformation
+
+
+# This is the information sent to the license server
+@java_inherited_overloads
+class AbeClientInformation(ClientInformation):
+    def _java_defaults(self):
+        vars(self).setdefault("logUtil", None)
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+    
+
+    def __init__(self, name, version, specialName, shortName):
+        AbeClientInformation._java_defaults(self)
+        super(AbeClientInformation, self).__init__(name, version, specialName, shortName)
+        AbeClientInformation._init_fields(self)
+    
+
+    def init(self):
+        from ab.org.allbinary.business.init.LicenseInitInfo import LicenseInitInfo
+        from ab.org.allbinary.business.init.LicenseInitInfoUtil import LicenseInitInfoUtil
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
+        from ab.org.allbinary.logic.string.StringMaker import StringMaker
+        from ab.org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+        from ab.org.allbinary.logic.system.os.OperatingSystemFactory import OperatingSystemFactory
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        try:
+            self.setOperatingSystemInterface(OperatingSystemFactory.getInstance().getOperatingSystemInstance())
+            licenseInitInfo = LicenseInitInfoUtil.getInstance().read()
+            self.setLicenseId(licenseInitInfo.getLicenseId())
+            self.setLicenseServers(licenseInitInfo.getServerList())
+            stringValidationUtil = StringValidationUtil.getInstance()
+            if stringValidationUtil.isEmpty(self.getLicenseId()):
+                NONE = "No License Id"
+                self.setLicenseId(NONE)
+            commonStrings = CommonStrings.getInstance()
+            PreLogUtil.put(unicode(StringMaker().append("Special Name: ").append(self.getSpecialName())), self, commonStrings.CONSTRUCTOR)
+        except Exception as e:
+            logUtil = LogUtil.getInstance()
+            commonStrings = CommonStrings.getInstance()
+            logUtil.put(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)
+# from org.allbinary.business.init.LicenseInitInfo import LicenseInitInfo
+# from org.allbinary.business.init.LicenseInitInfoUtil import LicenseInitInfoUtil
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+# from org.allbinary.logic.system.os.OperatingSystemFactory import OperatingSystemFactory
+# from org.allbinary.string.CommonStrings import CommonStrings
+
+

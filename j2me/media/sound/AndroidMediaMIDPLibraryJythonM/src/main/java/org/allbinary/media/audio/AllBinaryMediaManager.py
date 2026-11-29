@@ -1,0 +1,164 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.audio
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_predicate
+import threading
+
+
+#AndroidMediaMIDPLibrary
+class AllBinaryMediaManager(object):
+    THIS = "AllBinaryMediaManagerAndroid"
+    mostUsedTotal = 0
+    _lock = threading.RLock()
+    
+
+    def __init__(self):
+        pass
+    
+
+    @staticmethod
+    def isMuted():
+        return False
+    
+
+    @staticmethod
+    def setMuted(aMuted):
+        pass
+    
+
+    @staticmethod
+    def update():
+        return True
+    
+
+    # throws Exception
+    @staticmethod
+    def init(soundsFactoryInterface):
+        from ab.org.allbinary.media.audio.Sounds import Sounds
+        from ab.org.allbinary.TsUtil import TsUtil
+        from ab.org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        logUtil = LogUtil.getInstance()
+        commonString = CommonStrings.getInstance()
+        logUtil.putF(commonString.START, AllBinaryMediaManager.THIS, commonString.INIT)
+        AllBinaryMediaManager.shutdown(soundsFactoryInterface)
+        ProgressCanvasFactory.getInstance().addNormalPortion(50, "Media Manager")
+        TsUtil.getInstance().gc()
+        Sounds(soundsFactoryInterface).init()
+        logUtil.putF(commonString.END, AllBinaryMediaManager.THIS, commonString.INIT)
+    
+
+    # throws Exception
+    @staticmethod
+    def shutdown(soundsFactoryInterface):
+        from ab.org.allbinary.media.audio.Sounds import Sounds
+        from ab.org.allbinary.media.audio.AndroidMediaPlayerWrapper import AndroidMediaPlayerWrapper
+        from ab.org.allbinary.media.audio.MediaPlayerUtil import MediaPlayerUtil
+        from ab.org.allbinary.media.audio.Sounds import Sounds
+        from ab.javax.microedition.media.Player import Player
+        from ab.org.allbinary.TsUtil import TsUtil
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        logUtil = LogUtil.getInstance()
+        commonString = CommonStrings.getInstance()
+        logUtil.putF(commonString.START, AllBinaryMediaManager.THIS, "shutdown")
+        if java_predicate(soundsFactoryInterface, "isInitialized"):
+            Sounds(soundsFactoryInterface).stopAll()
+            soundInterfaceArray = soundsFactoryInterface.getSoundInterfaceArray()
+            player = None
+            player2 = None
+            androidMediaPlayerWrapper = None
+            for i in range(0, len(soundInterfaceArray)):
+                if soundInterfaceArray[i] is not None:
+                    player = soundInterfaceArray[i].getPlayerP()
+                    if player is not None:
+                        player2 = (player).getPlayerP()
+                        if isinstance(player2, AndroidMediaPlayerWrapper):
+                            androidMediaPlayerWrapper = player2
+                            MediaPlayerUtil.getInstance().waitForMediaPlayer(androidMediaPlayerWrapper.getMediaPlayer())
+                        else:
+                            raise Exception("Unknown Property Player: " + __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(player)))
+            Sounds(soundsFactoryInterface).closeAll()
+            TsUtil.getInstance().gc()
+            soundsFactoryInterface.setInitialized(False)
+            AllBinaryMediaManager.mostUsedTotal = 0
+        logUtil.putF(commonString.START, AllBinaryMediaManager.THIS, "shutdown")
+    
+
+    # throws Exception
+    @staticmethod
+    def createPlayer(resource):
+        from ab.org.allbinary.media.audio.NoPlayer import NoPlayer
+        from ab.org.allbinary.media.audio.AndroidMediaPlayerWrapper import AndroidMediaPlayerWrapper
+        from ab.org.allbinary.media.audio.NoPlayer import NoPlayer
+        from ab.javax.microedition.media.Player import Player
+        from ab.org.allbinary.game.configuration.feature.Features import Features
+        from ab.org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.string.CommonLabels import CommonLabels
+        AllBinaryMediaManager.mostUsedTotal += 1
+        logUtil = LogUtil.getInstance()
+        if Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND):
+            try:
+                return AndroidMediaPlayerWrapper(resource)
+            except Exception as e:
+                logUtil.put("Could not create AndroidMediaPlayerWrapper using NoPlayer at " + unicode(CommonLabels.getInstance().TOTAL_LABEL) + unicode(AllBinaryMediaManager.mostUsedTotal), AllBinaryMediaManager.THIS, "createPlayer", e)
+                return NoPlayer.NO_PLAYER
+        else:
+            return NoPlayer.NO_PLAYER
+    
+
+    # throws IOException, MediaException
+    @staticmethod
+    def createPlayerFromInputStream(stream, type_):
+        from ab.java.io.InputStream import InputStream
+        from ab.javax.microedition.media.MediaException import MediaException
+        from ab.javax.microedition.media.Player import Player
+        raise MediaException("No Input Stream Player")
+    
+
+    # throws MediaException
+    @staticmethod
+    def playTone(frequency, time, volume):
+        with AllBinaryMediaManager._lock:
+            return AllBinaryMediaManager._playTone_unlocked(frequency, time, volume)
+
+    @staticmethod
+    def _playTone_unlocked(frequency, time, volume):
+        from ab.javax.microedition.media.MediaException import MediaException
+        raise MediaException("No Tone Player")
+    
+
+    @staticmethod
+    def isInitialized():
+        return True
+# from java.io.IOException import IOException
+# from java.io.InputStream import InputStream
+# from javax.microedition.media.MediaException import MediaException
+# from javax.microedition.media.Player import Player
+# from org.allbinary.TsUtil import TsUtil
+# from org.allbinary.game.configuration.feature.Features import Features
+# from org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
+# from org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
+# from org.allbinary.logic.ABSystemWrapper import ABSystemWrapper
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.string.CommonLabels import CommonLabels
+# from org.allbinary.string.CommonStrings import CommonStrings
+
+

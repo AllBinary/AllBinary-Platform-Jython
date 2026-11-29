@@ -1,0 +1,80 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.sql
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+import threading
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class AbSqlTableUtil(object):
+    instance = None
+    _lock = threading.RLock()
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.string.StringUtil import StringUtil
+        from ab.org.allbinary.string.CommonSeps import CommonSeps
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        self.TABLE_LABEL = "Table: "
+        self.stringUtil = StringUtil.getInstance()
+        self.commonStrings = CommonStrings.getInstance()
+        self.commonSeps = CommonSeps.getInstance()
+        self.sqlStrings = SqlStrings.getInstance()
+
+    def __init__(self):
+        AbSqlTableUtil._init_fields(self)
+    
+
+    @staticmethod
+    def getInstance():
+        return AbSqlTableUtil.instance
+    
+
+    def backupTable(self, abSqlTable):
+        with self._lock:
+            return AbSqlTableUtil.__dict__["_backupTable_unlocked"].__get__(self, AbSqlTableUtil)(abSqlTable)
+
+    def _backupTable_unlocked(self, abSqlTable):
+        tableName = abSqlTable.getTableName()
+        return self.TABLE_LABEL + tableName + " Backup Failed"
+    
+
+    def restoreTable(self, abSqlTable, portion):
+        with self._lock:
+            return AbSqlTableUtil.__dict__["_restoreTable_unlocked"].__get__(self, AbSqlTableUtil)(abSqlTable, portion)
+
+    def _restoreTable_unlocked(self, abSqlTable, portion):
+        from ab.org.allbinary.business.installer.Portion import Portion
+        from ab.org.allbinary.logic.string.StringMaker import StringMaker
+        tableName = abSqlTable.getTableName()
+        stringBuffer = StringMaker()
+        stringBuffer.append(self.TABLE_LABEL)
+        stringBuffer.append(tableName)
+        stringBuffer.append(" Restoration Failed")
+        return unicode(stringBuffer)
+# from org.allbinary.business.installer.Portion import Portion
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.string.CommonSeps import CommonSeps
+# from org.allbinary.string.CommonStrings import CommonStrings
+from ab.org.allbinary.logic.communication.sql.SqlStrings import SqlStrings
+
+
+def _AbSqlTableUtil_instance():
+    return AbSqlTableUtil()
+
+lazy_static(AbSqlTableUtil, "instance", _AbSqlTableUtil_instance)
+

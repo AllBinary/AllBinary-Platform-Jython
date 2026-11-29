@@ -1,0 +1,109 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.media.image.capture
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaThread import JavaThread
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_predicate
+import threading
+from ab.java.lang.JavaRuntimeStatic import java_bases
+from ab.org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
+from ab.org.allbinary.input.media.image.capture.CaptureWorkerInterface import CaptureWorkerInterface
+
+
+@java_inherited_overloads
+class ScreenCaptureImagesWorker(object):
+    __metaclass__ = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_with_bases"]).java_class_with_bases(java_bases(BasicEventHandler, CaptureWorkerInterface))
+    index = 0
+    _lock = threading.RLock()
+    def _java_defaults(self):
+        vars(self).setdefault("logUtil", None)
+        vars(self).setdefault("commonStrings", None)
+        vars(self).setdefault("running", False)
+        vars(self).setdefault("screenScavangerRobot", None)
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        self.logUtil = LogUtil.getInstance()
+        self.commonStrings = CommonStrings.getInstance()
+        if "running" not in vars(self): self.running = False
+        if "screenScavangerRobot" not in vars(self): self.screenScavangerRobot = None
+    
+
+    def __init__(self):
+        ScreenCaptureImagesWorker._java_defaults(self)
+        from ab.org.allbinary.input.media.image.capture.ScreenScavangerRobot import ScreenScavangerRobot
+        from ab.org.allbinary.input.media.image.capture.ProcessingFrameIndexFactory import ProcessingFrameIndexFactory
+        super(ScreenCaptureImagesWorker, self).__init__()
+        ScreenCaptureImagesWorker._init_fields(self)
+        self.screenScavangerRobot = ScreenScavangerRobot()
+        ScreenCaptureImagesWorker.index = ProcessingFrameIndexFactory.next()
+    
+
+    def isRunning(self):
+        with self._lock:
+            return ScreenCaptureImagesWorker.__dict__["_isRunning_unlocked"].__get__(self, ScreenCaptureImagesWorker)()
+
+    def _isRunning_unlocked(self):
+        return self.running
+    
+
+    def setRunning(self, running):
+        with self._lock:
+            return ScreenCaptureImagesWorker.__dict__["_setRunning_unlocked"].__get__(self, ScreenCaptureImagesWorker)(running)
+
+    def _setRunning_unlocked(self, running):
+        self.running = running
+    
+
+    # throws Exception
+    def setThread(self, thread):
+        pass
+    
+
+    def run(self):
+        from ab.org.allbinary.input.media.image.capture.CapturedBufferedImagesCacheSingleton import CapturedBufferedImagesCacheSingleton
+        from ab.org.allbinary.input.media.image.capture.CapturedImageWorkerResultsEvent import CapturedImageWorkerResultsEvent
+        from ab.org.allbinary.media.image.cache.BufferedImageFrameCacheable import BufferedImageFrameCacheable
+        from ab.org.allbinary.string.CommonLabels import CommonLabels
+        from ab.org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+        try:
+            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.RUN)
+            self.setRunning(True)
+            timeHelper = TimeDelayHelper(1000)
+            while self.isRunning():
+                timeHelper.setStartTimeTNT()
+                bufferedImage = self.screenScavangerRobot.getScreenAsBufferedImages()[0]
+                frame = int(ScreenCaptureImagesWorker.index)
+                ScreenCaptureImagesWorker.index += 1
+                CapturedBufferedImagesCacheSingleton.getInstance().add(BufferedImageFrameCacheable(bufferedImage, frame))
+                capturedImageEvent = CapturedImageWorkerResultsEvent(self, frame, bufferedImage)
+                self.fireEvent(capturedImageEvent)
+                self.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, self.commonStrings.RUN)
+                self.setRunning(False)
+            self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
+        except Exception as e:
+            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
+# from java.awt.image.BufferedImage import BufferedImage
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.media.image.cache.BufferedImageFrameCacheable import BufferedImageFrameCacheable
+# from org.allbinary.string.CommonLabels import CommonLabels
+# from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+
+

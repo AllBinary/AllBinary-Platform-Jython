@@ -1,0 +1,72 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class PlatformFormInputMappingFactory(object):
+    instance = None
+
+    def _init_fields(self):
+        from ab.org.allbinary.game.input.mapping.InputToGameKeyMapping import InputToGameKeyMapping
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+        self.inputToGameKeyMapping = InputToGameKeyMapping.getNullInstance()
+
+    def __init__(self):
+        PlatformFormInputMappingFactory._init_fields(self)
+    
+
+    @staticmethod
+    def getInstance():
+        from ab.org.allbinary.logic.NullUtil import NullUtil
+        if PlatformFormInputMappingFactory.instance == NullUtil.getInstance().NULL_OBJECT:
+            PlatformFormInputMappingFactory.instance = PlatformFormInputMappingFactory()
+        return PlatformFormInputMappingFactory.instance
+    
+
+    def getOrCreate(self):
+        from ab.org.allbinary.game.input.GameKeyFactory import GameKeyFactory
+        from ab.org.allbinary.game.input.mapping.InputToGameKeyMapping import InputToGameKeyMapping
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        try:
+            if self.inputToGameKeyMapping == InputToGameKeyMapping.getNullInstance():
+                inputToGameKeyMapping = InputToGameKeyMapping()
+                gameKeyFactory = GameKeyFactory.getInstance()
+                inputToGameKeyMapping.add(gameKeyFactory.UP, gameKeyFactory.UP)
+                inputToGameKeyMapping.add(gameKeyFactory.DOWN, gameKeyFactory.DOWN)
+                inputToGameKeyMapping.add(gameKeyFactory.LEFT, gameKeyFactory.LEFT)
+                inputToGameKeyMapping.add(gameKeyFactory.RIGHT, gameKeyFactory.RIGHT)
+                inputToGameKeyMapping.add(gameKeyFactory.KEY_NUM1, gameKeyFactory.GAME_A)
+                self.inputToGameKeyMapping = inputToGameKeyMapping
+        except Exception as e:
+            commonStrings = CommonStrings.getInstance()
+            self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
+        return self.inputToGameKeyMapping
+# from org.allbinary.game.input.mapping.InputToGameKeyMapping import InputToGameKeyMapping
+# from org.allbinary.logic.NullUtil import NullUtil
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.string.CommonStrings import CommonStrings
+
+
+def _PlatformFormInputMappingFactory_instance():
+    from ab.org.allbinary.logic.NullUtil import NullUtil
+    return NullUtil.getInstance().NULL_OBJECT
+
+lazy_static(PlatformFormInputMappingFactory, "instance", _PlatformFormInputMappingFactory_instance)
+

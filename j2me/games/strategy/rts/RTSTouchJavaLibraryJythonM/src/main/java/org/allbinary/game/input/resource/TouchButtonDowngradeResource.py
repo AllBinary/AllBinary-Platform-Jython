@@ -1,0 +1,43 @@
+# -*- coding: utf-8 -*-
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2007 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input.resource
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+from ab.org.allbinary.input.motion.button.TouchButtonResource import TouchButtonResource
+
+
+@java_inherited_overloads
+class TouchButtonDowngradeResource(TouchButtonResource):
+    instance = None
+    
+
+    @staticmethod
+    def getInstance():
+        return TouchButtonDowngradeResource.instance
+    
+
+    def __init__(self):
+        super(TouchButtonDowngradeResource, self).__init__("/touch_button_downgrade_64_by_64.png", "/touch_button_downgrade_hint_64_by_64.png")
+# from org.allbinary.input.motion.button.TouchButtonBlankResource import TouchButtonBlankResource
+
+
+def _TouchButtonDowngradeResource_instance():
+    return TouchButtonDowngradeResource()
+
+lazy_static(TouchButtonDowngradeResource, "instance", _TouchButtonDowngradeResource_instance)
+

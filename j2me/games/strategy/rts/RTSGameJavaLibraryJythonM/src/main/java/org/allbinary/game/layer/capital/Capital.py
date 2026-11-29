@@ -1,0 +1,42 @@
+# -*- coding: utf-8 -*-
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2002 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.capital
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+
+
+class Capital(object):
+
+    def _init_fields(self):
+        if "value" not in vars(self): self.value = 0
+    
+
+    def __init__(self):
+        Capital._init_fields(self)
+    
+
+    def getTotalMoney(self):
+        return self.value
+    
+
+    def removeMoney(self, points):
+        self.value -= points
+    
+
+    def addMoney(self, points):
+        self.value += points
+
+

@@ -1,0 +1,76 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.globals
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+import threading
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+from ab.org.allbinary.globals.UrlGlobalsInterface import UrlGlobalsInterface
+
+
+#implements
+@java_inherited_overloads
+class AppUrlGlobals(UrlGlobalsInterface):
+    NULL_APP_URL_GLOBALS = None
+    _lock = threading.RLock()
+    def _java_defaults(self):
+        vars(self).setdefault("path", None)
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.string.StringUtil import StringUtil
+        self.path = StringUtil.getInstance().EMPTY_STRING
+
+    def __init__(self):
+        AppUrlGlobals._java_defaults(self)
+        super(AppUrlGlobals, self).__init__()
+        AppUrlGlobals._init_fields(self)
+    
+
+    def isTestingMode(self):
+        return False
+    
+
+    def getWebappPath(self):
+        return self.path
+    
+
+    def setWebappPath(self, path):
+        with self._lock:
+            return AppUrlGlobals.__dict__["_setWebappPath_unlocked"].__get__(self, AppUrlGlobals)(path)
+
+    def _setWebappPath_unlocked(self, path):
+        self.path = path
+        if not (self.path.endswith("\\") or self.path.endswith("/")):
+            self.path = self.path + "\\"
+    
+
+    def getTestHtmlPath(self):
+        from ab.org.allbinary.logic.string.StringUtil import StringUtil
+        return StringUtil.getInstance().EMPTY_STRING
+    
+
+    # throws Exception
+    def getMainPath(self):
+        return self.path
+# from org.allbinary.logic.string.StringUtil import StringUtil
+
+
+def _AppUrlGlobals_NULL_APP_URL_GLOBALS():
+    return AppUrlGlobals()
+
+lazy_static(AppUrlGlobals, "NULL_APP_URL_GLOBALS", _AppUrlGlobals_NULL_APP_URL_GLOBALS)
+

@@ -1,0 +1,142 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class ImageScaleUtil(object):
+    instance = None
+
+    def _init_fields(self):
+        from ab.org.allbinary.graphics.Anchor import Anchor
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
+        self.logUtil = LogUtil.getInstance()
+        self.commonStrings = CommonStrings.getInstance()
+        self.anchor = Anchor.TOP_LEFT
+        self.imageBasicArrayList = BasicArrayListD()
+        self.scaledImageBasicArrayList = BasicArrayListD()
+        self.scaleXBasicArrayList = BasicArrayListD()
+        self.scaleYBasicArrayList = BasicArrayListD()
+    
+
+    @staticmethod
+    def getInstance():
+        return ImageScaleUtil.instance
+    
+
+    def __init__(self):
+        ImageScaleUtil._init_fields(self)
+    
+
+    # throws Exception
+    def createImage2(self, imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached):
+        from ab.javax.microedition.lcdui.Image import Image
+        from ab.org.allbinary.image.ImageCache import ImageCache
+        return self.createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, True)
+    
+
+    # throws Exception
+    def createImage3(self, imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, mutable):
+        from ab.javax.microedition.lcdui.Image import Image
+        from ab.org.allbinary.image.ImageCache import ImageCache
+        scaleX = scaleNominatorX / scaleDenominatorX
+        scaleY = scaleNominatorY / scaleDenominatorY
+        return self.createImage(imageCache, originalImage, scaleX, scaleY, cached)
+    
+
+    # throws Exception
+    def createImage(self, imageCache, originalImage, scaleX, scaleY, cached):
+        from ab.android.graphics.Bitmap import Bitmap
+        from ab.javax.microedition.lcdui.Image import Image
+        from ab.org.allbinary.image.ImageCache import ImageCache
+        from ab.org.microemu.android.device.AndroidImageInterface import AndroidImageInterface
+        originalAndroidImage = originalImage
+        originalBitmap = originalAndroidImage.getBitmap()
+        width = int((originalBitmap.getWidth() * scaleX))
+        height = int((originalBitmap.getHeight() * scaleY))
+        index = self.imageBasicArrayList.indexOf(originalImage)
+        alreadyAvailable = False
+        if index >= 0:
+            scaleX2Float = self.scaleXBasicArrayList.get(index)
+            scaleX2 = float(scaleX2Float)
+            scaleY2Float = self.scaleYBasicArrayList.get(index)
+            scaleY2 = float(scaleY2Float)
+            if scaleX2 == scaleX and scaleY2 == scaleY:
+                alreadyAvailable = True
+        if alreadyAvailable:
+            return self.scaledImageBasicArrayList.get(index)
+        else:
+            scaledImage = self.getScaledImage(imageCache, originalImage, scaleX, scaleY, width, height, cached)
+            self.imageBasicArrayList.add(originalImage)
+            self.scaledImageBasicArrayList.add(scaledImage)
+            self.scaleXBasicArrayList.add(scaleX)
+            self.scaleYBasicArrayList.add(scaleY)
+            return scaledImage
+    
+
+    # throws Exception
+    def getScaledImage(self, imageCache, originalImage, scaleX, scaleY, width, height, cached):
+        from ab.android.graphics.Matrix import Matrix
+        from ab.javax.microedition.lcdui.Image import Image
+        from ab.javax.microedition.lcdui.NullImage import NullImage
+        from ab.org.allbinary.image.ImageCache import ImageCache
+        image = NullImage.NULL_IMAGE
+        if cached:
+            image = imageCache.get(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(self)), width, height)
+        else:
+            image = imageCache.get(self.commonStrings.CREATE_IMAGE, width, height)
+        if java_predicate(image, "isMutable"):
+            matrix = Matrix()
+            self.scale(image, matrix, scaleX, scaleY)
+            image.getGraphics().drawImage(originalImage, 0, 0, self.anchor)
+            return image
+        else:
+            raise Exception("Not Mutable")
+    
+
+    def scale(self, image, matrix, scaleX, scaleY):
+        from ab.android.graphics.Canvas import Canvas
+        from ab.android.graphics.Matrix import Matrix
+        from ab.javax.microedition.lcdui.Image import Image
+        from ab.org.microemu.android.device.AndroidImageInterface import AndroidImageInterface
+        matrix.setScale(scaleX, scaleY)
+        canvas = (image).getCanvas()
+        canvas.concat(matrix)
+# from android.graphics.Bitmap import Bitmap
+# from android.graphics.Canvas import Canvas
+# from android.graphics.Matrix import Matrix
+# from javax.microedition.lcdui.Image import Image
+# from javax.microedition.lcdui.NullImage import NullImage
+# from org.allbinary.graphics.Anchor import Anchor
+# from org.allbinary.image.ImageCache import ImageCache
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+# from org.microemu.android.device.AndroidImageInterface import AndroidImageInterface
+
+
+def _ImageScaleUtil_instance():
+    return ImageScaleUtil()
+
+lazy_static(ImageScaleUtil, "instance", _ImageScaleUtil_instance)
+

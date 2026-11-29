@@ -1,0 +1,96 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+# from javax.xml.transform.URIResolver import URIResolver
+
+
+class CustomUriResolver(URIResolver):
+
+    def _init_fields(self):
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+        self.uriResolverStrings = URIResolverStrings.getInstance()
+        if "path" not in vars(self): self.path = None
+        if "basicURIResolver" not in vars(self): self.basicURIResolver = None
+    
+
+    def __init__(self, path, basicURIResolver):
+        CustomUriResolver._init_fields(self)
+        self.path = path
+        self.basicURIResolver = basicURIResolver
+    
+
+    # throws TransformerException
+    def resolve(self, href, base):
+        from ab.org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
+        from ab.org.allbinary.logic.control.crypt.file.CryptFileReader import CryptFileReader
+        from ab.org.allbinary.logic.io.path.AbFilePath import AbFilePath
+        from ab.org.allbinary.logic.io.path.AbPath import AbPath
+        from ab.org.allbinary.logic.io.path.AbPathData import AbPathData
+        from ab.org.allbinary.logic.string.StringMaker import StringMaker
+        from ab.org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData import TransformInfoTemplateData
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            stringBuffer = StringMaker()
+            stringBuffer.append(self.path)
+            stringBuffer.append(AbPathData.getInstance().SEPARATOR)
+            stringBuffer.append(href)
+            fileAbPath = AbFilePath(unicode(stringBuffer))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XMLLOGGING):
+                stringBuffer.delete(0, stringBuffer.length())
+                stringBuffer.append(self.uriResolverStrings.ATTEMPT)
+                stringBuffer.append(href)
+                stringBuffer.append(self.uriResolverStrings.BASE)
+                stringBuffer.append(base)
+                stringBuffer.append(self.uriResolverStrings.NEW_PATH)
+                stringBuffer.append(unicode(fileAbPath))
+                stringBuffer.append(self.uriResolverStrings.NOTE)
+                stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)
+                stringBuffer.append(self.uriResolverStrings.URL_GLOBAL)
+                stringBuffer.append(self.uriResolverStrings.REQUIRED_EXTENSION)
+                stringBuffer.append(self.basicURIResolver.getExtension())
+            return StreamSource(CryptFileReader(TransformInfoTemplateData.getInstance().UNCRYPTED_EXTENSION, TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION).getInputStream(fileAbPath))
+        except TransformerException as e:
+            raise e
+        except Exception as e:
+            raise TransformerException(e)
+    
+
+    def toString(self):
+        return self.path
+
+    def __str__(self):
+        return self.toString()
+# from javax.xml.transform.Source import Source
+# from javax.xml.transform.TransformerException import TransformerException
+# from javax.xml.transform.stream.StreamSource import StreamSource
+# from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
+# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.control.crypt.file.CryptFileReader import CryptFileReader
+# from org.allbinary.logic.io.path.AbFilePath import AbFilePath
+# from org.allbinary.logic.io.path.AbPath import AbPath
+# from org.allbinary.logic.io.path.AbPathData import AbPathData
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData import TransformInfoTemplateData
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+from ab.org.allbinary.data.tree.dom.URIResolverStrings import URIResolverStrings
+
+

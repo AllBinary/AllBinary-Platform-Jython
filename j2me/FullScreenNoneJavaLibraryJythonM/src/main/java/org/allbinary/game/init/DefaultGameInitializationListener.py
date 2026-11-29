@@ -1,0 +1,78 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.init
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+import time
+from ab.java.lang.JavaRuntimeStatic import java_predicate
+import threading
+from ab.org.allbinary.game.configuration.event.GameInitializedListenerInterface import GameInitializedListenerInterface
+
+
+class DefaultGameInitializationListener(GameInitializedListenerInterface):
+
+    def _init_fields(self):
+        from ab.org.allbinary.graphics.threed.SWTJOGLProcessor import SWTJOGLProcessor
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+        self.swtJOGLProcessor = SWTJOGLProcessor.getInstance()
+        self.firstTime = True
+    
+
+    def __init__(self):
+        from ab.org.allbinary.game.configuration.event.GameInitializedEventHandler import GameInitializedEventHandler
+        DefaultGameInitializationListener._init_fields(self)
+        gameInitializedEventHandler = GameInitializedEventHandler.getInstance()
+        gameInitializedEventHandler.removeAllListeners()
+        gameInitializedEventHandler.addListenerInterface(self)
+    
+
+    def onEvent(self, eventObject):
+        from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+        from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+        from ab.org.allbinary.logic.util.event.EventStrings import EventStrings
+        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
+    
+
+    def onGameInitialized(self, gameInitializedEvent):
+        from ab.org.allbinary.game.configuration.event.GameInitializedEvent import GameInitializedEvent
+        from ab.org.allbinary.game.resource.FeatureResourceInitializationUtil import FeatureResourceInitializationUtil
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        ON_GAME_INITIALIZED = "onGameInitialized"
+        commonStrings = CommonStrings.getInstance()
+        try:
+            self.logUtil.putF(commonStrings.START, self, ON_GAME_INITIALIZED)
+            while not (java_predicate(self.swtJOGLProcessor, "isHolderCreated")):
+                self.logUtil.putF(commonStrings.UPDATE, self, ON_GAME_INITIALIZED)
+                time.sleep((20) / 1000)
+            FeatureResourceInitializationUtil.getInstance().init(gameInitializedEvent.getLevel())
+            if self.firstTime:
+                self.firstTime = False
+            else:
+                self.swtJOGLProcessor.onSurfaceChanged()
+        except Exception as e:
+            self.logUtil.put(commonStrings.EXCEPTION, self, ON_GAME_INITIALIZED, e)
+# from org.allbinary.game.configuration.event.GameInitializedEvent import GameInitializedEvent
+# from org.allbinary.game.configuration.event.GameInitializedEventHandler import GameInitializedEventHandler
+# from org.allbinary.game.resource.FeatureResourceInitializationUtil import FeatureResourceInitializationUtil
+# from org.allbinary.graphics.threed.SWTJOGLProcessor import SWTJOGLProcessor
+# from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+# from org.allbinary.logic.util.event.EventStrings import EventStrings
+# from org.allbinary.string.CommonStrings import CommonStrings
+
+

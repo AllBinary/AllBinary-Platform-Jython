@@ -1,0 +1,33 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class RectangleFactory(object):
+    SINGLETON = None
+    ARRAY_OF_ARRAYS = [[None] * (0) for _ in range(0)]
+
+
+def _RectangleFactory_SINGLETON():
+    from ab.org.allbinary.graphics.Rectangle import Rectangle
+    from ab.org.allbinary.graphics.PointFactory import PointFactory
+    return Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0)
+
+lazy_static(RectangleFactory, "SINGLETON", _RectangleFactory_SINGLETON)
+

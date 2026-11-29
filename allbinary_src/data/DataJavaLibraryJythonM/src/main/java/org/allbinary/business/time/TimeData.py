@@ -1,0 +1,44 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.time
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class TimeData(object):
+    instance = None
+
+    def _init_fields(self):
+        self.NAME = "TIME_NAME"
+        self.START = "TIME_START"
+        self.END = "TIME_END"
+    
+
+    @staticmethod
+    def getInstance():
+        return TimeData.instance
+    
+
+    def __init__(self):
+        TimeData._init_fields(self)
+
+
+def _TimeData_instance():
+    return TimeData()
+
+lazy_static(TimeData, "instance", _TimeData_instance)
+

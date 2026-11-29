@@ -1,0 +1,80 @@
+# -*- coding: utf-8 -*-
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.os.android
+
+from __future__ import absolute_import, division, print_function, unicode_literals
+
+from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import lazy_static
+
+
+class AndroidOperatingSystemFactory(object):
+    instance = None
+
+    def _init_fields(self):
+        from ab.org.allbinary.TsUtil import TsUtil
+        from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil = LogUtil.getInstance()
+        self.tsUtil = TsUtil.getInstance()
+    
+
+    @staticmethod
+    def getInstance():
+        return AndroidOperatingSystemFactory.instance
+    
+
+    def __init__(self):
+        AndroidOperatingSystemFactory._init_fields(self)
+    
+
+    # throws Exception
+    def getOperatingSystemInstance(self):
+        from ab.org.allbinary.logic.system.os.android.AndroidOS import AndroidOS
+        from ab.org.allbinary.logic.system.os.android.AndroidOS import AndroidOS
+        from ab.org.allbinary.logic.system.os.GenericOperatingSystem import GenericOperatingSystem
+        from ab.org.allbinary.logic.system.os.NoOperatingSystem import NoOperatingSystem
+        from ab.org.allbinary.logic.system.os.OperatingSystems import OperatingSystems
+        from ab.org.allbinary.logic.system.os.SystemProperties import SystemProperties
+        from ab.org.allbinary.string.CommonStrings import CommonStrings
+        try:
+            GenericOperatingSystem = None
+            systemProperties = SystemProperties.getInstance()
+            osName = systemProperties.getName()
+            if ((osName > OperatingSystems.getInstance().ANDROID) - (osName < OperatingSystems.getInstance().ANDROID)) == 0:
+                GenericOperatingSystem = AndroidOS()
+            else:
+                if java_predicate(OperatingSystems.getInstance(), "isUnknownSpecificOSAllowed"):
+                    GenericOperatingSystem = AndroidOS()
+                else:
+                    raise Exception("Specific Android OS Not Supported: " + osName)
+            return GenericOperatingSystem
+        except Exception as e:
+            commonStrings = CommonStrings.getInstance()
+            self.logUtil.put("Failed to get OperatingSystem returning NoOperatingSystem", self, commonStrings.GET_INSTANCE, e)
+            return NoOperatingSystem.NO_OPERATING_SYSTEM
+# from org.allbinary.TsUtil import TsUtil
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.system.os.GenericOperatingSystem import GenericOperatingSystem
+# from org.allbinary.logic.system.os.NoOperatingSystem import NoOperatingSystem
+# from org.allbinary.logic.system.os.OperatingSystems import OperatingSystems
+# from org.allbinary.logic.system.os.SystemProperties import SystemProperties
+# from org.allbinary.string.CommonStrings import CommonStrings
+
+
+def _AndroidOperatingSystemFactory_instance():
+    return AndroidOperatingSystemFactory()
+
+lazy_static(AndroidOperatingSystemFactory, "instance", _AndroidOperatingSystemFactory_instance)
+
