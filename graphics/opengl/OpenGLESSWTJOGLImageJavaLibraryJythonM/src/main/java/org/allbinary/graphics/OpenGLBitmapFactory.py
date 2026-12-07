@@ -32,7 +32,7 @@ class OpenGLBitmapFactory(PlatformBitmapBaseFactory):
     def createBitmap_j3(self, width, height, config):
         from ab.org.allbinary.graphics.OpenGLBitmap import OpenGLBitmap
         from ab.javax.microedition.lcdui.Image import Image
-        return OpenGLBitmap(Image.createImage(width, height))
+        return OpenGLBitmap(Image.createImageWH(width, height))
     
 
     # throws Exception

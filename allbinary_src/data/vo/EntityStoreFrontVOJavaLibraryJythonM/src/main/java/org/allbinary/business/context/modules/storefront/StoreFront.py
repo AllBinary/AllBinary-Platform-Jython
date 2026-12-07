@@ -19,6 +19,8 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
 
@@ -833,7 +835,7 @@ class StoreFront(StoreFrontInterface):
         dataVector.add(unicode(self.testFtpPath))
         dataVector.add(self.testFtpUserName)
         dataVector.add(self.testFtpPassword)
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         time = unicode(unicode(int(calendar.getTimeInMillis())))
         dataVector.add(time)
         dataVector.add(time)
@@ -875,7 +877,7 @@ class StoreFront(StoreFrontInterface):
         dataHashMap.put(storeFrontData.TESTFTPPATH, unicode(self.testFtpPath))
         dataHashMap.put(storeFrontData.TESTFTPUSERNAME, self.testFtpUserName)
         dataHashMap.put(storeFrontData.TESTFTPPASSWORD, self.testFtpPassword)
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         time = unicode(unicode(int(calendar.getTimeInMillis())))
         dataHashMap.put(EntryData.getInstance().LASTMODIFIED, time)
         return dataHashMap

@@ -20,6 +20,8 @@ import random
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 from ab.org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityInterface import OrderHistoryEntityInterface
@@ -96,7 +98,7 @@ class OrderHistoryEntity(object):
             vector.add(order.getId())
             vector.add(userName)
             vector.add(order.getStoreName())
-            calendar = datetime.datetime.now()
+            calendar = Calendar.getInstance()
             time = unicode(unicode(int(calendar.getTimeInMillis())))
             vector.add(ZERO)
             vector.add(time)
@@ -189,7 +191,7 @@ class OrderHistoryEntity(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
-            calendar = datetime.datetime.now()
+            calendar = Calendar.getInstance()
             time = unicode(unicode(int(calendar.getTimeInMillis())))
             updateHashMap = StdUtil.getInstance().createHashMap()
             updateHashMap.put(OrderHistoryData.STATUS, status)
@@ -212,7 +214,7 @@ class OrderHistoryEntity(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
-            calendar = datetime.datetime.now()
+            calendar = Calendar.getInstance()
             time = unicode(unicode(int(calendar.getTimeInMillis())))
             updateHashMap = StdUtil.getInstance().createHashMap()
             updateHashMap.put(PaymentData.METHOD, paymentMethod)

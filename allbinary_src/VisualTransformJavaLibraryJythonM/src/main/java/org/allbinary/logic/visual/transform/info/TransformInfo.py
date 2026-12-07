@@ -17,6 +17,8 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
 
 
@@ -384,7 +386,7 @@ class TransformInfo(TransformInfoInterface):
         hashMap.put(transformInfoData.TEMPLATE, self.template)
         hashMap.put(transformInfoData.DATAFILENAME, self.dataFileName)
         hashMap.put(transformInfoData.DATA, Encoder.encode(list(self.data.encode())))
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         time = unicode(unicode(int(calendar.getTimeInMillis())))
         hashMap.put(EntryData.getInstance().LASTMODIFIED, time)
         return hashMap
@@ -405,7 +407,7 @@ class TransformInfo(TransformInfoInterface):
         vector.add(self.template)
         vector.add(self.dataFileName)
         vector.add(Encoder.encode(list(self.data.encode())))
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         time = unicode(unicode(int(calendar.getTimeInMillis())))
         vector.add(time)
         vector.add(time)

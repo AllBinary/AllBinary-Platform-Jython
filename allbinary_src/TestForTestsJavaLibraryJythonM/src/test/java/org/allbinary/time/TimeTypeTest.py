@@ -7,6 +7,8 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.org.allbinary.time.TimeTypeUtil import TimeTypeUtil
 
 
@@ -33,7 +35,7 @@ class TimeTypeTest(object):
 
     @staticmethod
     def millisForHourLocal(hour):
-        cal = datetime.datetime.now()
+        cal = Calendar.getInstance()
         cal.set(Calendar.HOUR_OF_DAY, hour)
         cal.set(Calendar.MINUTE, 0)
         cal.set(Calendar.SECOND, 0)

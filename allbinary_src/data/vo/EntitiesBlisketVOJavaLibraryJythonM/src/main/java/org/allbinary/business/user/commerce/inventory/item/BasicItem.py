@@ -17,6 +17,8 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
 
 
@@ -431,7 +433,7 @@ class BasicItem(ItemInterface):
         hashMap.put(self.basicItemData.SMALLIMAGE, self.smallImage)
         hashMap.put(self.basicItemData.MEDIUMIMAGE, self.mediumImage)
         hashMap.put(self.basicItemData.LARGEIMAGE, self.largeImage)
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         time = unicode(int(calendar.getTimeInMillis()))
         hashMap.put(EntryData.getInstance().LASTMODIFIED, time)
         hashMap.put(self.basicItemData.PRICE, unicode(self.price))
@@ -472,7 +474,7 @@ class BasicItem(ItemInterface):
         values.add(self.getSmallImage())
         values.add(self.getMediumImage())
         values.add(self.getLargeImage())
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         time = unicode(int(calendar.getTimeInMillis()))
         values.add(time)
         values.add(time)

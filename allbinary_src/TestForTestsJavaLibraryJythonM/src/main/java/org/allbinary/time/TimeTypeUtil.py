@@ -6,6 +6,8 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -31,7 +33,7 @@ class TimeTypeUtil(object):
     
 
     def getHourOfDay_j0(self):
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         return calendar.get(Calendar.HOUR_OF_DAY)
     
 
@@ -40,7 +42,7 @@ class TimeTypeUtil(object):
     
 
     def getHourOfDay_j1(self, timeInMillis):
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         calendar.setTimeInMillis(timeInMillis)
         return calendar.get(Calendar.HOUR_OF_DAY)
 

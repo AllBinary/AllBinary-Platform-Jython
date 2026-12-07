@@ -18,6 +18,8 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.admin.taghelpers.ModifyTable import ModifyTable
 
 
@@ -76,7 +78,7 @@ class CustomItemsRequestHelper(ModifyTable):
         values.put(self.basicItemData.ID, self.id)
         values.put(DynamicObjectData.NAME, self.className)
         values.put(CustomItemData.PACKAGE, self.packageName)
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         time = unicode(unicode(int(calendar.getTimeInMillis())))
         values.put(EntryData.getInstance().LASTMODIFIED, time)
         return values
@@ -89,7 +91,7 @@ class CustomItemsRequestHelper(ModifyTable):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
-            calendar = datetime.datetime.now()
+            calendar = Calendar.getInstance()
             time = unicode(unicode(int(calendar.getTimeInMillis())))
             values = BasicArrayListD()
             values.add(self.id)

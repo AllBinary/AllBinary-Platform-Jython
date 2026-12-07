@@ -17,6 +17,8 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -37,7 +39,7 @@ class TimeStampUtil(object):
     def getAsString(self):
         from ab.com.google.gwt.i18n.client.DateTimeFormat import DateTimeFormat
         simpleDataFormat = DateTimeFormat.getFormat("yyyy-MM-dd HH:mm:ss.SSS")
-        date = datetime.datetime()
+        date = Date()
         return simpleDataFormat.format(date)
 # from com.google.gwt.i18n.client.DateTimeFormat import DateTimeFormat
 # from java.util.Date import Date

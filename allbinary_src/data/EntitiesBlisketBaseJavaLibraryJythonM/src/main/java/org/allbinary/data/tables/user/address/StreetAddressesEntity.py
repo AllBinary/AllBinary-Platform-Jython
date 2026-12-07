@@ -19,6 +19,8 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 from ab.org.allbinary.data.tables.user.address.StreetAddressesEntityInterface import StreetAddressesEntityInterface
@@ -101,7 +103,7 @@ class StreetAddressesEntity(object):
             values.add(address.getState())
             values.add(address.getCode())
             values.add(address.getCountry())
-            calendar = datetime.datetime.now()
+            calendar = Calendar.getInstance()
             time = unicode(unicode(int(calendar.getTimeInMillis())))
             values.add(time)
             java_super_call(super(StreetAddressesEntity, self), "insert", values)

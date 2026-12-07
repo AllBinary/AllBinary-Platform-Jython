@@ -17,6 +17,8 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 
 class SimpleDateFormat(object):
     def __init__(self, pattern):
@@ -49,7 +51,7 @@ class TimeStampUtil(object):
     
 
     def getAsString(self):
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         date = calendar
         return self.simpleDataFormat.format(date)
 # from java.text.SimpleDateFormat import SimpleDateFormat

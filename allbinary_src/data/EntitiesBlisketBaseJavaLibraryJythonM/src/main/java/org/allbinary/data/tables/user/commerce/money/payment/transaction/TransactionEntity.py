@@ -19,6 +19,8 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 from ab.org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionEntityInterface import TransactionEntityInterface
@@ -75,7 +77,7 @@ class TransactionEntity(object):
             values.add(orderNumber)
             values.add(userName)
             values.addAllList(paymentTransactionInterface.toVector())
-            calendar = datetime.datetime.now()
+            calendar = Calendar.getInstance()
             time = unicode(unicode(int(calendar.getTimeInMillis())))
             values.add(time)
             values.add(time)

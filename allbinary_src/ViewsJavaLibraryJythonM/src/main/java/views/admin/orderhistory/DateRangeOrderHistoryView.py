@@ -19,6 +19,8 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 from ab.org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
@@ -222,7 +224,7 @@ class DateRangeOrderHistoryView(object):
                 isValid = False
             if self.dateType is not None:
                 if ((self.dateType > OrderHistoryData.TYPELONG) - (self.dateType < OrderHistoryData.TYPELONG)) == 0:
-                    calendar = datetime.datetime.now()
+                    calendar = Calendar.getInstance()
                     currentTime = calendar.getTimeInMillis()
                     rangeDate = StringUtil.getInstance().EMPTY_STRING
                     if ((self.command > self.VIEWORDERSINLASTHOUR) - (self.command < self.VIEWORDERSINLASTHOUR)) == 0:
@@ -244,7 +246,7 @@ class DateRangeOrderHistoryView(object):
                     time = unicode(unicode(int(currentTime)))
                     self.toDate = time
                 elif ((self.dateType > OrderHistoryData.TYPECAESAR) - (self.dateType < OrderHistoryData.TYPECAESAR)) == 0:
-                    calendar = datetime.datetime.now()
+                    calendar = Calendar.getInstance()
                     TimeUtil.getInstance().setCalendar(calendar, self.fromYear, self.fromMonth, self.fromDay, self.fromHour)
                     self.fromDate = unicode(int(calendar.getTimeInMillis()))
                     TimeUtil.getInstance().setCalendar(calendar, self.toYear, self.toMonth, self.toDay, self.toHour)

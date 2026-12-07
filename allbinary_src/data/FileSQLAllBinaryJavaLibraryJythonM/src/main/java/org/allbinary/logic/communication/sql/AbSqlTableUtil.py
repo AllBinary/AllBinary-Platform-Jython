@@ -18,6 +18,8 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 import threading
 from ab.java.lang.StringBuffer import StringBuilder
 from ab.java.lang.JavaRuntimeStatic import lazy_static
@@ -111,7 +113,7 @@ class AbSqlTableUtil(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
-            calendar = datetime.datetime.now()
+            calendar = Calendar.getInstance()
             timeLong = int(calendar.getTimeInMillis())
             time = unicode(timeLong)
             stringBuffer = StringMaker()

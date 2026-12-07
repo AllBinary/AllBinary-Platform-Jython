@@ -17,6 +17,8 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 
 
 class QuoteRequest(object):
@@ -140,7 +142,7 @@ class QuoteRequest(object):
         values.add(self.budget)
         values.add(self.timeFrame)
         values.add(self.comments)
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         time = unicode(unicode(int(calendar.getTimeInMillis())))
         values.add(time)
         values.add(time)
@@ -161,7 +163,7 @@ class QuoteRequest(object):
         values.put(quoteRequestData.BUDGET, self.budget)
         values.put(quoteRequestData.TIMEFRAME, self.timeFrame)
         values.put(quoteRequestData.COMMENTS, self.comments)
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         time = unicode(unicode(int(calendar.getTimeInMillis())))
         values.put(EntryData.getInstance().LASTMODIFIED, time)
         return values

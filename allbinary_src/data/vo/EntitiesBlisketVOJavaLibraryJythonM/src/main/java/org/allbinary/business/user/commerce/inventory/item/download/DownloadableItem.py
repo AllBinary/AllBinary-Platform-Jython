@@ -17,6 +17,8 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 
 
 class DownloadableItem(object):
@@ -125,7 +127,7 @@ class DownloadableItem(object):
     def toVector(self):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         time = unicode(int(calendar.getTimeInMillis()))
         values = BasicArrayListD()
         values.add(self.getId())
@@ -176,7 +178,7 @@ class DownloadableItem(object):
         values.put(DownloadItemData.SIZE, unicode(self.getSize()))
         values.put(DownloadItemData.VALID_TIME, unicode(self.getValidTime()))
         values.put(DownloadItemData.RETRIES, self.getRetries())
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         time = unicode(unicode(int(calendar.getTimeInMillis())))
         values.put(EntryData.getInstance().LASTMODIFIED, time)
         return values

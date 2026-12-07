@@ -31,19 +31,19 @@ class MIDPUtil(object):
 
     def createImageWH(self, width, height):
         from ab.javax.microedition.lcdui.Image import Image
-        return Image.createImage(width, height)
+        return Image.createImageWH(width, height)
     
 
     def createImageFromByteArray(self, imageData, imageOffset, imageLength):
         from ab.javax.microedition.lcdui.Image import Image
-        return Image.createImage(imageData, imageOffset, imageLength)
+        return Image.createImageFromByteArray(imageData, imageOffset, imageLength)
     
 
     # throws IOException
     def createImageFromInputStream(self, inputStream):
         from ab.java.io.InputStream import InputStream
         from ab.javax.microedition.lcdui.Image import Image
-        return Image.createImage(inputStream)
+        return Image.createImageFromInputStream(inputStream)
     
 
     # throws IOException, MediaException
@@ -52,13 +52,13 @@ class MIDPUtil(object):
         from ab.javax.microedition.media.Manager import Manager
         from ab.javax.microedition.media.MediaException import MediaException
         from ab.javax.microedition.media.Player import Player
-        return Manager.createPlayer(inputStream, type_)
+        return Manager.createPlayerFromInputStream(inputStream, type_)
     
 
     def appendItem(self, form, item):
         from ab.javax.microedition.lcdui.Form import Form
         from ab.javax.microedition.lcdui.Item import Item
-        return form.append(item)
+        return form.appendItem(item)
 # from java.io.IOException import IOException
 # from java.io.InputStream import InputStream
 # from javax.microedition.lcdui.Form import Form

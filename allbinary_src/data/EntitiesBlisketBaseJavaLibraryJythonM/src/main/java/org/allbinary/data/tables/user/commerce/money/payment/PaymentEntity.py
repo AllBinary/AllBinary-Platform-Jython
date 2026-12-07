@@ -20,6 +20,8 @@ import random
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 from ab.org.allbinary.data.tables.user.commerce.money.payment.PaymentEntityInterface import PaymentEntityInterface
@@ -175,7 +177,7 @@ class PaymentEntity(object):
             random = random.Random().nextInt(SuperCrypt.KEYMAX)
             vector.add(SuperCrypt(random).encrypt(paymentInterface.getNumber()))
             vector.add(unicode(int(random)))
-            calendar = datetime.datetime.now()
+            calendar = Calendar.getInstance()
             time = unicode(unicode(int(calendar.getTimeInMillis())))
             vector.add(time)
             java_super_call(super(PaymentEntity, self), "insert", vector)

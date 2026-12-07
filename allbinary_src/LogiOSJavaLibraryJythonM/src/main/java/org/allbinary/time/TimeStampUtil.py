@@ -17,6 +17,8 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -35,7 +37,7 @@ class TimeStampUtil(object):
     
 
     def getAsString(self):
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         date = calendar
         return unicode(date)
 # from java.util.Calendar import Calendar

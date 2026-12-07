@@ -17,6 +17,8 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -72,7 +74,7 @@ def _TimeUtil_instance():
 lazy_static(TimeUtil, "instance", _TimeUtil_instance)
 
 def _TimeUtil_calendar():
-    return datetime.datetime.now()
+    return Calendar.getInstance()
 
 lazy_static(TimeUtil, "calendar", _TimeUtil_calendar)
 

@@ -18,6 +18,8 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.org.allbinary.business.user.UserInterface import UserInterface
 
 
@@ -398,7 +400,7 @@ class User(UserInterface):
         values.add(self.permissions)
         values.addAllList(self.password.toVector(self.secret))
         values.add(self.enable_field)
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         time = unicode(unicode(int(calendar.getTimeInMillis())))
         values.add(time)
         values.add(time)
@@ -437,7 +439,7 @@ class User(UserInterface):
         values.put(UserData.PERMISSIONS, self.permissions)
         values.putAll(self.password.toHashMap(self.secret))
         values.put(EntryData.getInstance().ENABLE, self.enable_field)
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         time = unicode(unicode(int(calendar.getTimeInMillis())))
         values.put(EntryData.getInstance().LASTMODIFIED, time)
         return values

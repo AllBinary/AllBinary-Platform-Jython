@@ -19,6 +19,8 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 from ab.org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityInterface import PaymentGatewayEntityInterface
@@ -63,7 +65,7 @@ class PaymentGatewayEntity(object):
             vector = BasicArrayListD()
             vector.add(PaymentGatewayIdGenerator().getNext())
             vector.addAllList(PaymentGatewayEncryptedMapping(paymentGatewayInterface).toVector())
-            calendar = datetime.datetime.now()
+            calendar = Calendar.getInstance()
             time = unicode(unicode(int(calendar.getTimeInMillis())))
             vector.add(time)
             vector.add(time)
@@ -86,7 +88,7 @@ class PaymentGatewayEntity(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
-            calendar = datetime.datetime.now()
+            calendar = Calendar.getInstance()
             time = unicode(unicode(int(calendar.getTimeInMillis())))
             paymentGatewayInterface.setLastModified(time)
             whereKeyValuePairs = StdUtil.getInstance().createHashMap()

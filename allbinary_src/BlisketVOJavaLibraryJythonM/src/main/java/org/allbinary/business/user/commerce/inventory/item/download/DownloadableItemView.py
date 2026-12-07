@@ -17,6 +17,8 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -56,7 +58,7 @@ class DownloadableItemView(DomNodeInterface):
             self.logUtil.putF(self.commonStrings.START, self, "toXmlNode")
         hashMap = self.downloadableItem.toHashMap()
         totalTime = int(self.downloadableItem.getValidTime())
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         year = calendar.get(Calendar.YEAR)
         month = calendar.get(Calendar.MONTH)
         day = calendar.get(Calendar.DAY_OF_MONTH)

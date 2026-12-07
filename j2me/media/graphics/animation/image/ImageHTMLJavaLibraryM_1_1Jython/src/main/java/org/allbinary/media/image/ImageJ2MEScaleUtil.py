@@ -63,7 +63,7 @@ class ImageJ2MEScaleUtil(object):
         else:
             originalHTMLImage = image
             originalPlayNImage = originalHTMLImage.getImage()
-        scaledImage = Image.createImage(width, height)
+        scaledImage = Image.createImageWH(width, height)
         htmlImage = scaledImage
         canvasImage = htmlImage.getImage()
         canvasSurface = htmlImage.getCanvasSurface(canvasImage)

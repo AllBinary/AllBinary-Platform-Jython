@@ -144,7 +144,7 @@ class ImageModifierUtil(object):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.allbinary.graphics.Anchor import Anchor
         try:
-            image2 = Image.createImage(image3.width(), image3.height())
+            image2 = Image.createImageWH(image3.width(), image3.height())
             graphics = image2.getGraphics()
             graphics.drawImage(image, 0, 0, Anchor.TOP_LEFT)
             imageArray[index] = image2

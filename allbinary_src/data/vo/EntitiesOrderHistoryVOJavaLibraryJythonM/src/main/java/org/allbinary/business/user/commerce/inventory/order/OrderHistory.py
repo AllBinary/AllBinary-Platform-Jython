@@ -19,6 +19,8 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.business.user.commerce.inventory.order.Order import Order
 from ab.org.allbinary.business.user.commerce.inventory.order.OrderHistoryInterface import OrderHistoryInterface
@@ -292,10 +294,10 @@ class OrderHistory(object):
         hashMap.put(OrderHistoryData.SHIPPEDDATE, self.shipDate)
         hashMap.put(OrderHistoryData.TRANSDATE, self.transDate)
         hashMap.put(OrderHistoryData.CANCELDATE, self.cancelDate)
-        hashMap.put(OrderHistoryData.ORDERDATEFORMATTED, unicode(datetime.datetime(int(int(self.orderDate)))))
-        hashMap.put(OrderHistoryData.SHIPPEDDATEFORMATTED, unicode(datetime.datetime(int(int(self.shipDate)))))
-        hashMap.put(OrderHistoryData.TRANSDATEFORMATTED, unicode(datetime.datetime(int(int(self.transDate)))))
-        hashMap.put(OrderHistoryData.CANCELDATEFORMATTED, unicode(datetime.datetime(int(int(self.cancelDate)))))
+        hashMap.put(OrderHistoryData.ORDERDATEFORMATTED, unicode(Date(int(int(self.orderDate)))))
+        hashMap.put(OrderHistoryData.SHIPPEDDATEFORMATTED, unicode(Date(int(int(self.shipDate)))))
+        hashMap.put(OrderHistoryData.TRANSDATEFORMATTED, unicode(Date(int(int(self.transDate)))))
+        hashMap.put(OrderHistoryData.CANCELDATEFORMATTED, unicode(Date(int(int(self.cancelDate)))))
         hashMap.put(OrderHistoryData.STATUS, self.status)
         hashMap.put(OrderHistoryData.SUBTOTAL, unicode(self.subTotal))
         hashMap.put(OrderHistoryData.TOTAL, unicode(self.total))

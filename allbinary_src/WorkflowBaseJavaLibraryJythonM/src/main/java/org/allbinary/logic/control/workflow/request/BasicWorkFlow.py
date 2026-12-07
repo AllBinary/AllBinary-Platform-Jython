@@ -17,6 +17,8 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 
 
 class BasicWorkFlow(object):
@@ -97,7 +99,7 @@ class BasicWorkFlow(object):
         values.add(self.workFlowName)
         values.add(self.storeName)
         values.add(XmlDocumentHelper.toString(self.workFlowDoc))
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         time = unicode(unicode(int(calendar.getTimeInMillis())))
         values.add(time)
         values.add(time)
@@ -116,7 +118,7 @@ class BasicWorkFlow(object):
         hashMap.put(WorkFlowData.getInstance().NAME, self.workFlowName)
         hashMap.put(StoreFrontData.getInstance().NAME, self.storeName)
         hashMap.put(WorkFlowData.getInstance().DATA, XmlDocumentHelper.toString(self.workFlowDoc))
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         time = unicode(unicode(int(calendar.getTimeInMillis())))
         hashMap.put(EntryData.getInstance().LASTMODIFIED, time)
         return hashMap

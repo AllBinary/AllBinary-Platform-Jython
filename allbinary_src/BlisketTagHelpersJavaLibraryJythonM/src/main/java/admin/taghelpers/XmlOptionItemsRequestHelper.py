@@ -18,6 +18,8 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.admin.taghelpers.ModifyTable import ModifyTable
 
 
@@ -74,7 +76,7 @@ class XmlOptionItemsRequestHelper(ModifyTable):
         values.put(self.basicItemData.ID, self.id)
         values.put(XmlOptionItemData.XML_FILE_STATUS, self.xmlFileStatus)
         values.put(XmlOptionItemData.OPTION_XML_FILE, self.optionXmlFile)
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         time = unicode(unicode(int(calendar.getTimeInMillis())))
         values.put(EntryData.getInstance().LASTMODIFIED, time)
         return values
@@ -87,7 +89,7 @@ class XmlOptionItemsRequestHelper(ModifyTable):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
-            calendar = datetime.datetime.now()
+            calendar = Calendar.getInstance()
             time = unicode(unicode(int(calendar.getTimeInMillis())))
             values = BasicArrayListD()
             values.add(self.id)

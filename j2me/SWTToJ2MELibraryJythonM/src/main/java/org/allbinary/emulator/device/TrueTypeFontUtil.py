@@ -134,7 +134,7 @@ class TrueTypeFontUtil(TrueTypeFontUtilBase):
         cellsPerRow5 = self.CELLS_PER_ROW * 5
         cellsPerRow6 = self.CELLS_PER_ROW * 6
         cellsPerRow7 = self.CELLS_PER_ROW * 7
-        image = Image.createImage(self.textureSize, self.textureSize)
+        image = Image.createImageWH(self.textureSize, self.textureSize)
         graphics = image.getGraphics()
         graphics.setColor(int(basicColor))
         biggestHeight = 0

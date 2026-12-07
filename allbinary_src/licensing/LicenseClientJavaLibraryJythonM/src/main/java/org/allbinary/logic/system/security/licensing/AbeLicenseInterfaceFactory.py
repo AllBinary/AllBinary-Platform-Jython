@@ -18,6 +18,8 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -77,7 +79,7 @@ class AbeLicenseInterfaceFactory(object):
 
     def isTimeToGetKey(self):
         from ab.org.allbinary.logic.system.security.licensing.AbeNoLicense import AbeNoLicense
-        calendar = datetime.datetime.now()
+        calendar = Calendar.getInstance()
         currentTime = calendar.getTimeInMillis()
         if self.abeLicenseInterface is None or self.abeLicenseInterface == AbeNoLicense.getInstance() or not (java_predicate(self.abeLicenseInterface, "hasKey")) or self.isCheck() or currentTime - self.checkPeriod > self.time:
             self.abeLicenseInterface = None

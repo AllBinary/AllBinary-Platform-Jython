@@ -20,6 +20,8 @@ from ab.java.lang.JavaRuntimeStatic import java_equals
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 import datetime
+from ab.java.util.Calendar import Calendar
+from ab.java.util.Date import Date
 from ab.admin.taghelpers.TagHelper import TagHelper
 
 
@@ -104,7 +106,7 @@ class AuthenticationHelper(TagHelper):
         if self.role is not None:
             timeCreated = self.weblisketSession.getCreationTime()
             sessionTimout = self.role.getSessionTimeout()
-            calendar = datetime.datetime.now()
+            calendar = Calendar.getInstance()
             timeFirst = calendar.getTimeInMillis() - sessionTimout
             if timeFirst > timeCreated:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION):
@@ -131,7 +133,7 @@ class AuthenticationHelper(TagHelper):
             timeCreated = self.weblisketSession.getCreationTime()
             lastAccess = self.weblisketSession.getLastAccessedTime()
             inactivityAllowed = self.role.getSessionInactivityTimeout()
-            calendar = datetime.datetime.now()
+            calendar = Calendar.getInstance()
             timeFirst = calendar.getTimeInMillis() - lastAccess
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION):
                 stringBuffer = StringMaker()
@@ -283,7 +285,7 @@ class AuthenticationHelper(TagHelper):
     def outputSessionInfo(self):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         try:
-            calendar = datetime.datetime.now()
+            calendar = Calendar.getInstance()
             timeCreated = self.weblisketSession.getCreationTime()
             stringBuffer = StringMaker()
             lastAccess = self.weblisketSession.getLastAccessedTime()
