@@ -23,8 +23,8 @@ class FullScreenPaintableFactory(object):
     instance = None
 
     def _init_fields(self):
-        from ab.org.allbinary.graphics.paint.NullPaintable import NullPaintable
-        self.paintable = NullPaintable.getInstance()
+        from ab.org.allbinary.game.paint.FullScreenPaintable import FullScreenPaintable
+        self.paintable = FullScreenPaintable.getInstance()
 
     def __init__(self):
         FullScreenPaintableFactory._init_fields(self)
@@ -33,7 +33,7 @@ class FullScreenPaintableFactory(object):
     @staticmethod
     def getInstance():
         return FullScreenPaintableFactory.instance
-# from org.allbinary.graphics.paint.NullPaintable import NullPaintable
+# from org.allbinary.game.paint.FullScreenPaintable import FullScreenPaintable
 # from org.allbinary.graphics.paint.Paintable import Paintable
 
 
