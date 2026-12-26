@@ -16,6 +16,7 @@
 
 from __future__ import absolute_import, division, print_function, unicode_literals
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -37,7 +38,7 @@ class UnitWaypointStrings(object):
         self.ALL_VISITED = "All Visited"
         self.ALREADY_THERE_SHORT = "Again?"
         self.ALREADY_THERE = "Already There"
-        self.NEXT_PATH_NODE = unicode(CommonLabels.getInstance().NEXT) + " Path Node"
+        self.NEXT_PATH_NODE = java_str(CommonLabels.getInstance().NEXT) + " Path Node"
         self._ALL_VISITED_SHORT = " Arrived"
         self._ALREADY_THERE_SHORT = " Again?"
         self.VISITED_MOST_OF_THE_PATH = " visited most of the path"

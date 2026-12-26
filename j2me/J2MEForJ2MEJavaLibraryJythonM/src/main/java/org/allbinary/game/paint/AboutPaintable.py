@@ -15,8 +15,10 @@
 # package org.allbinary.game.paint
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
 from ab.org.allbinary.graphics.paint.Paintable import Paintable
@@ -58,10 +60,12 @@ class AboutPaintable(object):
     
 
     @staticmethod
+    @java_hints(info="list[str]", developers="list[str]")
     def getInstance(info, developers):
         return AboutPaintable(info, developers)
     
 
+    @java_hints(info="list[str]", developers="list[str]")
     def __init__(self, info, developers):
         AboutPaintable._java_defaults(self)
         super(AboutPaintable, self).__init__()
@@ -72,6 +76,7 @@ class AboutPaintable(object):
         self.developersBeginWidth = [0] * (len(self.developers))
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -81,10 +86,10 @@ class AboutPaintable(object):
         self.aboutBeginWidth = (font.stringWidth(self.ABOUT) >> 1)
         infoSize = len(self.info)
         for index in range(0, infoSize):
-            self.infoBeginWidth[index] = (font.stringWidth(self.info[index]) >> 1)
+            self.infoBeginWidth.__setitem__(index, (font.stringWidth(self.info[index]) >> 1))
         size = len(self.developers)
         for index in range(0, size):
-            self.developersBeginWidth[index] = (font.stringWidth(self.developers[index]) >> 1)
+            self.developersBeginWidth.__setitem__(index, (font.stringWidth(self.developers[index]) >> 1))
         self.myFontProcessor = MyFontProcessor.getInstance()
     
 
@@ -92,17 +97,18 @@ class AboutPaintable(object):
         return self.paintableArray
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.myFontProcessor.process(graphics)
         halfWidth = self.displayInfoSingleton.getLastHalfWidth()
-        graphics.drawString(self.ABOUT, halfWidth - self.aboutBeginWidth, 2 * self.charHeight, self.anchor)
+        graphics.drawString(self.ABOUT, (_jw if [_jw for _jw in (halfWidth - self.aboutBeginWidth,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (2 * self.charHeight,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
         infoSize = len(self.info)
         for index in range(0, infoSize):
-            graphics.drawString(self.info[index], halfWidth - self.infoBeginWidth[index], (4 + index) * self.charHeight, self.anchor)
+            graphics.drawString(self.info[index], (_jw if [_jw for _jw in (halfWidth - self.infoBeginWidth[index],)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in ((4 + index) * self.charHeight,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
         size = len(self.developers)
         for index in range(0, size):
-            graphics.drawString(self.developers[index], halfWidth - self.developersBeginWidth[index], (5 + infoSize + index) * self.charHeight, self.anchor)
+            graphics.drawString(self.developers[index], (_jw if [_jw for _jw in (halfWidth - self.developersBeginWidth[index],)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in ((5 + infoSize + index) * self.charHeight,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
 # from javax.microedition.lcdui.Font import Font
 # from javax.microedition.lcdui.Graphics import Graphics
 # from org.allbinary.graphics.Anchor import Anchor

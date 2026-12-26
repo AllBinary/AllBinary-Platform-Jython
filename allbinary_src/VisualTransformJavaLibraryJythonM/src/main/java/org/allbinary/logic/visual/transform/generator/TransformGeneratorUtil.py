@@ -15,7 +15,9 @@
 # package org.allbinary.logic.visual.transform.generator
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -38,6 +40,7 @@ class TransformGeneratorUtil(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoInterface="TransformInfoInterface", ownerTransformInfoInterface="TransformInfoInterface")
     def generate_j3_1(self, abeClientInformation, transformInfoInterface, ownerTransformInfoInterface):
         from ab.org.allbinary.logic.io.InputOutputTypeData import InputOutputTypeData
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
@@ -50,7 +53,7 @@ class TransformGeneratorUtil(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Generating View: " + transformInfoInterface.getName(), self, "generate()")
+                self.logUtil.putF("Generating View: " + (_js if [_js for _js in (transformInfoInterface.getName(),)][0] is not None else "null"), self, "generate()")
             componentInterface = TransformFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface.getName(), ownerTransformInfoInterface)
             result = componentInterface.view()
             httpTransformInfoInterface = componentInterface.getTransformInfoInterface()
@@ -68,6 +71,7 @@ class TransformGeneratorUtil(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoDomNode="TransformInfoDomNode", ownerTransformInfoInterface="TransformInfoInterface")
     def generate_j3_2(self, abeClientInformation, transformInfoDomNode, ownerTransformInfoInterface):
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoDomNode import TransformInfoDomNode

@@ -15,7 +15,9 @@
 # package org.allbinary.game.layer.unit
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -29,6 +31,7 @@ class DecalAnimationInterfaceFactory(object):
     
 
     # throws Exception
+    @java_hints(basicGameResources="BasicGameResources", basicColor="BasicColor")
     def getAnimationFactory(self, basicGameResources, basicColor):
         from ab.org.allbinary.game.layer.resources.BasicGameResources import BasicGameResources
         from ab.org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
@@ -37,7 +40,7 @@ class DecalAnimationInterfaceFactory(object):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         from ab.org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
         animationInterfaceFactoryInterface = None
-        if basicColor == BasicColorFactory.getInstance().RED:
+        if basicColor is BasicColorFactory.getInstance().RED:
             animationInterfaceFactoryInterface = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(basicGameResources.RESOURCE)
         else:
             animationInterfaceFactoryInterface = NullRotationAnimationFactory.getFactoryInstance()

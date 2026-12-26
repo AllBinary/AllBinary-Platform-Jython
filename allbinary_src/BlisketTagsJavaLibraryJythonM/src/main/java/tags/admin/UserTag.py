@@ -15,9 +15,11 @@
 # package tags.admin
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.tags.StoreValidationTransformTag import StoreValidationTransformTag
 
 
@@ -36,6 +38,7 @@ class UserTag(StoreValidationTransformTag):
         UserTag._init_fields(self)
     
 
+    @java_hints(value="str")
     def setRole(self, value):
         from ab.org.allbinary.business.user.role.UserRoleData import UserRoleData
         self.role = value
@@ -49,34 +52,34 @@ class UserTag(StoreValidationTransformTag):
         from ab.org.allbinary.globals.GLOBALS2 import GLOBALS2
         try:
             if self.getCommand() is not None:
-                if self.getCommand().compareTo(GLOBALS2.NEW) == 0:
+                if java_compare_to(self.getCommand(), GLOBALS2.NEW) == 0:
                     self.setName("New User View")
                     self.setObjectFile("views.admin.user.NewUserView")
-                elif self.getCommand().compareTo(self.commonStrings.INSERT) == 0 or self.getCommand().compareTo(SqlStrings.getInstance().INSERT_INTO) == 0:
+                elif java_compare_to(self.getCommand(), self.commonStrings.INSERT) == 0 or java_compare_to(self.getCommand(), SqlStrings.getInstance().INSERT_INTO) == 0:
                     self.setName("Add Validation User View")
                     self.setObjectFile("views.admin.user.AddValidationUserView")
-                elif self.getCommand().compareTo(GLOBALS2.VIEW) == 0:
+                elif java_compare_to(self.getCommand(), GLOBALS2.VIEW) == 0:
                     self.setName("Validation User View")
                     self.setObjectFile("views.admin.user.ViewValidationUserView")
-                elif self.getCommand().compareTo(GLOBALS2.EDIT) == 0:
+                elif java_compare_to(self.getCommand(), GLOBALS2.EDIT) == 0:
                     self.setName("Validation User View")
                     self.setObjectFile("views.admin.user.EditValidationUserView")
-                elif self.getCommand().compareTo(self.commonStrings.UPDATE) == 0 or self.getCommand().compareTo(SqlStrings.getInstance().UPDATE) == 0:
+                elif java_compare_to(self.getCommand(), self.commonStrings.UPDATE) == 0 or java_compare_to(self.getCommand(), SqlStrings.getInstance().UPDATE) == 0:
                     self.setName("Update Validation User View")
                     self.setObjectFile("views.admin.user.UpdateValidationUserView")
-                elif self.getCommand().compareTo(self.commonStrings.DELETE) == 0:
+                elif java_compare_to(self.getCommand(), self.commonStrings.DELETE) == 0:
                     self.setName("Delete Validation User View")
                     self.setObjectFile("views.admin.user.DeleteValidationUserView")
-                elif self.getCommand().compareTo(GLOBALS2.BACKUP) == 0:
+                elif java_compare_to(self.getCommand(), GLOBALS2.BACKUP) == 0:
                     raise Exception("View not implemented")
-                elif self.getCommand().compareTo(GLOBALS2.RESTORE) == 0:
+                elif java_compare_to(self.getCommand(), GLOBALS2.RESTORE) == 0:
                     raise Exception("View not implemented")
-                elif self.getCommand().compareTo(self.commonStrings.DROP) == 0:
+                elif java_compare_to(self.getCommand(), self.commonStrings.DROP) == 0:
                     raise Exception("View not implemented")
-                elif self.getCommand().compareTo(self.commonStrings.CREATE) == 0:
+                elif java_compare_to(self.getCommand(), self.commonStrings.CREATE) == 0:
                     raise Exception("View not implemented")
                 else:
-                    raise Exception("No Such View Command: " + unicode(self.getCommand()))
+                    raise Exception("No Such View Command: " + (_js if [_js for _js in (self.getCommand(),)][0] is not None else "null"))
                 return java_super_call(super(UserTag, self), "doStartTag")
             raise Exception("Command Null")
         except Exception as e:

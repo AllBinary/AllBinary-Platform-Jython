@@ -15,7 +15,10 @@
 # package org.allbinary.business.installer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class InitializerDatabase(object):
@@ -46,6 +49,7 @@ class InitializerDatabase(object):
             InitializerDatabase._constructor2_2(self, *args)
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", map="Map")
     def _constructor2_1(self, abeClientInformation, map):
         from ab.java.util.HashMap import HashMap
         from ab.java.util.Map import Map
@@ -62,7 +66,7 @@ class InitializerDatabase(object):
         for index in range(0, size):
             key = keyArray[index]
             values = map.get(key)
-            hashMap.put(unicode(key), unicode(values[0]))
+            hashMap.put(java_new_string(key), java_new_string(values[0]))
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append("key: ")
             stringBuffer.append(key)
@@ -72,6 +76,7 @@ class InitializerDatabase(object):
         self.getFormData(abeClientInformation, hashMap)
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", initHashMap="HashMap")
     def _constructor2_2(self, abeClientInformation, initHashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
@@ -79,6 +84,7 @@ class InitializerDatabase(object):
         self.getFormData(abeClientInformation, initHashMap)
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", hashMap="HashMap")
     def getFormData(self, abeClientInformation, hashMap):
         from ab.org.allbinary.business.installer.InitializerData import InitializerData
         from ab.org.allbinary.business.installer.DynamicInitDb import DynamicInitDb
@@ -109,6 +115,7 @@ class InitializerDatabase(object):
             self.logUtil.put("Unable to get form data", self, "getFormData()", e)
     
 
+    @java_hints(jdbcDriverClassPathString="str")
     def isJdbcDriverValid(self, jdbcDriverClassPathString):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -136,6 +143,7 @@ class InitializerDatabase(object):
         return isValid
     
 
+    @java_hints(jdbcDriver="str")
     def getJdbcDriverValidationInfo(self, jdbcDriver):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         stringBuffer = StringMaker()
@@ -196,6 +204,7 @@ class InitializerDatabase(object):
         return self.adminDbUserName
     
 
+    @java_hints(adminDbUserName="str")
     def setAdminDbUserName(self, adminDbUserName):
         self.adminDbUserName = adminDbUserName
     
@@ -204,6 +213,7 @@ class InitializerDatabase(object):
         return self.adminDbPassword
     
 
+    @java_hints(adminDbPassword="str")
     def setAdminDbPassword(self, adminDbPassword):
         self.adminDbPassword = adminDbPassword
     
@@ -212,6 +222,7 @@ class InitializerDatabase(object):
         return self.adminJdbcDriver
     
 
+    @java_hints(adminJdbcDriver="str")
     def setAdminJdbcDriver(self, adminJdbcDriver):
         self.adminJdbcDriver = adminJdbcDriver
     
@@ -220,6 +231,7 @@ class InitializerDatabase(object):
         return self.adminSchema
     
 
+    @java_hints(adminSchema="str")
     def setAdminSchema(self, adminSchema):
         self.adminSchema = adminSchema
     
@@ -228,6 +240,7 @@ class InitializerDatabase(object):
         return self.adminServer
     
 
+    @java_hints(adminServer="str")
     def setAdminServer(self, adminServer):
         self.adminServer = adminServer
     
@@ -236,6 +249,7 @@ class InitializerDatabase(object):
         return self.adminPort
     
 
+    @java_hints(adminPort="str")
     def setAdminPort(self, adminPort):
         self.adminPort = adminPort
 # from java.util.HashMap import HashMap

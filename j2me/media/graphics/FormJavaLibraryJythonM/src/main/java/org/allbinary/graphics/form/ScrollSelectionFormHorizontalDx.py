@@ -15,8 +15,10 @@
 # package org.allbinary.graphics.form
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.graphics.form.ItemIndexDx import ItemIndexDx
 
 
@@ -29,6 +31,7 @@ class ScrollSelectionFormHorizontalDx(ItemIndexDx):
         if "scrollSelectionForm" not in vars(self): self.scrollSelectionForm = None
     
 
+    @java_hints(scrollSelectionForm="ScrollSelectionForm")
     def __init__(self, scrollSelectionForm):
         ScrollSelectionFormHorizontalDx._java_defaults(self)
         super(ScrollSelectionFormHorizontalDx, self).__init__()
@@ -37,6 +40,7 @@ class ScrollSelectionFormHorizontalDx(ItemIndexDx):
     
 
     # throws Exception
+    @java_hints(index="int", item="ABCustomItem", dx="int", dy="int")
     def getDx(self, index, item, dx, dy):
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
         return self.scrollSelectionForm.getSelectedIndexForPointHorizontalDx(index, item, dx, dy)

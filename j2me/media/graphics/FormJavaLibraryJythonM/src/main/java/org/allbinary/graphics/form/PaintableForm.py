@@ -3,8 +3,10 @@
 # package org.allbinary.graphics.form
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.graphics.form.ABCustomForm import ABCustomForm
 
@@ -35,11 +37,12 @@ class PaintableForm(ABCustomForm):
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
         from ab.org.allbinary.logic.NullUtil import NullUtil
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
-        if PaintableForm.NULL_PAINTABLE_FORM == NullUtil.getInstance().NULL_OBJECT:
+        if PaintableForm.NULL_PAINTABLE_FORM is NullUtil.getInstance().NULL_OBJECT:
             PaintableForm.NULL_PAINTABLE_FORM = PaintableForm(StringUtil.getInstance().EMPTY_STRING, [None] * (0), BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE)
         return PaintableForm.NULL_PAINTABLE_FORM
     
 
+    @java_hints(title="str", items="list[ABCustomItem]", backgroundBasicColor="BasicColor", foregroundBasicColor="BasicColor")
     def __init__(self, title, items, backgroundBasicColor, foregroundBasicColor):
         PaintableForm._java_defaults(self)
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
@@ -50,6 +53,7 @@ class PaintableForm(ABCustomForm):
     
 
     # throws Exception
+    @java_hints(rectangle="Rectangle", formType="FormType")
     def init(self, rectangle, formType):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.graphics.Rectangle import Rectangle

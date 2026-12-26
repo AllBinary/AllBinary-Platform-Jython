@@ -15,7 +15,10 @@
 # package org.allbinary.logic.io.file.visitor
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.util.visitor.VisitorInterface import VisitorInterface
 
 
@@ -27,21 +30,24 @@ class BooleanFileVisitor(VisitorInterface):
         if "filterStringBasicArrayList" not in vars(self): self.filterStringBasicArrayList = None
     
 
+    @java_hints(filterStringBasicArrayList="BasicArrayList")
     def __init__(self, filterStringBasicArrayList):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         BooleanFileVisitor._init_fields(self)
         self.setFilterStringBasicArrayList(filterStringBasicArrayList)
-        PreLogUtil.put("Filter BasicArrayList: " + unicode(self.getFilterStringBasicArrayList()), self, self.commonStrings.CONSTRUCTOR)
+        PreLogUtil.put("Filter BasicArrayList: " + (_js if [_js for _js in (unicode(self.getFilterStringBasicArrayList()),)][0] is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(anyType="object")
     def visit_j1_1(self, anyType):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         return self.visit(anyType)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(file="AbFile")
     def visit_j1_2(self, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -60,11 +66,13 @@ class BooleanFileVisitor(VisitorInterface):
         return self.filterStringBasicArrayList
     
 
+    @java_hints(filterStringBasicArrayList="BasicArrayList")
     def setFilterStringBasicArrayList(self, filterStringBasicArrayList):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         self.filterStringBasicArrayList = filterStringBasicArrayList
     
 
+    @java_hints(file="AbFile", fileNameString="str")
     def visit_j2(self, file, fileNameString):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         return False

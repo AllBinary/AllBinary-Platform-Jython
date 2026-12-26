@@ -15,7 +15,10 @@
 # package org.allbinary.logic.visual.transform.info.objectConfig
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
 
 
@@ -39,6 +42,7 @@ class TransformInfoObjectConfig(TransformInfoObjectConfigInterface):
             TransformInfoObjectConfig._constructor3(self, *args)
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def _constructor1(self, transformInfoInterface):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
@@ -59,6 +63,7 @@ class TransformInfoObjectConfig(TransformInfoObjectConfigInterface):
             self.logUtil.putF(unicode(stringBuffer), self, "Constructor(TransformInfoInterface)")
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", document="Document")
     def _constructor2(self, transformInfoInterface, document):
         from ab.org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
         from ab.org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
@@ -87,6 +92,7 @@ class TransformInfoObjectConfig(TransformInfoObjectConfigInterface):
             self.logUtil.putF(unicode(stringBuffer), self, "Constructor(TransformInfoInterface, Document)")
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", name="str", type_="str")
     def _constructor3(self, transformInfoInterface, name, type_):
         from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData import TransformInfoObjectConfigData
         from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData import TransformInfoObjectConfigData
@@ -135,11 +141,13 @@ class TransformInfoObjectConfig(TransformInfoObjectConfigInterface):
         return self.document
     
 
+    @java_hints(document="Document")
     def setDocument(self, document):
         from ab.org.w3c.dom.Document import Document
         self.document = document
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def containsView(self, transformInfoInterface):
         from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData import TransformInfoObjectConfigData
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
@@ -155,7 +163,7 @@ class TransformInfoObjectConfig(TransformInfoObjectConfigInterface):
             viewNode = viewNodeList.item(index)
             viewAttributes = viewNode.getAttributes()
             attrNode = viewAttributes.getNamedItem(TransformInfoData.getInstance().NAME)
-            if transformInfoInterface.getName().compareTo(attrNode.getValue()) == 0:
+            if java_compare_to(transformInfoInterface.getName(), attrNode.getValue()) == 0:
                 return True
         return False
     
@@ -178,6 +186,7 @@ class TransformInfoObjectConfig(TransformInfoObjectConfigInterface):
     
 
     # throws Exception
+    @java_hints(name="str")
     def setName(self, name):
         from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData import TransformInfoObjectConfigData
         from ab.org.w3c.dom.Attr import Attr
@@ -186,6 +195,7 @@ class TransformInfoObjectConfig(TransformInfoObjectConfigInterface):
     
 
     # throws Exception
+    @java_hints(nodeName="str")
     def getNodeVector(self, nodeName):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -211,6 +221,7 @@ class TransformInfoObjectConfig(TransformInfoObjectConfigInterface):
     
 
     # throws Exception
+    @java_hints(nodeName="str")
     def getTransformDomNodes_j1(self, nodeName):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -226,6 +237,7 @@ class TransformInfoObjectConfig(TransformInfoObjectConfigInterface):
     
 
     # throws Exception
+    @java_hints(nodeName="str")
     def getTransforms_j1(self, nodeName):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -241,6 +253,7 @@ class TransformInfoObjectConfig(TransformInfoObjectConfigInterface):
     
 
     # throws Exception
+    @java_hints(group="str")
     def getTransformsGroup(self, group):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -255,7 +268,7 @@ class TransformInfoObjectConfig(TransformInfoObjectConfigInterface):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Started: " + group, self, "getTransformsGroup()")
+            self.logUtil.putF("Started: " + (group if group is not None else "null"), self, "getTransformsGroup()")
         viewVector = BasicArrayListD()
         GROUP = TransformInfosData.getInstance().GROUP
         componentsNodeList = self.document.getElementsByTagName(GROUP)
@@ -267,7 +280,7 @@ class TransformInfoObjectConfig(TransformInfoObjectConfigInterface):
                 attributes = node.getAttributes()
                 attrNode = attributes.getNamedItem(GROUP)
                 value = attrNode.getValue()
-                if ((value > group) - (value < group)) == 0:
+                if java_compare_to(value, group) == 0:
                     componentsNode = node
                     break
             viewNodeVector = DomSearchHelper.getAllNodes(TransformInfoData.getInstance().NAME, componentsNode.getChildNodes())
@@ -331,6 +344,7 @@ class TransformInfoObjectConfig(TransformInfoObjectConfigInterface):
         return self.document.getElementsByTagName(TransformInfoObjectConfigData.getInstance().NAME).item(0)
     
 
+    @java_hints(outputTypeName="str")
     def setOutputTypeName(self, outputTypeName):
         self.outputTypeName = outputTypeName
     

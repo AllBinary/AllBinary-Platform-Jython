@@ -15,7 +15,9 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class Aggression(object):
@@ -27,6 +29,7 @@ class Aggression(object):
         self.drops = SmallIntegerSingletonFactory.getInstance().getAt(0)
     
 
+    @java_hints(ram="int", projectile="int", drops="int")
     def __init__(self, ram, projectile, drops):
         Aggression._init_fields(self)
         self.setRam(ram)
@@ -38,6 +41,7 @@ class Aggression(object):
         return self.ram
     
 
+    @java_hints(ram="int")
     def setRam(self, ram):
         self.ram = ram
     
@@ -46,6 +50,7 @@ class Aggression(object):
         return self.projectile
     
 
+    @java_hints(projectile="int")
     def setProjectile(self, projectile):
         self.projectile = projectile
     
@@ -54,6 +59,7 @@ class Aggression(object):
         return self.drops
     
 
+    @java_hints(drops="int")
     def setDrops(self, drops):
         self.drops = drops
 # from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory

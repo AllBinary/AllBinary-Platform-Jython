@@ -15,7 +15,9 @@
 # package org.allbinary.input.automation.module.osgi
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.osgi.framework.BundleActivator import BundleActivator
 
 
@@ -41,6 +43,7 @@ class InputAutomationModuleBundleActivator(BundleActivator):
     
 
     # throws Exception
+    @java_hints(context="BundleContext")
     def getInputAutomationConfigurationModuleChangeListener(self, context):
         from ab.org.osgi.framework.BundleContext import BundleContext
         from ab.org.osgi.framework.ServiceReference import ServiceReference
@@ -52,10 +55,11 @@ class InputAutomationModuleBundleActivator(BundleActivator):
                 raise Exception("No Service For ServiceReference")
             return inputAutomationConfigurationModuleChangeListener
         else:
-            self.logUtil.putF("No ServiceReference: " + __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(InputAutomationConfigurationModuleChangeListener), self, "addModules")
+            self.logUtil.putF("No ServiceReference: " + (_js if [_js for _js in (__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(InputAutomationConfigurationModuleChangeListener),)][0] is not None else "null"), self, "addModules")
             return None
     
 
+    @java_hints(context="BundleContext")
     def addModules(self, context):
         from ab.org.osgi.framework.BundleContext import BundleContext
         from ab.bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener import InputAutomationConfigurationModuleChangeListener
@@ -73,6 +77,7 @@ class InputAutomationModuleBundleActivator(BundleActivator):
     
 
     # throws Exception
+    @java_hints(bundleContext="BundleContext")
     def registerAsService(self, bundleContext):
         from ab.org.osgi.framework.BundleContext import BundleContext
         from ab.bundle.input.automation.module.InputAutomationModuleServiceInterface import InputAutomationModuleServiceInterface
@@ -80,6 +85,7 @@ class InputAutomationModuleBundleActivator(BundleActivator):
         OSGIActivatorUtil.registerAsService(bundleContext, self.getServiceFactory(), __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(InputAutomationModuleServiceInterface))
     
 
+    @java_hints(context="BundleContext")
     def removeModules(self, context):
         from ab.org.osgi.framework.BundleContext import BundleContext
         from ab.bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener import InputAutomationConfigurationModuleChangeListener
@@ -97,6 +103,7 @@ class InputAutomationModuleBundleActivator(BundleActivator):
     
 
     # throws Exception
+    @java_hints(context="BundleContext")
     def start(self, context):
         from ab.org.osgi.framework.BundleContext import BundleContext
         self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.START)
@@ -105,6 +112,7 @@ class InputAutomationModuleBundleActivator(BundleActivator):
     
 
     # throws Exception
+    @java_hints(context="BundleContext")
     def stop(self, context):
         from ab.org.osgi.framework.BundleContext import BundleContext
         self.logUtil.putF(self.commonStrings.START, self, "stop")
@@ -116,6 +124,7 @@ class InputAutomationModuleBundleActivator(BundleActivator):
         return self.inputAutomationModuleInterface
     
 
+    @java_hints(inputAutomationModuleInterface="list[InputAutomationModuleFactoryInterface]")
     def setInputAutomationModuleInterface(self, inputAutomationModuleInterface):
         from ab.org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
         self.inputAutomationModuleInterface = inputAutomationModuleInterface
@@ -125,6 +134,7 @@ class InputAutomationModuleBundleActivator(BundleActivator):
         return self.serviceFactory
     
 
+    @java_hints(serviceObject="ServiceFactory")
     def setServiceFactory(self, serviceObject):
         from ab.org.osgi.framework.ServiceFactory import ServiceFactory
         self.serviceFactory = serviceObject

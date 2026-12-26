@@ -15,8 +15,11 @@
 # package org.allbinary.game.input.event
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
 
@@ -40,10 +43,12 @@ class GameKeyEvent(AllBinaryEventObject):
     
 
     @staticmethod
+    @java_hints(anyType="object", sourceId="int", key="int")
     def createEvent(anyType, sourceId, key):
         return GameKeyEvent(anyType, sourceId, 0, 0, key, False)
     
 
+    @java_hints(anyType="object", sourceId="int", originalKey="int", gameActionKey="int", key="int", repeated="bool")
     def __init__(self, anyType, sourceId, originalKey, gameActionKey, key, repeated):
         GameKeyEvent._java_defaults(self)
         super(GameKeyEvent, self).__init__(anyType)
@@ -55,10 +60,12 @@ class GameKeyEvent(AllBinaryEventObject):
         self.setRepeatEvents(repeated)
     
 
+    @java_hints(anyType="object")
     def init(self, anyType):
         self.setSource(anyType)
     
 
+    @java_hints(repeated="bool")
     def setRepeatEvents(self, repeated):
         self.repeated = repeated
     
@@ -86,6 +93,7 @@ class GameKeyEvent(AllBinaryEventObject):
         return self.originalKey
     
 
+    @java_hints(originalKey="int")
     def setOriginalKey(self, originalKey):
         self.originalKey = originalKey
     
@@ -94,6 +102,7 @@ class GameKeyEvent(AllBinaryEventObject):
         return self.gameActionKey
     
 
+    @java_hints(gameActionKey="int")
     def setGameActionKey(self, gameActionKey):
         self.gameActionKey = gameActionKey
     

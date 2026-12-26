@@ -15,8 +15,11 @@
 # package tags
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.tags.HelperTag import HelperTag
 
 
@@ -30,6 +33,7 @@ class ModifyTag(HelperTag):
         self.logUtil = LogUtil.getInstance()
     
 
+    @java_hints(tagHelperFactoryInterface="TagHelperFactoryInterface")
     def __init__(self, tagHelperFactoryInterface):
         ModifyTag._java_defaults(self)
         from ab.admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
@@ -114,18 +118,18 @@ class ModifyTag(HelperTag):
             if self.getCommand() is not None:
                 self.setHelper()
                 commonStrings = CommonStrings.getInstance()
-                if self.getCommand().compareTo(commonStrings.INSERT) == 0:
+                if java_compare_to(self.getCommand(), commonStrings.INSERT) == 0:
                     output = self.insert()
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                        self.pageContext.getOut().print_(output + "<br />")
-                elif self.getCommand().compareTo(commonStrings.DELETE) == 0:
+                        self.pageContext.getOut().print_((output if output is not None else "null") + "<br />")
+                elif java_compare_to(self.getCommand(), commonStrings.DELETE) == 0:
                     output = self.delete()
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                        self.pageContext.getOut().print_(output + "<br />")
-                elif self.getCommand().compareTo(commonStrings.UPDATE) == 0:
+                        self.pageContext.getOut().print_((output if output is not None else "null") + "<br />")
+                elif java_compare_to(self.getCommand(), commonStrings.UPDATE) == 0:
                     output = self.update()
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                        self.pageContext.getOut().print_(output + "<br />")
+                        self.pageContext.getOut().print_((output if output is not None else "null") + "<br />")
             return self.EVAL_BODY_INCLUDE
         except LicensingException as e:
             AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)

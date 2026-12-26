@@ -15,7 +15,9 @@
 # package org.allbinary.game.part.weapon
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.part.PartInterface import PartInterface
@@ -40,6 +42,7 @@ class BasicWeaponPart(object):
     
 
     @staticmethod
+    @java_hints(animationInterface="Animation")
     def createBasicWeaponPart(animationInterface):
         from ab.org.allbinary.animation.Animation import Animation
         from ab.org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
@@ -49,6 +52,7 @@ class BasicWeaponPart(object):
         return BasicWeaponPart(animationInterface, AllBinaryLayer.NULL_ALLBINARY_LAYER, WeaponProperties.NULL_WEAPON_PROPERTIES, NoScoreable.getInstance(), RelativeRelationship.NULL_RELATIVE_RELATIONSHIP)
     
 
+    @java_hints(animationInterface="Animation", sourceLayerInterface="AllBinaryLayer", weaponProperties="WeaponProperties", scoreableInterface="ScoreableInterface", relativeRelationship="RelativeRelationship")
     def __init__(self, animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship):
         from ab.org.allbinary.animation.Animation import Animation
         from ab.org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
@@ -60,6 +64,7 @@ class BasicWeaponPart(object):
         self.setAnimationInterface(animationInterface)
     
 
+    @java_hints(sourceLayerInterface="AllBinaryLayer", weaponProperties="WeaponProperties", scoreableInterface="ScoreableInterface", relativeRelationship="RelativeRelationship")
     def init(self, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship):
         from ab.org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
         from ab.org.allbinary.game.score.ScoreableInterface import ScoreableInterface
@@ -72,12 +77,14 @@ class BasicWeaponPart(object):
     
 
     # throws Exception
+    @java_hints(allbinaryLayerManager="AllBinaryLayerManager", angle="int", otherAngle="int")
     def process(self, allbinaryLayerManager, angle, otherAngle):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         self.processScore(allbinaryLayerManager, angle, otherAngle, self.getWeaponProperties(), self.scoreableInterface)
     
 
     # throws Exception
+    @java_hints(allbinaryLayerManager="AllBinaryLayerManager", angle="int", otherAngle="int", weaponProperties="WeaponProperties", scoreableInterface="ScoreableInterface")
     def processScore(self, allbinaryLayerManager, angle, otherAngle, weaponProperties, scoreableInterface):
         from ab.org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
         from ab.org.allbinary.game.score.ScoreableInterface import ScoreableInterface
@@ -91,6 +98,7 @@ class BasicWeaponPart(object):
         return self.ownerLayerInterface
     
 
+    @java_hints(ownerLayerInterface="AllBinaryLayer")
     def setOwnerLayerInterface(self, ownerLayerInterface):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         self.ownerLayerInterface = ownerLayerInterface
@@ -101,11 +109,13 @@ class BasicWeaponPart(object):
         return self.animationInterface
     
 
+    @java_hints(animationInterface="Animation")
     def setAnimationInterface(self, animationInterface):
         from ab.org.allbinary.animation.Animation import Animation
         self.animationInterface = animationInterface
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.view.ViewPositionBase import ViewPositionBase
@@ -115,6 +125,7 @@ class BasicWeaponPart(object):
         self.animationInterface.paintXY(graphics, viewX, viewY)
     
 
+    @java_hints(graphics="Graphics")
     def paintThreed(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass
@@ -125,6 +136,7 @@ class BasicWeaponPart(object):
         return self.weaponProperties
     
 
+    @java_hints(weaponProperties="WeaponProperties")
     def setWeaponProperties(self, weaponProperties):
         from ab.org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
         self.weaponProperties = weaponProperties

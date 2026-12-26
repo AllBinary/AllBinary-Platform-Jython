@@ -15,7 +15,9 @@
 # package org.allbinary.media.graphics.geography.map.racetrack
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class RaceTrackData(object):
@@ -37,6 +39,7 @@ class RaceTrackData(object):
         if "id" not in vars(self): self.id = None
     
 
+    @java_hints(id="int", cellWidth="int", cellHeight="int", miniCellWidth="int", miniCellHeight="int", cellTypeIdToGeographicMapCellTypeArray="list[int]", mapArray="list[list[int]]")
     def __init__(self, id, cellWidth, cellHeight, miniCellWidth, miniCellHeight, cellTypeIdToGeographicMapCellTypeArray, mapArray):
         RaceTrackData._init_fields(self)
         self.id = id
@@ -48,6 +51,7 @@ class RaceTrackData(object):
         self.cellTypeIdToGeographicMapCellTypeArray = cellTypeIdToGeographicMapCellTypeArray
     
 
+    @java_hints(mapArray="list[list[int]]")
     def setMapArray(self, mapArray):
         self.mapArray = mapArray
     
@@ -56,6 +60,7 @@ class RaceTrackData(object):
         return self.mapArray
     
 
+    @java_hints(cellTypeIdToGeographicMapCellTypeArray="list[int]")
     def setCellTypeIdToGeographicMapCellTypeArray(self, cellTypeIdToGeographicMapCellTypeArray):
         self.cellTypeIdToGeographicMapCellTypeArray = cellTypeIdToGeographicMapCellTypeArray
     
@@ -64,6 +69,7 @@ class RaceTrackData(object):
         return self.cellTypeIdToGeographicMapCellTypeArray
     
 
+    @java_hints(cellWidth="int")
     def setCellWidth(self, cellWidth):
         self.cellWidth = cellWidth
     
@@ -72,6 +78,7 @@ class RaceTrackData(object):
         return self.cellWidth
     
 
+    @java_hints(cellHeight="int")
     def setCellHeight(self, cellHeight):
         self.cellHeight = cellHeight
     
@@ -85,6 +92,7 @@ class RaceTrackData(object):
         return self.overPassGeographicMapCellPositionArray
     
 
+    @java_hints(overPassGeographicMapCellPositionArray="list[CellPosition]")
     def setOverPassGeographicMapCellPositionArray(self, overPassGeographicMapCellPositionArray):
         from ab.org.allbinary.graphics.CellPosition import CellPosition
         self.overPassGeographicMapCellPositionArray = overPassGeographicMapCellPositionArray
@@ -95,6 +103,7 @@ class RaceTrackData(object):
         return self.tileSetImage
     
 
+    @java_hints(tileSetImage="Image")
     def setTileSetImage(self, tileSetImage):
         from ab.javax.microedition.lcdui.Image import Image
         self.tileSetImage = tileSetImage
@@ -105,6 +114,7 @@ class RaceTrackData(object):
         return self.miniTileSetImage
     
 
+    @java_hints(miniTileSetImage="Image")
     def setMiniTileSetImage(self, miniTileSetImage):
         from ab.javax.microedition.lcdui.Image import Image
         self.miniTileSetImage = miniTileSetImage
@@ -114,6 +124,7 @@ class RaceTrackData(object):
         return self.miniCellWidth
     
 
+    @java_hints(miniCellWidth="int")
     def setMiniCellWidth(self, miniCellWidth):
         self.miniCellWidth = miniCellWidth
     
@@ -122,10 +133,12 @@ class RaceTrackData(object):
         return self.miniCellHeight
     
 
+    @java_hints(miniCellHeight="int")
     def setMiniCellHeight(self, miniCellHeight):
         self.miniCellHeight = miniCellHeight
     
 
+    @java_hints(id="int")
     def setId(self, id):
         self.id = id
     

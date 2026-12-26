@@ -15,7 +15,9 @@
 # package org.allbinary.logic.system.security.licensing
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 # Java interface
@@ -52,6 +54,7 @@ class AbeClientInformationInterface(object):
         raise NotImplementedError()
     
 
+    @java_hints(index="int")
     def getLicenseServer(self, index):
         raise NotImplementedError()
     
@@ -65,10 +68,12 @@ class AbeClientInformationInterface(object):
         raise NotImplementedError()
     
 
+    @java_hints(alicenseId="str")
     def isSameId(self, alicenseId):
         raise NotImplementedError()
     
 
+    @java_hints(vector="BasicArrayList")
     def isLargerOrDifferentServerList(self, vector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         raise NotImplementedError()

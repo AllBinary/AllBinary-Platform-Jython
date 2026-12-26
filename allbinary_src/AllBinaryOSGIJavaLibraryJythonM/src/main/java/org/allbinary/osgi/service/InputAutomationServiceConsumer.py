@@ -15,7 +15,9 @@
 # package org.allbinary.osgi.service
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class InputAutomationServiceConsumer(object):
@@ -31,6 +33,7 @@ class InputAutomationServiceConsumer(object):
         if "osgiServiceVisitorInterface" not in vars(self): self.osgiServiceVisitorInterface = None
     
 
+    @java_hints(registryName="str", bundleContext="BundleContext", osgiServiceVisitorInterface="OSGIServiceVisitorInterface")
     def __init__(self, registryName, bundleContext, osgiServiceVisitorInterface):
         from ab.org.osgi.framework.BundleContext import BundleContext
         from ab.org.allbinary.osgi.OSGIServiceVisitorInterface import OSGIServiceVisitorInterface
@@ -52,7 +55,7 @@ class InputAutomationServiceConsumer(object):
         for index in range(0, size):
             osgiServiceInterface = vector.get(index)
             if not (self.getOsgiServiceVisitorInterface().visit(osgiServiceInterface)):
-                raise Exception("Unable to process service: " + unicode(osgiServiceInterface))
+                raise Exception("Unable to process service: " + java_str(osgiServiceInterface))
     
 
     # throws Exception
@@ -66,6 +69,7 @@ class InputAutomationServiceConsumer(object):
         return self.bundleContext
     
 
+    @java_hints(aBundleContext="BundleContext")
     def setBundleContext(self, aBundleContext):
         from ab.org.osgi.framework.BundleContext import BundleContext
         self.bundleContext = aBundleContext
@@ -75,6 +79,7 @@ class InputAutomationServiceConsumer(object):
         return self.registryName
     
 
+    @java_hints(registryName="str")
     def setRegistryName(self, registryName):
         self.registryName = registryName
     
@@ -84,6 +89,7 @@ class InputAutomationServiceConsumer(object):
         return self.osgiServiceVisitorInterface
     
 
+    @java_hints(osgiServiceVisitorInterface="OSGIServiceVisitorInterface")
     def setOsgiServiceVisitorInterface(self, osgiServiceVisitorInterface):
         from ab.org.allbinary.osgi.OSGIServiceVisitorInterface import OSGIServiceVisitorInterface
         self.osgiServiceVisitorInterface = osgiServiceVisitorInterface

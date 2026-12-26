@@ -15,8 +15,10 @@
 # package org.allbinary.game.layer.waypoint
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.layer.CollidableRTSBehavior import CollidableRTSBehavior
 
 
@@ -24,21 +26,25 @@ from ab.org.allbinary.game.layer.CollidableRTSBehavior import CollidableRTSBehav
 class CollidableWaypointBehavior(CollidableRTSBehavior):
     
 
+    @java_hints(collidable="bool")
     def __init__(self, collidable):
         super(CollidableWaypointBehavior, self).__init__(collidable)
     
 
+    @java_hints(ownerLayer="CollidableCompositeLayer", collisionLayer="CollidableCompositeLayer")
     def isCollision(self, ownerLayer, collisionLayer):
         from ab.org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
         return False
     
 
     # throws Exception
+    @java_hints(ownerLayer="CollidableCompositeLayer", collisionLayer="CollidableCompositeLayer")
     def collide(self, ownerLayer, collisionLayer):
         from ab.org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
         pass
     
 
+    @java_hints(ownerLayer="CollidableCompositeLayer", collidableInterface="CollidableInterfaceCompositeInterface")
     def isCollisionInterface(self, ownerLayer, collidableInterface):
         from ab.org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
         from ab.org.allbinary.game.collision.CollidableInterfaceCompositeInterface import CollidableInterfaceCompositeInterface
@@ -46,6 +52,7 @@ class CollidableWaypointBehavior(CollidableRTSBehavior):
     
 
     # throws Exception
+    @java_hints(ownerLayer="CollidableCompositeLayer", collidableInterface="CollidableInterfaceCompositeInterface")
     def collideInterface(self, ownerLayer, collidableInterface):
         from ab.org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
         from ab.org.allbinary.game.collision.CollidableInterfaceCompositeInterface import CollidableInterfaceCompositeInterface

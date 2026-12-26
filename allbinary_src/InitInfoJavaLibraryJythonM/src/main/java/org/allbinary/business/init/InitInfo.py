@@ -15,7 +15,10 @@
 # package org.allbinary.business.init
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -71,10 +74,12 @@ class InitInfo(object):
                 PreLogUtil.putOE("error", "InitInfo", "set()", e)
     
 
+    @java_hints(hashMap="HashMap")
     def set_j1(self, hashMap):
         with self._lock:
             return InitInfo.__dict__["_set_j1_unlocked"].__get__(self, InitInfo)(hashMap)
 
+    @java_hints(hashMap="HashMap")
     def _set_j1_unlocked(self, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
@@ -117,10 +122,12 @@ class InitInfo(object):
             return
     
 
+    @java_hints(value="bool")
     def setHasRead(self, value):
         with self._lock:
             return InitInfo.__dict__["_setHasRead_unlocked"].__get__(self, InitInfo)(value)
 
+    @java_hints(value="bool")
     def _setHasRead_unlocked(self, value):
         self.hasRead = value
     
@@ -178,31 +185,37 @@ class InitInfo(object):
             return None
     
 
+    @java_hints(value="str")
     def setTesting(self, value):
         self.testing = value
     
 
+    @java_hints(value="AbPath")
     def setTestHtmlPath(self, value):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         self.testHtmlPath = value
     
 
+    @java_hints(value="AbPath")
     def setMainPath(self, value):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         self.mainPath = value
     
 
+    @java_hints(abPath="AbPath")
     def isMainPathValid(self, abPath):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         return True
     
 
+    @java_hints(abPath="AbPath")
     def isTestHtmlPathValid(self, abPath):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         return True
     
 
     # throws Exception
+    @java_hints(testing="str")
     def isTestingValid(self, testing):
         from ab.org.allbinary.logic.java.bool.BooleanUtil import BooleanUtil
         return BooleanUtil.getInstance().isStringBoolean(testing)

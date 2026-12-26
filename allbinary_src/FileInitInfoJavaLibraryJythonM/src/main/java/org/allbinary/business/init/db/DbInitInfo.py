@@ -15,10 +15,13 @@
 # package org.allbinary.business.init.db
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
 
 
@@ -47,6 +50,7 @@ class DbInitInfo(DbConnectionInfo):
         self.hasRead = False
     
 
+    @java_hints(initFileName="str", read="bool")
     def __init__(self, initFileName, read):
         DbInitInfo._java_defaults(self)
         super(DbInitInfo, self).__init__()
@@ -64,7 +68,7 @@ class DbInitInfo(DbConnectionInfo):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         url = java_super_call(super(DbInitInfo, self), "getUrl")
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
-            PreLogUtil.put(unicode(self.httpData.URL_LABEL) + url, self, self.GET_URL)
+            PreLogUtil.put((self.httpData.URL_LABEL if self.httpData.URL_LABEL is not None else "null") + (url if url is not None else "null"), self, self.GET_URL)
         return url
     
 
@@ -82,21 +86,21 @@ class DbInitInfo(DbConnectionInfo):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         from ab.org.allbinary.logic.system.security.crypt.DatabaseEncoder import DatabaseEncoder
         from ab.org.allbinary.logic.system.security.crypt.WeakCrypt import WeakCrypt
-        PATH = AbPath(unicode(URLGLOBALS.getWebappPath()) + self.PACKAGE, StringUtil.getInstance().EMPTY_STRING)
+        PATH = AbPath((_js if [_js for _js in (URLGLOBALS.getWebappPath(),)][0] is not None else "null") + (self.PACKAGE if self.PACKAGE is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
         self.directory.create(PATH)
-        FILEABPATH = AbPath(unicode(URLGLOBALS.getWebappPath()) + self.PACKAGE, self.initFileName)
+        FILEABPATH = AbPath((_js if [_js for _js in (URLGLOBALS.getWebappPath(),)][0] is not None else "null") + (self.PACKAGE if self.PACKAGE is not None else "null"), self.initFileName)
         try:
             newFile = AbFile.createAbFileFromAbPath(FILEABPATH)
             newFile.createNewFile()
             dataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(newFile)
             try:
-                cryptedJdbcDriver = WeakCrypt(1).encrypt(self.getJdbcDriver()).getBytes()
-                cryptedName = WeakCrypt(2).encrypt(self.getName()).getBytes()
-                cryptedUserName = WeakCrypt(3).encrypt(self.getUserName()).getBytes()
-                cryptedPassword = WeakCrypt(4).encrypt(self.getPassword()).getBytes()
-                cryptedSchema = WeakCrypt(5).encrypt(self.getSchema()).getBytes()
-                cryptedServer = WeakCrypt(6).encrypt(self.getServer()).getBytes()
-                cryptedPort = WeakCrypt(7).encrypt(self.getPort()).getBytes()
+                cryptedJdbcDriver = java_get_bytes(WeakCrypt(1).encrypt(self.getJdbcDriver()))
+                cryptedName = java_get_bytes(WeakCrypt(2).encrypt(self.getName()))
+                cryptedUserName = java_get_bytes(WeakCrypt(3).encrypt(self.getUserName()))
+                cryptedPassword = java_get_bytes(WeakCrypt(4).encrypt(self.getPassword()))
+                cryptedSchema = java_get_bytes(WeakCrypt(5).encrypt(self.getSchema()))
+                cryptedServer = java_get_bytes(WeakCrypt(6).encrypt(self.getServer()))
+                cryptedPort = java_get_bytes(WeakCrypt(7).encrypt(self.getPort()))
                 dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedJdbcDriver))
                 dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedName))
                 dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedUserName))
@@ -109,7 +113,7 @@ class DbInitInfo(DbConnectionInfo):
                 StreamUtil.getInstance().close(dataOutputStream)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
-                PreLogUtil.putOE("Failed Write: " + unicode(FILEABPATH), self, "write", e)
+                PreLogUtil.putOE("Failed Write: " + (_js if [_js for _js in (unicode(FILEABPATH),)][0] is not None else "null"), self, "write", e)
     
 
     # throws Exception
@@ -126,20 +130,20 @@ class DbInitInfo(DbConnectionInfo):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         from ab.org.allbinary.logic.system.security.crypt.DatabaseEncoder import DatabaseEncoder
         from ab.org.allbinary.logic.system.security.crypt.WeakCrypt import WeakCrypt
-        FILEABPATH = AbPath(unicode(URLGLOBALS.getWebappPath()) + self.PACKAGE, self.initFileName)
+        FILEABPATH = AbPath((_js if [_js for _js in (URLGLOBALS.getWebappPath(),)][0] is not None else "null") + (self.PACKAGE if self.PACKAGE is not None else "null"), self.initFileName)
         try:
             file = AbFile.createAbFileFromAbPath(FILEABPATH)
             if java_predicate(file, "isFile"):
                 iFile = AbFileInputStream.createFromAbFile(file)
                 iData = AbDataInputStream(iFile)
                 try:
-                    decryptedJdbcDriver = unicode(DatabaseEncoder.decode(iData.readUTF()))
-                    decryptedName = unicode(DatabaseEncoder.decode(iData.readUTF()))
-                    decryptedUserName = unicode(DatabaseEncoder.decode(iData.readUTF()))
-                    decryptedPassword = unicode(DatabaseEncoder.decode(iData.readUTF()))
-                    decryptedSchema = unicode(DatabaseEncoder.decode(iData.readUTF()))
-                    decryptedServer = unicode(DatabaseEncoder.decode(iData.readUTF()))
-                    decryptedPort = unicode(DatabaseEncoder.decode(iData.readUTF()))
+                    decryptedJdbcDriver = java_new_string(DatabaseEncoder.decode(iData.readUTF()))
+                    decryptedName = java_new_string(DatabaseEncoder.decode(iData.readUTF()))
+                    decryptedUserName = java_new_string(DatabaseEncoder.decode(iData.readUTF()))
+                    decryptedPassword = java_new_string(DatabaseEncoder.decode(iData.readUTF()))
+                    decryptedSchema = java_new_string(DatabaseEncoder.decode(iData.readUTF()))
+                    decryptedServer = java_new_string(DatabaseEncoder.decode(iData.readUTF()))
+                    decryptedPort = java_new_string(DatabaseEncoder.decode(iData.readUTF()))
                     self.setJdbcDriver(WeakCrypt(1).decrypt(decryptedJdbcDriver))
                     self.setName(WeakCrypt(2).decrypt(decryptedName))
                     self.setUserName(WeakCrypt(3).decrypt(decryptedUserName))
@@ -153,12 +157,13 @@ class DbInitInfo(DbConnectionInfo):
             else:
                 self.hasRead = False
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
-                    PreLogUtil.put("Not a File - Failed Loading: " + unicode(FILEABPATH), self, self.commonStrings.LOAD)
+                    PreLogUtil.put("Not a File - Failed Loading: " + (_js if [_js for _js in (unicode(FILEABPATH),)][0] is not None else "null"), self, self.commonStrings.LOAD)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
-                PreLogUtil.putOE("Failed Loading: " + unicode(FILEABPATH), self, self.commonStrings.LOAD, e)
+                PreLogUtil.putOE("Failed Loading: " + (_js if [_js for _js in (unicode(FILEABPATH),)][0] is not None else "null"), self, self.commonStrings.LOAD, e)
     
 
+    @java_hints(value="bool")
     def setHasRead(self, value):
         self.hasRead = value
     
@@ -182,7 +187,7 @@ class DbInitInfo(DbConnectionInfo):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         self.updateIfNeeded()
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
-            PreLogUtil.put("Name: " + java_super_call(super(DbInitInfo, self), "getName"), self, "getName")
+            PreLogUtil.put("Name: " + (_js if [_js for _js in (java_super_call(super(DbInitInfo, self), "getName"),)][0] is not None else "null"), self, "getName")
         return java_super_call(super(DbInitInfo, self), "getName")
     
 
@@ -192,7 +197,7 @@ class DbInitInfo(DbConnectionInfo):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         self.updateIfNeeded()
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
-            PreLogUtil.put("Name: " + unicode(java_super_call(super(DbInitInfo, self), "getUserName")), self, "getUserName")
+            PreLogUtil.put("Name: " + java_str(java_super_call(super(DbInitInfo, self), "getUserName")), self, "getUserName")
         return java_super_call(super(DbInitInfo, self), "getUserName")
     
 

@@ -15,7 +15,10 @@
 # package org.allbinary.dom
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -48,6 +51,7 @@ class DomHelper(object):
     
 
     # throws Exception
+    @java_hints(xmlFile="File")
     def createDocument_j1(self, xmlFile):
         from ab.java.io.File import File
         from ab.org.w3c.dom.Document import Document
@@ -66,6 +70,7 @@ class DomHelper(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toString(self, document):
         from ab.java.io.ByteArrayOutputStream import ByteArrayOutputStream
         from ab.org.w3c.dom.Document import Document
@@ -82,6 +87,7 @@ class DomHelper(object):
     
 
     # throws Exception
+    @java_hints(file="File", document="Document")
     def save(self, file, document):
         from ab.java.io.File import File
         from ab.org.w3c.dom.Document import Document
@@ -97,18 +103,20 @@ class DomHelper(object):
     
 
     # throws Exception
+    @java_hints(nodeName="str", nodeList="NodeList")
     def getChildNodeList(self, nodeName, nodeList):
         from ab.org.w3c.dom.Node import Node
         from ab.org.w3c.dom.NodeList import NodeList
         numberOfNodes = nodeList.getLength()
         for index in range(0, numberOfNodes):
             node = nodeList.item(index)
-            if node.getNodeName().compareTo(nodeName) == 0:
+            if java_compare_to(node.getNodeName(), nodeName) == 0:
                 return node.getChildNodes()
-        raise Exception(nodeName + " Node Not Found")
+        raise Exception((nodeName if nodeName is not None else "null") + " Node Not Found")
     
 
     # throws Exception
+    @java_hints(nodeName="str", nodeList="NodeList")
     def getChildrenWithoutTextNodes(self, nodeName, nodeList):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -125,6 +133,7 @@ class DomHelper(object):
     
 
     # throws Exception
+    @java_hints(nodeList="NodeList")
     def getWithoutTextNodes(self, nodeList):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -141,30 +150,32 @@ class DomHelper(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(nodeName="str", nodeList="NodeList")
     def searchNodeList_j2_1(self, nodeName, nodeList):
         from ab.org.w3c.dom.Node import Node
         from ab.org.w3c.dom.NodeList import NodeList
         numberOfNodes = nodeList.getLength()
         for index in range(0, numberOfNodes):
             node = nodeList.item(index)
-            self.logUtil.putF("NodeName: " + unicode(node.getNodeName()), self, "searchNodeList")
-            if node.getNodeName().compareTo(nodeName) == 0:
+            self.logUtil.putF("NodeName: " + (_js if [_js for _js in (node.getNodeName(),)][0] is not None else "null"), self, "searchNodeList")
+            if java_compare_to(node.getNodeName(), nodeName) == 0:
                 return node
-        raise Exception(nodeName + " Node Not Found in search")
+        raise Exception((nodeName if nodeName is not None else "null") + " Node Not Found in search")
     
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(nodeName="str", nodeList="BasicArrayList")
     def searchNodeList_j2_2(self, nodeName, nodeList):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.w3c.dom.Node import Node
         numberOfNodes = nodeList.size()
         for index in range(0, numberOfNodes):
             node = nodeList.get(index)
-            self.logUtil.putF("NodeName: " + unicode(node.getNodeName()), self, "searchNodeList")
-            if node.getNodeName().compareTo(nodeName) == 0:
+            self.logUtil.putF("NodeName: " + (_js if [_js for _js in (node.getNodeName(),)][0] is not None else "null"), self, "searchNodeList")
+            if java_compare_to(node.getNodeName(), nodeName) == 0:
                 return node
-        raise Exception(nodeName + " Node Not Found in search")
+        raise Exception((nodeName if nodeName is not None else "null") + " Node Not Found in search")
 
     def searchNodeList(self, *args):
         if len(args) == 2 and True and (args[0] is None or isinstance(args[0], basestring)) and (args[1] is None or any(base.__name__ == "NodeList" for base in type(args[1]).__mro__)):

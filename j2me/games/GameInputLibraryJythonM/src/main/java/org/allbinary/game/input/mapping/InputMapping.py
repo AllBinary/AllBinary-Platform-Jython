@@ -15,7 +15,10 @@
 # package org.allbinary.game.input.mapping
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class InputMapping(object):
@@ -53,6 +56,7 @@ class InputMapping(object):
         self.mappedList.clear()
     
 
+    @java_hints(input="Input", mappedToInput="Input")
     def remove(self, input, mappedToInput):
         from ab.org.allbinary.game.input.Input import Input
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -86,10 +90,12 @@ class InputMapping(object):
     
 
     # throws Exception
+    @java_hints(inputToGameKeyMapping="InputToGameKeyMapping")
     def addMapping(self, inputToGameKeyMapping):
         raise Exception(self.commonStrings.NOT_IMPLEMENTED)
     
 
+    @java_hints(input="Input", mappedToInput="Input")
     def add(self, input, mappedToInput):
         from ab.org.allbinary.game.input.Input import Input
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -99,11 +105,13 @@ class InputMapping(object):
             self.mappedList.add(mappedToInput)
     
 
+    @java_hints(input="Input")
     def isMapped(self, input):
         from ab.org.allbinary.game.input.Input import Input
         return self.mappedList.contains(input)
     
 
+    @java_hints(id="Input")
     def getMappedInput(self, id):
         from ab.org.allbinary.game.input.Input import Input
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList

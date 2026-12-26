@@ -15,7 +15,10 @@
 # package org.allbinary.logic.util.event.handler
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.util.event.handler.BasicEventHandlerInterface import BasicEventHandlerInterface
 
 
@@ -44,6 +47,7 @@ class BasicEventHandler(BasicEventHandlerInterface):
         self.eventListenerInterfaceList = BasicArrayListD()
     
 
+    @java_hints(vector="BasicArrayList")
     def addListeners(self, vector):
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -55,6 +59,7 @@ class BasicEventHandler(BasicEventHandlerInterface):
             self.addListenerInterface(eventListenerInterface)
     
 
+    @java_hints(vector="BasicArrayList")
     def removeListeners(self, vector):
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -66,6 +71,7 @@ class BasicEventHandler(BasicEventHandlerInterface):
             self.removeListener(eventListenerInterface)
     
 
+    @java_hints(eventListenerInterface="EventListenerInterface")
     def addListenerSingleThreaded(self, eventListenerInterface):
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
         from ab.jsinterop.annotations.JsMethod import JsMethod
@@ -73,6 +79,7 @@ class BasicEventHandler(BasicEventHandlerInterface):
             self.eventListenerInterfaceList.add(eventListenerInterface)
     
 
+    @java_hints(eventListenerInterface="EventListenerInterface")
     def addListenerInterface(self, eventListenerInterface):
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
         from ab.jsinterop.annotations.JsMethod import JsMethod
@@ -80,12 +87,14 @@ class BasicEventHandler(BasicEventHandlerInterface):
             self.eventListenerInterfaceList.add(eventListenerInterface)
     
 
+    @java_hints(eventListenerInterface="EventListenerInterface")
     def removeListenerSingleThreaded(self, eventListenerInterface):
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
         from ab.jsinterop.annotations.JsMethod import JsMethod
         self.eventListenerInterfaceList.remove(eventListenerInterface)
     
 
+    @java_hints(eventListenerInterface="EventListenerInterface")
     def removeListener(self, eventListenerInterface):
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
         from ab.jsinterop.annotations.JsMethod import JsMethod
@@ -93,6 +102,7 @@ class BasicEventHandler(BasicEventHandlerInterface):
     
 
     # throws Exception
+    @java_hints(eventObject="AllBinaryEventObject")
     def fireEvent(self, eventObject):
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
@@ -105,10 +115,11 @@ class BasicEventHandler(BasicEventHandlerInterface):
                 self.process(eventObject, eventListenerInterface)
             except Exception as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.eventStrings.FIRE_EVENT, e)
-            index += 1
+            index = index + 1 if index != 2147483647 else -2147483648
     
 
     # throws Exception
+    @java_hints(eventObject="AllBinaryEventObject", eventListenerInterface="EventListenerInterface")
     def process(self, eventObject, eventListenerInterface):
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
@@ -138,7 +149,7 @@ class BasicEventHandler(BasicEventHandlerInterface):
                 stringBuffer.append(unicode(eventListenerInterface))
             except Exception as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.TOSTRING, e)
-            index += 1
+            index = index + 1 if index != 2147483647 else -2147483648
         return unicode(stringBuffer)
 
     def __str__(self):

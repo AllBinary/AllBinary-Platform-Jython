@@ -15,8 +15,11 @@
 # package org.allbinary.media.graphics.geography.map.event
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
 
 
@@ -30,6 +33,7 @@ class GeographicMapCellPositionEvent(AllBinaryEventObject):
         self.geographicMapCellPosition = CellPositionFactory.getInstance().NONE
     
 
+    @java_hints(anyType="object", geographicMapCellPosition="CellPosition")
     def __init__(self, anyType, geographicMapCellPosition):
         GeographicMapCellPositionEvent._java_defaults(self)
         from ab.org.allbinary.graphics.CellPosition import CellPosition
@@ -38,10 +42,12 @@ class GeographicMapCellPositionEvent(AllBinaryEventObject):
         self.geographicMapCellPosition = geographicMapCellPosition
     
 
+    @java_hints(anyType="object")
     def init(self, anyType):
         self.setSource(anyType)
     
 
+    @java_hints(geographicMapCellPosition="GeographicMapCellPosition")
     def setGeographicMapCellPosition(self, geographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         self.geographicMapCellPosition = geographicMapCellPosition

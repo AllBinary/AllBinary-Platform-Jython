@@ -15,8 +15,11 @@
 # package org.allbinary.graphics.j2me.workarea.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class CanvasDom(object):
@@ -51,6 +54,7 @@ class CanvasDom(object):
             CanvasDom._constructor1_2(self, *args)
     
 
+    @java_hints(canvasNode="Node")
     def _constructor1_1(self, canvasNode):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.Grid import Grid
         from ab.org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension import IntegerDimension
@@ -62,10 +66,10 @@ class CanvasDom(object):
         from ab.org.w3c.dom.Node import Node
         CanvasDom._init_fields(self)
         self.grid = Grid()
-        self.grid.grid = PointFactory.getInstance().createXY(0, 0)
+        setattr(self.grid, "grid", PointFactory.getInstance().createXY(0, 0))
         self.dimension = IntegerDimension(0, 0)
         name = canvasNode.getNodeName()
-        if ((name > CanvasDom.FRAME) - (name < CanvasDom.FRAME)) == 0:
+        if java_compare_to(name, CanvasDom.FRAME) == 0:
             self.graphicItemHashMap = StdUtil.getInstance().createHashMap()
             angleNode = DomHelper.getInstance().searchNodeList(CanvasDom.ROTATE, canvasNode.getChildNodes())
             angleTextNode = angleNode.getFirstChild()
@@ -96,14 +100,15 @@ class CanvasDom(object):
             self.grid.showGrid(enableTextNode.getNodeValue())
             possibleNode = DomHelper.getInstance().searchNodeList(CanvasDom.POSSIBLE, gridNode.getChildNodes())
             possibleTextNode = possibleNode.getFirstChild()
-            self.grid.isGridPossible = possibleTextNode.getNodeValue()
+            setattr(self.grid, "isGridPossible", possibleTextNode.getNodeValue())
             graphicItemNodeList = DomHelper.getInstance().getChildrenWithoutTextNodes(CanvasDom.GRAPHICITEMS, canvasNode.getChildNodes())
             if graphicItemNodeList is not None:
                 self.graphicItemHashMap = GraphicItemFactory.getInstance().getInstance(graphicItemNodeList)
         else:
-            raise Exception("Frame Element Not Found but Found: " + name)
+            raise Exception("Frame Element Not Found but Found: " + (name if name is not None else "null"))
     
 
+    @java_hints(canvasJPanel="CanvasJPanel")
     def _constructor1_2(self, canvasJPanel):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.Grid import Grid
         CanvasDom._init_fields(self)
@@ -123,22 +128,26 @@ class CanvasDom(object):
         return self.graphicItemHashMap
     
 
+    @java_hints(angle="float")
     def setAngle(self, angle):
         self.angle = angle
     
 
     # throws Exception
+    @java_hints(x="int", y="int")
     def setWorkArea(self, x, y):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension import IntegerDimension
         self.setDimension(IntegerDimension(x, y))
     
 
     # throws Exception
+    @java_hints(gridX="int", gridY="int")
     def setGrid(self, gridX, gridY):
         from ab.org.allbinary.graphics.PointFactory import PointFactory
-        self.grid.grid = PointFactory.getInstance().createXY(gridX, gridY)
+        setattr(self.grid, "grid", PointFactory.getInstance().createXY(gridX, gridY))
     
 
+    @java_hints(point="GPoint", pointName="str")
     def getPointNode(self, point, pointName):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.graphics.j2me.workarea.WorkAreaJPanel import WorkAreaJPanel
@@ -147,10 +156,10 @@ class CanvasDom(object):
         document = WorkAreaJPanel.getDocument()
         pointNode = document.createElement(pointName)
         xNode = document.createElement(CanvasDom.X)
-        xTextNode = document.createTextNode(unicode(point.getX()))
+        xTextNode = document.createTextNode(java_str(point.getX()))
         xNode.appendChild(xTextNode)
         yNode = document.createElement(CanvasDom.Y)
-        yTextNode = document.createTextNode(unicode(point.getY()))
+        yTextNode = document.createTextNode(java_str(point.getY()))
         yNode.appendChild(yTextNode)
         pointNode.appendChild(xNode)
         pointNode.appendChild(yNode)
@@ -190,11 +199,11 @@ class CanvasDom(object):
         vectorCenterGenerator = VectorCenterGenerator()
         vectorCenterGenerator.calculate(self.getGraphicItemHashMap())
         widthNode = document.createElement(self.graphicsStrings.WIDTH)
-        widthTextNode = document.createTextNode(unicode(vectorCenterGenerator.getWidth()))
+        widthTextNode = document.createTextNode(java_str(vectorCenterGenerator.getWidth()))
         widthNode.appendChild(widthTextNode)
         realSizeNode.appendChild(widthNode)
         heightNode = document.createElement(self.graphicsStrings.HEIGHT)
-        heightTextNode = document.createTextNode(unicode(vectorCenterGenerator.getHeight()))
+        heightTextNode = document.createTextNode(java_str(vectorCenterGenerator.getHeight()))
         heightNode.appendChild(heightTextNode)
         realSizeNode.appendChild(heightNode)
         frameNode.appendChild(angleNode)
@@ -218,6 +227,7 @@ class CanvasDom(object):
         return self.dimension
     
 
+    @java_hints(dimension="IntegerDimension")
     def setDimension(self, dimension):
         self.dimension = dimension
     

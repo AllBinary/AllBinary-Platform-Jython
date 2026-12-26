@@ -15,9 +15,12 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.collision.CollidableInterfaceCompositeInterface import CollidableInterfaceCompositeInterface
@@ -43,11 +46,12 @@ class CollidableCompositeLayer(object):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         from ab.org.allbinary.view.ViewPositionBase import ViewPositionBase
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER == NullUtil.getInstance().NULL_OBJECT:
+        if CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER is NullUtil.getInstance().NULL_OBJECT:
             CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER = CollidableCompositeLayer(StringUtil.getInstance().EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION, CollidableNeverCollideBehaviorFactory.getInstance())
         return CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER
     
 
+    @java_hints(name="str", layerInfo="Rectangle", viewPosition="ViewPositionBase", collidableBaseBehaviorFactory="CollidableBaseBehaviorFactory")
     def __init__(self, name, layerInfo, viewPosition, collidableBaseBehaviorFactory):
         CollidableCompositeLayer._java_defaults(self)
         from ab.org.allbinary.game.collision.CollidableBaseBehaviorFactory import CollidableBaseBehaviorFactory
@@ -56,7 +60,7 @@ class CollidableCompositeLayer(object):
         from ab.org.allbinary.view.ViewPositionBase import ViewPositionBase
         super(CollidableCompositeLayer, self).__init__(name, layerInfo, viewPosition)
         CollidableCompositeLayer._init_fields(self)
-        if collidableBaseBehaviorFactory != CollidableNeverCollideBehaviorFactory.getInstance():
+        if collidableBaseBehaviorFactory is not CollidableNeverCollideBehaviorFactory.getInstance():
             self.setCollidableInferface(collidableBaseBehaviorFactory.createBehavior())
     
 
@@ -73,6 +77,7 @@ class CollidableCompositeLayer(object):
         return self.collidableInferface
     
 
+    @java_hints(collidableInferface="CollidableBaseBehavior")
     def setCollidableInferface(self, collidableInferface):
         from ab.org.allbinary.game.collision.CollidableBaseBehavior import CollidableBaseBehavior
         self.collidableInferface = collidableInferface
@@ -82,6 +87,7 @@ class CollidableCompositeLayer(object):
         return True
     
 
+    @java_hints(stringBuffer="StringMaker")
     def toStringAppend(self, stringBuffer):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonSeps import CommonSeps

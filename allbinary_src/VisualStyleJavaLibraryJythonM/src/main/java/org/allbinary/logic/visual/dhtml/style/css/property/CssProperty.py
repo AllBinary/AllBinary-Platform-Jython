@@ -15,7 +15,10 @@
 # package org.allbinary.logic.visual.dhtml.style.css.property
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -38,6 +41,7 @@ class CssProperty(DomNodeInterface):
             CssProperty._constructor1_2(self, *args)
     
 
+    @java_hints(name="str")
     def _constructor1_1(self, name):
         from ab.org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValues import CssPropertyValues
         CssProperty._init_fields(self)
@@ -45,6 +49,7 @@ class CssProperty(DomNodeInterface):
         self.cssPropertyValues = CssPropertyValues()
     
 
+    @java_hints(node="Node")
     def _constructor1_2(self, node):
         from ab.org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyData import CssPropertyData
         from ab.org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValues import CssPropertyValues
@@ -58,7 +63,7 @@ class CssProperty(DomNodeInterface):
         propertyNode = DomSearchHelper.getNode(DomData.VALUE, node.getChildNodes())
         self.propertyName = DomNodeHelper.getTextNodeValue(propertyNode)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STYLE):
-            self.logUtil.putF("Name: " + self.getName(), self, "CssProperty()")
+            self.logUtil.putF("Name: " + (_js if [_js for _js in (self.getName(),)][0] is not None else "null"), self, "CssProperty()")
         propertyValuesNode = DomSearchHelper.getNode(CssPropertyData.getInstance().VALUES, node.getChildNodes())
         self.cssPropertyValues = CssPropertyValues(propertyValuesNode)
     
@@ -77,6 +82,7 @@ class CssProperty(DomNodeInterface):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyData import CssPropertyData
         from ab.java.util.HashMap import HashMap
@@ -87,7 +93,7 @@ class CssProperty(DomNodeInterface):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         hashMap = self.toHashMap()
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("CssView HashMap: " + unicode(hashMap), self, "toXmlNode()")
+            self.logUtil.putF("CssView HashMap: " + (_js if [_js for _js in (unicode(hashMap),)][0] is not None else "null"), self, "toXmlNode()")
         node = ModDomHelper.createNameValueNodes(document, CssPropertyData.getInstance().NAME, self.propertyName)
         node.appendChild(self.cssPropertyValues.toXmlNode(document))
         return node

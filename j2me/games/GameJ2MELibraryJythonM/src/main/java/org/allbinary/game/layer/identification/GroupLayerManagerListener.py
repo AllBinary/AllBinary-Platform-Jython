@@ -15,8 +15,11 @@
 # package org.allbinary.game.layer.identification
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.layer.event.LayerManagerEventListener import LayerManagerEventListener
 
@@ -52,11 +55,12 @@ class GroupLayerManagerListener(LayerManagerEventListener):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         groupList = None
         size = self.list_.size()
-        for index in range(size - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             groupList = self.list_.objectArray[index]
             groupList.clear()
     
 
+    @java_hints(groupInterfaceCompositeInterface="GroupInterfaceCompositeInterface")
     def getGroupSizeFromInterface(self, groupInterfaceCompositeInterface):
         from ab.org.allbinary.game.identification.Group import Group
         from ab.org.allbinary.game.identification.GroupInterfaceCompositeInterface import GroupInterfaceCompositeInterface
@@ -64,12 +68,14 @@ class GroupLayerManagerListener(LayerManagerEventListener):
         return self.getGroupSize(groupInterfaceArray[0])
     
 
+    @java_hints(groupInterface="Group")
     def getGroupSize(self, groupInterface):
         from ab.org.allbinary.game.identification.Group import Group
         id = int(groupInterface.getGroupId())
         return self.getGroupSizeById(id)
     
 
+    @java_hints(groupInterface="Group")
     def getList(self, groupInterface):
         from ab.org.allbinary.game.identification.Group import Group
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -77,12 +83,14 @@ class GroupLayerManagerListener(LayerManagerEventListener):
         return self.getListById(id)
     
 
+    @java_hints(groupId="int")
     def getListById(self, groupId):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         groupList = self.list_.objectArray[groupId]
         return groupList
     
 
+    @java_hints(groupId="int")
     def getGroupSizeById(self, groupId):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         groupList = self.list_.objectArray[groupId]
@@ -90,12 +98,13 @@ class GroupLayerManagerListener(LayerManagerEventListener):
         return size
     
 
+    @java_hints(groupInterface="Group")
     def areAllOtherGroupsEmpty(self, groupInterface):
         from ab.org.allbinary.game.identification.Group import Group
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         id = int(groupInterface.getGroupId())
         size = self.list_.size()
-        for index in range(size - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             if id != index:
                 groupSize = self.getGroupSizeById(index)
                 if groupSize != 0:
@@ -104,6 +113,7 @@ class GroupLayerManagerListener(LayerManagerEventListener):
         return True
     
 
+    @java_hints(id="int", excludeGroupList="BasicArrayList")
     def isIdInList(self, id, excludeGroupList):
         from ab.org.allbinary.game.identification.Group import Group
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -111,7 +121,7 @@ class GroupLayerManagerListener(LayerManagerEventListener):
         groupInterfaceArray = None
         groupInterface = None
         groupId = 0
-        for index in range(size - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             groupInterfaceArray = excludeGroupList.objectArray[index]
             size2 = len(groupInterfaceArray)
             for index2 in range(0, size2):
@@ -122,10 +132,11 @@ class GroupLayerManagerListener(LayerManagerEventListener):
         return False
     
 
+    @java_hints(excludeGroupList="BasicArrayList", maxSize="int")
     def areAllOtherGroupsLessThan(self, excludeGroupList, maxSize):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         size = self.list_.size()
-        for index in range(size - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             if not (self.isIdInList(index, excludeGroupList)):
                 groupSize = self.getGroupSizeById(index)
                 if groupSize >= maxSize:
@@ -133,12 +144,14 @@ class GroupLayerManagerListener(LayerManagerEventListener):
         return True
     
 
+    @java_hints(total="int")
     def init(self, total):
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
-        while self.list_.size() <= total + 1:
+        while self.list_.size() <= (_jw if [_jw for _jw in (total + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             self.list_.add(BasicArrayListD())
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -147,6 +160,7 @@ class GroupLayerManagerListener(LayerManagerEventListener):
     
 
     # throws Exception
+    @java_hints(layerManagerEvent="LayerManagerEvent")
     def onCreateLayerManagerEvent(self, layerManagerEvent):
         from ab.org.allbinary.game.identification.Group import Group
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
@@ -170,6 +184,7 @@ class GroupLayerManagerListener(LayerManagerEventListener):
     
 
     # throws Exception
+    @java_hints(layerManagerEvent="LayerManagerEvent")
     def onDeleteLayerManagerEvent(self, layerManagerEvent):
         from ab.org.allbinary.game.identification.Group import Group
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
@@ -196,7 +211,7 @@ class GroupLayerManagerListener(LayerManagerEventListener):
         SPACE = CommonSeps.getInstance().SPACE
         TOTAL_LABEL = CommonLabels.getInstance().TOTAL_LABEL
         size = self.list_.size()
-        for index in range(size - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             groupList = self.list_.objectArray[index]
             stringBuffer.append(GROUP)
             stringBuffer.appendint(index)

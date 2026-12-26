@@ -15,7 +15,9 @@
 # package org.allbinary.logic.communication.smtp.event
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -54,6 +56,7 @@ class UserEmailEventNameData(object):
         if "eventHandlerName" not in vars(self): self.eventHandlerName = None
     
 
+    @java_hints(eventHandlerName="str")
     def __init__(self, eventHandlerName):
         UserEmailEventNameData._init_fields(self)
         self.eventHandlerName = eventHandlerName
@@ -67,20 +70,23 @@ class UserEmailEventNameData(object):
 
     def _initNextId_unlocked(self):
         self.eventNameId = UserEmailEventNameData.nextId
-        UserEmailEventNameData.nextId += 1
+        UserEmailEventNameData.nextId = UserEmailEventNameData.nextId + 1 if UserEmailEventNameData.nextId != 2147483647 else -2147483648
     
 
+    @java_hints(userEmailEventNameString="str")
     def isEvent(self, userEmailEventNameString):
         return UserEmailEventNameData.userNameEvenNameHashMap.containsKey(userEmailEventNameString)
     
 
     # throws Exception
     @staticmethod
+    @java_hints(userEmailEventNameString="str")
     def getInstance(userEmailEventNameString):
         with UserEmailEventNameData._lock:
             return UserEmailEventNameData._getInstance_unlocked(userEmailEventNameString)
 
     @staticmethod
+    @java_hints(userEmailEventNameString="str")
     def _getInstance_unlocked(userEmailEventNameString):
         userEmailEventNameData = UserEmailEventNameData.userNameEvenNameHashMap.get(userEmailEventNameString)
         if userEmailEventNameData is None:

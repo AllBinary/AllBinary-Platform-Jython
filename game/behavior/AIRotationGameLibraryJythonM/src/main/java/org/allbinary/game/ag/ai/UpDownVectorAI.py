@@ -15,8 +15,10 @@
 # package org.allbinary.game.ag.ai
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.ai.BasicAI import BasicAI
 
 
@@ -31,6 +33,7 @@ class UpDownVectorAI(BasicAI):
         self.index = 0
     
 
+    @java_hints(ownerLayerInterface="AllBinaryLayer", gameInput="GameInput")
     def __init__(self, ownerLayerInterface, gameInput):
         UpDownVectorAI._java_defaults(self)
         from ab.org.allbinary.game.input.GameInput import GameInput
@@ -44,6 +47,7 @@ class UpDownVectorAI(BasicAI):
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processAI(self, allBinaryLayerManager):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         from ab.org.allbinary.logic.math.BasicDecimal import BasicDecimal
@@ -52,12 +56,12 @@ class UpDownVectorAI(BasicAI):
             basicDecimal = self.velocityInterface.getVelocityYBasicDecimalP()
             basicDecimal.setint(0)
             basicDecimal.addint(y)
-            self.index += 1
+            self.index = self.index + 1 if self.index != 2147483647 else -2147483648
         elif self.index < 10:
             basicDecimal = self.velocityInterface.getVelocityYBasicDecimalP()
             basicDecimal.setint(0)
             basicDecimal.subtractint(y)
-            self.index += 1
+            self.index = self.index + 1 if self.index != 2147483647 else -2147483648
         else:
             self.index = 0
             self.processAI(allBinaryLayerManager)

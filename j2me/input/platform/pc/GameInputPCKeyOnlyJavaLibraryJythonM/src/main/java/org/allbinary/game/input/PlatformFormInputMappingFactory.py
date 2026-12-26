@@ -16,6 +16,7 @@
 
 from __future__ import absolute_import, division, print_function, unicode_literals
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -35,7 +36,7 @@ class PlatformFormInputMappingFactory(object):
     @staticmethod
     def getInstance():
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if PlatformFormInputMappingFactory.instance == NullUtil.getInstance().NULL_OBJECT:
+        if PlatformFormInputMappingFactory.instance is NullUtil.getInstance().NULL_OBJECT:
             PlatformFormInputMappingFactory.instance = PlatformFormInputMappingFactory()
         return PlatformFormInputMappingFactory.instance
     
@@ -46,7 +47,7 @@ class PlatformFormInputMappingFactory(object):
         from ab.org.allbinary.game.input.mapping.InputToGameKeyMapping import InputToGameKeyMapping
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         try:
-            if self.inputToGameKeyMapping == InputToGameKeyMapping.getNullInstance():
+            if self.inputToGameKeyMapping is InputToGameKeyMapping.getNullInstance():
                 pcKeyFactory = PCKeyFactory.getInstance()
                 inputToGameKeyMapping = InputToGameKeyMapping()
                 gameKeyFactory = GameKeyFactory.getInstance()

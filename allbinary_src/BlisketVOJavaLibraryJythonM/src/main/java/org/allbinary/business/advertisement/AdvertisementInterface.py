@@ -15,7 +15,9 @@
 # package org.allbinary.business.advertisement
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 # Java interface
@@ -80,44 +82,54 @@ class AdvertisementInterface(object):
         raise NotImplementedError()
     
 
+    @java_hints(artist="str")
     def setArtist(self, artist):
         raise NotImplementedError()
     
 
+    @java_hints(artistLink="str")
     def setArtistLink(self, artistLink):
         raise NotImplementedError()
     
 
+    @java_hints(title="str")
     def setTitle(self, title):
         raise NotImplementedError()
     
 
+    @java_hints(dateAdded="str")
     def setDateAdded(self, dateAdded):
         raise NotImplementedError()
     
 
+    @java_hints(directory="str")
     def setDirectory(self, directory):
         raise NotImplementedError()
     
 
+    @java_hints(framedLink="str")
     def setFramedLink(self, framedLink):
         raise NotImplementedError()
     
 
+    @java_hints(rank="int")
     def setRank(self, rank):
         raise NotImplementedError()
     
 
+    @java_hints(AdvertisementImageInterface="AdvertisementImageInterface")
     def setImage(self, AdvertisementImageInterface):
         from ab.org.allbinary.business.advertisement.image.AdvertisementImageInterface import AdvertisementImageInterface
         raise NotImplementedError()
     
 
+    @java_hints(AdvertisementProductInterface="AdvertisementProductInterface")
     def setProduct(self, AdvertisementProductInterface):
         from ab.org.allbinary.business.advertisement.product.AdvertisementProductInterface import AdvertisementProductInterface
         raise NotImplementedError()
     
 
+    @java_hints(AdvertisementThumbnailInterface="AdvertisementThumbnailInterface")
     def setThumbnail(self, AdvertisementThumbnailInterface):
         from ab.org.allbinary.business.advertisement.thumbnail.AdvertisementThumbnailInterface import AdvertisementThumbnailInterface
         raise NotImplementedError()

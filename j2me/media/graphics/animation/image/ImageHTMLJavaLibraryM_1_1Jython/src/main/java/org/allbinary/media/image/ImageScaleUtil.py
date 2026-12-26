@@ -15,9 +15,11 @@
 # package org.allbinary.media.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -35,6 +37,7 @@ class ImageScaleUtil(object):
     
 
     # throws Exception
+    @java_hints(imageCache="ImageCache", originalImage="Image", scaleNominatorX="float", scaleDenominatorX="float", scaleNominatorY="float", scaleDenominatorY="float", cached="bool")
     def createImage2(self, imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.allbinary.image.ImageCache import ImageCache
@@ -42,15 +45,17 @@ class ImageScaleUtil(object):
     
 
     # throws Exception
+    @java_hints(imageCache="ImageCache", originalImage="Image", scaleNominatorX="float", scaleDenominatorX="float", scaleNominatorY="float", scaleDenominatorY="float", cached="bool", mutable="bool")
     def createImage3(self, imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, mutable):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.allbinary.image.ImageCache import ImageCache
-        scaleX = scaleNominatorX / scaleDenominatorX
-        scaleY = scaleNominatorY / scaleDenominatorY
+        scaleX = (scaleNominatorX / scaleDenominatorX if scaleDenominatorX else java_fdiv(scaleNominatorX, scaleDenominatorX))
+        scaleY = (scaleNominatorY / scaleDenominatorY if scaleDenominatorY else java_fdiv(scaleNominatorY, scaleDenominatorY))
         return self.createImage(imageCache, originalImage, scaleX, scaleY, cached)
     
 
     # throws Exception
+    @java_hints(imageCache="ImageCache", originalImage="Image", scaleX="float", scaleY="float", cached="bool")
     def createImage(self, imageCache, originalImage, scaleX, scaleY, cached):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.allbinary.image.ImageCache import ImageCache
@@ -58,6 +63,7 @@ class ImageScaleUtil(object):
     
 
     # throws Exception
+    @java_hints(originalImage="Image", scaleX="float", scaleY="float")
     def createImageInternal(self, originalImage, scaleX, scaleY):
         from ab.org.allbinary.media.image.ImageCreationUtil import ImageCreationUtil
         from ab.javax.microedition.lcdui.Image import Image
@@ -65,6 +71,7 @@ class ImageScaleUtil(object):
         from ab.org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
         from ab.playn.core.CanvasImage import CanvasImage
         from ab.playn.core.CanvasSurface import CanvasSurface
+        from ab.playn.core.CoreImage import CoreImage
         image = ImageCreationUtil.getInstance().createImageWH(int((originalImage.getWidth() * scaleX)), int((originalImage.getHeight() * scaleY)))
         if java_predicate(image, "isMutable"):
             originalPlayNImage = None
@@ -87,6 +94,7 @@ class ImageScaleUtil(object):
 # from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
 # from playn.core.CanvasImage import CanvasImage
 # from playn.core.CanvasSurface import CanvasSurface
+# from playn.core.CoreImage import CoreImage
 
 
 def _ImageScaleUtil_instance():

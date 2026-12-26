@@ -15,9 +15,11 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.graphics.form.item.ABCustomImageItem import ABCustomImageItem
 from ab.org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
@@ -64,6 +66,7 @@ class TechnologyRTSInterfaceImageItem(object):
         if "adjustedLevelY" not in vars(self): self.adjustedLevelY = 0
     
 
+    @java_hints(label="str", img="Image", layout="int", altText="str", basicColor="BasicColor", rtsInterface="RTSInterface")
     def __init__(self, label, img, layout, altText, basicColor, rtsInterface):
         TechnologyRTSInterfaceImageItem._java_defaults(self)
         from ab.javax.microedition.lcdui.Image import Image
@@ -74,6 +77,7 @@ class TechnologyRTSInterfaceImageItem(object):
         self.update()
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -84,13 +88,13 @@ class TechnologyRTSInterfaceImageItem(object):
         fontHeight = font.getHeight()
         imageHeight = 0
         image = self.getImage()
-        if image != NullImage.NULL_IMAGE:
+        if image is not NullImage.NULL_IMAGE:
             imageHeight = image.getHeight()
-        self.adjustedCostLabelY = -self.yOffset + imageHeight - (3 * fontHeight)
-        self.adjustedCostY = -self.yOffset + imageHeight - (2 * fontHeight)
-        self.adjustedCostX = 2 + (len(self.DOLLAR) * (fontHeight - 1))
-        self.adjustedLevelY = -self.yOffset + imageHeight - fontHeight
-        self.adjustedLevelX = 2 + (len(self.LEVEL) * (fontHeight - 1))
+        self.adjustedCostLabelY = (_jw if [_jw for _jw in ((_jw if [_jw for _jw in (-self.yOffset,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + imageHeight - (3 * fontHeight),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        self.adjustedCostY = (_jw if [_jw for _jw in ((_jw if [_jw for _jw in (-self.yOffset,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + imageHeight - (2 * fontHeight),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        self.adjustedCostX = (_jw if [_jw for _jw in (2 + (len(self.DOLLAR) * (fontHeight - 1)),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        self.adjustedLevelY = (_jw if [_jw for _jw in ((_jw if [_jw for _jw in (-self.yOffset,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + imageHeight - fontHeight,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        self.adjustedLevelX = (_jw if [_jw for _jw in (2 + (len(self.LEVEL) * (fontHeight - 1)),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         self.myFontProcessor = MyFontProcessor.getInstance()
     
 
@@ -103,16 +107,17 @@ class TechnologyRTSInterfaceImageItem(object):
         self.levelString = self.primitiveLongUtil.getCharArray(self.getRtsInterface().getLevel())
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.myFontProcessor.process(graphics)
         java_super_call(super(TechnologyRTSInterfaceImageItem, self), "paintXY", graphics, x, y)
-        xa = x + 2
-        graphics.drawString(self.COST, xa, y + self.adjustedCostLabelY, 0)
-        graphics.drawString(self.DOLLAR, xa, y + self.adjustedCostY, 0)
-        graphics.drawChars(self.costString, 0, self.costLength, x + self.adjustedCostX, y + self.adjustedCostY, 0)
-        graphics.drawString(self.LEVEL, xa, y + self.adjustedLevelY, 0)
-        graphics.drawChars(self.levelString, 0, self.levelLength, x + self.adjustedLevelX, y + self.adjustedLevelY, 0)
+        xa = (_jw if [_jw for _jw in (x + 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        graphics.drawString(self.COST, xa, (_jw if [_jw for _jw in (y + self.adjustedCostLabelY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+        graphics.drawString(self.DOLLAR, xa, (_jw if [_jw for _jw in (y + self.adjustedCostY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+        graphics.drawChars(self.costString, 0, self.costLength, (_jw if [_jw for _jw in (x + self.adjustedCostX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + self.adjustedCostY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+        graphics.drawString(self.LEVEL, xa, (_jw if [_jw for _jw in (y + self.adjustedLevelY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+        graphics.drawChars(self.levelString, 0, self.levelLength, (_jw if [_jw for _jw in (x + self.adjustedLevelX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + self.adjustedLevelY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
 # from javax.microedition.lcdui.Font import Font
 # from javax.microedition.lcdui.Graphics import Graphics
 # from javax.microedition.lcdui.Image import Image

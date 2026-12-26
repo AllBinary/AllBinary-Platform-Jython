@@ -15,7 +15,10 @@
 # package org.allbinary.logic.system.security.licensing
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
 
 
@@ -38,6 +41,7 @@ class ClientInformation(AbeClientInformationInterface):
         self.licenseServers = BasicArrayListUtil.getInstance().getImmutableInstance()
     
 
+    @java_hints(name="str", version="str", specialName="str", shortName="str")
     def __init__(self, name, version, specialName, shortName):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonSeps import CommonSeps
@@ -79,6 +83,7 @@ class ClientInformation(AbeClientInformationInterface):
         return self.licenseServers
     
 
+    @java_hints(index="int")
     def getLicenseServer(self, index):
         return self.licenseServers.objectArray[index]
     
@@ -111,6 +116,7 @@ class ClientInformation(AbeClientInformationInterface):
         return clientInfoHashtable
     
 
+    @java_hints(alicenseId="str")
     def isSameId(self, alicenseId):
         if ((self.getLicenseId() > alicenseId) - (self.getLicenseId() < alicenseId)) == 0:
             return True
@@ -118,10 +124,11 @@ class ClientInformation(AbeClientInformationInterface):
             return False
     
 
+    @java_hints(list_="BasicArrayList")
     def isLargerOrDifferentServerList(self, list_):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
-        size = list_.size() - 1
-        currentSize = self.licenseServers.size() - 1
+        size = (_jw if [_jw for _jw in (list_.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        currentSize = (_jw if [_jw for _jw in (self.licenseServers.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if size > currentSize:
             return True
         for index in range(size, 0 - 1, -1):
@@ -133,6 +140,7 @@ class ClientInformation(AbeClientInformationInterface):
         return False
     
 
+    @java_hints(hardSale="bool")
     def setHardSale(self, hardSale):
         self.hardSale = hardSale
     
@@ -141,15 +149,18 @@ class ClientInformation(AbeClientInformationInterface):
         return self.hardSale
     
 
+    @java_hints(operatingSystemInterface="GenericOperatingSystem")
     def setOperatingSystemInterface(self, operatingSystemInterface):
         from ab.org.allbinary.logic.system.os.GenericOperatingSystem import GenericOperatingSystem
         self.operatingSystemInterface = operatingSystemInterface
     
 
+    @java_hints(licenseId="str")
     def setLicenseId(self, licenseId):
         self.licenseId = licenseId
     
 
+    @java_hints(licenseServers="BasicArrayList")
     def setLicenseServers(self, licenseServers):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         self.licenseServers = licenseServers

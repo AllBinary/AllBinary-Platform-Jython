@@ -15,7 +15,10 @@
 # package org.allbinary.logic.system.security.crypt.jcehelper
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.init.crypt.jcehelper.CryptInterface import CryptInterface
 
 
@@ -28,13 +31,14 @@ class AbBasicCrypt(CryptInterface):
         if "key" not in vars(self): self.key = None
     
 
+    @java_hints(algorithm="str", key="str")
     def __init__(self, algorithm, key):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         AbBasicCrypt._init_fields(self)
         try:
             self.algorithm = algorithm
-            self.key = key.getBytes()
+            self.key = java_get_bytes(key)
             self.init()
         except Exception as e:
             commonStrings = CommonStrings.getInstance()
@@ -59,13 +63,14 @@ class AbBasicCrypt(CryptInterface):
             PreLogUtil.putOE("init Failed", self, commonStrings.INIT, e)
     
 
+    @java_hints(array="list[int]")
     def encrypt(self, array):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         try:
             self.cipher.init(Cipher.ENCRYPT_MODE, self.secretKey)
             ivArray = self.secretKey.getEncoded()
             encrypted = self.cipher.doFinal(array)
-            result = [0] * (len(ivArray) + len(encrypted))
+            result = [0] * (((((len(ivArray) + len(encrypted)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             PreLogUtil.put("ivArray Length: " + unicode(len(ivArray)), self, "encrypt")
             for index in range(0, len(ivArray)):
                 result[index] = ivArray[index]
@@ -77,6 +82,7 @@ class AbBasicCrypt(CryptInterface):
             return None
     
 
+    @java_hints(array="list[int]")
     def decrypt(self, array):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         try:
@@ -85,7 +91,7 @@ class AbBasicCrypt(CryptInterface):
             for index in range(0, 8):
                 ivArray[index] = array[index]
             PreLogUtil.put("ivArray Length: " + unicode(len(ivArray)), self, "encrypt")
-            result = [0] * (len(array) - len(ivArray))
+            result = [0] * (((((len(array) - len(ivArray)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             for index in range(len(ivArray), len(array)):
                 result[index - len(ivArray)] = array[index]
             decrypted = self.cipher.doFinal(result)

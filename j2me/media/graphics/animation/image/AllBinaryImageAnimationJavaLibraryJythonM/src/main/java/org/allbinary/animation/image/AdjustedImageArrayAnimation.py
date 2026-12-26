@@ -15,9 +15,11 @@
 # package org.allbinary.animation.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.image.ImageArrayAnimation import ImageArrayAnimation
 
 
@@ -32,6 +34,7 @@ class AdjustedImageArrayAnimation(ImageArrayAnimation):
         if "dy" not in vars(self): self.dy = 0
     
 
+    @java_hints(imageArray="list[Image]", dx="int", dy="int", animationBehavior="AnimationBehavior")
     def __init__(self, imageArray, dx, dy, animationBehavior):
         AdjustedImageArrayAnimation._java_defaults(self)
         from ab.javax.microedition.lcdui.Image import Image
@@ -42,16 +45,19 @@ class AdjustedImageArrayAnimation(ImageArrayAnimation):
     
 
     # throws Exception
+    @java_hints(dx="int", dy="int")
     def init(self, dx, dy):
         self.setDx(dx)
         self.setDy(dy)
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
-        java_super_call(super(AdjustedImageArrayAnimation, self), "paintXY", graphics, x + self.dx, y + self.dy)
+        java_super_call(super(AdjustedImageArrayAnimation, self), "paintXY", graphics, (_jw if [_jw for _jw in (x + self.dx,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + self.dy,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
+    @java_hints(dx="int")
     def setDx(self, dx):
         self.dx = dx
     
@@ -60,6 +66,7 @@ class AdjustedImageArrayAnimation(ImageArrayAnimation):
         return self.dx
     
 
+    @java_hints(dy="int")
     def setDy(self, dy):
         self.dy = dy
     

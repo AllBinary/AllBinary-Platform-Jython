@@ -15,8 +15,11 @@
 # package org.allbinary.media.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -47,6 +50,7 @@ class ImageUtil(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
     
 
+    @java_hints(width="int", height="int")
     def create(self, width, height):
         from ab.org.eclipse.swt.widgets.Display import Display
         from ab.org.microemu.app.BareMain import BareMain
@@ -56,6 +60,7 @@ class ImageUtil(object):
     
 
     # throws Exception
+    @java_hints(bufferedImageArray="list[Image]", percent="int", scale="bool")
     def createBufferedImage(self, bufferedImageArray, percent, scale):
         from ab.org.eclipse.swt.graphics.ImageData import ImageData
         from ab.org.eclipse.swt.graphics.Image import Image
@@ -66,13 +71,14 @@ class ImageUtil(object):
         for index in range(0, size):
             bufferedImage = bufferedImageArray[index]
             imageData = bufferedImage.getImageData()
-            newWidth = int((java_divide(imageData.width * percent, 100)))
-            newHeight = int((java_divide(imageData.height * percent, 100)))
+            newWidth = (java_idiv((_jw if [_jw for _jw in (imageData.width * percent,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 100))
+            newHeight = (java_idiv((_jw if [_jw for _jw in (imageData.height * percent,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 100))
             scaledBufferedImageArray[index] = self.createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
         return scaledBufferedImageArray
     
 
     # throws Exception
+    @java_hints(bufferedImageArray="list[Image]", percent="float", scale="bool")
     def createBufferedImage2(self, bufferedImageArray, percent, scale):
         from ab.org.eclipse.swt.graphics.ImageData import ImageData
         from ab.org.eclipse.swt.graphics.Image import Image
@@ -83,13 +89,14 @@ class ImageUtil(object):
         for index in range(0, size):
             bufferedImage = bufferedImageArray[index]
             imageData = bufferedImage.getImageData()
-            newWidth = int((imageData.width * percent))
-            newHeight = int((imageData.height * percent))
+            newWidth = java_d2i((float(imageData.width) * percent))
+            newHeight = java_d2i((float(imageData.height) * percent))
             scaledBufferedImageArray[index] = self.createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
         return scaledBufferedImageArray
     
 
     # throws Exception
+    @java_hints(bufferedImageArray="list[Image]", width="int", height="int", scale="bool")
     def createBufferedImage3(self, bufferedImageArray, width, height, scale):
         from ab.org.eclipse.swt.graphics.Image import Image
         size = len(bufferedImageArray)
@@ -100,18 +107,21 @@ class ImageUtil(object):
     
 
     # throws Exception
+    @java_hints(bufferedImage="Image", newWidth="int", newHeight="int")
     def createBufferedImage4(self, bufferedImage, newWidth, newHeight):
         from ab.org.eclipse.swt.graphics.Image import Image
         return self.createBufferedImage5(bufferedImage, newWidth, newHeight, True)
     
 
     # throws Exception
+    @java_hints(bufferedImage="Image", newWidth="int", newHeight="int", scale="bool")
     def createBufferedImage5(self, bufferedImage, newWidth, newHeight, scale):
         from ab.org.eclipse.swt.graphics.Image import Image
         return self.createBufferedImage6(bufferedImage, newWidth, newHeight, scale, False)
     
 
     # throws Exception
+    @java_hints(bufferedImage="Image", newWidth="int", newHeight="int", scale="bool", allowTranslate="bool")
     def createBufferedImage6(self, bufferedImage, newWidth, newHeight, scale, allowTranslate):
         from ab.org.eclipse.swt.SWT import SWT
         from ab.org.eclipse.swt.graphics.GC import GC
@@ -121,12 +131,12 @@ class ImageUtil(object):
         from ab.org.microemu.app.BareMain import BareMain
         from ab.org.eclipse.swt.graphics.Image import Image
         imageData = bufferedImage.getImageData()
-        width = imageData.width
-        height = imageData.height
+        width = float(imageData.width)
+        height = float(imageData.height)
         d_newWidth = float(newWidth)
         d_newHeight = float(newHeight)
-        widthRatio = d_newWidth / width
-        heightRatio = d_newHeight / height
+        widthRatio = (d_newWidth / width if width else java_fdiv(d_newWidth, width))
+        heightRatio = (d_newHeight / height if height else java_fdiv(d_newHeight, height))
         ratioX = 1.0
         ratioY = 1.0
         if scale:
@@ -152,6 +162,7 @@ class ImageUtil(object):
         return newBufferedImage
     
 
+    @java_hints(image="Image", parent="Composite", dx="int", dy="int", width="int", height="int")
     def drawTransformedImage(self, image, parent, dx, dy, width, height):
         from ab.org.eclipse.swt.SWT import SWT
         from ab.org.eclipse.swt.widgets.Canvas import Canvas
@@ -167,6 +178,7 @@ class ImageUtil(object):
             
             
 
+            @java_hints(event="PaintEvent")
             def paintControl(self, event):
                 from ab.org.eclipse.swt.SWT import SWT
                 from ab.org.eclipse.swt.graphics.GC import GC
@@ -174,7 +186,7 @@ class ImageUtil(object):
                 from ab.org.eclipse.swt.graphics.Transform import Transform
                 gc = event.gc
                 affineTransform = Transform(gc.getDevice())
-                affineTransform.translate(dx, dy)
+                affineTransform.translate(float(dx), float(dy))
                 gc.setAntialias(SWT.ON)
                 gc.setInterpolation(SWT.HIGH)
                 gc.drawImage(image, 0, 0, image.getBounds().width, image.getBounds().height, 0, 0, width, height)
@@ -183,6 +195,7 @@ class ImageUtil(object):
         return imageCanvas
     
 
+    @java_hints(bufferedImage="Image")
     def toString(self, bufferedImage):
         from ab.org.eclipse.swt.graphics.ImageData import ImageData
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -193,11 +206,11 @@ class ImageUtil(object):
         imageData = bufferedImage.getImageData()
         stringBuffer.append(" org.eclipse.swt.graphics.Image: ")
         stringBuffer.append(commonLabels.WIDTH_LABEL)
-        stringBuffer.appendint(int(imageData.width))
+        stringBuffer.appendint(imageData.width)
         stringBuffer.append(commonLabels.HEIGHT_LABEL)
-        stringBuffer.appendint(int(imageData.height))
+        stringBuffer.appendint(imageData.height)
         stringBuffer.append(" Type: ")
-        stringBuffer.appendint(int(imageData.type_))
+        stringBuffer.appendint(imageData.type_)
         return unicode(stringBuffer)
 # from org.eclipse.swt.SWT import SWT
 # from org.eclipse.swt.widgets.Canvas import Canvas

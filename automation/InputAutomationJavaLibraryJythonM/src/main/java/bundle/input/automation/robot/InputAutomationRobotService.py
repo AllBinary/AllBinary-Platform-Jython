@@ -15,7 +15,9 @@
 # package bundle.input.automation.robot
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.bundle.input.automation.robot.InputAutomationRobotServiceInterface import InputAutomationRobotServiceInterface
 
 
@@ -25,6 +27,7 @@ class InputAutomationRobotService(InputAutomationRobotServiceInterface):
         if "inputRobotInterfaceArray" not in vars(self): self.inputRobotInterfaceArray = None
     
 
+    @java_hints(inputRobotInterfaceArray="list[InputRobotInterface]")
     def __init__(self, inputRobotInterfaceArray):
         from ab.org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
         InputAutomationRobotService._init_fields(self)
@@ -36,6 +39,7 @@ class InputAutomationRobotService(InputAutomationRobotServiceInterface):
         return self.inputRobotInterfaceArray
     
 
+    @java_hints(inputRobotInterfaceArray="list[InputRobotInterface]")
     def setInputRobotInterfaceArray(self, inputRobotInterfaceArray):
         from ab.org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
         self.inputRobotInterfaceArray = inputRobotInterfaceArray

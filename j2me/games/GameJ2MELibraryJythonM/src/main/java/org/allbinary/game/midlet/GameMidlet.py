@@ -15,11 +15,14 @@
 # package org.allbinary.game.midlet
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaThread import JavaThread
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.javax.microedition.lcdui.CommandListener import CommandListener
@@ -107,6 +110,7 @@ class GameMidlet(object):
         self.startedBefore = False
     
 
+    @java_hints(clientInformationFactory="ClientInformationFactory")
     def __init__(self, clientInformationFactory):
         GameMidlet._java_defaults(self)
         from ab.org.allbinary.debug.DebugFactory import DebugFactory
@@ -160,11 +164,12 @@ class GameMidlet(object):
         gameAdState.getAdvertisements().stopAll()
     
 
+    @java_hints(background="bool")
     def pauseAppBackground(self, background):
         from ab.org.allbinary.game.displayable.canvas.NullGameCanvasRunnable import NullGameCanvasRunnable
         from ab.org.allbinary.input.AllBinarySensorManager import AllBinarySensorManager
         self.logUtil.putF(self.commonStrings.START, self, self.PAUSE_APP_BACKGROUND)
-        if self.allbinaryGameCanvasRunnableInterface != NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE:
+        if self.allbinaryGameCanvasRunnableInterface is not NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE:
             self.allbinaryGameCanvasRunnableInterface.pause()
         else:
             self.logUtil.putF("<<<<<< Null", self, self.PAUSE_APP_BACKGROUND)
@@ -178,6 +183,7 @@ class GameMidlet(object):
         gameAdState.getAdvertisements().startAll()
     
 
+    @java_hints(background="bool")
     def unPauseAppBackground(self, background):
         from ab.org.allbinary.game.displayable.canvas.GameCanvasRunnableInterface import GameCanvasRunnableInterface
         from ab.org.allbinary.game.displayable.canvas.NullGameCanvasRunnable import NullGameCanvasRunnable
@@ -185,12 +191,13 @@ class GameMidlet(object):
         self.logUtil.putF(self.commonStrings.START, self, self.UN_PAUSE_APP_BACKGROUND)
         AllBinarySensorManager.getInstance().init()
         gameCanvasRunnableInterface = self.allbinaryGameCanvasRunnableInterface
-        if gameCanvasRunnableInterface != NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE:
+        if gameCanvasRunnableInterface is not NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE:
             gameCanvasRunnableInterface.unPause()
         else:
             self.logUtil.putF("<<<<<< Null", self, self.UN_PAUSE_APP_BACKGROUND)
     
 
+    @java_hints(unconditional="bool", isProgress="bool")
     def destroyAppInRunnable(self, unconditional, isProgress):
         from ab.org.allbinary.graphics.canvas.transition.progress.ProgressCanvas import ProgressCanvas
         from ab.org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
@@ -203,6 +210,7 @@ class GameMidlet(object):
             progressCanvas.end()
     
 
+    @java_hints(unconditional="bool")
     def destroyApp(self, unconditional):
         from ab.org.allbinary.canvas.GameStatisticsFactory import GameStatisticsFactory
         from ab.org.allbinary.game.GameAdState import GameAdState
@@ -237,12 +245,12 @@ class GameMidlet(object):
             START_APP = "startApp"
             self.logUtil.putF(self.commonStrings.START, self, START_APP)
             gameCanvasRunnableInterface = self.allbinaryGameCanvasRunnableInterface
-            if gameCanvasRunnableInterface == NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE:
+            if gameCanvasRunnableInterface is NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE:
                 self.gameMidletStateFactory.setCurrentGameState(self.gameStateFactory.NO_GAME_STATE)
                 self.setDemo()
             else:
                 self.logUtil.putF("GameCanvasRunnableInterface is available", self, START_APP)
-                if gameCanvasRunnableInterface == self.getCurrentDisplayable():
+                if gameCanvasRunnableInterface is self.getCurrentDisplayable():
                     self.unPauseAppBackground(False)
                 else:
                     self.logUtil.putF("GameCanvasRunnableInterface is not current displayable", self, START_APP)
@@ -252,10 +260,12 @@ class GameMidlet(object):
             self.notifyDestroyed()
     
 
+    @java_hints(command="Command", displayable="Displayable")
     def commandAction(self, command, displayable):
         with self._lock:
             return GameMidlet.__dict__["_commandAction_unlocked"].__get__(self, GameMidlet)(command, displayable)
 
+    @java_hints(command="Command", displayable="Displayable")
     def _commandAction_unlocked(self, command, displayable):
         from ab.org.allbinary.game.midlet.GameMidletEventHandler import GameMidletEventHandler
         from ab.org.allbinary.game.midlet.GameMidletEventHandler import GameMidletEventHandler
@@ -312,25 +322,25 @@ class GameMidlet(object):
             gameCommandsFactory = GameCommandsFactory.getInstance()
             allbinaryGameCanvasRunnableInterface = self.allbinaryGameCanvasRunnableInterface
             gameCanvasRunnableInterface = allbinaryGameCanvasRunnableInterface
-            if command == gameCommandsFactory.SHOW_GAME_CANVAS:
-                if self.getDisplay().getCurrent() != gameCanvasRunnableInterface and allbinaryGameCanvasRunnableInterface.getType() != NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE.getType():
+            if command is gameCommandsFactory.SHOW_GAME_CANVAS:
+                if self.getDisplay().getCurrent() is not gameCanvasRunnableInterface and allbinaryGameCanvasRunnableInterface.getType() != NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE.getType():
                     self.setDisplay(gameCanvasRunnableInterface)
                 self.unPauseAppBackground(False)
-            elif command == gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS:
+            elif command is gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS:
                 menuListener = displayable
                 menuListener.close()
                 self.setDisplay(gameCanvasRunnableInterface)
                 self.unPauseAppBackground(False)
-            elif command == gameCommandsFactory.EXIT_COMMAND:
+            elif command is gameCommandsFactory.EXIT_COMMAND:
                 if GameMidletEventHandler.getInstance().getEventListenerInterfaceListP().size() == 0:
                     self.exitProgress(True)
                 GameMidletEventHandler.getInstance().fireEvent(DemoGameMidletEvent(self, DemoGameMidletStateFactory.getInstance().NONE))
-            elif command == gameCommandsFactory.EXIT_WITHOUT_PROGRESS_COMMAND:
+            elif command is gameCommandsFactory.EXIT_WITHOUT_PROGRESS_COMMAND:
                 self.exitProgress(False)
-            elif command == gameCommandsFactory.START_COMMAND or command == gameCommandsFactory.RESTART_COMMAND or command == gameCommandsFactory.CONTINUE_COMMAND:
-                if self.gameMidletStateFactory.getCurrentGameState() != self.gameStateFactory.PLAYING_GAME_STATE or command == gameCommandsFactory.RESTART_COMMAND:
+            elif command is gameCommandsFactory.START_COMMAND or command is gameCommandsFactory.RESTART_COMMAND or command is gameCommandsFactory.CONTINUE_COMMAND:
+                if self.gameMidletStateFactory.getCurrentGameState() is not self.gameStateFactory.PLAYING_GAME_STATE or command is gameCommandsFactory.RESTART_COMMAND:
                     if java_predicate(self.gameStartTimeHelper, "isTimeTNT"):
-                        if command == gameCommandsFactory.START_COMMAND and java_predicate(self, "isDemoLoading"):
+                        if command is gameCommandsFactory.START_COMMAND and java_predicate(self, "isDemoLoading"):
                             self.logUtil.putF("Trying to Start Game Before Loading Complete", self, self.midletStrings.COMMAND_ACTION)
                         else:
                             self.startedBefore = True
@@ -340,7 +350,7 @@ class GameMidlet(object):
                         self.logUtil.putF("Starting Game Too Often", self, self.midletStrings.COMMAND_ACTION)
                 else:
                     self.logUtil.putF("Already in playing state", self, self.COMMAND_ACTION)
-            elif command == gameCommandsFactory.BUY_COMMAND:
+            elif command is gameCommandsFactory.BUY_COMMAND:
                 inApplicationPurchaseFactory = InApplicationPurchaseFactory.getInstance()
                 list_ = LockableFeatureFactory.getInstance().getList()
                 lockableFeature = list_.get(0)
@@ -348,7 +358,7 @@ class GameMidlet(object):
                     inApplicationPurchaseFactory.purchase(lockableFeature)
                 else:
                     TextNotificationUtil.getInstance().fireSuccess("Already Purchased")
-            elif command == gameCommandsFactory.QUIT_COMMAND:
+            elif command is gameCommandsFactory.QUIT_COMMAND:
                 if java_predicate(self.gameStartTimeHelper, "isTimeTNT"):
                     if isinstance(displayable, HighScoreTextBox):
                         menuListener = displayable
@@ -356,35 +366,35 @@ class GameMidlet(object):
                     self.stopGameCanvasRunnableInterface()
                     self.gameMidletStateFactory.setCurrentGameState(self.gameStateFactory.NO_GAME_STATE)
                     self.setDemo()
-            elif command == self.myCommandsFactory.RESUME_COMMAND:
+            elif command is self.myCommandsFactory.RESUME_COMMAND:
                 self.unPauseAppBackground(False)
-            elif command == self.myCommandsFactory.PAUSE_COMMAND:
+            elif command is self.myCommandsFactory.PAUSE_COMMAND:
                 self.pauseAppBackground(False)
-            elif command == self.myCommandsFactory.SET_DISPLAYABLE:
+            elif command is self.myCommandsFactory.SET_DISPLAYABLE:
                 self.pauseAppBackground(False)
                 self.setDisplay(displayable)
-            elif command == gameCommandsFactory.SET_MENU_DISPLAYABLE:
+            elif command is gameCommandsFactory.SET_MENU_DISPLAYABLE:
                 self.pauseAppBackground(False)
                 menuListener = displayable
                 menuListener.open()
                 self.setDisplay(displayable)
-            elif command == gameCommandsFactory.START_TRACE:
+            elif command is gameCommandsFactory.START_TRACE:
                 self.debugInterface.start()
                 gameCanvas = allbinaryGameCanvasRunnableInterface
                 gameCanvas.addCommand(gameCommandsFactory.STOP_TRACE)
                 gameCanvas.removeCommand(gameCommandsFactory.START_TRACE)
-            elif command == gameCommandsFactory.STOP_TRACE:
+            elif command is gameCommandsFactory.STOP_TRACE:
                 self.pauseAppBackground(False)
                 self.debugInterface.stop()
                 self.unPauseAppBackground(False)
                 gameCanvas = allbinaryGameCanvasRunnableInterface
                 gameCanvas.addCommand(gameCommandsFactory.START_TRACE)
                 gameCanvas.removeCommand(gameCommandsFactory.STOP_TRACE)
-            elif command == gameCommandsFactory.DEFAULT_OPTIONS:
+            elif command is gameCommandsFactory.DEFAULT_OPTIONS:
                 tempDisplayable = displayable
                 if isinstance(tempDisplayable, GameOptionsForm):
                     GameFeatureFormUtil.getInstance().setDefault(tempDisplayable)
-            elif command == GameInputMappingInstructionsCanvas.DISPLAY:
+            elif command is GameInputMappingInstructionsCanvas.DISPLAY:
                 tempDisplayable = displayable
                 if isinstance(tempDisplayable, GameInputMappingCanvas):
                     gameInputMappingCanvas = tempDisplayable
@@ -395,22 +405,22 @@ class GameMidlet(object):
                 if isinstance(tempDisplayable, HighScoresCanvas):
                     highScoresCanvas = tempDisplayable
                     highScoresCanvas.updateCommand(command)
-            elif command == HighScoreCommands.getInstance().DISPLAY:
+            elif command is HighScoreCommands.getInstance().DISPLAY:
                 self.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, self.createHighScoresCanvas())
-            elif command == GameInputMappingInstructionsCanvas.CLOSE:
+            elif command is GameInputMappingInstructionsCanvas.CLOSE:
                 menuListener = displayable
                 menuListener.close()
                 self.commandAction(GameInputMappingCanvas.DISPLAY, NullCanvas.NULL_CANVAS)
-            elif command == GameInputMappingCanvas.DISPLAY:
+            elif command is GameInputMappingCanvas.DISPLAY:
                 if java_predicate(J2MEUtil, "isHTML"):
                     self.pauseAppBackground(False)
                 self.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, self.getInputMappingCanvas())
-            elif command == GameInputMappingCanvas.DEFAULT:
+            elif command is GameInputMappingCanvas.DEFAULT:
                 tempDisplayable = displayable
                 if isinstance(tempDisplayable, GameInputMappingCanvas):
                     gameInputMappingCanvas = tempDisplayable
                     gameInputMappingCanvas.setDefault()
-            elif command == InGameOptionsForm.DISPLAY:
+            elif command is InGameOptionsForm.DISPLAY:
                 self.pauseAppBackground(False)
                 progressCanvas = ProgressCanvasFactory.getInstance()
                 progressCanvas.addNormalPortion(50, "In Game Options")
@@ -420,10 +430,10 @@ class GameMidlet(object):
                 inGameOptionsForm = inGameOptionsFormFactory.get()
                 inGameOptionsForm.setItemStateListener(allbinaryGameCanvasRunnableInterface)
                 self.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, inGameOptionsForm)
-            elif command == InGameOptionsForm.DEFAULT:
+            elif command is InGameOptionsForm.DEFAULT:
                 inGameOptionsForm = InGameOptionsFormFactory.getInstance().get()
                 GameFeatureFormUtil.getInstance().setDefault(inGameOptionsForm)
-            elif command == gameCommandsFactory.DISPLAY_OPTIONS:
+            elif command is gameCommandsFactory.DISPLAY_OPTIONS:
                 AllBinaryMediaManager.setMuted(True)
                 self.stopAll()
                 mainFeatureFactory = MainFeatureFactory.getInstance()
@@ -431,7 +441,7 @@ class GameMidlet(object):
                 ResizableListenerHandler.getInstance().fireEvent(True)
                 self.setResized(False)
                 self.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, self.getGameOptionsForm())
-            elif command == gameCommandsFactory.CLOSE_OPTIONS:
+            elif command is gameCommandsFactory.CLOSE_OPTIONS:
                 ResizableListenerHandler.getInstance().fireEvent(False)
                 self.commandAction(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS, displayable)
                 stringBuffer = StringMaker()
@@ -444,18 +454,18 @@ class GameMidlet(object):
                 if java_predicate(self, "isResized") or self.fullScreenUtil.isScreenChange(self.isFullScreen):
                     self.updateFullScreen()
                 AllBinaryMediaManager.setMuted(False)
-            elif command == gameCommandsFactory.DISPLAY_LOAD_FORM:
+            elif command is gameCommandsFactory.DISPLAY_LOAD_FORM:
                 self.pauseAppBackground(False)
                 keyValuePersistance = GamePersistanceSingleton.getInstance()
                 keyValuePersistance.clear()
                 keyValuePersistance.loadAll(self.abeClientInformation)
-                if self.getLoadGameForm() == CommandForm.getNullCommandForm():
+                if self.getLoadGameForm() is CommandForm.getNullCommandForm():
                     layerManager = self.createGameLayerManager()
                     self.setLoadGameForm(LoadGameForm(self, "Load Game", layerManager.getBackgroundBasicColor(), layerManager.getForegroundBasicColor()))
                 else:
                     self.getLoadGameForm().update()
                 self.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, self.getLoadGameForm())
-            elif command == gameCommandsFactory.LOAD_FILE:
+            elif command is gameCommandsFactory.LOAD_FILE:
                 loadGameForm = self.getLoadGameForm()
                 index = loadGameForm.getSelectedId()
                 if index != -1:
@@ -466,7 +476,7 @@ class GameMidlet(object):
                     PreLogUtil.put(unicode(BasicMotionGesturesHandler.getInstance()), self, self.COMMAND_ACTION)
                     self.commandAction(gameCommandsFactory.START_COMMAND, NullCanvas.NULL_CANVAS)
                     PreLogUtil.put(unicode(BasicMotionGesturesHandler.getInstance()), self, self.COMMAND_ACTION)
-            elif command == gameCommandsFactory.DELETE_FILE:
+            elif command is gameCommandsFactory.DELETE_FILE:
                 loadGameForm = self.getLoadGameForm()
                 index = loadGameForm.getSelectedText()
                 if index != -1:
@@ -475,23 +485,23 @@ class GameMidlet(object):
                     keyValuePersistance.clear()
                     keyValuePersistance.loadAllSize(self.abeClientInformation, 1)
                     self.getLoadGameForm().update()
-            elif command == gameCommandsFactory.SAVE:
+            elif command is gameCommandsFactory.SAVE:
                 keyValuePersistance = GamePersistanceSingleton.getInstance()
                 self.pauseAppBackground(False)
                 keyValuePersistance.save(self.abeClientInformation, self.getCurrentStateHashtable())
                 self.unPauseAppBackground(False)
-            elif command == HighScoreUtil.SUBMIT_TEXTBOX_COMMAND:
+            elif command is HighScoreUtil.SUBMIT_TEXTBOX_COMMAND:
                 self.logUtil.putF("Submitted Score", self, self.COMMAND_ACTION)
                 if isinstance(displayable, HighScoreTextBox):
                     highScoreTextBox = displayable
                     highScoreTextBox.submitted = True
                 allbinaryGameCanvasRunnableInterface.setHighScoreSubmitted(True)
                 self.commandAction(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS, displayable)
-            elif command == gameCommandsFactory.DISPLAY_ABOUT:
+            elif command is gameCommandsFactory.DISPLAY_ABOUT:
                 self.aboutCommandProcessor.process(self, gameCommandsFactory.SET_MENU_DISPLAYABLE, self.getAboutCanvas())
-            elif command == gameCommandsFactory.OPEN_WEB_URL:
+            elif command is gameCommandsFactory.OPEN_WEB_URL:
                 self.webCommandProcessor.process(self, gameCommandsFactory.OPEN_WEB_URL, NullCanvas.NULL_CANVAS)
-            elif command == gameCommandsFactory.TOGGLE_KEYBOARD:
+            elif command is gameCommandsFactory.TOGGLE_KEYBOARD:
                 virtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance()
                 virtualKeyboardEventHandler.fireEvent(virtualKeyboardEventHandler.SHOW_EVENT)
             elif ((command.getLabel() > gameCommandsFactory.TOGGLE_FULLSCREEN.getLabel()) - (command.getLabel() < gameCommandsFactory.TOGGLE_FULLSCREEN.getLabel())) == 0:
@@ -504,7 +514,7 @@ class GameMidlet(object):
                 self.updateFullScreen()
         except Exception as e:
             self.logUtil.put(unicode(StringMaker().append(self.commonStrings.EXCEPTION_LABEL).append(command.getLabel())), self, self.midletStrings.COMMAND_ACTION, e)
-            if command != GameCommandsFactory.getInstance().EXIT_COMMAND:
+            if command is not GameCommandsFactory.getInstance().EXIT_COMMAND:
                 self.exitProgress(False)
     
 
@@ -520,6 +530,7 @@ class GameMidlet(object):
             canvas.setFullScreenMode(isFullScreen)
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -590,7 +601,7 @@ class GameMidlet(object):
         ColorChangeEventHandler.getInstance().removeAllListeners()
         GameEventHandlerUtil.removeAllListeners()
         gameCanvasRunnableInterface = self.allbinaryGameCanvasRunnableInterface
-        if gameCanvasRunnableInterface != NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE:
+        if gameCanvasRunnableInterface is not NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE:
             self.logUtil.putF(unicode(StringMaker().append("Set Running False: ").append(unicode(gameCanvasRunnableInterface))), self, self.gameStrings.STOP_GAME_CANVAS_RUNNABLE_INTERFACE)
             gameCanvasRunnableInterface.setRunning(False)
         else:
@@ -609,6 +620,7 @@ class GameMidlet(object):
         return self.allbinaryGameCanvasRunnableInterface
     
 
+    @java_hints(gameCanvasRunnableInterface="GameCanvasRunnableInterface")
     def setGameCanvasRunnableInterface(self, gameCanvasRunnableInterface):
         from ab.org.allbinary.game.displayable.canvas.GameCanvasRunnableInterface import GameCanvasRunnableInterface
         self.allbinaryGameCanvasRunnableInterface = gameCanvasRunnableInterface
@@ -649,7 +661,7 @@ class GameMidlet(object):
         from ab.org.allbinary.util.ABHashtable import ABHashtable
         self.logUtil.putF(self.commonStrings.START, self, "getCurrentStateHashtable")
         hashtable = StdUtil.getInstance().createHashtable()
-        if self.allbinaryGameCanvasRunnableInterface != NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE:
+        if self.allbinaryGameCanvasRunnableInterface is not NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE:
             currentHashtable = self.allbinaryGameCanvasRunnableInterface.getCurrentStateHashtable()
             enumeration = currentHashtable.keys()
             key = None
@@ -659,6 +671,7 @@ class GameMidlet(object):
         return hashtable
     
 
+    @java_hints(loadGameForm="LoadGameForm")
     def setLoadGameForm(self, loadGameForm):
         from ab.org.allbinary.game.configuration.LoadGameForm import LoadGameForm
         self.loadGameForm = loadGameForm
@@ -669,6 +682,7 @@ class GameMidlet(object):
         return self.loadGameForm
     
 
+    @java_hints(resized="bool")
     def setResized(self, resized):
         self.resized = resized
     

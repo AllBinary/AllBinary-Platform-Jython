@@ -3,8 +3,10 @@
 # package org.allbinary.device
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.javax.microedition.lcdui.Graphics import Graphics
 from ab.org.allbinary.image.opengles.OpenGLSurfaceChangedInterface import OpenGLSurfaceChangedInterface
@@ -30,11 +32,13 @@ class OpenGLESGraphics(object):
         OpenGLESGraphics._init_fields(self)
     
 
+    @java_hints(gl="GL")
     def updateGL(self, gl):
         from ab.javax.microedition.khronos.opengles.GL import GL
         pass
     
 
+    @java_hints(gl="GL")
     def set(self, gl):
         from ab.javax.microedition.khronos.opengles.GL import GL
         pass
@@ -63,6 +67,7 @@ class OpenGLESGraphics(object):
         return self.gl
     
 
+    @java_hints(font="Font", fontDebug="FontDebugBase")
     def setFontDebug(self, font, fontDebug):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.org.allbinary.graphics.font.FontDebugBase import FontDebugBase

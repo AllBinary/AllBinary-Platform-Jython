@@ -15,7 +15,10 @@
 # package org.allbinary.logic.communication.log
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -53,6 +56,7 @@ class LogFormatUtil(object):
         LogFormatUtil._init_fields(self)
     
 
+    @java_hints(className="str", functionName="str", specialMessage="str", exception="object")
     def get(self, className, functionName, specialMessage, exception):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         stringBuffer = self.getF(className, functionName)
@@ -63,6 +67,7 @@ class LogFormatUtil(object):
         return unicode(stringBuffer)
     
 
+    @java_hints(className="str", functionName="str", specialMessage="str")
     def getS(self, className, functionName, specialMessage):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         stringBuffer = self.getF(className, functionName)
@@ -72,6 +77,7 @@ class LogFormatUtil(object):
         return unicode(stringBuffer)
     
 
+    @java_hints(className="str", functionName="str")
     def getF(self, className, functionName):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         stringBuffer = StringMaker()
@@ -84,10 +90,11 @@ class LogFormatUtil(object):
         return stringBuffer
     
 
+    @java_hints(exception="object")
     def getO(self, exception):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
-        if exception != self.nullUtil.NULL_OBJECT:
+        if exception is not self.nullUtil.NULL_OBJECT:
             stringBuffer = StringMaker()
             stringBuffer.append(self.LOG_ERROR)
             exceptionAsString = unicode(exception)
@@ -96,7 +103,7 @@ class LogFormatUtil(object):
             else:
                 stringBuffer.append(self.EMPTY)
             stringBuffer.append(self.STACK_TRACE)
-            if exception != self.nullUtil.NULL_OBJECT:
+            if exception is not self.nullUtil.NULL_OBJECT:
                 stringBuffer.append(self.exceptionUtil.getStackTrace(exception))
             else:
                 stringBuffer.append(self.stringUtil.NULL_STRING)

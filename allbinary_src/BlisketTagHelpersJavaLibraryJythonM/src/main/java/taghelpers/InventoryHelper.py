@@ -15,8 +15,10 @@
 # package taghelpers
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.admin.taghelpers.TagHelper import TagHelper
 
 
@@ -45,6 +47,7 @@ class InventoryHelper(TagHelper):
         if "searchRequest" not in vars(self): self.searchRequest = None
     
 
+    @java_hints(propertiesHashMap="HashMap", pageContext="PageContext")
     def __init__(self, propertiesHashMap, pageContext):
         InventoryHelper._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -88,7 +91,7 @@ class InventoryHelper(TagHelper):
             error = "Failed to View Summary"
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, "viewSummary()", e)
-            return error + "<br>" + "Exception: " + unicode(e) + "<br>"
+            return (error if error is not None else "null") + "<br>" + "Exception: " + java_str(e) + "<br>"
     
 
     def search(self):
@@ -100,7 +103,7 @@ class InventoryHelper(TagHelper):
         try:
             stringUtil = StringUtil.getInstance()
             keywords = self.searchRequest.getParams().get().get(self.basicItemData.KEYWORDS)
-            if keywords is None or ((keywords > stringUtil.EMPTY_STRING) - (keywords < stringUtil.EMPTY_STRING)) == 0:
+            if keywords is None or java_compare_to(keywords, stringUtil.EMPTY_STRING) == 0:
                 return "Please enter a keyword in the search field above the Search button."
             inventoryViewSearchInterface = InventoryViewFactory.getInstance(self.searchRequest)
             result = inventoryViewSearchInterface.searchSingleDynamicPage()
@@ -111,7 +114,7 @@ class InventoryHelper(TagHelper):
             error = "Failed to search Inventory by keyword"
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, "searchSingleDynamicPage()", e)
-            return error + "<br>" + "Exception: " + unicode(e) + "<br>"
+            return (error if error is not None else "null") + "<br>" + "Exception: " + java_str(e) + "<br>"
 # from java.util.HashMap import HashMap
 # from javax.servlet.http.HttpServletRequest import HttpServletRequest
 # from javax.servlet.http.HttpServletResponse import HttpServletResponse

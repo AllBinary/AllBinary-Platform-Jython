@@ -15,9 +15,12 @@
 # package views.business.context.modules.storefront.customizer.bodies.generic.title
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
 from ab.views.business.context.modules.storefront.customizer.bodies.generic.title.TitleBodyCustomizerView import TitleBodyCustomizerView
@@ -34,6 +37,7 @@ class NewTitleBodyValidationView(object):
         self.logUtil = LogUtil.getInstance()
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def __init__(self, transformInfoInterface):
         NewTitleBodyValidationView._java_defaults(self)
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
@@ -43,7 +47,7 @@ class NewTitleBodyValidationView(object):
         super(NewTitleBodyValidationView, self).__init__(transformInfoInterface)
         NewTitleBodyValidationView._init_fields(self)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, "NewTitleBodyValidationView()")
+            self.logUtil.putF("View Name: " + (_js if [_js for _js in (transformInfoInterface.getName(),)][0] is not None else "null"), self, "NewTitleBodyValidationView()")
         self.titleBody = TitleBodyValidation()
     
 
@@ -60,7 +64,7 @@ class NewTitleBodyValidationView(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("View Name: " + self.getTransformInfoInterface().getName(), self, self.commonStrings.IS_VALID)
+                self.logUtil.putF("View Name: " + (_js if [_js for _js in (self.getTransformInfoInterface().getName(),)][0] is not None else "null"), self, self.commonStrings.IS_VALID)
             if True:
                 CustomizerUtil.getInstance().insert(self.getTransformInfoInterface(), self.titleBody)
             return True
@@ -89,6 +93,7 @@ class NewTitleBodyValidationView(object):
         return None
     
 
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node

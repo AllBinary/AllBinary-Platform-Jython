@@ -15,10 +15,13 @@
 # package org.allbinary.graphics.j2me.workarea.tools
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import math
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
 
@@ -68,6 +71,7 @@ class LinesGraphicItem(GraphicItemInterface):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
     
 
+    @java_hints(linesNode="Node")
     def _constructor1(self, linesNode):
         from ab.org.allbinary.graphics.j2me.workarea.tools.Points import Points
         from ab.org.allbinary.graphics.j2me.workarea.tools.PointsDomUtil import PointsDomUtil
@@ -87,7 +91,7 @@ class LinesGraphicItem(GraphicItemInterface):
             pointNodes = DomHelper.getInstance().getWithoutTextNodes(lineNode.getChildNodes())
             pointOneNode = DomHelper.getInstance().searchNodeList(PointsDomUtil.getInstance().POINTONE, pointNodes)
             self.addPoint(pointOneNode.getChildNodes())
-            if index == numberOfLines - 1:
+            if index == (_jw if [_jw for _jw in (numberOfLines - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                 pointTwoNode = DomHelper.getInstance().searchNodeList(PointsDomUtil.getInstance().POINTTWO, pointNodes)
                 self.addPoint(pointTwoNode.getChildNodes())
         if numberOfLines == 0:
@@ -99,25 +103,27 @@ class LinesGraphicItem(GraphicItemInterface):
         from ab.org.allbinary.graphics.j2me.workarea.tools.PointsDomUtil import PointsDomUtil
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
         from ab.org.allbinary.graphics.PointFactory import PointFactory
-        self.treeNode = DefaultMutableTreeNode(PointsDomUtil.getInstance().LINES + LinesGraphicItem.item)
-        LinesGraphicItem.item += 1
+        self.treeNode = DefaultMutableTreeNode((_js if [_js for _js in (PointsDomUtil.getInstance().LINES,)][0] is not None else "null") + unicode(LinesGraphicItem.item))
+        LinesGraphicItem.item = LinesGraphicItem.item + 1 if LinesGraphicItem.item != 2147483647 else -2147483648
         self.points.init()
         self.pointTreeNodeVector = BasicArrayListD()
         self.fulcrumPoint = PointFactory.getInstance().createXY(0, 0)
     
 
     # throws Exception
+    @java_hints(x="int", y="int")
     def translate(self, x, y):
         from ab.org.allbinary.graphics.j2me.workarea.tools.Points import Points
         from ab.org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         from ab.org.allbinary.graphics.pipeline.BasicGraphicsPipeline import BasicGraphicsPipeline
-        StatusFactory.getInstance().setStatus("Translating: " + unicode(self.points.getPoints()))
+        StatusFactory.getInstance().setStatus("Translating: " + java_str(self.points.getPoints()))
         basicGraphicsPipeline = BasicGraphicsPipeline(self.points.getPoints())
         basicGraphicsPipeline.translate(x, y)
         self.points = Points()
         self.points.addPoints(basicGraphicsPipeline.getMatrix())
     
 
+    @java_hints(theta="float")
     def setRotate(self, theta):
         while theta > 2 * math.pi:
             theta -= 2 * math.pi
@@ -126,14 +132,17 @@ class LinesGraphicItem(GraphicItemInterface):
         self.theta = theta
     
 
+    @java_hints(theta="float")
     def addRotate(self, theta):
         self.setRotate(self.theta + theta)
     
 
+    @java_hints(angle="float")
     def setAngle(self, angle):
         self.setRotate(math.radians(angle))
     
 
+    @java_hints(angle="float")
     def addAngle(self, angle):
         self.setRotate(self.theta + math.radians(angle))
     
@@ -153,10 +162,12 @@ class LinesGraphicItem(GraphicItemInterface):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(pointNodes="NodeList")
     def addPoint_j1_1(self, pointNodes):
         with self._lock:
             return LinesGraphicItem.__dict__["_addPoint_j1_1_unlocked"].__get__(self, LinesGraphicItem)(pointNodes)
 
+    @java_hints(pointNodes="NodeList")
     def _addPoint_j1_1_unlocked(self, pointNodes):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.dom.DomHelper import DomHelper
@@ -178,16 +189,18 @@ class LinesGraphicItem(GraphicItemInterface):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(point="GPoint")
     def addPoint_j1_2(self, point):
         with self._lock:
             return LinesGraphicItem.__dict__["_addPoint_j1_2_unlocked"].__get__(self, LinesGraphicItem)(point)
 
+    @java_hints(point="GPoint")
     def _addPoint_j1_2_unlocked(self, point):
         from ab.org.allbinary.graphics.GPoint import GPoint
         self.points.getPoints().add(point)
         self.logUtil.putF(unicode(point), self, "addPoint")
         self.pointTreeNodeVector.add(DefaultMutableTreeNode(unicode(point)))
-        self.treeNode.add(self.pointTreeNodeVector.get(self.pointTreeNodeVector.size() - 1))
+        self.treeNode.add(self.pointTreeNodeVector.get((_jw if [_jw for _jw in (self.pointTreeNodeVector.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
 
     def addPoint(self, *args):
         if len(args) == 1 and True and (args[0] is None or any(base.__name__ == "NodeList" for base in type(args[0]).__mro__)):
@@ -209,7 +222,7 @@ class LinesGraphicItem(GraphicItemInterface):
         if self.points.getSize() > 0:
             lastPoint = self.points.getSize() - 1
             point = self.points.getPoints().removeAt(lastPoint)
-            index = self.pointTreeNodeVector.size() - 1
+            index = (_jw if [_jw for _jw in (self.pointTreeNodeVector.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if index > 0:
                 self.treeNode.remove(self.pointTreeNodeVector.get(index))
                 self.pointTreeNodeVector.remove(index)
@@ -229,6 +242,7 @@ class LinesGraphicItem(GraphicItemInterface):
     
 
     # throws Exception
+    @java_hints(list_="BasicArrayList")
     def duplicatePoints(self, list_):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.graphics.GPoint import GPoint
@@ -240,7 +254,7 @@ class LinesGraphicItem(GraphicItemInterface):
             if point is not None:
                 self.points.getPoints().add(PointFactory.getInstance().createXY(point.getX(), point.getY()))
                 self.pointTreeNodeVector.add(DefaultMutableTreeNode(unicode(point)))
-                self.treeNode.add(self.pointTreeNodeVector.get(self.pointTreeNodeVector.size() - 1))
+                self.treeNode.add(self.pointTreeNodeVector.get((_jw if [_jw for _jw in (self.pointTreeNodeVector.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
     
 
     # throws Exception
@@ -255,11 +269,13 @@ class LinesGraphicItem(GraphicItemInterface):
         return math.degrees(self.theta)
     
 
+    @java_hints(point="GPoint")
     def setFulcrumPoint(self, point):
         from ab.org.allbinary.graphics.GPoint import GPoint
         self.fulcrumPoint = point
     
 
+    @java_hints(g="Graphics", canvasAngle="float", dimension="IntegerDimension", x="int", y="int")
     def paint(self, g, canvasAngle, dimension, x, y):
         from ab.org.allbinary.graphics.j2me.workarea.tools.PointsUtil import PointsUtil
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -282,13 +298,14 @@ class LinesGraphicItem(GraphicItemInterface):
                 firstPoint = tempPointVector.get(0)
             for index in range(1, size):
                 secondPoint = tempPointVector.get(index)
-                graphics.drawLine((firstPoint.getX() * x) - (int(x / 4)), (firstPoint.getY() * y) - (int(y / 4)), (secondPoint.getX() * x) - (int(x / 4)), (secondPoint.getY() * y) - (int(y / 4)))
+                graphics.drawLine((firstPoint.getX() * x) - (java_idiv(x, 4)), (firstPoint.getY() * y) - (java_idiv(y, 4)), (secondPoint.getX() * x) - (java_idiv(x, 4)), (secondPoint.getY() * y) - (java_idiv(y, 4)))
                 firstPoint = secondPoint
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "mouseMoved", e)
     
 
     # throws Exception
+    @java_hints(canvasDom="CanvasDom")
     def toDom(self, canvasDom):
         from ab.org.allbinary.graphics.j2me.workarea.tools.PointsDomUtil import PointsDomUtil
         from ab.org.allbinary.graphics.j2me.workarea.canvas.CanvasDom import CanvasDom
@@ -304,6 +321,7 @@ class LinesGraphicItem(GraphicItemInterface):
         return self.points
     
 
+    @java_hints(points="Points")
     def setPointsInterface(self, points):
         self.points = points
     
@@ -312,10 +330,12 @@ class LinesGraphicItem(GraphicItemInterface):
         return self.color
     
 
+    @java_hints(color="Color")
     def setColor(self, color):
         self.color = color
     
 
+    @java_hints(mouseEvent="MouseEvent", x="int", y="int")
     def mouseClicked(self, mouseEvent, x, y):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.graphics.PointFactory import PointFactory
@@ -324,7 +344,7 @@ class LinesGraphicItem(GraphicItemInterface):
             mousePoint = PointFactory.getInstance().createXY(mouseEvent.getPoint().x, mouseEvent.getPoint().y)
             if (mouseEvent.getModifiers() & mouseEvent.BUTTON1_MASK) == mouseEvent.BUTTON1_MASK:
                 point = PointFactory.getInstance().createXY(java_divide(mousePoint.getX(), x), java_divide(mousePoint.getY(), y))
-                StatusFactory.getInstance().setStatus("Line Point Added: " + unicode(point))
+                StatusFactory.getInstance().setStatus("Line Point Added: " + (_js if [_js for _js in (unicode(point),)][0] is not None else "null"))
                 self.addPoint(point)
             elif (mouseEvent.getModifiers() & mouseEvent.BUTTON3_MASK) == mouseEvent.BUTTON3_MASK:
                 StatusFactory.getInstance().setStatus("Line Point Removed")
@@ -334,26 +354,32 @@ class LinesGraphicItem(GraphicItemInterface):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "mouseMoved", e)
     
 
+    @java_hints(mouseEvent="MouseEvent")
     def mouseEntered(self, mouseEvent):
         pass
     
 
+    @java_hints(mouseEvent="MouseEvent")
     def mouseExited(self, mouseEvent):
         pass
     
 
+    @java_hints(mouseEvent="MouseEvent", xPixelsPerCell="int", yPixelsPerCell="int")
     def mousePressed(self, mouseEvent, xPixelsPerCell, yPixelsPerCell):
         pass
     
 
+    @java_hints(mouseEvent="MouseEvent", xPixelsPerCell="int", yPixelsPerCell="int")
     def mouseReleased(self, mouseEvent, xPixelsPerCell, yPixelsPerCell):
         pass
     
 
+    @java_hints(mouseEvent="MouseEvent", xPixelsPerCell="int", yPixelsPerCell="int")
     def mouseDragged(self, mouseEvent, xPixelsPerCell, yPixelsPerCell):
         pass
     
 
+    @java_hints(mouseEvent="MouseEvent", x="int", y="int")
     def mouseMoved(self, mouseEvent, x, y):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.graphics.PointFactory import PointFactory
@@ -365,6 +391,7 @@ class LinesGraphicItem(GraphicItemInterface):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "mouseMoved", e)
     
 
+    @java_hints(keyEvent="KeyEvent")
     def keyPressed(self, keyEvent):
         from ab.org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         try:
@@ -384,10 +411,12 @@ class LinesGraphicItem(GraphicItemInterface):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.KEY_PRESSED, e)
     
 
+    @java_hints(keyEvent="KeyEvent")
     def keyReleased(self, keyEvent):
         pass
     
 
+    @java_hints(keyEvent="KeyEvent")
     def keyTyped(self, keyEvent):
         pass
 # from java.awt.Color import Color

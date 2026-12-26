@@ -15,7 +15,10 @@
 # package org.allbinary.logic.communication.http.file.upload.media
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 
 
@@ -82,35 +85,42 @@ class UploadMediaSingleton(object):
         return UploadMediaSingleton.uploadMedia
     
 
+    @java_hints(mediaFileType="str")
     def isReaderSupported(self, mediaFileType):
         return self.readerFileTypesHashMap.containsKey(mediaFileType)
     
 
+    @java_hints(mediaFileType="str")
     def isWriterSupported(self, mediaFileType):
         return self.readerFileTypesHashMap.containsKey(mediaFileType)
     
 
+    @java_hints(mediaFileType="str")
     def isSupported(self, mediaFileType):
         return self.isReaderSupported(mediaFileType) and self.isWriterSupported(mediaFileType)
     
 
+    @java_hints(mediaFileType="str", aMediaType="str")
     def isMedia_j2(self, mediaFileType, aMediaType):
         return self.isReaderMedia(mediaFileType, aMediaType) and self.isWriterMedia(mediaFileType, aMediaType)
     
 
+    @java_hints(mediaFileType="str", aMediaType="str")
     def isReaderMedia(self, mediaFileType, aMediaType):
         return self.isMedia(mediaFileType, aMediaType, self.readerFileTypesHashMap)
     
 
+    @java_hints(mediaFileType="str", aMediaType="str")
     def isWriterMedia(self, mediaFileType, aMediaType):
         return self.isMedia(mediaFileType, aMediaType, self.writerFileTypesHashMap)
     
 
+    @java_hints(mediaFileType="str", aMediaType="str", hashMap="HashMap")
     def isMedia_j3(self, mediaFileType, aMediaType, hashMap):
         from ab.java.util.HashMap import HashMap
         if hashMap.containsKey(mediaFileType):
             mediaType = hashMap.get(mediaFileType)
-            if ((mediaType > aMediaType) - (mediaType < aMediaType)) == 0:
+            if java_compare_to(mediaType, aMediaType) == 0:
                 return True
             else:
                 return False

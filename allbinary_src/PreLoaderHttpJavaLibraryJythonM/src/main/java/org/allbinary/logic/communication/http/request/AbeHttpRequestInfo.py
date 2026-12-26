@@ -15,8 +15,11 @@
 # package org.allbinary.logic.communication.http.request
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class AbeHttpRequestInfo(object):
@@ -44,6 +47,7 @@ class AbeHttpRequestInfo(object):
             AbeHttpRequestInfo._constructor1_2(self, *args)
     
 
+    @java_hints(hashMap="HashMap")
     def _constructor1_1(self, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
@@ -57,6 +61,7 @@ class AbeHttpRequestInfo(object):
         self.requestedFilePath = stringUtil.getNonNull(hashMap.get(self.abeHttpRequestInfoData.REQUEST_FILE_PATH))
     
 
+    @java_hints(httpServletRequest="HttpServletRequest")
     def _constructor1_2(self, httpServletRequest):
         from ab.java.util.Enumeration import Enumeration
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
@@ -68,12 +73,12 @@ class AbeHttpRequestInfo(object):
             key = enumuration.nextElement()
             value = httpServletRequest.getHeader(key)
             if key.find("user") >= 0:
-                self.httpUserAgent = "key: " + key + " value: " + value
+                self.httpUserAgent = "key: " + (key if key is not None else "null") + " value: " + (value if value is not None else "null")
         self.remoteHostByAddr = stringUtil.EMPTY_STRING
         self.remoteAddress = httpServletRequest.getRemoteAddr()
         self.remoteHost = httpServletRequest.getRemoteHost()
         self.requestedFilePath = httpServletRequest.getServletPath()
-        self.remotePort = unicode(httpServletRequest.getRemotePort())
+        self.remotePort = java_str(httpServletRequest.getRemotePort())
     
 
     def toHashMap(self):

@@ -15,8 +15,10 @@
 # package org.allbinary.business.user.role
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_equals
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 # from java.io.Serializable import Serializable
 
 
@@ -36,10 +38,12 @@ class BasicUserRole(object):
             BasicUserRole._constructor5(self, *args)
     
 
+    @java_hints(aRole="str", a_int_RoleId="int", aSessionTimeout="long", aSessionInactivityTimeout="long")
     def _constructor4(self, aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout):
         BasicUserRole._constructor5(self, aRole, aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout)
     
 
+    @java_hints(aRole="str", aDisplayValue="str", a_int_RoleId="int", aSessionTimeout="long", aSessionInactivityTimeout="long")
     def _constructor5(self, aRole, aDisplayValue, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout):
         from ab.org.allbinary.business.user.role.BasicUserRoles import BasicUserRoles
         BasicUserRole._init_fields(self)
@@ -67,11 +71,13 @@ class BasicUserRole(object):
         return self.sessionInactivityTimeout
     
 
+    @java_hints(basicUserRole="BasicUserRole")
     def equals(self, basicUserRole):
         if self.getRoleId() == basicUserRole.getRoleId():
             return True
         return False
 
+    @java_hints(other="object")
     def __eq__(self, other):
         return self.equals(other)
 

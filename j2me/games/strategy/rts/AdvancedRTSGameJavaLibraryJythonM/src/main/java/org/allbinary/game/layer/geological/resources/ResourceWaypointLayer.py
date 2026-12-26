@@ -15,8 +15,10 @@
 # package org.allbinary.game.layer.geological.resources
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.layer.waypoint.WaypointLayer import WaypointLayer
 
 
@@ -24,6 +26,7 @@ from ab.org.allbinary.game.layer.waypoint.WaypointLayer import WaypointLayer
 class ResourceWaypointLayer(WaypointLayer):
     
 
+    @java_hints(remoteInfo="RemoteInfo", parentLayer="PathFindingLayerInterface", groupInterface="list[Group]", rootName="str", name="str", animationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", proceduralAnimationInterfaceFactoryInterface="ProceduralAnimationInterfaceFactoryInterface", rectangle="Rectangle", x="int", y="int")
     def __init__(self, remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y):
         from ab.org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
         from ab.org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface import ProceduralAnimationInterfaceFactoryInterface

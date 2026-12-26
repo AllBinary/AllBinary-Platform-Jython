@@ -7,9 +7,12 @@
 # package org.allbinary.logic.communication.sql
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 
 
@@ -73,6 +76,7 @@ class AbDatabaseManagement(AbSqlBean):
             AbDatabaseManagement._constructor1_2(self, *args)
     
 
+    @java_hints(databaseConnectionInfoInterface="DatabaseConnectionInfoInterface")
     def _constructor1_1(self, databaseConnectionInfoInterface):
         AbDatabaseManagement._java_defaults(self)
         from ab.org.allbinary.business.init.db.DatabaseConnectionInfoInterface import DatabaseConnectionInfoInterface
@@ -81,6 +85,7 @@ class AbDatabaseManagement(AbSqlBean):
         AbDatabaseManagement._init_fields(self)
     
 
+    @java_hints(connectionInfo="DbConnectionInfo")
     def _constructor1_2(self, connectionInfo):
         AbDatabaseManagement._java_defaults(self)
         from ab.org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
@@ -98,6 +103,7 @@ class AbDatabaseManagement(AbSqlBean):
     
 
     # throws Exception
+    @java_hints(hostName="str", db="str", userName="str", password="str")
     def addDbUser_j4(self, hostName, db, userName, password):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         stringBuffer = StringMaker()
@@ -117,6 +123,7 @@ class AbDatabaseManagement(AbSqlBean):
         return True
     
 
+    @java_hints(db="str", userName="str", password="str")
     def addDbUser_j3(self, db, userName, password):
         try:
             self.addDbUser(self.AT_LOCALHOST, db, userName, password)
@@ -125,7 +132,7 @@ class AbDatabaseManagement(AbSqlBean):
                 self.addDbUser(hostName, db, userName, password)
             return True
         except Exception as e:
-            self.logUtil.put(self.UNABLE_TO_CREATE_USER + userName, self, self.METHOD_ADD_USER, e)
+            self.logUtil.put((self.UNABLE_TO_CREATE_USER if self.UNABLE_TO_CREATE_USER is not None else "null") + (userName if userName is not None else "null"), self, self.METHOD_ADD_USER, e)
             return False
 
     def addDbUser(self, *args):
@@ -134,15 +141,16 @@ class AbDatabaseManagement(AbSqlBean):
         return super(AbDatabaseManagement, self).addDbUser(*args)
     
 
+    @java_hints(db="str")
     def addDb(self, db):
         try:
-            sqlStatement = unicode(self.sqlStrings.CREATE_DATABASE) + db
+            sqlStatement = (self.sqlStrings.CREATE_DATABASE if self.sqlStrings.CREATE_DATABASE is not None else "null") + (db if db is not None else "null")
             self.sqlCommandLog.append(sqlStatement)
             self.sqlCommandLog.append(self.commonSeps.NEW_LINE)
             java_super_call(super(AbDatabaseManagement, self), "executeSQLStatement", sqlStatement)
             return True
         except Exception as e:
-            self.logUtil.put(self.UNABLE_TO_CREATE_DATABASE + db, self, self.METHOD_ADD_DB, e)
+            self.logUtil.put((self.UNABLE_TO_CREATE_DATABASE if self.UNABLE_TO_CREATE_DATABASE is not None else "null") + (db if db is not None else "null"), self, self.METHOD_ADD_DB, e)
             return False
 # from java.net.InetAddress import InetAddress
 # from org.allbinary.business.init.db.DatabaseConnectionInfoInterface import DatabaseConnectionInfoInterface

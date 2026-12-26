@@ -15,9 +15,12 @@
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.input.automation.actions.script.condition.processors.input.BasicProfileActionScriptInput import BasicProfileActionScriptInput
 from ab.org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputInterface import MouseActionScriptInputInterface
@@ -47,6 +50,7 @@ class MouseActionScriptInput(object):
             MouseActionScriptInput._constructor0(self, *args)
     
 
+    @java_hints(node="Node")
     def _constructor1(self, node):
         MouseActionScriptInput._java_defaults(self)
         from ab.org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputData import MouseActionScriptInputData
@@ -68,16 +72,16 @@ class MouseActionScriptInput(object):
             nodeList = actionNode.getChildNodes()
             for index in range(0, nodeList.getLength()):
                 childNode = nodeList.item(index)
-                if childNode.getNodeName().compareTo(MouseActionScriptInputData.BUTTONS) == 0:
+                if java_compare_to(childNode.getNodeName(), MouseActionScriptInputData.BUTTONS) == 0:
                     buttons = DomNodeHelper.getTextNodeValue(childNode)
-                    self.setButtonClicks(int(unicode(buttons)))
-                elif childNode.getNodeName().compareTo(MouseActionScriptInputData.MOVE) == 0:
+                    self.setButtonClicks(int(int(buttons)))
+                elif java_compare_to(childNode.getNodeName(), MouseActionScriptInputData.MOVE) == 0:
                     mouseXNode = DomSearchHelper.getNode(MouseActionScriptInputData.MOVE_X, childNode.getChildNodes())
                     mouseXString = DomNodeHelper.getTextNodeValue(mouseXNode)
-                    mouseXInteger = unicode(mouseXString)
+                    mouseXInteger = int(mouseXString)
                     mouseYNode = DomSearchHelper.getNode(MouseActionScriptInputData.MOVE_Y, childNode.getChildNodes())
                     mouseYString = DomNodeHelper.getTextNodeValue(mouseYNode)
-                    mouseYInteger = unicode(mouseYString)
+                    mouseYInteger = int(mouseYString)
                     newPoint = Point(int(mouseXInteger), int(mouseYInteger))
                     self.setPoint(newPoint)
                 else:
@@ -98,6 +102,7 @@ class MouseActionScriptInput(object):
         self.mouseActionScriptInputJPanel = MouseActionScriptInputJPanel(self)
     
 
+    @java_hints(point="Point")
     def setPoint(self, point):
         self.point = point
     
@@ -110,6 +115,7 @@ class MouseActionScriptInput(object):
         return self.buttons
     
 
+    @java_hints(buttons="int")
     def setButtonClicks(self, buttons):
         self.buttons = buttons
     
@@ -123,12 +129,13 @@ class MouseActionScriptInput(object):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.StdUtil import StdUtil
         hashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(MouseActionScriptInputData.BUTTONS, unicode(self.getButtonClicks()))
-        self.logUtil.putF("HashMap: " + unicode(hashMap), self, "toHashMap()")
+        hashMap.put(MouseActionScriptInputData.BUTTONS, java_str(self.getButtonClicks()))
+        self.logUtil.putF("HashMap: " + (_js if [_js for _js in (unicode(hashMap),)][0] is not None else "null"), self, "toHashMap()")
         return hashMap
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputData import MouseActionScriptInputData
         from ab.org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputData import MouseActionScriptInputData
@@ -143,13 +150,14 @@ class MouseActionScriptInput(object):
         mouseNode = ModDomHelper.createNodeWithValueNodes(document, MouseActionScriptInputData.NAME, self.toHashMap())
         node.appendChild(mouseNode)
         hashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(MouseActionScriptInputData.MOVE_X, unicode(self.getPoint().x))
-        hashMap.put(MouseActionScriptInputData.MOVE_Y, unicode(self.getPoint().y))
+        hashMap.put(MouseActionScriptInputData.MOVE_X, java_str(self.getPoint().x))
+        hashMap.put(MouseActionScriptInputData.MOVE_Y, java_str(self.getPoint().y))
         mouseNode.appendChild(ModDomHelper.createNodeWithValueNodes(document, MouseActionScriptInputData.MOVE, hashMap))
         return node
     
 
     # throws Exception
+    @java_hints(frame="int")
     def process(self, frame):
         from ab.org.allbinary.input.automation.actions.script.condition.processors.input.MouseInputAutomationProcessor import MouseInputAutomationProcessor
         MouseInputAutomationProcessor.process(self)
@@ -175,7 +183,7 @@ class MouseActionScriptInput(object):
             buttonStringBuffer.append(booleanFactory.TRUE_STRING)
         else:
             buttonStringBuffer.append(booleanFactory.FALSE_STRING)
-        self.logUtil.putF("Input Type: " + self.getInputRobotInterface().getName() + " Point: " + unicode(self.getPoint()) + " Buttons Clicked: " + unicode(buttonStringBuffer), self, "log")
+        self.logUtil.putF("Input Type: " + (_js if [_js for _js in (self.getInputRobotInterface().getName(),)][0] is not None else "null") + " Point: " + java_str(self.getPoint()) + " Buttons Clicked: " + (_js if [_js for _js in (unicode(buttonStringBuffer),)][0] is not None else "null"), self, "log")
 # from java.awt.Point import Point
 # from java.awt.event.InputEvent import InputEvent
 # from java.util.HashMap import HashMap

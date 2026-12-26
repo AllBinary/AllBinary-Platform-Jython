@@ -15,8 +15,10 @@
 # package org.allbinary.time
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import time
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class GameTickTimeDelayHelper(object):
@@ -27,6 +29,7 @@ class GameTickTimeDelayHelper(object):
         if "lastStartTime" not in vars(self): self.lastStartTime = 0
     
 
+    @java_hints(startTime="long")
     def __init__(self, startTime):
         GameTickTimeDelayHelper._init_fields(self)
         self.startTime = startTime
@@ -46,6 +49,6 @@ class GameTickTimeDelayHelper(object):
     
 
     def getTimeFromStart(self):
-        return self.startTime - self.lastStartTime
+        return (_jw if [_jw for _jw in (self.startTime - self.lastStartTime,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
 
 

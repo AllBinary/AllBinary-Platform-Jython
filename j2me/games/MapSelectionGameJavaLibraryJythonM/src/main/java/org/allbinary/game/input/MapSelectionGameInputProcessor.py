@@ -15,10 +15,13 @@
 # package org.allbinary.game.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_new_inner
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.canvas.Processor import Processor
 from ab.org.allbinary.thread.ABRunnable import ABRunnable
@@ -38,6 +41,7 @@ class MapSelectionGameInputProcessor(object):
             if "inputProcessor" not in vars(self): self.inputProcessor = None
         
 
+        @java_hints(inputProcessor="MapSelectionGameInputProcessor")
         def __init__(self, inputProcessor):
             MapSelectionGameInputProcessor.MapSelectionRunnable._java_defaults(self)
             super(MapSelectionGameInputProcessor.MapSelectionRunnable, self).__init__()
@@ -85,9 +89,10 @@ class MapSelectionGameInputProcessor(object):
         self.inputTimeHelper = TimeDelayHelper(650)
         if "playerGameInput" not in vars(self): self.playerGameInput = None
         if "lockedIndex" not in vars(self): self.lockedIndex = 0
-        self.abRunnable = java_new_inner(self, MapSelectionRunnable, self)
+        self.abRunnable = java_new_inner(self, MapSelectionGameInputProcessor.MapSelectionRunnable, self)
     
 
+    @java_hints(gameCanvas="AllBinaryGameCanvas", raceTrackGeographicMapInterfaceFactoryInterface="MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface", mapSelectorPaintable="PreGameSelectorPaintable", lockedIndex="int")
     def __init__(self, gameCanvas, raceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable, lockedIndex):
         MapSelectionGameInputProcessor._java_defaults(self)
         from ab.org.allbinary.game.input.GameInputProcessorComposite import GameInputProcessorComposite
@@ -109,6 +114,7 @@ class MapSelectionGameInputProcessor(object):
     
 
     # throws Exception
+    @java_hints(list_="BasicArrayList")
     def onInput(self, list_):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -140,6 +146,7 @@ class MapSelectionGameInputProcessor(object):
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager")
     def processInput(self, layerManager):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         pass

@@ -15,8 +15,10 @@
 # package org.allbinary.graphics.j2me
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 @java_inherited_overloads
@@ -42,6 +44,7 @@ class GraphicsException(Exception):
             GraphicsException._constructor3_2(self, *args)
     
 
+    @java_hints(msg="str", obj="object", method="str")
     def _constructor3_1(self, msg, obj, method):
         GraphicsException._java_defaults(self)
         super(GraphicsException, self).__init__(msg)
@@ -53,6 +56,7 @@ class GraphicsException(Exception):
             pass
     
 
+    @java_hints(msg="str", className="str", method="str")
     def _constructor3_2(self, msg, className, method):
         GraphicsException._java_defaults(self)
         super(GraphicsException, self).__init__(msg)

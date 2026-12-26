@@ -15,7 +15,10 @@
 # package org.allbinary.game
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -37,6 +40,7 @@ class GameInfo(object):
         self.NEXT_GAME_LEVEL = "nextGameLevel"
     
 
+    @java_hints(gameType="GameType", gameMode="GameMode", playerType="PlayerType", highestLevel="int", currentLevel="int")
     def __init__(self, gameType, gameMode, playerType, highestLevel, currentLevel):
         GameInfo._init_fields(self)
         self.gameType = gameType
@@ -62,6 +66,7 @@ class GameInfo(object):
         return self.highestLevel
     
 
+    @java_hints(highestLevel="int")
     def setHighestLevel(self, highestLevel):
         self.highestLevel = highestLevel
     
@@ -70,6 +75,7 @@ class GameInfo(object):
         return self.currentLevel
     
 
+    @java_hints(currentLevel="int")
     def setCurrentLevel(self, currentLevel):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.currentLevel = currentLevel
@@ -81,13 +87,13 @@ class GameInfo(object):
         from ab.org.allbinary.string.CommonSeps import CommonSeps
         from ab.org.allbinary.string.CommonLabels import CommonLabels
         if self.getCurrentLevel() < self.getHighestLevel():
-            self.currentLevel += 1
+            self.currentLevel = self.currentLevel + 1 if self.currentLevel != 2147483647 else -2147483648
         self.logUtil.putF(unicode(StringMaker().append(CommonLabels.getInstance().NEXT).append(CommonSeps.getInstance().SPACE).append(self.NEW_LEVEL).appendint(self.getCurrentLevel())), self, self.NEXT_GAME_LEVEL)
     
 
     def previousGameLevel(self):
         if self.getCurrentLevel() > 1:
-            self.currentLevel -= 1
+            self.currentLevel = self.currentLevel - 1 if self.currentLevel != -2147483648 else 2147483647
     
 
     def isLastLevel(self):
@@ -104,8 +110,8 @@ class GameInfo(object):
         hashtable.put(self.gameInfoData.GAME_TYPE, unicode(self.getGameType()))
         hashtable.put(self.gameInfoData.GAME_MODE, unicode(self.gameMode))
         hashtable.put(self.gameInfoData.PLAYER_TYPE, unicode(self.playerType))
-        hashtable.put(self.gameInfoData.HIGHEST_LEVEL, unicode(self.getHighestLevel()))
-        hashtable.put(self.gameInfoData.CURRENT_LEVEL, unicode(self.currentLevel))
+        hashtable.put(self.gameInfoData.HIGHEST_LEVEL, java_str(self.getHighestLevel()))
+        hashtable.put(self.gameInfoData.CURRENT_LEVEL, java_str(self.currentLevel))
         return hashtable
     
 

@@ -3,7 +3,9 @@
 # package org.allbinary.game
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -25,6 +27,7 @@ class BasicGameInfoFactory(object):
         BasicGameInfoFactory._init_fields(self)
     
 
+    @java_hints(total="int")
     def init(self, total):
         self.currentReleaseIndex = 0
         self.currentDestroyIndex = 0
@@ -39,7 +42,7 @@ class BasicGameInfoFactory(object):
     
 
     def howManyLeft(self):
-        return self.total - self.currentDestroyIndex
+        return (_jw if [_jw for _jw in (self.total - self.currentDestroyIndex,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 
 def _BasicGameInfoFactory_SINGLETON():

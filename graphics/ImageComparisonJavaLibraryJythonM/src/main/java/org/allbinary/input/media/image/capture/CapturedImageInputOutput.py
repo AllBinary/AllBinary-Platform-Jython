@@ -15,7 +15,10 @@
 # package org.allbinary.input.media.image.capture
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.media.image.io.ImageIOInterface import ImageIOInterface
 
 
@@ -30,6 +33,7 @@ class CapturedImageInputOutput(ImageIOInterface):
     
 
     # throws Exception
+    @java_hints(frame="int")
     def save_j1(self, frame):
         from ab.org.allbinary.input.media.image.capture.CapturedBufferedImagesCacheSingleton import CapturedBufferedImagesCacheSingleton
         from ab.org.allbinary.logic.util.cache.AutomaticCacheInterface import AutomaticCacheInterface
@@ -37,10 +41,11 @@ class CapturedImageInputOutput(ImageIOInterface):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         commonStrings = CommonStrings.getInstance()
         capturedBufferedImageCacheable = ((CapturedBufferedImagesCacheSingleton.getInstance()).get(frame))
-        self.logUtil.putF(("Saving: " + unicode(capturedBufferedImageCacheable)), self, commonStrings.SAVE)
+        self.logUtil.putF(("Saving: " + (_js if [_js for _js in (unicode(capturedBufferedImageCacheable),)][0] is not None else "null")), self, commonStrings.SAVE)
         self.save(capturedBufferedImageCacheable.getBufferedImage(), frame)
     
 
+    @java_hints(bufferedImage="BufferedImage", frame="int")
     def save_j2(self, bufferedImage, frame):
         from ab.org.allbinary.input.automation.ImageOutputData import ImageOutputData
         from ab.org.allbinary.logic.java.number.LongUtil import LongUtil
@@ -56,7 +61,7 @@ class CapturedImageInputOutput(ImageIOInterface):
         filePathStringBuffer.append(LongUtil.fillIn(unicode(frame)))
         filePathStringBuffer.append(MediaDataFactory.getInstance().JPG.getExtension())
         filePath = unicode(filePathStringBuffer)
-        self.logUtil.putF(("Image File Path: " + filePath + imageUtil.toString(bufferedImage)), self, commonStrings.SAVE)
+        self.logUtil.putF(("Image File Path: " + (filePath if filePath is not None else "null") + (_js if [_js for _js in (imageUtil.toString(bufferedImage),)][0] is not None else "null")), self, commonStrings.SAVE)
         imagePersistanceUtil = ImagePersistanceUtil.getInstance()
         imagePersistanceUtil.saveWithImageIO(filePath, bufferedImage)
 

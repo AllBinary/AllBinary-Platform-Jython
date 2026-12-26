@@ -15,9 +15,11 @@
 # package org.allbinary.logic.visual.dhtml.html.select
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.logic.visual.dhtml.html.HtmlTag import HtmlTag
 
 
@@ -60,6 +62,7 @@ class HtmlSelect(HtmlTag):
         self.isMultipleSelect = False
     
 
+    @java_hints(before="str", size="str", name="str", after="str")
     def __init__(self, before, size, name, after):
         HtmlSelect._java_defaults(self)
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -72,10 +75,12 @@ class HtmlSelect(HtmlTag):
         self.options = BasicArrayListD()
     
 
+    @java_hints(key="str")
     def addOption(self, key):
         self.options.add(key)
     
 
+    @java_hints(fileName="str")
     def addOptions(self, fileName):
         from ab.org.allbinary.logic.io.LineReader import LineReader
         try:
@@ -87,6 +92,7 @@ class HtmlSelect(HtmlTag):
             self.addOption("Error")
     
 
+    @java_hints(selected="str")
     def setSelected(self, selected):
         self.selected = selected
     
@@ -95,6 +101,7 @@ class HtmlSelect(HtmlTag):
         return self.isMultipleSelect
     
 
+    @java_hints(value="bool")
     def setMultiple(self, value):
         self.isMultipleSelect = value
     
@@ -107,11 +114,11 @@ class HtmlSelect(HtmlTag):
         optionsSize = len(optionsArray)
         for i in range(0, optionsSize):
             value = optionsArray[i]
-            if value is not None and value.compareTo(stringUtil.EMPTY_STRING) != 0:
-                result += unicode(self.STARTOPTION)
-                result += unicode(self.END)
-                result += unicode(value)
-                result += unicode(self.ENDOPTION)
+            if value is not None and java_compare_to(value, stringUtil.EMPTY_STRING) != 0:
+                result = result if result is not None else "null"; result += java_str(self.STARTOPTION)
+                result = result if result is not None else "null"; result += java_str(self.END)
+                result = result if result is not None else "null"; result += java_str(value)
+                result = result if result is not None else "null"; result += java_str(self.ENDOPTION)
         return result
     
 
@@ -122,27 +129,27 @@ class HtmlSelect(HtmlTag):
         attributeKeys = self.otherAttributes.keySet().toArray()
         attributeSize = len(attributeKeys)
         result = self.before
-        result += unicode(self.STARTSELECT)
-        result += unicode(self.NAME)
-        result += unicode(self.name)
-        result += "\" "
-        result += unicode(self.SIZE)
-        result += unicode(self.size)
-        result += "\" "
+        result = result if result is not None else "null"; result += java_str(self.STARTSELECT)
+        result = result if result is not None else "null"; result += java_str(self.NAME)
+        result = result if result is not None else "null"; result += java_str(self.name)
+        result = result if result is not None else "null"; result += "\" "
+        result = result if result is not None else "null"; result += java_str(self.SIZE)
+        result = result if result is not None else "null"; result += java_str(self.size)
+        result = result if result is not None else "null"; result += "\" "
         for i in range(0, attributeSize):
             key = attributeKeys[i]
             value = self.otherAttributes.get(key)
-            if value is not None and value.compareTo(stringUtil.EMPTY_STRING) != 0:
-                result += unicode(key)
-                result += "=\""
-                result += unicode(value)
-                result += "\" "
+            if value is not None and java_compare_to(value, stringUtil.EMPTY_STRING) != 0:
+                result = result if result is not None else "null"; result += java_str(key)
+                result = result if result is not None else "null"; result += "=\""
+                result = result if result is not None else "null"; result += java_str(value)
+                result = result if result is not None else "null"; result += "\" "
         if java_predicate(self, "isMultiple"):
-            result += " " + self.multiple + " "
-        result += unicode(self.END)
-        result += unicode(self.getOptions())
-        result += unicode(self.ENDSELECT)
-        result += unicode(self.after)
+            result += " " + (self.multiple if self.multiple is not None else "null") + " "
+        result = result if result is not None else "null"; result += java_str(self.END)
+        result = result if result is not None else "null"; result += java_str(self.getOptions())
+        result = result if result is not None else "null"; result += java_str(self.ENDSELECT)
+        result = result if result is not None else "null"; result += java_str(self.after)
         return result
 
     def __str__(self):

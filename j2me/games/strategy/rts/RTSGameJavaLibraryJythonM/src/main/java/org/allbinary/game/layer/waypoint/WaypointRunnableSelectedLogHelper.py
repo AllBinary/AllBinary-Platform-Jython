@@ -15,8 +15,11 @@
 # package org.allbinary.game.layer.waypoint
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper import WaypointRunnableLogHelper
 
@@ -45,12 +48,14 @@ class WaypointRunnableSelectedLogHelper(WaypointRunnableLogHelper):
         return WaypointRunnableSelectedLogHelper.instanceC
     
 
+    @java_hints(pathFindingLayerInterface="PathFindingLayerInterface")
     def start(self, pathFindingLayerInterface):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.logUtil.putF(unicode(StringMaker().append(pathFindingLayerInterface.getName()).append(self.commonStrings.START_RUNNABLE)), self, self.commonStrings.RUN)
     
 
+    @java_hints(pathFindingLayerInterface="PathFindingLayerInterface")
     def end(self, pathFindingLayerInterface):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.logic.string.StringMaker import StringMaker

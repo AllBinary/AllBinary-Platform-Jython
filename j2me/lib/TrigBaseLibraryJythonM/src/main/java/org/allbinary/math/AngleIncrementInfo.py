@@ -15,8 +15,11 @@
 # package org.allbinary.math
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class AngleIncrementInfo(object):
@@ -31,6 +34,7 @@ class AngleIncrementInfo(object):
         self.frameUtil = FrameUtil.getInstance()
     
 
+    @java_hints(angleIncrement="int")
     def __init__(self, angleIncrement):
         from ab.org.allbinary.math.AngleFactory import AngleFactory
         from ab.org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
@@ -45,6 +49,7 @@ class AngleIncrementInfo(object):
         self.RIGHT_FRAME = smallIntegerSingletonFactory.getAt(java_divide(angleFactory.RIGHT.getValue(), self.angleIncrement))
     
 
+    @java_hints(frame="int")
     def getFrameAngle(self, frame):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         return self.frameUtil.getFrameAngle(frame, self.angleIncrement)
@@ -64,17 +69,18 @@ class AngleIncrementInfo(object):
         return self.toString()
     
 
+    @java_hints(angle="int")
     def getClosestGeneralDirection(self, angle):
         from ab.org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
         from ab.jsinterop.annotations.JsMethod import JsMethod
         closestDirection = SmallIntegerSingletonFactory.getInstance().getAt(360)
-        if int(self.UP_FRAME) - angle < int(closestDirection) - angle:
+        if (_jw if [_jw for _jw in (int(self.UP_FRAME) - angle,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < (_jw if [_jw for _jw in (int(closestDirection) - angle,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             closestDirection = self.UP_FRAME
-        if int(self.DOWN_FRAME) - angle < int(closestDirection) - angle:
+        if (_jw if [_jw for _jw in (int(self.DOWN_FRAME) - angle,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < (_jw if [_jw for _jw in (int(closestDirection) - angle,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             closestDirection = self.DOWN_FRAME
-        if int(self.LEFT_FRAME) - angle < int(closestDirection) - angle:
+        if (_jw if [_jw for _jw in (int(self.LEFT_FRAME) - angle,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < (_jw if [_jw for _jw in (int(closestDirection) - angle,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             closestDirection = self.LEFT_FRAME
-        if int(self.RIGHT_FRAME) - angle < int(closestDirection) - angle:
+        if (_jw if [_jw for _jw in (int(self.RIGHT_FRAME) - angle,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < (_jw if [_jw for _jw in (int(closestDirection) - angle,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             closestDirection = self.RIGHT_FRAME
         return int(closestDirection)
 # from jsinterop.annotations.JsType import JsType

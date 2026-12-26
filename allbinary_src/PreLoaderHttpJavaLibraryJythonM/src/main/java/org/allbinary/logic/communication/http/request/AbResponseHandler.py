@@ -15,8 +15,10 @@
 # package org.allbinary.logic.communication.http.request
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class AbResponseHandler(object):
@@ -32,6 +34,7 @@ class AbResponseHandler(object):
 
     # throws JspTagException
     @staticmethod
+    @java_hints(pageContext="PageContext", e="Exception")
     def sendJspTagRedirect(pageContext, e):
         from ab.org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
@@ -50,6 +53,7 @@ class AbResponseHandler(object):
 
     # throws ServletException
     @staticmethod
+    @java_hints(pageContext="PageContext", e="Exception")
     def sendServletRedirect(pageContext, e):
         from ab.org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
@@ -68,6 +72,7 @@ class AbResponseHandler(object):
 
     # throws JspTagException
     @staticmethod
+    @java_hints(pageContext="PageContext", e="Exception")
     def sendJspTagLicensingRedirect(pageContext, e):
         from ab.org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
@@ -86,6 +91,7 @@ class AbResponseHandler(object):
 
     # throws ServletException
     @staticmethod
+    @java_hints(pageContext="PageContext", e="Exception")
     def sendServletLicensingRedirect(pageContext, e):
         from ab.org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
@@ -104,6 +110,7 @@ class AbResponseHandler(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(pageContext="PageContext", page="str")
     def sendRedirect(pageContext, page):
         request = pageContext.getRequest()
         response = pageContext.getResponse()
@@ -114,7 +121,7 @@ class AbResponseHandler(object):
             try:
                 requestDispatcher.forward(request, response)
             except Exception as e:
-                pageContext.getOut().print_("Error: " + page)
+                pageContext.getOut().print_("Error: " + (page if page is not None else "null"))
 # from javax.servlet.RequestDispatcher import RequestDispatcher
 # from javax.servlet.ServletException import ServletException
 # from javax.servlet.http.HttpServletRequest import HttpServletRequest

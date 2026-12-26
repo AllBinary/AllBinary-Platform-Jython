@@ -3,8 +3,10 @@
 # package javax.microedition.khronos.opengles
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.javax.microedition.khronos.opengles.GL10 import GL10
 
 
@@ -135,22 +137,27 @@ class GL11(GL10):
     GL_WRITE_ONLY = 35001
     
 
+    @java_hints(target="int", buffer="int")
     def glBindBuffer(self, target, buffer):
         raise NotImplementedError()
     
 
+    @java_hints(target="int", size="int", data="Buffer", usage="int")
     def glBufferData(self, target, size, data, usage):
         raise NotImplementedError()
     
 
+    @java_hints(target="int", offset="int", size="int", data="Buffer")
     def glBufferSubData(self, target, offset, size, data):
         raise NotImplementedError()
     
 
+    @java_hints(plane="int", equation="list[float]", offset="int")
     def glClipPlanef_j3(self, plane, equation, offset):
         raise NotImplementedError()
     
 
+    @java_hints(plane="int", equation="FloatBuffer")
     def glClipPlanef_j2(self, plane, equation):
         raise NotImplementedError()
 
@@ -160,18 +167,22 @@ class GL11(GL10):
         return super(GL11, self).glClipPlanef(*args)
     
 
+    @java_hints(red="int", green="int", blue="int", alpha="int")
     def glColor4ub(self, red, green, blue, alpha):
         raise NotImplementedError()
     
 
+    @java_hints(size="int", type_="int", stride="int", offset="int")
     def glColorPointer(self, size, type_, stride, offset):
         raise NotImplementedError()
     
 
+    @java_hints(n="int", buffers="list[int]", offset="int")
     def glDeleteBuffers_j3(self, n, buffers, offset):
         raise NotImplementedError()
     
 
+    @java_hints(n="int", buffers="IntBuffer")
     def glDeleteBuffers_j2(self, n, buffers):
         raise NotImplementedError()
 
@@ -181,14 +192,17 @@ class GL11(GL10):
         return super(GL11, self).glDeleteBuffers(*args)
     
 
+    @java_hints(mode="int", count="int", type_="int", offset="int")
     def glDrawElements(self, mode, count, type_, offset):
         raise NotImplementedError()
     
 
+    @java_hints(n="int", buffers="list[int]", offset="int")
     def glGenBuffers_j3(self, n, buffers, offset):
         raise NotImplementedError()
     
 
+    @java_hints(n="int", buffers="IntBuffer")
     def glGenBuffers_j2(self, n, buffers):
         raise NotImplementedError()
 
@@ -198,10 +212,12 @@ class GL11(GL10):
         return super(GL11, self).glGenBuffers(*args)
     
 
+    @java_hints(target="int", pname="int", params="list[int]", offset="int")
     def glGetBufferParameteriv_j4(self, target, pname, params, offset):
         raise NotImplementedError()
     
 
+    @java_hints(target="int", pname="int", params="IntBuffer")
     def glGetBufferParameteriv_j3(self, target, pname, params):
         raise NotImplementedError()
 
@@ -211,10 +227,12 @@ class GL11(GL10):
         return super(GL11, self).glGetBufferParameteriv(*args)
     
 
+    @java_hints(pname="int", eqn="list[float]", offset="int")
     def glGetClipPlanef_j3(self, pname, eqn, offset):
         raise NotImplementedError()
     
 
+    @java_hints(pname="int", eqn="FloatBuffer")
     def glGetClipPlanef_j2(self, pname, eqn):
         raise NotImplementedError()
 
@@ -224,10 +242,12 @@ class GL11(GL10):
         return super(GL11, self).glGetClipPlanef(*args)
     
 
+    @java_hints(pname="int", params="list[float]", offset="int")
     def glGetFloatv_j3(self, pname, params, offset):
         raise NotImplementedError()
     
 
+    @java_hints(pname="int", params="FloatBuffer")
     def glGetFloatv_j2(self, pname, params):
         raise NotImplementedError()
 
@@ -237,10 +257,12 @@ class GL11(GL10):
         return super(GL11, self).glGetFloatv(*args)
     
 
+    @java_hints(light="int", pname="int", params="list[float]", offset="int")
     def glGetLightfv_j4(self, light, pname, params, offset):
         raise NotImplementedError()
     
 
+    @java_hints(light="int", pname="int", params="FloatBuffer")
     def glGetLightfv_j3(self, light, pname, params):
         raise NotImplementedError()
 
@@ -250,10 +272,12 @@ class GL11(GL10):
         return super(GL11, self).glGetLightfv(*args)
     
 
+    @java_hints(face="int", pname="int", params="list[float]", offset="int")
     def glGetMaterialfv_j4(self, face, pname, params, offset):
         raise NotImplementedError()
     
 
+    @java_hints(face="int", pname="int", params="FloatBuffer")
     def glGetMaterialfv_j3(self, face, pname, params):
         raise NotImplementedError()
 
@@ -263,10 +287,12 @@ class GL11(GL10):
         return super(GL11, self).glGetMaterialfv(*args)
     
 
+    @java_hints(env="int", pname="int", params="list[int]", offset="int")
     def glGetTexEnviv_j4(self, env, pname, params, offset):
         raise NotImplementedError()
     
 
+    @java_hints(env="int", pname="int", params="IntBuffer")
     def glGetTexEnviv_j3(self, env, pname, params):
         raise NotImplementedError()
 
@@ -276,10 +302,12 @@ class GL11(GL10):
         return super(GL11, self).glGetTexEnviv(*args)
     
 
+    @java_hints(target="int", pname="int", params="list[float]", offset="int")
     def glGetTexParameterfv_j4(self, target, pname, params, offset):
         raise NotImplementedError()
     
 
+    @java_hints(target="int", pname="int", params="FloatBuffer")
     def glGetTexParameterfv_j3(self, target, pname, params):
         raise NotImplementedError()
 
@@ -289,10 +317,12 @@ class GL11(GL10):
         return super(GL11, self).glGetTexParameterfv(*args)
     
 
+    @java_hints(target="int", pname="int", params="list[int]", offset="int")
     def glGetTexParameteriv_j4(self, target, pname, params, offset):
         raise NotImplementedError()
     
 
+    @java_hints(target="int", pname="int", params="IntBuffer")
     def glGetTexParameteriv_j3(self, target, pname, params):
         raise NotImplementedError()
 
@@ -302,30 +332,37 @@ class GL11(GL10):
         return super(GL11, self).glGetTexParameteriv(*args)
     
 
+    @java_hints(buffer="int")
     def glIsBuffer(self, buffer):
         raise NotImplementedError()
     
 
+    @java_hints(cap="int")
     def glIsEnabled(self, cap):
         raise NotImplementedError()
     
 
+    @java_hints(texture="int")
     def glIsTexture(self, texture):
         raise NotImplementedError()
     
 
+    @java_hints(type_="int", stride="int", offset="int")
     def glNormalPointer(self, type_, stride, offset):
         raise NotImplementedError()
     
 
+    @java_hints(pname="int", param="float")
     def glPointParameterf(self, pname, param):
         raise NotImplementedError()
     
 
+    @java_hints(pname="int", params="list[float]", offset="int")
     def glPointParameterfv_j3(self, pname, params, offset):
         raise NotImplementedError()
     
 
+    @java_hints(pname="int", params="FloatBuffer")
     def glPointParameterfv_j2(self, pname, params):
         raise NotImplementedError()
 
@@ -335,18 +372,22 @@ class GL11(GL10):
         return super(GL11, self).glPointParameterfv(*args)
     
 
+    @java_hints(size="int", type_="int", stride="int", offset="int")
     def glTexCoordPointer(self, size, type_, stride, offset):
         raise NotImplementedError()
     
 
+    @java_hints(target="int", pname="int", param="int")
     def glTexEnvi(self, target, pname, param):
         raise NotImplementedError()
     
 
+    @java_hints(target="int", pname="int", params="list[int]", offset="int")
     def glTexEnviv_j4(self, target, pname, params, offset):
         raise NotImplementedError()
     
 
+    @java_hints(target="int", pname="int", params="IntBuffer")
     def glTexEnviv_j3(self, target, pname, params):
         raise NotImplementedError()
 
@@ -356,10 +397,12 @@ class GL11(GL10):
         return super(GL11, self).glTexEnviv(*args)
     
 
+    @java_hints(target="int", pname="int", params="list[float]", offset="int")
     def glTexParameterfv_j4(self, target, pname, params, offset):
         raise NotImplementedError()
     
 
+    @java_hints(target="int", pname="int", params="FloatBuffer")
     def glTexParameterfv_j3(self, target, pname, params):
         raise NotImplementedError()
 
@@ -369,14 +412,17 @@ class GL11(GL10):
         return super(GL11, self).glTexParameterfv(*args)
     
 
+    @java_hints(target="int", pname="int", param="int")
     def glTexParameteri(self, target, pname, param):
         raise NotImplementedError()
     
 
+    @java_hints(target="int", pname="int", params="list[int]", offset="int")
     def glTexParameteriv_j4(self, target, pname, params, offset):
         raise NotImplementedError()
     
 
+    @java_hints(target="int", pname="int", params="IntBuffer")
     def glTexParameteriv_j3(self, target, pname, params):
         raise NotImplementedError()
 
@@ -386,6 +432,7 @@ class GL11(GL10):
         return super(GL11, self).glTexParameteriv(*args)
     
 
+    @java_hints(size="int", type_="int", stride="int", offset="int")
     def glVertexPointer(self, size, type_, stride, offset):
         raise NotImplementedError()
 # from java.nio.Buffer import Buffer

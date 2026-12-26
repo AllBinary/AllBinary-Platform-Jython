@@ -15,8 +15,11 @@
 # package org.allbinary.logic.communication.sql.connection.pool
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -53,10 +56,12 @@ class SqlConnectionPool(object):
     
 
     # throws SQLException
+    @java_hints(url="str")
     def get(self, url):
         with self._lock:
             return SqlConnectionPool.__dict__["_get_unlocked"].__get__(self, SqlConnectionPool)(url)
 
+    @java_hints(url="str")
     def _get_unlocked(self, url):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -66,7 +71,7 @@ class SqlConnectionPool(object):
         if self.connectionHashMap is None:
             self.connectionHashMap = self.stdUtil.createHashMap()
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
-                self.logUtil.putF(self.FIRST_NEW_CONNECTION_CREATED + url, self, self.METHOD_GET)
+                self.logUtil.putF((self.FIRST_NEW_CONNECTION_CREATED if self.FIRST_NEW_CONNECTION_CREATED is not None else "null") + (url if url is not None else "null"), self, self.METHOD_GET)
             return DriverManager.getConnection(url)
         else:
             connectionVector = self.connectionHashMap.get(url)
@@ -98,7 +103,7 @@ class SqlConnectionPool(object):
                             stringBuffer.append(url)
                             stringBuffer.append(self.IS)
                             stringBuffer.appendint(connectionVector.size())
-                            self.logUtil.putF(self.NUMBER_OF_SQL_CONNECTION_VECTORS + unicode(self.connectionHashMap.size()), self, self.METHOD_GET)
+                            self.logUtil.putF((self.NUMBER_OF_SQL_CONNECTION_VECTORS if self.NUMBER_OF_SQL_CONNECTION_VECTORS is not None else "null") + unicode(self.connectionHashMap.size()), self, self.METHOD_GET)
                             self.logUtil.putF(unicode(stringBuffer), self, self.METHOD_GET)
                         return sqlConnection
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
@@ -111,10 +116,12 @@ class SqlConnectionPool(object):
     
 
     # throws SQLException
+    @java_hints(url="str", sqlConnection="Connection")
     def add(self, url, sqlConnection):
         with self._lock:
             return SqlConnectionPool.__dict__["_add_unlocked"].__get__(self, SqlConnectionPool)(url, sqlConnection)
 
+    @java_hints(url="str", sqlConnection="Connection")
     def _add_unlocked(self, url, sqlConnection):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -139,7 +146,7 @@ class SqlConnectionPool(object):
                 stringBuffer.append(url)
                 stringBuffer.append(self.IS)
                 stringBuffer.appendint(connectionVector.size())
-                self.logUtil.putF(self.NUMBER_OF_SQL_CONNECTION_VECTORS + unicode(self.connectionHashMap.size()), self, self.METHOD_ADD)
+                self.logUtil.putF((self.NUMBER_OF_SQL_CONNECTION_VECTORS if self.NUMBER_OF_SQL_CONNECTION_VECTORS is not None else "null") + unicode(self.connectionHashMap.size()), self, self.METHOD_ADD)
                 self.logUtil.putF(unicode(stringBuffer), self, self.METHOD_ADD)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
             self.logUtil.putF(self.CONNECTION_ALLREADY_CLOSED, self, self.METHOD_ADD)

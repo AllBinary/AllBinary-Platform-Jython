@@ -15,9 +15,11 @@
 # package org.allbinary.input.automation.robot
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.input.automation.AbstractInputRobot import AbstractInputRobot
 from ab.org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
@@ -55,30 +57,37 @@ class NullInputRobot(object):
         return PointFactory.getInstance(0, 0)
     
 
+    @java_hints(keycode="int")
     def keyPress(self, keycode):
-        self.logUtil.putF("KeyCode: " + unicode(keycode), self, "keyPress")
+        self.logUtil.putF("KeyCode: " + java_str(keycode), self, "keyPress")
     
 
+    @java_hints(keycode="int")
     def keyRelease(self, keycode):
-        self.logUtil.putF("KeyCode: " + unicode(keycode), self, "keyRelease")
+        self.logUtil.putF("KeyCode: " + java_str(keycode), self, "keyRelease")
     
 
+    @java_hints(x="int", y="int")
     def mouseMove_j2(self, x, y):
-        self.logUtil.putF("X: " + unicode(x) + " Y: " + unicode(y), self, "mouseMove")
+        self.logUtil.putF("X: " + java_str(x) + " Y: " + java_str(y), self, "mouseMove")
     
 
+    @java_hints(buttons="int")
     def mousePress(self, buttons):
-        self.logUtil.putF("Buttons: " + unicode(buttons), self, "mousePress")
+        self.logUtil.putF("Buttons: " + java_str(buttons), self, "mousePress")
     
 
+    @java_hints(buttons="int")
     def mouseRelease(self, buttons):
-        self.logUtil.putF("Buttons: " + unicode(buttons), self, "mouseRelease")
+        self.logUtil.putF("Buttons: " + java_str(buttons), self, "mouseRelease")
     
 
+    @java_hints(screenRect="Rectangle")
     def createScreenCapture(self, screenRect):
         return None
     
 
+    @java_hints(ms="int")
     def delay(self, ms):
         pass
     
@@ -87,6 +96,7 @@ class NullInputRobot(object):
         return -1
     
 
+    @java_hints(x="int", y="int")
     def getPixelColor(self, x, y):
         return None
     
@@ -95,14 +105,17 @@ class NullInputRobot(object):
         return False
     
 
+    @java_hints(wheelAmt="int")
     def mouseWheel(self, wheelAmt):
         pass
     
 
+    @java_hints(ms="int")
     def setAutoDelay(self, ms):
         pass
     
 
+    @java_hints(isOn="bool")
     def setAutoWaitForIdle(self, isOn):
         pass
     
@@ -118,6 +131,7 @@ class NullInputRobot(object):
         pass
     
 
+    @java_hints(point="Point")
     def mouseMove_j1(self, point):
         java_super_call(super(NullInputRobot, self), "mouseMove", point)
 
@@ -128,11 +142,13 @@ class NullInputRobot(object):
     
 
     # throws Exception
+    @java_hints(rectangle="Rectangle")
     def mouseMoveToTarget_j1(self, rectangle):
         java_super_call(super(NullInputRobot, self), "mouseMoveToTarget", rectangle)
     
 
     # throws Exception
+    @java_hints(rectangle="Rectangle", x="int", y="int")
     def mouseMoveToTarget_j3(self, rectangle, x, y):
         java_super_call(super(NullInputRobot, self), "mouseMoveToTarget", rectangle, x, y)
 

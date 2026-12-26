@@ -15,11 +15,13 @@
 # package org.allbinary.business.user.modules
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import datetime
 from ab.java.util.Calendar import Calendar
-from ab.java.util.Date import Date
 from ab.org.allbinary.business.user.UserInterface import UserInterface
 
 
@@ -74,6 +76,7 @@ class User(UserInterface):
         self.password = Password(StringUtil.getInstance().EMPTY_STRING)
     
 
+    @java_hints(request="HttpServletRequest")
     def _constructor1_1(self, request):
         from ab.org.allbinary.business.user.modules.configuration.UserConfigurationInterfaceFactory import UserConfigurationInterfaceFactory
         from ab.org.allbinary.logic.communication.http.request.RequestParams import RequestParams
@@ -82,6 +85,7 @@ class User(UserInterface):
         self.userConfigurationInterface = UserConfigurationInterfaceFactory.getInstance(self.getRole())
     
 
+    @java_hints(userHashMap="HashMap")
     def _constructor1_2(self, userHashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.user.modules.configuration.UserConfigurationInterfaceFactory import UserConfigurationInterfaceFactory
@@ -91,6 +95,7 @@ class User(UserInterface):
     
 
     # throws Exception
+    @java_hints(userHashMap="HashMap")
     def getFormData(self, userHashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
@@ -128,9 +133,9 @@ class User(UserInterface):
         self.otherContact = stringUtil.getNonNull(userHashMap.get(UserData.OTHERCONTACT))
         self.electronicDevice = stringUtil.getNonNull(userHashMap.get(UserData.ELECTRONICDEVICE))
         self.fax = stringUtil.getNonNull(userHashMap.get(UserData.FAX))
-        self.role = UserRoleB.getRole(userHashMap.get(unicode(UserRoleData.NAME)))
+        self.role = UserRoleB.getRole(userHashMap.get(UserRoleData.NAME))
         self.permissions = stringUtil.getNonNull(userHashMap.get(UserData.PERMISSIONS))
-        if not (stringValidationUtil.isEmpty(self.permissions)) and ((self.permissions > StoreFrontData.getInstance().NAME) - (self.permissions < StoreFrontData.getInstance().NAME)) == 0:
+        if not (stringValidationUtil.isEmpty(self.permissions)) and java_compare_to(self.permissions, StoreFrontData.getInstance().NAME) == 0:
             self.permissions = stringUtil.getNonNull(userHashMap.get(StoreFrontData.getInstance().NAME))
         elif self.permissions is None:
             self.permissions = "No Permissions"
@@ -190,87 +195,108 @@ class User(UserInterface):
             return "Error Validating Form"
     
 
+    @java_hints(value="str")
     def setUserName(self, value):
         self.userName = value
     
 
+    @java_hints(value="str")
     def setPrefixName(self, value):
         self.prefixName = value
     
 
+    @java_hints(value="str")
     def setFirstName(self, value):
         self.firstName = value
     
 
+    @java_hints(value="str")
     def setLastName(self, value):
         self.lastName = value
     
 
+    @java_hints(value="str")
     def setMiddleName(self, value):
         self.middleName = value
     
 
+    @java_hints(value="str")
     def setSuffixName(self, value):
         self.suffixName = value
     
 
+    @java_hints(value="str")
     def setCompany(self, value):
         self.company = value
     
 
+    @java_hints(value="str")
     def setPositionAtCompany(self, value):
         self.positionAtCompany = value
     
 
+    @java_hints(value="str")
     def setMainEmail(self, value):
         self.mainEmail = value
     
 
+    @java_hints(value="str")
     def setSecondaryEmail(self, value):
         self.secondaryEmail = value
     
 
+    @java_hints(value="str")
     def setHomePhone(self, value):
         self.homePhone = value
     
 
+    @java_hints(value="str")
     def setCellPhone(self, value):
         self.cellPhone = value
     
 
+    @java_hints(value="str")
     def setWorkPhone(self, value):
         self.workPhone = value
     
 
+    @java_hints(value="str")
     def setOtherContact(self, value):
         self.otherContact = value
     
 
+    @java_hints(value="str")
     def setElectronicContact(self, value):
         self.electronicDevice = value
     
 
+    @java_hints(value="str")
     def setFax(self, value):
         self.fax = value
     
 
+    @java_hints(role="UserRole")
     def setRole(self, role):
         from ab.org.allbinary.business.user.role.UserRole import UserRole
         self.role = role
     
 
+    @java_hints(value="str")
     def setPermissions(self, value):
         self.permissions = value
     
 
+    @java_hints(value="str")
     def setEncryption(self, value):
         self.encryption = value
     
 
+    @java_hints(value="str")
     def setSecret(self, value):
         self.secret = value
     
 
+    @java_hints(value="str")
     def setPassword(self, value):
         self.password.set(value)
     
@@ -283,6 +309,7 @@ class User(UserInterface):
         self.setEnable("No")
     
 
+    @java_hints(enable="str")
     def setEnable(self, enable):
         self.enable_field = enable
     
@@ -401,7 +428,7 @@ class User(UserInterface):
         values.addAllList(self.password.toVector(self.secret))
         values.add(self.enable_field)
         calendar = Calendar.getInstance()
-        time = unicode(unicode(int(calendar.getTimeInMillis())))
+        time = java_new_string(unicode(int(calendar.getTimeInMillis())))
         values.add(time)
         values.add(time)
         return values
@@ -433,14 +460,14 @@ class User(UserInterface):
         values.put(UserData.ELECTRONICDEVICE, self.electronicDevice)
         values.put(UserData.FAX, self.fax)
         if self.getRole() is not None:
-            values.put(unicode(UserRoleData.NAME), unicode(self.getRole()))
+            values.put(UserRoleData.NAME, unicode(self.getRole()))
         userConfigurationDomDocumentMapping = UserConfigurationDomDocumentMapping(self.getUserConfigurationInterface())
         values.put(UserData.CONFIGURATION, userConfigurationDomDocumentMapping.toDomDocumentString())
         values.put(UserData.PERMISSIONS, self.permissions)
         values.putAll(self.password.toHashMap(self.secret))
         values.put(EntryData.getInstance().ENABLE, self.enable_field)
         calendar = Calendar.getInstance()
-        time = unicode(unicode(int(calendar.getTimeInMillis())))
+        time = java_new_string(unicode(int(calendar.getTimeInMillis())))
         values.put(EntryData.getInstance().LASTMODIFIED, time)
         return values
     
@@ -450,6 +477,7 @@ class User(UserInterface):
         return self.password.toHashMap(self.secret)
     
 
+    @java_hints(weblisketSession="WeblisketSessionInterface")
     def validateSession(self, weblisketSession):
         from ab.org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
         weblisketSession.setAuthenticated()
@@ -457,6 +485,7 @@ class User(UserInterface):
         weblisketSession.setUserName(self.getUserName())
     
 
+    @java_hints(weblisketSession="WeblisketSessionInterface")
     def updateSession(self, weblisketSession):
         from ab.org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
         pass
@@ -476,6 +505,7 @@ class User(UserInterface):
         return None
     
 
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
@@ -487,6 +517,7 @@ class User(UserInterface):
         return self.userConfigurationInterface
     
 
+    @java_hints(userConfigurationInterface="UserConfigurationInterface")
     def setUserConfigurationInterface(self, userConfigurationInterface):
         from ab.org.allbinary.business.user.modules.configuration.UserConfigurationInterface import UserConfigurationInterface
         self.userConfigurationInterface = userConfigurationInterface

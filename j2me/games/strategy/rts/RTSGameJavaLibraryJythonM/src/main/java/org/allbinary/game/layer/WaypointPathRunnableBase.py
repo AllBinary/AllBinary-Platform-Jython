@@ -15,9 +15,11 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaThread import JavaThread
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.thread.PriorityRunnable import PriorityRunnable
@@ -43,15 +45,18 @@ class WaypointPathRunnableBase(object):
         return self.runningP
     
 
+    @java_hints(isRunning="bool")
     def setRunning(self, isRunning):
         self.runningP = isRunning
     
 
     # throws Exception
+    @java_hints(thread="JavaThread")
     def setThread(self, thread):
         pass
     
 
+    @java_hints(waypointLayer="PathFindingLayerInterface")
     def setTargetLayer(self, waypointLayer):
         self.targetPathFindingLayer = waypointLayer
         self.setPriority()
@@ -63,7 +68,7 @@ class WaypointPathRunnableBase(object):
         targetLayer = self.targetPathFindingLayer
         if targetLayer is not None:
             distance = self.layerDistanceUtil.getDistance(targetLayer, pathFindingLayer)
-            distanceCategory = int(distance / 70)
+            distanceCategory = java_idiv(distance, 70)
             self.priorityP = distanceCategory
     
 
@@ -71,6 +76,7 @@ class WaypointPathRunnableBase(object):
         return self.targetPathFindingLayer
     
 
+    @java_hints(unitLayer="PathFindingLayerInterface")
     def setUnitLayer(self, unitLayer):
         self.pathFindingLayer = unitLayer
     

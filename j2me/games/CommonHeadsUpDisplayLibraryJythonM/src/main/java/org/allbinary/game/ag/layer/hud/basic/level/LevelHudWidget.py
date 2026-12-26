@@ -15,9 +15,11 @@
 # package org.allbinary.game.ag.layer.hud.basic.level
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.graphics.hud.BasicHud import BasicHud
 from ab.org.allbinary.graphics.paint.PaintableInterface import PaintableInterface
@@ -48,10 +50,12 @@ class LevelHudWidget(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(maxlevel="int", location="int", direction="int")
     def createHud(maxlevel, location, direction):
         return LevelHudWidget(maxlevel, location, direction)
     
 
+    @java_hints(maxlevel="int", location="int", direction="int")
     def __init__(self, maxlevel, location, direction):
         LevelHudWidget._java_defaults(self)
         from ab.org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
@@ -67,6 +71,7 @@ class LevelHudWidget(object):
         self.updateMaxHeight = 14
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -81,18 +86,19 @@ class LevelHudWidget(object):
         self.levelNumberTotalDigits = self.primitiveLongUtil.getCurrentTotalDigits()
     
 
+    @java_hints(level="int")
     def setLevel(self, level):
         self.level = level
         self.update()
     
 
     def nextLevel(self):
-        self.level += 1
+        self.level = self.level + 1 if self.level != 2147483647 else -2147483648
         self.update()
     
 
     def previousLevel(self):
-        self.level -= 1
+        self.level = self.level - 1 if self.level != -2147483648 else 2147483647
         if self.level < 0:
             self.level = 0
         self.update()
@@ -105,11 +111,13 @@ class LevelHudWidget(object):
             return True
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         java_super_call(super(LevelHudWidget, self), "paintDX", graphics, self.levelString, 0, len(self.levelString), self.levelNumberCharArray, 0, self.levelNumberTotalDigits, self.offset)
     
 
+    @java_hints(graphics="Graphics")
     def paintThreed(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass

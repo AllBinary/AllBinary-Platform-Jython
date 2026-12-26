@@ -15,8 +15,10 @@
 # package org.allbinary.animation.image.sprite
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.image.BaseImageAnimationFactory import BaseImageAnimationFactory
 
 
@@ -32,6 +34,7 @@ class OneRowSpriteIndexedAnimationFactory(BaseImageAnimationFactory):
 
     # throws Exception
     @staticmethod
+    @java_hints(image="Image", dx="int", animationBehaviorFactory="AnimationBehaviorFactory")
     def createFactoryDX(image, dx, animationBehaviorFactory):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
@@ -43,6 +46,7 @@ class OneRowSpriteIndexedAnimationFactory(BaseImageAnimationFactory):
 
     # throws Exception
     @staticmethod
+    @java_hints(image="Image", dx="int", dy="int", animationBehaviorFactory="AnimationBehaviorFactory")
     def createFactoryDXY(image, dx, dy, animationBehaviorFactory):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
@@ -54,6 +58,7 @@ class OneRowSpriteIndexedAnimationFactory(BaseImageAnimationFactory):
 
     # throws Exception
     @staticmethod
+    @java_hints(image="Image", width="int", height="int", animationBehaviorFactory="AnimationBehaviorFactory")
     def createFactoryWH(image, width, height, animationBehaviorFactory):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
@@ -63,6 +68,7 @@ class OneRowSpriteIndexedAnimationFactory(BaseImageAnimationFactory):
 
     # throws Exception
     @staticmethod
+    @java_hints(image="Image", animationBehaviorFactory="AnimationBehaviorFactory")
     def createFactory(image, animationBehaviorFactory):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
@@ -70,6 +76,7 @@ class OneRowSpriteIndexedAnimationFactory(BaseImageAnimationFactory):
         return OneRowSpriteIndexedAnimationFactory(image, PrimitiveIntUtil.getArrayInstance(), image.getHeight(), image.getHeight(), 0, 0, animationBehaviorFactory)
     
 
+    @java_hints(image="Image", sequenceArray="list[int]", width="int", height="int", dx="int", dy="int", animationBehaviorFactory="AnimationBehaviorFactory")
     def __init__(self, image, sequenceArray, width, height, dx, dy, animationBehaviorFactory):
         OneRowSpriteIndexedAnimationFactory._java_defaults(self)
         from ab.javax.microedition.lcdui.Image import Image
@@ -78,17 +85,20 @@ class OneRowSpriteIndexedAnimationFactory(BaseImageAnimationFactory):
         OneRowSpriteIndexedAnimationFactory._init_fields(self)
     
 
+    @java_hints(dx="int", dy="int")
     def init(self, dx, dy):
         self.animationFactoryInitializationVisitor.dx = dx
         self.animationFactoryInitializationVisitor.dy = dy
     
 
+    @java_hints(dx="int")
     def initW(self, dx):
         self.init(dx, 0)
-        self.animationFactoryInitializationVisitor.dx += -self.animationFactoryInitializationVisitor.width >> 2
+        self.animationFactoryInitializationVisitor.dx = (_jw if [_jw for _jw in (self.animationFactoryInitializationVisitor.dx + (_jw if [_jw for _jw in (-int(self.animationFactoryInitializationVisitor.width) >> (int(2) & 31),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
     # throws Exception
+    @java_hints(instanceId="int")
     def getInstance(self, instanceId):
         from ab.org.allbinary.animation.image.sprite.SpriteIndexedAnimation import SpriteIndexedAnimation
         from ab.org.allbinary.animation.image.sprite.AdjustedSpriteIndexedAnimation import AdjustedSpriteIndexedAnimation

@@ -15,10 +15,13 @@
 # package org.allbinary.input.automation.module
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import time
 from ab.java.lang.JavaThread import JavaThread
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.org.allbinary.thread.RunnableInterface import RunnableInterface
 
@@ -40,11 +43,13 @@ class AbstractInputAutomationWorker(RunnableInterface):
         if "captureThread" not in vars(self): self.captureThread = None
     
 
+    @java_hints(inputAutomationActionInterface="InputAutomationActionInterface")
     def __init__(self, inputAutomationActionInterface):
         AbstractInputAutomationWorker._init_fields(self)
     
 
     # throws Exception
+    @java_hints(thread="JavaThread")
     def setThread(self, thread):
         pass
     
@@ -57,10 +62,12 @@ class AbstractInputAutomationWorker(RunnableInterface):
         return self.running
     
 
+    @java_hints(running="bool")
     def setRunning(self, running):
         with self._lock:
             return AbstractInputAutomationWorker.__dict__["_setRunning_unlocked"].__get__(self, AbstractInputAutomationWorker)(running)
 
+    @java_hints(running="bool")
     def _setRunning_unlocked(self, running):
         self.running = running
     
@@ -83,7 +90,7 @@ class AbstractInputAutomationWorker(RunnableInterface):
     def _startDataWorkers_unlocked(self):
         if not (self.isAnyDataWorkerRunning()):
             self.captureThread = JavaThread(target=self.getCaptureWorker().run)
-            self.logUtil.putF("Starting CaptureWorkers - Need more images - Thread State: " + unicode(self.captureThread.getState()), self, "startCaptureWorkers")
+            self.logUtil.putF("Starting CaptureWorkers - Need more images - Thread State: " + (_js if [_js for _js in (unicode(self.captureThread.getState()),)][0] is not None else "null"), self, "startCaptureWorkers")
             self.captureThread.start()
     
 
@@ -118,8 +125,8 @@ class AbstractInputAutomationWorker(RunnableInterface):
             while java_predicate(self, "isRunning"):
                 timeHelper.setStartTimeTNT()
                 self.process()
-                self.index += 1
-                self.logUtil.putF(unicode(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT()) + " Index: " + unicode(self.index), self, self.commonStrings.RUN)
+                self.index = self.index + 1 if self.index != 9223372036854775807 else -9223372036854775808
+                self.logUtil.putF((_js if [_js for _js in (CommonLabels.getInstance().ELAPSED,)][0] is not None else "null") + java_str(timeHelper.getElapsedTNT()) + " Index: " + unicode(self.index), self, self.commonStrings.RUN)
             self.stopDataWorkers()
             self.waitForDataWorkers()
             self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
@@ -131,6 +138,7 @@ class AbstractInputAutomationWorker(RunnableInterface):
         return self.inputAutomationActionInterface
     
 
+    @java_hints(inputAutomationActionInterface="InputAutomationActionInterface")
     def setInputAutomationActionInterface(self, inputAutomationActionInterface):
         self.inputAutomationActionInterface = inputAutomationActionInterface
     
@@ -140,6 +148,7 @@ class AbstractInputAutomationWorker(RunnableInterface):
         return self.captureWorkerInterface
     
 
+    @java_hints(captureWorkerInterface="CaptureWorkerInterface")
     def setCaptureWorker(self, captureWorkerInterface):
         from ab.org.allbinary.input.media.image.capture.CaptureWorkerInterface import CaptureWorkerInterface
         self.captureWorkerInterface = captureWorkerInterface
@@ -150,6 +159,7 @@ class AbstractInputAutomationWorker(RunnableInterface):
         return self.imageComparisonWorker
     
 
+    @java_hints(imageComparisonWorker="ImageComparisonWorker")
     def setImageComparisonWorker(self, imageComparisonWorker):
         from ab.org.allbinary.media.image.comparison.ImageComparisonWorker import ImageComparisonWorker
         self.imageComparisonWorker = imageComparisonWorker
@@ -160,6 +170,7 @@ class AbstractInputAutomationWorker(RunnableInterface):
         return self.motionRectanglesWorker
     
 
+    @java_hints(motionRectanglesWorker="MotionRectanglesWorker")
     def setMotionRectanglesWorker(self, motionRectanglesWorker):
         from ab.org.allbinary.media.image.comparison.motion.MotionRectanglesWorker import MotionRectanglesWorker
         self.motionRectanglesWorker = motionRectanglesWorker

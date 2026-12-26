@@ -15,9 +15,11 @@
 # package org.allbinary.image.opengles
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.org.allbinary.image.ImageCache import ImageCache
 
@@ -55,43 +57,47 @@ class OpenGLImageCache(ImageCache):
         OpenGLImageCache._init_fields(self)
     
 
+    @java_hints(renderer="object")
     def addListener(self, renderer):
         from ab.org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3 import AllBinaryRendererBase3
         self.renderer = renderer
     
 
     # throws Exception
+    @java_hints(gl="GL10")
     def update(self, gl):
         from ab.org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
         from ab.javax.microedition.khronos.opengles.GL10 import GL10
         self.gl = gl
         with java_monitor(self.lock):
-            for index in range(self.list_.size() - 1, 0 - 1, -1):
+            for index in range((_jw if [_jw for _jw in (self.list_.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                 openGLESImage = (self.list_.objectArray[index])
-                if openGLESImage != OpenGLESImage.NULL_OPENGL_IMAGE:
+                if openGLESImage is not OpenGLESImage.NULL_OPENGL_IMAGE:
                     openGLESImage.set(gl)
     
 
     # throws Exception
+    @java_hints(caller="str", width="int", height="int")
     def createImage(self, caller, width, height):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.javax.microedition.lcdui.NullImage import NullImage
         textureSize = width
         if height > width:
             textureSize = height
-        while (textureSize % 4) != 0:
-            textureSize += 1
+        while ((textureSize % 4 if textureSize >= 0 else -(-textureSize % 4))) != 0:
+            textureSize = textureSize + 1 if textureSize != 2147483647 else -2147483648
         width = textureSize
         height = textureSize
         image2 = self.imageCache.get(caller, width, height)
         image = self.preResourceImageUtil.encapsulate(image2)
         with java_monitor(self.lock):
-            if image != NullImage.NULL_IMAGE:
+            if image is not NullImage.NULL_IMAGE:
                 self.list_.add(image)
         return image
     
 
     # throws Exception
+    @java_hints(key="object", inputStream="InputStream")
     def createImageFromInputStream(self, key, inputStream):
         from ab.java.io.InputStream import InputStream
         from ab.javax.microedition.lcdui.Image import Image
@@ -99,7 +105,7 @@ class OpenGLImageCache(ImageCache):
         cachedImage = self.imageCache.getWithKey(key)
         image = self.preResourceImageUtil.encapsulate(cachedImage)
         with java_monitor(self.lock):
-            if image != NullImage.NULL_IMAGE:
+            if image is not NullImage.NULL_IMAGE:
                 self.list_.add(image)
         return image
     
@@ -109,6 +115,7 @@ class OpenGLImageCache(ImageCache):
         return self.gl
     
 
+    @java_hints(image="Image")
     def init(self, image):
         from ab.javax.microedition.lcdui.Image import Image
         try:

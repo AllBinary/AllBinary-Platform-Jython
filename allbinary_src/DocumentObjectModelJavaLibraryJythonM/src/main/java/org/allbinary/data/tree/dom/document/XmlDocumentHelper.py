@@ -15,8 +15,11 @@
 # package org.allbinary.data.tree.dom.document
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaMonitor import java_monitor, java_wait
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -43,22 +46,29 @@ class XmlDocumentHelper(object):
         self.init(4, True)
     
 
+    @java_hints(indent="int", ignoreDeclaration="bool")
     def init(self, indent, ignoreDeclaration):
         with self._lock:
             return XmlDocumentHelper.__dict__["_init_unlocked"].__get__(self, XmlDocumentHelper)(indent, ignoreDeclaration)
 
+    @java_hints(indent="int", ignoreDeclaration="bool")
     def _init_unlocked(self, indent, ignoreDeclaration):
         self.indent = indent
         self.ignoreDeclaration = ignoreDeclaration
     
 
     # throws TransformerConfigurationException
+    @java_hints(indent="int", ignoreDeclaration="bool")
     def createTransformer_j2(self, indent, ignoreDeclaration):
         from ab.org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
         from ab.org.allbinary.logic.java.characters.CharacterSetData import CharacterSetData
+        from ab.org.allbinary.data.tree.dom.XslHelper import XslHelper
         booleanFactory = BooleanFactory.getInstance()
-        transformerFactory = TransformerFactory.newInstance()
-        transformerFactory.setAttribute(self.INDENT_NUMBER, indent)
+        transformerFactory = XslHelper.getInstance().newTransformerFactory()
+        try:
+            transformerFactory.setAttribute(self.INDENT_NUMBER, indent)
+        except ValueError as e:
+            pass
         transformer = transformerFactory.newTransformer()
         transformer.setOutputProperty(OutputKeys.ENCODING, CharacterSetData.getInstance().UTF_8)
         transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, (booleanFactory.YES if ignoreDeclaration else booleanFactory.NO))
@@ -82,11 +92,13 @@ class XmlDocumentHelper(object):
     
 
     # throws Exception
+    @java_hints(xmlString="str")
     def format(self, xmlString):
         return self.formatWithTransformer(xmlString, self.createTransformer())
     
 
     # throws Exception
+    @java_hints(xmlString="str", transformer="Transformer")
     def formatWithTransformer(self, xmlString, transformer):
         from ab.java.io.StringReader import StringReader
         from ab.java.io.Writer import Writer
@@ -101,14 +113,16 @@ class XmlDocumentHelper(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(document="Document")
     def toString(document):
         from ab.java.io.ByteArrayOutputStream import ByteArrayOutputStream
+        from ab.org.allbinary.data.tree.dom.XslHelper import XslHelper
         from ab.org.w3c.dom.Document import Document
         try:
             domSource = DOMSource(document)
             byteArrayOutputStream = ByteArrayOutputStream()
             streamResult = StreamResult(byteArrayOutputStream)
-            copyTransformerFactory = TransformerFactory.newInstance()
+            copyTransformerFactory = XslHelper.getInstance().newTransformerFactory()
             copyTransformer = copyTransformerFactory.newTransformer()
             copyTransformer.transform(domSource, streamResult)
             return unicode(byteArrayOutputStream)
@@ -128,6 +142,7 @@ class XmlDocumentHelper(object):
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil
 # from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
 # from org.allbinary.logic.java.characters.CharacterSetData import CharacterSetData
+# from org.allbinary.data.tree.dom.XslHelper import XslHelper
 # from org.w3c.dom.Document import Document
 # from org.xml.sax.InputSource import InputSource
 

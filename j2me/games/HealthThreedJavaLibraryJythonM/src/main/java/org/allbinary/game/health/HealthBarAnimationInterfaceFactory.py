@@ -15,7 +15,9 @@
 # package org.allbinary.game.health
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
 from ab.org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface import ProceduralAnimationInterfaceFactoryInterface
@@ -30,6 +32,7 @@ class HealthBarAnimationInterfaceFactory(object):
     
 
     # throws Exception
+    @java_hints(layerInterface="AllBinaryLayer", location="int")
     def getInstanceByLocation(self, layerInterface, location):
         from ab.org.allbinary.game.health.HealthBarThreedAnimation import HealthBarThreedAnimation
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
@@ -37,17 +40,20 @@ class HealthBarAnimationInterfaceFactory(object):
     
 
     # throws Exception
+    @java_hints(instanceId="int")
     def getInstance(self, instanceId):
         from ab.org.allbinary.animation.Animation import Animation
         return None
     
 
     # throws Exception
+    @java_hints(animationInterface="Animation")
     def getInstanceAnimation(self, animationInterface):
         from ab.org.allbinary.animation.Animation import Animation
         return None
     
 
+    @java_hints(scaleProperties="ScaleProperties")
     def setInitialScale(self, scaleProperties):
         from ab.org.allbinary.media.ScaleProperties import ScaleProperties
         pass

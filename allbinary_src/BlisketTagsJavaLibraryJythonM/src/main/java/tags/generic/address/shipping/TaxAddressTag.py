@@ -18,6 +18,7 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.tags.StoreValidationTransformTag import StoreValidationTransformTag
 
 
@@ -36,20 +37,20 @@ class TaxAddressTag(StoreValidationTransformTag):
         from ab.org.allbinary.globals.GLOBALS2 import GLOBALS2
         try:
             if self.getCommand() is not None:
-                if self.getCommand().compareTo(GLOBALS2.VIEW) == 0:
+                if java_compare_to(self.getCommand(), GLOBALS2.VIEW) == 0:
                     self.setName("Basic Shipping Address View")
                     self.setObjectFile("views.generic.address.shipping.TaxValidationView")
-                elif self.getCommand().compareTo(GLOBALS2.NEW) == 0:
+                elif java_compare_to(self.getCommand(), GLOBALS2.NEW) == 0:
                     self.setName("Basic Shipping Address View")
                     self.setObjectFile("views.generic.address.shipping.NewValidationView")
-                elif self.getCommand().compareTo(self.commonStrings.INSERT) == 0:
+                elif java_compare_to(self.getCommand(), self.commonStrings.INSERT) == 0:
                     self.setName("Basic Shipping Address View")
                     self.setObjectFile("views.generic.address.shipping.AddTaxValidationView")
-                elif self.getCommand().compareTo(self.commonStrings.UPDATE) == 0:
+                elif java_compare_to(self.getCommand(), self.commonStrings.UPDATE) == 0:
                     self.setName("Basic Shipping Address View")
                     self.setObjectFile("views.generic.address.shipping.UpdateTaxValidationView")
                 else:
-                    raise Exception("No Such View Command: " + unicode(self.getCommand()))
+                    raise Exception("No Such View Command: " + (_js if [_js for _js in (self.getCommand(),)][0] is not None else "null"))
                 return java_super_call(super(TaxAddressTag, self), "doStartTag")
             raise Exception("Command Null")
         except LicensingException as e:

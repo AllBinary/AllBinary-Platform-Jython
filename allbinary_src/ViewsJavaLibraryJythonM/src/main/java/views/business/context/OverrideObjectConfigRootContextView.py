@@ -15,8 +15,11 @@
 # package views.business.context
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
 
 
@@ -30,6 +33,7 @@ class OverrideObjectConfigRootContextView(HttpStoreComponentView):
         self.logUtil = LogUtil.getInstance()
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def __init__(self, transformInfoInterface):
         OverrideObjectConfigRootContextView._java_defaults(self)
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
@@ -38,7 +42,7 @@ class OverrideObjectConfigRootContextView(HttpStoreComponentView):
         super(OverrideObjectConfigRootContextView, self).__init__(transformInfoInterface)
         OverrideObjectConfigRootContextView._init_fields(self)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, "OverrideObjectRootContextView()")
+            self.logUtil.putF("View Name: " + (_js if [_js for _js in (transformInfoInterface.getName(),)][0] is not None else "null"), self, "OverrideObjectRootContextView()")
     
 
     # throws Exception
@@ -60,21 +64,21 @@ class OverrideObjectConfigRootContextView(HttpStoreComponentView):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("View Name: " + self.getTransformInfoInterface().getName(), self, "view()")
+                self.logUtil.putF("View Name: " + (_js if [_js for _js in (self.getTransformInfoInterface().getName(),)][0] is not None else "null"), self, "view()")
             rootTransformInfoInterface = TransformInfoHttp(self.getTransformInfoInterface())
             stringBuffer = StringMaker()
             stringBuffer.append(self.getTransformInfoInterface().getStoreName())
             stringBuffer.append(CommonSeps.getInstance().SPACE)
             nameStart = unicode(stringBuffer)
-            if self.getTransformInfoInterface().getName().indexOf(GeneratorTransformInfoData.NAME) > 0:
-                rootTransformInfoInterface.setName(nameStart + unicode(GeneratorTransformInfoData.NAME))
-            elif self.getTransformInfoInterface().getName().indexOf(RootTransformInfoData.NAME) > 0:
-                rootTransformInfoInterface.setName(nameStart + unicode(RootTransformInfoData.NAME))
+            if self.getTransformInfoInterface().getName().find(GeneratorTransformInfoData.NAME) > 0:
+                rootTransformInfoInterface.setName((nameStart if nameStart is not None else "null") + (GeneratorTransformInfoData.NAME if GeneratorTransformInfoData.NAME is not None else "null"))
+            elif self.getTransformInfoInterface().getName().find(RootTransformInfoData.NAME) > 0:
+                rootTransformInfoInterface.setName((nameStart if nameStart is not None else "null") + (RootTransformInfoData.NAME if RootTransformInfoData.NAME is not None else "null"))
             else:
                 raise Exception("Override Currently Not Supported")
             overrideObjectConfigDocument = self.getTransformInfoInterface().getObjectConfigInterface().toXmlDoc()
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Retrieved OverrideObjectConfig: " + XmlDocumentHelper.toString(overrideObjectConfigDocument), self, "view()")
+                self.logUtil.putF("Retrieved OverrideObjectConfig: " + (_js if [_js for _js in (XmlDocumentHelper.toString(overrideObjectConfigDocument),)][0] is not None else "null"), self, "view()")
             transformFactory = TransformFactory.getInstance()
             rootComponentInterface = transformFactory.getInstance(self.abeClientInformation, rootTransformInfoInterface.getName(), rootTransformInfoInterface)
             transformTemplateInterface = rootComponentInterface
@@ -82,7 +86,7 @@ class OverrideObjectConfigRootContextView(HttpStoreComponentView):
             transformInfoObjectConfigInterface = TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(self.abeClientInformation, componentInterface.getTransformInfoInterface(), overrideObjectConfigDocument)
             componentInterface.getTransformInfoInterface().setObjectConfigInterface(transformInfoObjectConfigInterface)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Set OverrideObjectConfig: " + unicode(componentInterface.getTransformInfoInterface().getObjectConfigInterface()), self, "view()")
+                self.logUtil.putF("Set OverrideObjectConfig: " + (_js if [_js for _js in (unicode(componentInterface.getTransformInfoInterface().getObjectConfigInterface()),)][0] is not None else "null"), self, "view()")
             return componentInterface.view()
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):

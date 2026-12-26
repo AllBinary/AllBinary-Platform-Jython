@@ -15,7 +15,10 @@
 # package org.allbinary.logic.java.anyType
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class ConstructorUtil(object):
@@ -26,6 +29,7 @@ class ConstructorUtil(object):
     
 
     @staticmethod
+    @java_hints(myClass="type", lineBreak="str")
     def viewAll(myClass, lineBreak):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         stringBuffer = StringMaker()
@@ -38,6 +42,7 @@ class ConstructorUtil(object):
     
 
     @staticmethod
+    @java_hints(constructor="Constructor", lineBreak="str")
     def view(constructor, lineBreak):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonSeps import CommonSeps
@@ -48,7 +53,7 @@ class ConstructorUtil(object):
             classes = constructor.getParameterTypes()
             for index in range(0, len(classes)):
                 stringBuffer.append(commonSeps.SPACE)
-                stringBuffer.append(classes[index].getName())
+                stringBuffer.append(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(classes[index]))
                 stringBuffer.append(commonSeps.COLON)
                 stringBuffer.appendint(index)
             stringBuffer.append(lineBreak)

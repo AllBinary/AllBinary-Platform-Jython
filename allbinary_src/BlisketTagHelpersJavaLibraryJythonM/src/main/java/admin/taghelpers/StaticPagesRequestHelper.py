@@ -15,8 +15,10 @@
 # package admin.taghelpers
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.business.context.AbContext import AbContext
 from ab.admin.taghelpers.TagHelperInterface import TagHelperInterface
@@ -44,6 +46,7 @@ class StaticPagesRequestHelper(object):
         if "xslFile" not in vars(self): self.xslFile = None
     
 
+    @java_hints(propertiesHashMap="HashMap", pageContext="PageContext")
     def __init__(self, propertiesHashMap, pageContext):
         StaticPagesRequestHelper._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -81,7 +84,7 @@ class StaticPagesRequestHelper(object):
                 self.logUtil.putF("Generated Static Pages Notification Email", self, "email")
             storeFrontInterface = StoreFrontFactory.getInstance(self.storeName)
             adminEmailSubject = "Generated Static Pages Email Notification"
-            adminEmailTextBody = "Generated static pages for store: " + self.storeName
+            adminEmailTextBody = "Generated static pages for store: " + (self.storeName if self.storeName is not None else "null")
             adminBasicEmailInfo = AdminEmailInfo(adminEmailSubject, adminEmailTextBody)
             storeAdminBasicEmailInfo = StoreEmailInfo(storeFrontInterface, adminEmailSubject, adminEmailTextBody)
             storeAdminEmailInfo = EmailInfo(storeAdminBasicEmailInfo)
@@ -128,8 +131,8 @@ class StaticPagesRequestHelper(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             storeFrontInterface = StoreFrontFactory.getInstance(self.storeName)
-            fromAbPath = AbPath(storeFrontInterface.getTestHtmlPath() + storeFrontInterface.getStaticPath(), StringUtil.getInstance().EMPTY_STRING)
-            toAbPath = AbPath(unicode(URLGLOBALS.getWebappPath()) + storeFrontInterface.getName() + unicode(AbPathData.getInstance().SEPARATOR) + unicode(storeFrontInterface.getStaticPath()), StringUtil.getInstance().EMPTY_STRING)
+            fromAbPath = AbPath((_js if [_js for _js in (storeFrontInterface.getTestHtmlPath(),)][0] is not None else "null") + (_js if [_js for _js in (storeFrontInterface.getStaticPath(),)][0] is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
+            toAbPath = AbPath((_js if [_js for _js in (URLGLOBALS.getWebappPath(),)][0] is not None else "null") + (_js if [_js for _js in (storeFrontInterface.getName(),)][0] is not None else "null") + (_js if [_js for _js in (AbPathData.getInstance().SEPARATOR,)][0] is not None else "null") + (_js if [_js for _js in (storeFrontInterface.getStaticPath(),)][0] is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
             FileUtil.getInstance().copy(fromAbPath, toAbPath)
             success = "Made Public"
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):

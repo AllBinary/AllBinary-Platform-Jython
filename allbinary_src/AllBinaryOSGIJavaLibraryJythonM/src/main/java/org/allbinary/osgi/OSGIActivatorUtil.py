@@ -15,7 +15,9 @@
 # package org.allbinary.osgi
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class OSGIActivatorUtil(object):
@@ -27,6 +29,7 @@ class OSGIActivatorUtil(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(bundleContext="BundleContext", anyType="object", serviceName="str")
     def registerAsService_j3(bundleContext, anyType, serviceName):
         from ab.org.allbinary.logic.StdUtil import StdUtil
         from ab.org.osgi.framework.BundleContext import BundleContext
@@ -35,6 +38,7 @@ class OSGIActivatorUtil(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(bundleContext="BundleContext", anyType="object", serviceName="str", properties="ABHashtable[object, object]")
     def registerAsService_j4(bundleContext, anyType, serviceName, properties):
         from ab.org.allbinary.util.ABHashtable import ABHashtable
         from ab.org.osgi.framework.BundleContext import BundleContext
@@ -44,7 +48,7 @@ class OSGIActivatorUtil(object):
         serviceRegistration = bundleContext.registerService(serviceName, anyType, properties)
         serviceReference = serviceRegistration.getReference()
         serviceReference = bundleContext.getServiceReference(serviceName)
-        if serviceReference == NullServiceReferenceFactory.getInstance().NULL_SERVICE_REFERENCE:
+        if serviceReference is NullServiceReferenceFactory.getInstance().NULL_SERVICE_REFERENCE:
             raise Exception("No Such Service Reference")
 
     @staticmethod

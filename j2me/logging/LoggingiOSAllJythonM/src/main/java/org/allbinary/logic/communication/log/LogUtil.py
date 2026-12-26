@@ -15,8 +15,11 @@
 # package org.allbinary.logic.communication.log
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.System import System
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -38,6 +41,7 @@ class LogUtil(object):
         LogUtil._init_fields(self)
     
 
+    @java_hints(log="Log")
     def putL(self, log):
         specialMessage = log.getSpecialMessage()
         anyType = log.getObject()
@@ -46,6 +50,7 @@ class LogUtil(object):
         self.put(specialMessage, anyType, functionName, exception)
     
 
+    @java_hints(specialMessage="str", anyType="object", functionName="str")
     def putF(self, specialMessage, anyType, functionName):
         from ab.org.allbinary.logic.TsUtil import TsUtil
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -53,22 +58,24 @@ class LogUtil(object):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         className = CommonStrings.getInstance().EMPTY
         if __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType)) is not None:
-            className = unicode(unicode(StringMaker().append(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType))).append(CommonSeps.getInstance().COLON).append(format(TsUtil.getInstance().hashCode(anyType), "x"))))
+            className = java_new_string(unicode(StringMaker().append(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType))).append(CommonSeps.getInstance().COLON).append(format((TsUtil.getInstance().hashCode(anyType)) & 0xFFFFFFFF, "x"))))
         message = self.logFormatUtil.getS(className, functionName, specialMessage)
-        print(LogUtil.LOG_SUCCESS, end="")
-        print(message)
+        print((LogUtil.LOG_SUCCESS if LogUtil.LOG_SUCCESS is not None else "null"), end="")
+        print((message if message is not None else "null"))
     
 
+    @java_hints(specialMessage="str", className="str", functionName="str")
     def putFS(self, specialMessage, className, functionName):
         from ab.org.allbinary.logic.TsUtil import TsUtil
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonSeps import CommonSeps
-        className = unicode(unicode(StringMaker().append(className).append(CommonSeps.getInstance().COLON).append(format(TsUtil.getInstance().hashCode(self.anyType), "x"))))
+        className = java_new_string(unicode(StringMaker().append(className).append(CommonSeps.getInstance().COLON).append(format((TsUtil.getInstance().hashCode(self.anyType)) & 0xFFFFFFFF, "x"))))
         message = self.logFormatUtil.getS(className, functionName, specialMessage)
-        print(LogUtil.LOG_SUCCESS, end="")
-        print(message)
+        print((LogUtil.LOG_SUCCESS if LogUtil.LOG_SUCCESS is not None else "null"), end="")
+        print((message if message is not None else "null"))
     
 
+    @java_hints(specialMessage="str", anyType="object", functionName="str", exception="object")
     def put(self, specialMessage, anyType, functionName, exception):
         from ab.org.allbinary.logic.TsUtil import TsUtil
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -76,10 +83,10 @@ class LogUtil(object):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         className = CommonStrings.getInstance().EMPTY
         if __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType)) is not None:
-            className = unicode(unicode(StringMaker().append(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType))).append(CommonSeps.getInstance().COLON).append(format(TsUtil.getInstance().hashCode(anyType), "x"))))
+            className = java_new_string(unicode(StringMaker().append(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType))).append(CommonSeps.getInstance().COLON).append(format((TsUtil.getInstance().hashCode(anyType)) & 0xFFFFFFFF, "x"))))
         message = self.logFormatUtil.get(className, functionName, specialMessage, exception)
-        print(LogUtil.LOG_SUCCESS, end="")
-        print(message)
+        print((LogUtil.LOG_SUCCESS if LogUtil.LOG_SUCCESS is not None else "null"), end="")
+        print((message if message is not None else "null"))
 # from org.allbinary.logic.TsUtil import TsUtil
 # from org.allbinary.logic.string.StringMaker import StringMaker
 # from org.allbinary.string.CommonSeps import CommonSeps

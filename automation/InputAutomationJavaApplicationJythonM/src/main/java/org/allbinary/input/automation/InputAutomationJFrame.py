@@ -15,10 +15,12 @@
 # package org.allbinary.input.automation
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaThread import JavaThread
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
 # from javax.help.event.HelpSetListener import HelpSetListener
@@ -103,7 +105,7 @@ class InputAutomationJFrame(object):
         InputAutomationJFrame._init_fields(self)
         self.initComponents()
         url = __import__("ab.java.lang.ClassLoader", fromlist=["ClassLoader"]).ClassLoader.classResource(type(self), "/help/Help.hs", False)
-        self.logUtil.putF("URL: " + unicode(url), self, self.commonStrings.CONSTRUCTOR)
+        self.logUtil.putF("URL: " + java_str(url), self, self.commonStrings.CONSTRUCTOR)
         self.helpSet = JavaHelpUtil.getInstance().getHelpSet(url)
         url = __import__("ab.java.lang.ClassLoader", fromlist=["ClassLoader"]).ClassLoader.classResource(type(self), "/resources/allbinaryicon8bit.jpg", False)
         imageIcon = ImageIcon(url)
@@ -111,10 +113,12 @@ class InputAutomationJFrame(object):
         self.init()
     
 
+    @java_hints(helpSetEvent="HelpSetEvent")
     def helpSetAdded(self, helpSetEvent):
         self.helpSet.add(helpSetEvent.getHelpSet())
     
 
+    @java_hints(helpSetEvent="HelpSetEvent")
     def helpSetRemoved(self, helpSetEvent):
         self.helpSet.remove(helpSetEvent.getHelpSet())
     
@@ -165,8 +169,8 @@ class InputAutomationJFrame(object):
         self.noModuleSelectedJLabel.setText("Please Select A Module")
         noModuleSelectedJDialogLayout = GroupLayout(self.noModuleSelectedJDialog.getContentPane())
         self.noModuleSelectedJDialog.getContentPane().setLayout(noModuleSelectedJDialogLayout)
-        noModuleSelectedJDialogLayout.setHorizontalGroup(noModuleSelectedJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(noModuleSelectedJDialogLayout.createSequentialGroup().addContainerGap().addComponent(self.noModuleSelectedJLabel).addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-        noModuleSelectedJDialogLayout.setVerticalGroup(noModuleSelectedJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.noModuleSelectedJLabel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 48, Short.MAX_VALUE))
+        noModuleSelectedJDialogLayout.setHorizontalGroup(noModuleSelectedJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(noModuleSelectedJDialogLayout.createSequentialGroup().addContainerGap().addComponent(self.noModuleSelectedJLabel).addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)))
+        noModuleSelectedJDialogLayout.setVerticalGroup(noModuleSelectedJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.noModuleSelectedJLabel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 48, 32767))
         self.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE)
         self.setMinimumSize(Dimension(325, 215))
         self.setResizable(False)
@@ -175,10 +179,12 @@ class InputAutomationJFrame(object):
             
             
 
+            @java_hints(evt="WindowEvent")
             def windowGainedFocus(self, evt):
                 (self if hasattr(self, "formWindowGainedFocus") else _java_listener_owner).formWindowGainedFocus(evt)
             
 
+            @java_hints(evt="WindowEvent")
             def windowLostFocus(self, evt):
                 (self if hasattr(self, "formWindowLostFocus") else _java_listener_owner).formWindowLostFocus(evt)
         self.addWindowFocusListener(_JavaListenerN69680()
@@ -188,10 +194,12 @@ class InputAutomationJFrame(object):
             
             
 
+            @java_hints(evt="FocusEvent")
             def focusGained(self, evt):
                 (self if hasattr(self, "formFocusGained") else _java_listener_owner).formFocusGained(evt)
             
 
+            @java_hints(evt="FocusEvent")
             def focusLost(self, evt):
                 (self if hasattr(self, "formFocusLost") else _java_listener_owner).formFocusLost(evt)
         self.addFocusListener(_JavaListenerN69846()
@@ -203,6 +211,7 @@ class InputAutomationJFrame(object):
             
             
 
+            @java_hints(evt="ListSelectionEvent")
             def valueChanged(self, evt):
                 (self if hasattr(self, "inputAutomationModuleJListValueChanged") else _java_listener_owner).inputAutomationModuleJListValueChanged(evt)
         self.inputAutomationModuleJList.addListSelectionListener(_JavaListenerN70121()
@@ -210,13 +219,13 @@ class InputAutomationJFrame(object):
         self.jScrollPane1.setViewportView(self.inputAutomationModuleJList)
         inputAutomationModuleJPanelLayout = GroupLayout(self.inputAutomationModuleJPanel)
         self.inputAutomationModuleJPanel.setLayout(inputAutomationModuleJPanelLayout)
-        inputAutomationModuleJPanelLayout.setHorizontalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(self.jScrollPane1, GroupLayout.PREFERRED_SIZE, 199, GroupLayout.PREFERRED_SIZE).addContainerGap(367, Short.MAX_VALUE)))
-        inputAutomationModuleJPanelLayout.setVerticalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(self.jScrollPane1, GroupLayout.PREFERRED_SIZE, 330, GroupLayout.PREFERRED_SIZE).addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+        inputAutomationModuleJPanelLayout.setHorizontalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(self.jScrollPane1, GroupLayout.PREFERRED_SIZE, 199, GroupLayout.PREFERRED_SIZE).addContainerGap(367, 32767)))
+        inputAutomationModuleJPanelLayout.setVerticalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(self.jScrollPane1, GroupLayout.PREFERRED_SIZE, 330, GroupLayout.PREFERRED_SIZE).addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)))
         self.gameRobotJTabbedPane.addTab("Modules", self.inputAutomationModuleJPanel)
         automationModuleConfigurationJPanelLayout = GroupLayout(self.automationModuleConfigurationJPanel)
         self.automationModuleConfigurationJPanel.setLayout(automationModuleConfigurationJPanelLayout)
-        automationModuleConfigurationJPanelLayout.setHorizontalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 566, Short.MAX_VALUE))
-        automationModuleConfigurationJPanelLayout.setVerticalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 334, Short.MAX_VALUE))
+        automationModuleConfigurationJPanelLayout.setHorizontalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 566, 32767))
+        automationModuleConfigurationJPanelLayout.setVerticalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 334, 32767))
         self.gameRobotJTabbedPane.addTab("Configuration", self.automationModuleConfigurationJPanel)
         self.processingJMenu.setText("Processing")
         self.processingJMenu.setToolTipText("Set module processing state")
@@ -226,6 +235,7 @@ class InputAutomationJFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "startJMenuItemActionPerformed") else _java_listener_owner).startJMenuItemActionPerformed(evt)
         self.startJMenuItem.addActionListener(_JavaListenerN71194()
@@ -237,6 +247,7 @@ class InputAutomationJFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "stopJMenuItemActionPerformed") else _java_listener_owner).stopJMenuItemActionPerformed(evt)
         self.stopJMenuItem.addActionListener(_JavaListenerN71370()
@@ -249,6 +260,7 @@ class InputAutomationJFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "optionsJMenuActionPerformed") else _java_listener_owner).optionsJMenuActionPerformed(evt)
         self.optionsJMenu.addActionListener(_JavaListenerN71583()
@@ -261,6 +273,7 @@ class InputAutomationJFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "stopOnFocusJCheckBoxMenuItemActionPerformed") else _java_listener_owner).stopOnFocusJCheckBoxMenuItemActionPerformed(evt)
         self.stopOnFocusJCheckBoxMenuItem.addActionListener(_JavaListenerN71782()
@@ -274,6 +287,7 @@ class InputAutomationJFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "helpJMenuItemActionPerformed") else _java_listener_owner).helpJMenuItemActionPerformed(evt)
         self.helpJMenuItem.addActionListener(_JavaListenerN72025()
@@ -285,6 +299,7 @@ class InputAutomationJFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "updatesJMenuItemActionPerformed") else _java_listener_owner).updatesJMenuItemActionPerformed(evt)
         self.updatesJMenuItem.addActionListener(_JavaListenerN72201()
@@ -296,6 +311,7 @@ class InputAutomationJFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "subscriptionJMenuItemActionPerformed") else _java_listener_owner).subscriptionJMenuItemActionPerformed(evt)
         self.subscriptionJMenuItem.addActionListener(_JavaListenerN72377()
@@ -307,6 +323,7 @@ class InputAutomationJFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "modulesJMenuItemActionPerformed") else _java_listener_owner).modulesJMenuItemActionPerformed(evt)
         self.modulesJMenuItem.addActionListener(_JavaListenerN72553()
@@ -318,6 +335,7 @@ class InputAutomationJFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "aboutJMenuItemActionPerformed") else _java_listener_owner).aboutJMenuItemActionPerformed(evt)
         self.aboutJMenuItem.addActionListener(_JavaListenerN72729()
@@ -327,11 +345,12 @@ class InputAutomationJFrame(object):
         self.setJMenuBar(self.mainJMenuBar)
         layout = GroupLayout(self.getContentPane())
         self.getContentPane().setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.gameRobotJTabbedPane, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 571, Short.MAX_VALUE))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.gameRobotJTabbedPane, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 359, Short.MAX_VALUE))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.gameRobotJTabbedPane, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 571, 32767))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.gameRobotJTabbedPane, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 359, 32767))
         self.pack()
     
 
+    @java_hints(evt="ActionEvent")
     def subscriptionJMenuItemActionPerformed(self, evt):
         try:
             Desktop.getDesktop().browse(self.uri)
@@ -339,6 +358,7 @@ class InputAutomationJFrame(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "subscriptionJMenuItemActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def updatesJMenuItemActionPerformed(self, evt):
         try:
             Desktop.getDesktop().browse(self.uri)
@@ -346,6 +366,7 @@ class InputAutomationJFrame(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "updatesJMenuItemActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def aboutJMenuItemActionPerformed(self, evt):
         from ab.org.allbinary.gui.dialog.BasicTextJDialog import BasicTextJDialog
         textJDialog = BasicTextJDialog("Copyright (c) 2002-2007 AllBinary")
@@ -353,6 +374,7 @@ class InputAutomationJFrame(object):
         textJDialog.setLocationRelativeTo(self)
     
 
+    @java_hints(evt="ActionEvent")
     def modulesJMenuItemActionPerformed(self, evt):
         from ab.org.allbinary.input.automation.osgi.DesktopBundle import DesktopBundle
         try:
@@ -361,23 +383,28 @@ class InputAutomationJFrame(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "modulesJMenuItemActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def helpJMenuItemActionPerformed(self, evt):
         from ab.org.allbinary.logic.java.help.JavaHelpUtil import JavaHelpUtil
         JavaHelpUtil.getInstance().show(self.helpSet)
     
 
+    @java_hints(evt="ActionEvent")
     def stopOnFocusJCheckBoxMenuItemActionPerformed(self, evt):
         pass
     
 
+    @java_hints(evt="ActionEvent")
     def optionsJMenuActionPerformed(self, evt):
         pass
     
 
+    @java_hints(evt="WindowEvent")
     def formWindowLostFocus(self, evt):
         self.logUtil.putF("Nothing", self, "focusLost")
     
 
+    @java_hints(evt="WindowEvent")
     def formWindowGainedFocus(self, evt):
         if java_predicate(self.stopOnFocusJCheckBoxMenuItem, "isSelected"):
             self.logUtil.putF("Stopping", self, "focusGained")
@@ -385,14 +412,17 @@ class InputAutomationJFrame(object):
                 self.runnableInterface.setRunning(False)
     
 
+    @java_hints(evt="FocusEvent")
     def formFocusLost(self, evt):
         pass
     
 
+    @java_hints(evt="FocusEvent")
     def formFocusGained(self, evt):
         pass
     
 
+    @java_hints(evt="ListSelectionEvent")
     def inputAutomationModuleJListValueChanged(self, evt):
         try:
             gameAutomationRobotModuleNameString = self.inputAutomationModuleJList.getSelectedValue()
@@ -400,10 +430,10 @@ class InputAutomationJFrame(object):
                 self.inputAutomationModuleInterface = self.inputAutomationModuleFactory.getInstance(gameAutomationRobotModuleNameString)
                 self.getAutomationModuleConfigurationJPanel().removeAll()
                 layout = self.getAutomationModuleConfigurationJPanel().getLayout()
-                layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 395, Short.MAX_VALUE).addComponent(self.inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-                layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 256, Short.MAX_VALUE).addComponent(self.inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+                layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 395, 32767).addComponent(self.inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+                layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 256, 32767).addComponent(self.inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
                 self.gameRobotJTabbedPane.setEnabledAt(1, True)
-                self.logUtil.putF("Setting Module: " + gameAutomationRobotModuleNameString + " and Configuration JPanel", self, "gameAutomationRobotModuleJListValueChanged")
+                self.logUtil.putF("Setting Module: " + (gameAutomationRobotModuleNameString if gameAutomationRobotModuleNameString is not None else "null") + " and Configuration JPanel", self, "gameAutomationRobotModuleJListValueChanged")
             else:
                 self.logUtil.putF("Module name was null", self, "gameAutomationRobotModuleJListValueChanged")
                 self.gameRobotJTabbedPane.setEnabledAt(1, False)
@@ -411,6 +441,7 @@ class InputAutomationJFrame(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "gameAutomationRobotModuleJListValueChanged", e)
     
 
+    @java_hints(evt="ActionEvent")
     def stopJMenuItemActionPerformed(self, evt):
         if self.runnableInterface is not None:
             self.runnableInterface.setRunning(False)
@@ -419,6 +450,7 @@ class InputAutomationJFrame(object):
             self.noModuleSelectedJDialog.setLocationRelativeTo(self)
     
 
+    @java_hints(evt="ActionEvent")
     def startJMenuItemActionPerformed(self, evt):
         try:
             self.logUtil.putF("Starting", self, "startJMenuItemActionPerformed")
@@ -451,6 +483,7 @@ class InputAutomationJFrame(object):
     
 
     @staticmethod
+    @java_hints(inputAutomationBundleActivatorListenerInterface="InputAutomationBundleActivatorListenerInterface")
     def create(inputAutomationBundleActivatorListenerInterface):
         from ab.org.allbinary.thread.ARunnable import ARunnable
         from ab.bundle.input.automation.InputAutomationBundleActivatorListenerInterface import InputAutomationBundleActivatorListenerInterface
@@ -492,6 +525,7 @@ class InputAutomationJFrame(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(args="list[str]")
     def main(args):
         InputAutomationJFrame.create(None)
     
@@ -500,11 +534,13 @@ class InputAutomationJFrame(object):
         return self.automationModuleConfigurationJPanel
     
 
+    @java_hints(automationModuleConfigurationJPanel="JPanel")
     def setAutomationModuleConfigurationJPanel(self, automationModuleConfigurationJPanel):
         self.automationModuleConfigurationJPanel = automationModuleConfigurationJPanel
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(inputAutomationRobotChangeEvent="InputAutomationRobotChangeEvent")
     def onAdd_j1_1(self, inputAutomationRobotChangeEvent):
         from ab.org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
         from ab.org.allbinary.input.automation.robot.osgi.InputAutomationRobotChangeEvent import InputAutomationRobotChangeEvent
@@ -516,6 +552,7 @@ class InputAutomationJFrame(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(inputAutomationRobotChangeEvent="InputAutomationRobotChangeEvent")
     def onRemove_j1_1(self, inputAutomationRobotChangeEvent):
         from ab.org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
         from ab.org.allbinary.input.automation.robot.osgi.InputAutomationRobotChangeEvent import InputAutomationRobotChangeEvent
@@ -527,6 +564,7 @@ class InputAutomationJFrame(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(inputAutomationConfigurationChangeEvent="InputAutomationConfigurationModuleChangeEvent")
     def onAdd_j1_2(self, inputAutomationConfigurationChangeEvent):
         from ab.org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent import InputAutomationConfigurationModuleChangeEvent
         try:
@@ -547,6 +585,7 @@ class InputAutomationJFrame(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(inputAutomationConfigurationChangeEvent="InputAutomationConfigurationModuleChangeEvent")
     def onRemove_j1_2(self, inputAutomationConfigurationChangeEvent):
         from ab.java.util.List import List
         from ab.org.allbinary.input.automation.configuration.InputAutomationConfiguration import InputAutomationConfiguration
@@ -563,7 +602,7 @@ class InputAutomationJFrame(object):
             if inputAutomationModuleConfigurationList is None:
                 logUtil = LogUtil.getInstance()
                 commonStrings = CommonStrings.getInstance()
-                logUtil.putF("inputAutomationModuleConfigurationList: " + unicode(inputAutomationModuleConfigurationList), self, commonStrings.INIT)
+                logUtil.putF("inputAutomationModuleConfigurationList: " + java_str(inputAutomationModuleConfigurationList), self, commonStrings.INIT)
                 raise Exception()
             inputAutomationModuleConfigurations = InputAutomationModuleConfigurations(inputAutomationConfiguration.getInputAutomationModuleConfigurationList())
             inputAutomationModuleConfigurations.remove(inputAutomationConfigurationChangeEvent.getInputAutomationModuleConfiguration())

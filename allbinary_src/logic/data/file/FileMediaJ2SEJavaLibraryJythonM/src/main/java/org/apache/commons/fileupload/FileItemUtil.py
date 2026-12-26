@@ -3,8 +3,11 @@
 # package org.apache.commons.fileupload
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -27,12 +30,14 @@ class FileItemUtil(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(byteArray="list[int]")
     def getString_j1_1(self, byteArray):
         return bytes(byteArray, self.DEFAULT_CHARSET).decode()
     
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(fileItem="FileItemStream")
     def getString_j1_2(self, fileItem):
         return unicode(self.getBytes(fileItem), self.DEFAULT_CHARSET)
 
@@ -47,6 +52,7 @@ class FileItemUtil(object):
     
 
     # throws Exception
+    @java_hints(fileItem="FileItemStream")
     def getBytes(self, fileItem):
         from ab.java.io.ByteArrayOutputStream import ByteArrayOutputStream
         from ab.java.io.InputStream import InputStream
@@ -59,7 +65,7 @@ class FileItemUtil(object):
             inputStream = fileItem.openStream()
             outputStream = ByteArrayOutputStream()
             if java_predicate(fileItem, "isFormField"):
-                self.logUtil.putF("FileItemStream FieldName: " + unicode(fileItem.getFieldName()), self, "write()")
+                self.logUtil.putF("FileItemStream FieldName: " + (_js if [_js for _js in (fileItem.getFieldName(),)][0] is not None else "null"), self, "write()")
             else:
                 stringBuffer = StringMaker()
                 stringBuffer.append("Uploaded File FieldName: ")
@@ -75,6 +81,7 @@ class FileItemUtil(object):
     
 
     # throws Exception
+    @java_hints(fileItem="FileItem", file="AbFile")
     def write(self, fileItem, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.file.AbFileNativeUtil import AbFileNativeUtil

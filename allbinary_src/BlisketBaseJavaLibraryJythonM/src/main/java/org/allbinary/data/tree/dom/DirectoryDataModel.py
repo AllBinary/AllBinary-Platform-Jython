@@ -15,7 +15,10 @@
 # package org.allbinary.data.tree.dom
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
@@ -30,6 +33,7 @@ class DirectoryDataModel(object):
         self.NO_TYPE = 0
     
 
+    @java_hints(file="AbFile")
     def __init__(self, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.file.directory.Directory import Directory
@@ -50,6 +54,7 @@ class DirectoryDataModel(object):
         return None
     
 
+    @java_hints(transformDocumentInterface="TransformDocumentInterface")
     def setTransformDocumentInterface(self, transformDocumentInterface):
         from ab.org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
         self.transformDocumentInterface = transformDocumentInterface
@@ -61,6 +66,7 @@ class DirectoryDataModel(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.data.tree.dom.FileDomDataModel import FileDomDataModel
         from ab.org.allbinary.logic.io.file.AbFile import AbFile

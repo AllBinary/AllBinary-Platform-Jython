@@ -15,7 +15,9 @@
 # package org.allbinary.game.ag.life
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 # Java interface
@@ -26,6 +28,7 @@ class LifeInterface(object):
         raise NotImplementedError()
     
 
+    @java_hints(lives="int")
     def set(self, lives):
         raise NotImplementedError()
     
@@ -34,10 +37,12 @@ class LifeInterface(object):
         raise NotImplementedError()
     
 
+    @java_hints(lives="int")
     def add(self, lives):
         raise NotImplementedError()
     
 
+    @java_hints(lives="int")
     def deaths(self, lives):
         raise NotImplementedError()
     

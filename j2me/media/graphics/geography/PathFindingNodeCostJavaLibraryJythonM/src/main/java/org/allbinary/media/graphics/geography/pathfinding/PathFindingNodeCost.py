@@ -15,8 +15,11 @@
 # package org.allbinary.media.graphics.geography.pathfinding
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.media.graphics.geography.pathfinding.PathFindingNode import PathFindingNode
 
@@ -35,6 +38,7 @@ class PathFindingNodeCost(object):
         if "pathFindingNodeCostInfoP" not in vars(self): self.pathFindingNodeCostInfoP = None
     
 
+    @java_hints(parent="object", geographicMapCellPosition="GeographicMapCellPosition", pathFindingNodeCostInfo="PathFindingNodeCostInfo")
     def __init__(self, parent, geographicMapCellPosition, pathFindingNodeCostInfo):
         PathFindingNodeCost._java_defaults(self)
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
@@ -51,10 +55,12 @@ class PathFindingNodeCost(object):
         return self.pathFindingNodeCostInfoP
     
 
+    @java_hints(pathFindingNodeCostInfo="PathFindingNodeCostInfo")
     def setPathFindingNodeCostInfo(self, pathFindingNodeCostInfo):
         self.pathFindingNodeCostInfoP = pathFindingNodeCostInfo
     
 
+    @java_hints(pathFindingNodeCost="PathFindingNodeCost")
     def compareTo(self, pathFindingNodeCost):
         return self.pathFindingNodeCostInfoP.compareTo(pathFindingNodeCost.pathFindingNodeCostInfoP)
     

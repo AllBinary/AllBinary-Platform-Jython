@@ -3,8 +3,10 @@
 # package org.allbinary.graphics.form
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.graphics.form.CustomScreen import CustomScreen
 
 
@@ -21,6 +23,7 @@ class ABCustomForm(CustomScreen):
         self.commonStrings = CommonStrings.getInstance()
     
 
+    @java_hints(title="str", items="list[ABCustomItem]", backgroundBasicColor="BasicColor", foregroundBasicColor="BasicColor")
     def __init__(self, title, items, backgroundBasicColor, foregroundBasicColor):
         ABCustomForm._java_defaults(self)
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
@@ -38,6 +41,7 @@ class ABCustomForm(CustomScreen):
         return 0
     
 
+    @java_hints(index="int")
     def setSelectedIndex(self, index):
         pass
     
@@ -50,25 +54,30 @@ class ABCustomForm(CustomScreen):
         pass
     
 
+    @java_hints(itemNum="int")
     def delete(self, itemNum):
         pass
     
 
+    @java_hints(item="ABCustomItem")
     def append(self, item):
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
         return -1
     
 
+    @java_hints(itemNum="int", item="ABCustomItem")
     def insert(self, itemNum, item):
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
         pass
     
 
+    @java_hints(itemNum="int", item="ABCustomItem")
     def set(self, itemNum, item):
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
         pass
     
 
+    @java_hints(itemNum="int")
     def get(self, itemNum):
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
         return ABCustomItem.getNullInstance()
@@ -78,6 +87,7 @@ class ABCustomForm(CustomScreen):
         raise RuntimeError()
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass

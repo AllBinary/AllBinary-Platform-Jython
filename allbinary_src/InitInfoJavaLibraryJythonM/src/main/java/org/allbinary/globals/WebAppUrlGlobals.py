@@ -15,9 +15,11 @@
 # package org.allbinary.globals
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.org.allbinary.globals.UrlGlobalsInterface import UrlGlobalsInterface
 
@@ -48,10 +50,12 @@ class WebAppUrlGlobals(UrlGlobalsInterface):
         return self.path
     
 
+    @java_hints(path="str")
     def setWebappPath(self, path):
         with self._lock:
             return WebAppUrlGlobals.__dict__["_setWebappPath_unlocked"].__get__(self, WebAppUrlGlobals)(path)
 
+    @java_hints(path="str")
     def _setWebappPath_unlocked(self, path):
         path = path
         self.isWebappPathSet = True

@@ -15,8 +15,10 @@
 # package org.allbinary.animation.image.sprite
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface import ProceduralAnimationInterfaceFactoryInterface
 from ab.org.allbinary.animation.image.BaseImageAnimationFactory import BaseImageAnimationFactory
@@ -35,6 +37,7 @@ class ColorCompositeSpriteIndexedAnimationFactory(object):
         if "basicColorArray" not in vars(self): self.basicColorArray = None
     
 
+    @java_hints(image="Image", basicColorArray="list[BasicColor]", width="int", height="int", animationBehaviorFactory="AnimationBehaviorFactory")
     def __init__(self, image, basicColorArray, width, height, animationBehaviorFactory):
         ColorCompositeSpriteIndexedAnimationFactory._java_defaults(self)
         from ab.javax.microedition.lcdui.Image import Image
@@ -47,6 +50,7 @@ class ColorCompositeSpriteIndexedAnimationFactory(object):
     
 
     # throws Exception
+    @java_hints(instanceId="int")
     def getInstance(self, instanceId):
         from ab.org.allbinary.animation.image.sprite.SpriteIndexedAnimation import SpriteIndexedAnimation
         from ab.javax.microedition.lcdui.game.Sprite import Sprite
@@ -56,6 +60,7 @@ class ColorCompositeSpriteIndexedAnimationFactory(object):
     
 
     # throws Exception
+    @java_hints(animationInterface="Animation")
     def getInstanceAnimation(self, animationInterface):
         from ab.org.allbinary.animation.Animation import Animation
         return self.getInstance(0)

@@ -15,8 +15,10 @@
 # package org.allbinary.input.media.image.capture
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
 
 
@@ -31,6 +33,7 @@ class CapturedImageWorkerResultsEvent(AllBinaryEventObject):
         if "bufferedImage" not in vars(self): self.bufferedImage = None
     
 
+    @java_hints(anyType="object", frame="int", bufferedImage="BufferedImage")
     def __init__(self, anyType, frame, bufferedImage):
         CapturedImageWorkerResultsEvent._java_defaults(self)
         super(CapturedImageWorkerResultsEvent, self).__init__(anyType)
@@ -43,6 +46,7 @@ class CapturedImageWorkerResultsEvent(AllBinaryEventObject):
         return self.bufferedImage
     
 
+    @java_hints(bufferedImage="BufferedImage")
     def setBufferedImage(self, bufferedImage):
         self.bufferedImage = bufferedImage
     

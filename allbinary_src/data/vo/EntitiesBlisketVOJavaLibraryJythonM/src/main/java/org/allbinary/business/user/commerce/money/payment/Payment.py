@@ -15,7 +15,10 @@
 # package org.allbinary.business.user.commerce.money.payment
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 from ab.org.allbinary.business.user.commerce.money.payment.PaymentInterface import PaymentInterface
@@ -56,6 +59,7 @@ class Payment(object):
             Payment._constructor1_2(self, *args)
     
 
+    @java_hints(payment="HashMap")
     def _constructor1_1(self, payment):
         from ab.org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
         from ab.org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
@@ -83,7 +87,7 @@ class Payment(object):
         self.number = SuperCrypt(int(int(self.encryption))).decrypt(payment.get(PaymentData.NUMBER))
         self.id = payment.get(PaymentData.ID)
         def_ = payment.get(EntryData.getInstance().DEFAULT)
-        if def_ is not None and ((def_ > EntryData.getInstance().DEFAULT) - (def_ < EntryData.getInstance().DEFAULT)) == 0:
+        if def_ is not None and java_compare_to(def_, EntryData.getInstance().DEFAULT) == 0:
             self.isDefault_field = True
         else:
             self.isDefault_field = False
@@ -99,6 +103,7 @@ class Payment(object):
         self.magneticInkCheckReader = payment.get(PaymentData.MAGNETICINKCHECKREADER)
     
 
+    @java_hints(request="ServletRequest")
     def _constructor1_2(self, request):
         from ab.org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
         from ab.org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
@@ -140,67 +145,80 @@ class Payment(object):
         from ab.org.allbinary.business.user.commerce.money.payment.types.CreditCardType import CreditCardType
         stringUtil = StringUtil.getInstance()
         aFalse = False
-        if self.name is None or ((self.name > stringUtil.EMPTY_STRING) - (self.name < stringUtil.EMPTY_STRING)) == 0:
+        if self.name is None or java_compare_to(self.name, stringUtil.EMPTY_STRING) == 0:
             return aFalse
-        if self.type_ is None or ((self.type_ > stringUtil.EMPTY_STRING) - (self.type_ < stringUtil.EMPTY_STRING)) == 0:
+        if self.type_ is None or java_compare_to(self.type_, stringUtil.EMPTY_STRING) == 0:
             return aFalse
-        if self.expiration is None or ((self.expiration > stringUtil.EMPTY_STRING) - (self.expiration < stringUtil.EMPTY_STRING)) == 0:
+        if self.expiration is None or java_compare_to(self.expiration, stringUtil.EMPTY_STRING) == 0:
             return aFalse
-        if self.number is None or ((self.number > stringUtil.EMPTY_STRING) - (self.number < stringUtil.EMPTY_STRING)) == 0:
+        if self.number is None or java_compare_to(self.number, stringUtil.EMPTY_STRING) == 0:
             return aFalse
         if len(self.number) > CreditCardType.MAXLEN:
             return aFalse
         return True
     
 
+    @java_hints(value="str")
     def setTenderType(self, value):
         self.tenderType = value
     
 
+    @java_hints(value="str")
     def setTransactionType(self, value):
         self.transactionType = value
     
 
+    @java_hints(value="str")
     def setAuthorizationCode(self, value):
         self.authorizationCode = value
     
 
+    @java_hints(value="str")
     def setCheckType(self, value):
         self.checkType = value
     
 
+    @java_hints(value="str")
     def setCheckNumber(self, value):
         self.checkNumber = value
     
 
+    @java_hints(value="str")
     def setDriversLicense(self, value):
         self.driversLicense = value
     
 
+    @java_hints(value="str")
     def setMagneticInkCheckReader(self, value):
         self.magneticInkCheckReader = value
     
 
+    @java_hints(value="str")
     def setAba(self, value):
         self.aba = value
     
 
+    @java_hints(value="str")
     def setAccountType(self, value):
         self.accountType = value
     
 
+    @java_hints(value="str")
     def setName(self, value):
         self.name = value
     
 
+    @java_hints(value="str")
     def setType(self, value):
         self.type_ = value
     
 
+    @java_hints(value="str")
     def setExpiration(self, value):
         self.expiration = value
     
 
+    @java_hints(value="str")
     def setNumber(self, value):
         self.number = value
     
@@ -273,7 +291,7 @@ class Payment(object):
         from ab.org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
         from ab.org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
         if len(self.number) > PaymentData.MIN and len(self.number) <= PaymentData.MAX:
-            return self.number[len(self.number) - 4:]
+            return java_substring(self.number, (_jw if [_jw for _jw in (len(self.number) - 4,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         else:
             return "Invalid #"
     
@@ -322,6 +340,7 @@ class Payment(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
         from ab.java.util.HashMap import HashMap
@@ -347,6 +366,7 @@ class Payment(object):
         return None
     
 
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node

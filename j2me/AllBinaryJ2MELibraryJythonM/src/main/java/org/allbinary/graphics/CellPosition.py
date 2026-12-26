@@ -15,8 +15,11 @@
 # package org.allbinary.graphics
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.graph.V import V
 
 
@@ -33,13 +36,14 @@ class CellPosition(V):
         if "row" not in vars(self): self.row = 0
     
 
+    @java_hints(column="int", row="int", columns="int", rows="int")
     def __init__(self, column, row, columns, rows):
         CellPosition._java_defaults(self)
         super(CellPosition, self).__init__()
         CellPosition._init_fields(self)
         self.column = column
         self.row = row
-        self.id = (row * columns) + column
+        self.id = (_jw if [_jw for _jw in ((row * columns) + column,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
     def getColumn(self):
@@ -58,11 +62,13 @@ class CellPosition(V):
     
 
     @staticmethod
+    @java_hints(basicGeographicMapCellPosition="CellPosition")
     def toStringCellPosition(basicGeographicMapCellPosition):
         return CellPosition.toStringColRow(basicGeographicMapCellPosition.getColumn(), basicGeographicMapCellPosition.getRow())
     
 
     @staticmethod
+    @java_hints(i_column="int", i_row="int")
     def toStringColRow(i_column, i_row):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonSeps import CommonSeps

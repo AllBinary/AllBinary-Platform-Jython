@@ -15,8 +15,10 @@
 # package views.business.context
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.visual.transform.template.TransformTemplateInterface import TransformTemplateInterface
 from ab.views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
@@ -33,6 +35,7 @@ class RootContextView(object):
         self.logUtil = LogUtil.getInstance()
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def __init__(self, transformInfoInterface):
         RootContextView._java_defaults(self)
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
@@ -41,7 +44,7 @@ class RootContextView(object):
         super(RootContextView, self).__init__(transformInfoInterface)
         RootContextView._init_fields(self)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, "RootContextView()")
+            self.logUtil.putF("View Name: " + (_js if [_js for _js in (transformInfoInterface.getName(),)][0] is not None else "null"), self, "RootContextView()")
     
 
     # throws Exception
@@ -52,7 +55,7 @@ class RootContextView(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("View Name: " + self.getTransformInfoInterface().getName(), self, "view()")
+                self.logUtil.putF("View Name: " + (_js if [_js for _js in (self.getTransformInfoInterface().getName(),)][0] is not None else "null"), self, "view()")
             viewName = self.getName()
             componentInterface = TransformFactory.getInstance().getInstance(self.abeClientInformation, viewName, self.getTransformInfoInterface())
             return componentInterface.view()
@@ -80,7 +83,7 @@ class RootContextView(object):
             transformInfoInterface = componentsVector.get(0)
             viewName = transformInfoInterface.getName()
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Root Template With View Name: " + viewName, self, "getName()")
+                self.logUtil.putF("Root Template With View Name: " + (viewName if viewName is not None else "null"), self, "getName()")
             if StringValidationUtil.getInstance().isEmpty(viewName):
                 raise Exception("Template View Not Set - No View Name")
             return viewName

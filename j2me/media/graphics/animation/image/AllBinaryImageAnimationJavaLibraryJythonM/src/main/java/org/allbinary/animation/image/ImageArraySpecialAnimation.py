@@ -15,9 +15,11 @@
 # package org.allbinary.animation.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.animation.special.SpecialAnimationInterface import SpecialAnimationInterface
 from ab.org.allbinary.animation.image.ImageArrayAnimation import ImageArrayAnimation
@@ -38,6 +40,7 @@ class ImageArraySpecialAnimation(object):
         self.loopCountTotal = 1
     
 
+    @java_hints(imageArray="list[Image]", animationBehavior="AnimationBehavior")
     def __init__(self, imageArray, animationBehavior):
         ImageArraySpecialAnimation._java_defaults(self)
         from ab.javax.microedition.lcdui.Image import Image
@@ -66,7 +69,7 @@ class ImageArraySpecialAnimation(object):
             if self.timeDelayHelper.isTime(GameTickTimeDelayHelperFactory.getInstance().startTime):
                 self.previousFrame()
                 if self.getFrame() == 0:
-                    self.loopCount += 1
+                    self.loopCount = self.loopCount + 1 if self.loopCount != 2147483647 else -2147483648
     
 
     def isComplete(self):
@@ -76,6 +79,7 @@ class ImageArraySpecialAnimation(object):
             return True
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton

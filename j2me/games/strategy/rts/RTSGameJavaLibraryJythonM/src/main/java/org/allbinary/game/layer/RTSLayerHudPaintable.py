@@ -15,10 +15,12 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
@@ -57,6 +59,7 @@ class RTSLayerHudPaintable(object):
         RTSLayerHudPaintable._init_fields(self)
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -64,11 +67,11 @@ class RTSLayerHudPaintable(object):
         java_super_call(super(RTSLayerHudPaintable, self), "updateMeasurement", graphics)
         font = graphics.getFont()
         self.fontHeight = font.getHeight()
-        self.costY1 = (self.y + ((len(self.weaponProperties) + 1) * self.fontHeight))
+        self.costY1 = ((_jw if [_jw for _jw in (self.y + ((len(self.weaponProperties) + 1) * self.fontHeight),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         if not (java_predicate(AndroidUtil, "isAndroid")):
             self.costY = self.costY1
         else:
-            self.costY = (self.y + ((len(self.weaponProperties) + 2) * self.fontHeight))
+            self.costY = ((_jw if [_jw for _jw in (self.y + ((len(self.weaponProperties) + 2) * self.fontHeight),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
     def updateSelectionInfo(self):
@@ -79,14 +82,16 @@ class RTSLayerHudPaintable(object):
         self.myFontProcessor = self.updateMyFontProcessor
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         java_super_call(super(RTSLayerHudPaintable, self), "paint", graphics)
         size = len(self.weaponProperties)
         for index in range(0, size):
-            graphics.drawString(self.weaponProperties[index], self.textX, self.y + ((index + 1) * self.fontHeight), 0)
+            graphics.drawString(self.weaponProperties[index], self.textX, (_jw if [_jw for _jw in (self.y + ((index + 1) * self.fontHeight),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
     
 
+    @java_hints(rtsLayer="RTSLayer")
     def setRtsLayer(self, rtsLayer):
         self.rtsLayer = rtsLayer
     

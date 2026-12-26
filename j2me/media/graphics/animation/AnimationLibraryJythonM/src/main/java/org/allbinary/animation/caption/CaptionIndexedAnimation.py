@@ -15,10 +15,12 @@
 # package org.allbinary.animation.caption
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.IndexedAnimation import IndexedAnimation
 
 
@@ -49,6 +51,7 @@ class CaptionIndexedAnimation(IndexedAnimation):
         if "player" not in vars(self): self.player = None
     
 
+    @java_hints(animationInterface="Animation", movieIndexedAnimationInterface="IndexedAnimation", player="Player", captionDx="int", captionDy="int", dx="int", dy="int", time="int", animationBehavior="AnimationBehavior")
     def __init__(self, animationInterface, movieIndexedAnimationInterface, player, captionDx, captionDy, dx, dy, time, animationBehavior):
         CaptionIndexedAnimation._java_defaults(self)
         from ab.javax.microedition.media.Player import Player
@@ -66,7 +69,7 @@ class CaptionIndexedAnimation(IndexedAnimation):
         self.dy = dy
         self.time = time
         self.END_EVENT = AllBinaryEventObject(self)
-        timePerFrame = int(self.time / self.getSize())
+        timePerFrame = java_idiv(self.time, self.getSize())
         self.timeDelayHelper = TimeDelayHelper(timePerFrame)
         self.player = player
         self.player.start()
@@ -83,7 +86,7 @@ class CaptionIndexedAnimation(IndexedAnimation):
     
 
     def isLastFrame(self):
-        if self.movieIndexedAnimationInterface.getFrame() == self.getSize() - 1:
+        if self.movieIndexedAnimationInterface.getFrame() == (_jw if [_jw for _jw in (self.getSize() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             return True
         else:
             return False
@@ -93,6 +96,7 @@ class CaptionIndexedAnimation(IndexedAnimation):
         self.movieIndexedAnimationInterface.previousFrame()
     
 
+    @java_hints(index="int")
     def setFrame(self, index):
         self.movieIndexedAnimationInterface.setFrame(index)
     
@@ -105,6 +109,7 @@ class CaptionIndexedAnimation(IndexedAnimation):
         return self.movieIndexedAnimationInterface.getSize()
     
 
+    @java_hints(sequence="list[int]")
     def setSequence(self, sequence):
         pass
     
@@ -114,16 +119,18 @@ class CaptionIndexedAnimation(IndexedAnimation):
         return PrimitiveIntUtil.getArrayInstance()
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
-        self.animationInterface.paintXY(graphics, x + self.captionDx, y + self.captionDy)
-        self.movieIndexedAnimationInterface.paintXY(graphics, x + self.captionDx + self.dx, y + self.captionDy + self.dy)
+        self.animationInterface.paintXY(graphics, (_jw if [_jw for _jw in (x + self.captionDx,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + self.captionDy,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        self.movieIndexedAnimationInterface.paintXY(graphics, (_jw if [_jw for _jw in (x + self.captionDx + self.dx,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + self.captionDy + self.dy,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
+    @java_hints(graphics="Graphics", x="int", y="int", z="int")
     def paintThreedXYZ(self, graphics, x, y, z):
         from ab.javax.microedition.lcdui.Graphics import Graphics
-        self.animationInterface.paintThreedXYZ(graphics, x + self.captionDx, y + self.captionDy, z)
-        self.movieIndexedAnimationInterface.paintThreedXYZ(graphics, x + self.captionDx + self.dx, y + self.captionDy + self.dy, z)
+        self.animationInterface.paintThreedXYZ(graphics, (_jw if [_jw for _jw in (x + self.captionDx,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + self.captionDy,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), z)
+        self.movieIndexedAnimationInterface.paintThreedXYZ(graphics, (_jw if [_jw for _jw in (x + self.captionDx + self.dx,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + self.captionDy + self.dy,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), z)
 # from javax.microedition.lcdui.Graphics import Graphics
 # from javax.microedition.media.Player import Player
 # from org.allbinary.animation.Animation import Animation

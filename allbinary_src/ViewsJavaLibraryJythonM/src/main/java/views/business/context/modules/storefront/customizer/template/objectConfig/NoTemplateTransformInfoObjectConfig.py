@@ -15,8 +15,11 @@
 # package views.business.context.modules.storefront.customizer.template.objectConfig
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig import TransformInfoObjectConfig
 
 
@@ -38,6 +41,7 @@ class NoTemplateTransformInfoObjectConfig(TransformInfoObjectConfig):
             NoTemplateTransformInfoObjectConfig._constructor3(self, *args)
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def _constructor1(self, transformInfoInterface):
         NoTemplateTransformInfoObjectConfig._java_defaults(self)
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
@@ -45,6 +49,7 @@ class NoTemplateTransformInfoObjectConfig(TransformInfoObjectConfig):
         NoTemplateTransformInfoObjectConfig._init_fields(self)
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", document="Document")
     def _constructor2(self, transformInfoInterface, document):
         NoTemplateTransformInfoObjectConfig._java_defaults(self)
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
@@ -54,6 +59,7 @@ class NoTemplateTransformInfoObjectConfig(TransformInfoObjectConfig):
         self.setDocument(self.generate(self.toXmlDoc()))
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", name="str", type_="str")
     def _constructor3(self, transformInfoInterface, name, type_):
         NoTemplateTransformInfoObjectConfig._java_defaults(self)
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
@@ -63,6 +69,7 @@ class NoTemplateTransformInfoObjectConfig(TransformInfoObjectConfig):
     
 
     # throws Exception
+    @java_hints(objectConfigDocument="Document")
     def generate(self, objectConfigDocument):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
@@ -78,19 +85,19 @@ class NoTemplateTransformInfoObjectConfig(TransformInfoObjectConfig):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         docString = XmlDocumentHelper.toString(objectConfigDocument)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Initial ObjectConfig: " + docString, self, "generate()")
+            self.logUtil.putF("Initial ObjectConfig: " + (docString if docString is not None else "null"), self, "generate()")
         storeName = self.getTransformInfoInterface().getStoreName()
         viewName = self.getTransformInfoInterface().getName()
         hashMap = StdUtil.getInstance().createHashMap()
         VARKEY = TransformInfoObjectConfigData.getInstance().VARKEY
-        hashMap.put(VARKEY + unicode(StoreFrontData.getInstance().NAME), storeName)
-        hashMap.put(VARKEY + unicode(TransformInfoData.getInstance().OWNER), viewName)
+        hashMap.put((VARKEY if VARKEY is not None else "null") + (_js if [_js for _js in (StoreFrontData.getInstance().NAME,)][0] is not None else "null"), storeName)
+        hashMap.put((VARKEY if VARKEY is not None else "null") + (_js if [_js for _js in (TransformInfoData.getInstance().OWNER,)][0] is not None else "null"), viewName)
         pageName = TransformTemplateCustomizerUtil.getInstance().getPageNameHack(self.getTransformInfoInterface().getName(), self.getTransformInfoInterface().getStoreName())
-        hashMap.put(VARKEY + unicode(TransformInfoData.getInstance().PARTIAL), pageName)
+        hashMap.put((VARKEY if VARKEY is not None else "null") + (_js if [_js for _js in (TransformInfoData.getInstance().PARTIAL,)][0] is not None else "null"), pageName)
         replace = Replace(hashMap)
         newObjectConfigDocument = DomDocumentHelper.create(replace.all(docString))
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Final ObjectConfig: " + XmlDocumentHelper.toString(newObjectConfigDocument), self, "generate()")
+            self.logUtil.putF("Final ObjectConfig: " + (_js if [_js for _js in (XmlDocumentHelper.toString(newObjectConfigDocument),)][0] is not None else "null"), self, "generate()")
         return newObjectConfigDocument
 # from java.util.HashMap import HashMap
 # from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData

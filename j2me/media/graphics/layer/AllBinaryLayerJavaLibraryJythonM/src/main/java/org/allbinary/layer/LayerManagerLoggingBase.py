@@ -15,25 +15,31 @@
 # package org.allbinary.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class LayerManagerLoggingBase(object):
     
 
     # throws Exception
+    @java_hints(layerInterface="AllBinaryLayer")
     def append(self, layerInterface):
         pass
     
 
+    @java_hints(layerInterface="AllBinaryLayer", index="int")
     def appendAt(self, layerInterface, index):
         pass
     
 
+    @java_hints(layerInterface="AllBinaryLayer")
     def remove(self, layerInterface):
         pass
     
 
+    @java_hints(layerManager="LayerManager", layerInterface="AllBinaryLayer", result="bool")
     def removeResult(self, layerManager, layerInterface, result):
         pass
     

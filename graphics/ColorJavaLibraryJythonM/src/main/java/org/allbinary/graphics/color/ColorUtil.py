@@ -15,8 +15,10 @@
 # package org.allbinary.graphics.color
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import math
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -29,12 +31,14 @@ class ColorUtil(object):
         return ColorUtil.instance
     
 
+    @java_hints(color="Color")
     def isGreyishOrWhiteLike(self, color):
         if abs(color.getRed() - color.getGreen()) > 20 or abs(color.getRed() - color.getBlue()) > 20 or abs(color.getGreen() - color.getBlue()) > 20:
             return False
         return True
     
 
+    @java_hints(color="Color")
     def isDark(self, color):
         if color.getRed() < 0x77 and color.getRed() < 0x77 and color.getRed() < 0x77:
             return True

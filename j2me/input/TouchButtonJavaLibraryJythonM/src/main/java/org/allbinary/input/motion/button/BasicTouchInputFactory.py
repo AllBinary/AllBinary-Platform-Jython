@@ -15,7 +15,10 @@
 # package org.allbinary.input.motion.button
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -48,7 +51,7 @@ class BasicTouchInputFactory(object):
     @staticmethod
     def getInstance():
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if BasicTouchInputFactory.instance == NullUtil.getInstance().NULL_OBJECT:
+        if BasicTouchInputFactory.instance is NullUtil.getInstance().NULL_OBJECT:
             BasicTouchInputFactory.instance = BasicTouchInputFactory()
         return BasicTouchInputFactory.instance
     
@@ -70,25 +73,27 @@ class BasicTouchInputFactory(object):
         from ab.org.allbinary.game.input.InputFactory import InputFactory
         BasicTouchInputFactory._init_fields(self)
         MAX = InputFactory.getInstance().MAX
-        self.SPECIAL_BUTTON_SEVEN_TESTING_ONLY = TouchButtonInput(MAX - 41, "Button 7 - Testing Only May Cross Over Key Values")
-        self.SPECIAL_BUTTON_EIGHT_TESTING_ONLY = TouchButtonInput(MAX - 42, "Button 8 - Testing Only May Cross Over Key Values")
-        self.SPECIAL_BUTTON_SIX = TouchButtonInput(MAX - 30, "Button 6")
-        self.SPECIAL_BUTTON_FIVE = TouchButtonInput(MAX - 31, "Button 5")
-        self.SPECIAL_BUTTON_FOUR = TouchButtonInput(MAX - 32, "Button 4")
-        self.SPECIAL_BUTTON_THREE = TouchButtonInput(MAX - 33, "Button 3")
-        self.SPECIAL_BUTTON_TWO = TouchButtonInput(MAX - 34, "Button 2")
-        self.SPECIAL_BUTTON_ONE = TouchButtonInput(MAX - 35, "Button 1")
-        self.UP = TouchButtonInput(MAX - 36, "Up Button")
-        self.LEFT = TouchButtonInput(MAX - 37, "Left Button")
-        self.RIGHT = TouchButtonInput(MAX - 38, "Right Button")
-        self.DOWN = TouchButtonInput(MAX - 39, "Down Button")
-        self.NONE = TouchButtonInput(MAX - 40, "No Button")
+        self.SPECIAL_BUTTON_SEVEN_TESTING_ONLY = TouchButtonInput((_jw if [_jw for _jw in (MAX - 41,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 7 - Testing Only May Cross Over Key Values")
+        self.SPECIAL_BUTTON_EIGHT_TESTING_ONLY = TouchButtonInput((_jw if [_jw for _jw in (MAX - 42,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 8 - Testing Only May Cross Over Key Values")
+        self.SPECIAL_BUTTON_SIX = TouchButtonInput((_jw if [_jw for _jw in (MAX - 30,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 6")
+        self.SPECIAL_BUTTON_FIVE = TouchButtonInput((_jw if [_jw for _jw in (MAX - 31,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 5")
+        self.SPECIAL_BUTTON_FOUR = TouchButtonInput((_jw if [_jw for _jw in (MAX - 32,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 4")
+        self.SPECIAL_BUTTON_THREE = TouchButtonInput((_jw if [_jw for _jw in (MAX - 33,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 3")
+        self.SPECIAL_BUTTON_TWO = TouchButtonInput((_jw if [_jw for _jw in (MAX - 34,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 2")
+        self.SPECIAL_BUTTON_ONE = TouchButtonInput((_jw if [_jw for _jw in (MAX - 35,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 1")
+        self.UP = TouchButtonInput((_jw if [_jw for _jw in (MAX - 36,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Up Button")
+        self.LEFT = TouchButtonInput((_jw if [_jw for _jw in (MAX - 37,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Left Button")
+        self.RIGHT = TouchButtonInput((_jw if [_jw for _jw in (MAX - 38,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Right Button")
+        self.DOWN = TouchButtonInput((_jw if [_jw for _jw in (MAX - 39,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Down Button")
+        self.NONE = TouchButtonInput((_jw if [_jw for _jw in (MAX - 40,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "No Button")
     
 
+    @java_hints(inputToGameKeyMapping="InputToGameKeyMapping")
     def init(self, inputToGameKeyMapping):
         with self._lock:
             return BasicTouchInputFactory.__dict__["_init_unlocked"].__get__(self, BasicTouchInputFactory)(inputToGameKeyMapping)
 
+    @java_hints(inputToGameKeyMapping="InputToGameKeyMapping")
     def _init_unlocked(self, inputToGameKeyMapping):
         from ab.org.allbinary.game.input.mapping.InputToGameKeyMapping import InputToGameKeyMapping
         if not (self.initialized):
@@ -109,11 +114,13 @@ class BasicTouchInputFactory(object):
             self.updateAllFromList(self.list_, inputToGameKeyMapping)
     
 
+    @java_hints(inputToGameKeyMapping="InputToGameKeyMapping")
     def updateAll(self, inputToGameKeyMapping):
         from ab.org.allbinary.game.input.mapping.InputToGameKeyMapping import InputToGameKeyMapping
         self.updateAllFromList(self.list_, inputToGameKeyMapping)
     
 
+    @java_hints(list_="BasicArrayList", inputToGameKeyMapping="InputToGameKeyMapping")
     def updateAllFromList(self, list_, inputToGameKeyMapping):
         from ab.org.allbinary.game.input.mapping.InputToGameKeyMapping import InputToGameKeyMapping
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -121,7 +128,7 @@ class BasicTouchInputFactory(object):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         self.logUtil.putF(unicode(StringMaker().append(CommonLabels.getInstance().START_LABEL).appendint(list_.size())), self, "updateAll")
         touchButtonInput = None
-        for index in range(list_.size() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (list_.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             touchButtonInput = list_.objectArray[index]
             touchButtonInput.update(inputToGameKeyMapping)
     

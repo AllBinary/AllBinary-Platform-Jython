@@ -15,9 +15,12 @@
 # package org.allbinary.servlet.file
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 # from javax.servlet.http.HttpServlet import HttpServlet
 
 
@@ -44,6 +47,7 @@ class DownloadFileServlet(HttpServlet):
     
 
     # throws ServletException, IOException
+    @java_hints(request="HttpServletRequest", response="HttpServletResponse")
     def processRequest(self, request, response):
         from ab.java.io.InputStream import InputStream
         from ab.java.util.HashMap import HashMap
@@ -71,10 +75,10 @@ class DownloadFileServlet(HttpServlet):
             beginIndex = requestPath.find(self.DOWNLOAD)
             filePath = StringUtil.getInstance().EMPTY_STRING
             if beginIndex >= 0:
-                filePath = requestPath[beginIndex + len(self.DOWNLOAD):]
+                filePath = java_substring(requestPath, (_jw if [_jw for _jw in (beginIndex + len(self.DOWNLOAD),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             else:
                 response.sendError(HttpServletResponse.SC_NOT_FOUND)
-            file = AbFile.createAbFile(unicode(URLGLOBALS.getWebappPath()) + filePath)
+            file = AbFile.createAbFile((_js if [_js for _js in (URLGLOBALS.getWebappPath(),)][0] is not None else "null") + (filePath if filePath is not None else "null"))
             if not (file.exists()):
                 response.sendError(HttpServletResponse.SC_NOT_FOUND)
                 return
@@ -111,11 +115,13 @@ class DownloadFileServlet(HttpServlet):
     
 
     # throws ServletException, IOException
+    @java_hints(request="HttpServletRequest", response="HttpServletResponse")
     def doGet(self, request, response):
         self.processRequest(request, response)
     
 
     # throws ServletException, IOException
+    @java_hints(request="HttpServletRequest", response="HttpServletResponse")
     def doPost(self, request, response):
         self.processRequest(request, response)
     

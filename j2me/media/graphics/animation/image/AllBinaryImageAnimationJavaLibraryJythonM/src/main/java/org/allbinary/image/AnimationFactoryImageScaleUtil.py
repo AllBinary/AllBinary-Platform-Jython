@@ -15,8 +15,10 @@
 # package org.allbinary.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -37,17 +39,18 @@ class AnimationFactoryImageScaleUtil(object):
     
 
     # throws Exception
+    @java_hints(image="Image", width="int", height="int", scaleWidth="int", scaleHeight="int")
     def createImage(self, image, width, height, scaleWidth, scaleHeight):
         from ab.javax.microedition.lcdui.Image import Image
         scaledImage = None
         if scaleWidth != 0 and scaleHeight != 0:
-            scaleX = (float(scaleWidth)) / (float(width))
-            scaleY = (float(scaleHeight)) / (float(height))
+            scaleX = java_fdiv((float(scaleWidth)), (float(width)))
+            scaleY = java_fdiv((float(scaleHeight)), (float(height)))
             if (scaleX == 1.0 and scaleY == 1.0) or (scaleX == 0.0 or scaleY == 0.0):
                 scaledImage = image
             else:
-                scaledWidth = int((scaleX * float(width)))
-                scaledHeight = int((scaleY * float(height)))
+                scaledWidth = java_d2i((scaleX * float(width)))
+                scaledHeight = java_d2i((scaleY * float(height)))
                 scaledImage = self.imageScaleUtil.scale(image, scaledWidth, scaledHeight)
         else:
             scaledImage = image
@@ -55,6 +58,7 @@ class AnimationFactoryImageScaleUtil(object):
     
 
     # throws Exception
+    @java_hints(baseImageAnimationFactory="BaseImageAnimationFactory")
     def processAdjust(self, baseImageAnimationFactory):
         from ab.org.allbinary.animation.image.AnimationFactoryInitializationVisitor import AnimationFactoryInitializationVisitor
         from ab.org.allbinary.animation.image.BaseImageAnimationFactory import BaseImageAnimationFactory
@@ -62,13 +66,13 @@ class AnimationFactoryImageScaleUtil(object):
         scaleProperties = baseImageAnimationFactory.getScalePropertiesP()
         if scaleProperties.scaleWidth != 0 and scaleProperties.scaleHeight != 0:
             animationFactoryInitializationVisitor = baseImageAnimationFactory.getAnimationFactoryInitializationVisitorP()
-            scaleX = (float(scaleProperties.scaleWidth)) / (float(animationFactoryInitializationVisitor.width))
-            scaleY = (float(scaleProperties.scaleHeight)) / (float(animationFactoryInitializationVisitor.height))
+            scaleX = java_fdiv((float(scaleProperties.scaleWidth)), (float(animationFactoryInitializationVisitor.width)))
+            scaleY = java_fdiv((float(scaleProperties.scaleHeight)), (float(animationFactoryInitializationVisitor.height)))
             if (scaleX == 1.0 and scaleY == 1.0) or (scaleX == 0.0 or scaleY == 0.0):
                 pass
             else:
-                animationFactoryInitializationVisitor.dx = int((animationFactoryInitializationVisitor.originalDx * scaleX))
-                animationFactoryInitializationVisitor.dy = int((animationFactoryInitializationVisitor.originalDy * scaleY))
+                animationFactoryInitializationVisitor.dx = java_d2i((float(animationFactoryInitializationVisitor.originalDx) * scaleX))
+                animationFactoryInitializationVisitor.dy = java_d2i((float(animationFactoryInitializationVisitor.originalDy) * scaleY))
         else:
             pass
 # from javax.microedition.lcdui.Image import Image

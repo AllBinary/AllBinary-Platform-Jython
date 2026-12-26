@@ -15,8 +15,11 @@
 # package org.allbinary.input.motion.button
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -48,6 +51,7 @@ class TouchScreenFactory(object):
         return TouchScreenFactory.SINGLETON
     
 
+    @java_hints(multiTouch="bool")
     def setMultiTouch(self, multiTouch):
         self.multiTouch = multiTouch
     
@@ -56,6 +60,7 @@ class TouchScreenFactory(object):
         return self.multiTouch
     
 
+    @java_hints(touch="bool")
     def setTouch(self, touch):
         self.touch = touch
     
@@ -64,6 +69,7 @@ class TouchScreenFactory(object):
         return self.touch
     
 
+    @java_hints(multiTouchDistinct="bool")
     def setMultiTouchDistinct(self, multiTouchDistinct):
         self.multiTouchDistinct = multiTouchDistinct
     
@@ -72,6 +78,7 @@ class TouchScreenFactory(object):
         return self.multiTouchDistinct
     
 
+    @java_hints(touchScreenType="TouchScreenType")
     def setTouchScreenType(self, touchScreenType):
         self.touchScreenType = touchScreenType
     

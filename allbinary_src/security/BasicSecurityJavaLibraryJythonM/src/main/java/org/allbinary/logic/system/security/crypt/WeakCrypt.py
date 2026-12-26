@@ -15,7 +15,10 @@
 # package org.allbinary.logic.system.security.crypt
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -31,6 +34,7 @@ class WeakCrypt(object):
         self.abCrypt = AbCrypt(KeySpecFactory.getInstance().DES)
     
 
+    @java_hints(key="int")
     def __init__(self, key):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.string.CommonStrings import CommonStrings
@@ -42,6 +46,7 @@ class WeakCrypt(object):
             PreLogUtil.putOE(commonStrings.EXCEPTION, self, "SuperCrypt(key)", e)
     
 
+    @java_hints(value="str")
     def encrypt(self, value):
         from ab.org.allbinary.logic.system.security.crypt.DatabaseEncoder import DatabaseEncoder
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
@@ -54,13 +59,14 @@ class WeakCrypt(object):
             return StringUtil.getInstance().EMPTY_STRING
     
 
+    @java_hints(value="str")
     def decrypt(self, value):
         from ab.org.allbinary.logic.system.security.crypt.DatabaseEncoder import DatabaseEncoder
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         try:
             decrypted = self.abCrypt.decrypt(DatabaseEncoder.decode(value))
-            return bytes(decrypted).decode()
+            return java_new_string(decrypted)
         except Exception as e:
             PreLogUtil.putOE("decrypt Failed", self, "decrypt", e)
             return StringUtil.getInstance().EMPTY_STRING

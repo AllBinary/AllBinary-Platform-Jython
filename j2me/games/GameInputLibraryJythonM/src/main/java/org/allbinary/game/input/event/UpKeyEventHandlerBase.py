@@ -15,9 +15,12 @@
 # package org.allbinary.game.input.event
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
 
@@ -41,6 +44,7 @@ class UpKeyEventHandlerBase(BasicEventHandler):
         UpKeyEventHandlerBase._init_fields(self)
     
 
+    @java_hints(playerGameInput="PlayerGameInput")
     def addListener(self, playerGameInput):
         from ab.org.allbinary.game.input.PlayerGameInput import PlayerGameInput
         if not (self.list_.contains(playerGameInput)):
@@ -52,16 +56,19 @@ class UpKeyEventHandlerBase(BasicEventHandler):
         java_super_call(super(UpKeyEventHandlerBase, self), "removeAllListeners")
     
 
+    @java_hints(eventListenerInterface="EventListenerInterface")
     def removeListenerSingleThreaded(self, eventListenerInterface):
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
         self.list_.remove(eventListenerInterface)
         java_super_call(super(UpKeyEventHandlerBase, self), "removeListenerSingleThreaded", eventListenerInterface)
     
 
+    @java_hints(eventListenerInterface="EventListenerInterface")
     def removeListener(self, eventListenerInterface):
         with self._lock:
             return UpKeyEventHandlerBase.__dict__["_removeListener_unlocked"].__get__(self, UpKeyEventHandlerBase)(eventListenerInterface)
 
+    @java_hints(eventListenerInterface="EventListenerInterface")
     def _removeListener_unlocked(self, eventListenerInterface):
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
         self.list_.remove(eventListenerInterface)
@@ -69,14 +76,13 @@ class UpKeyEventHandlerBase(BasicEventHandler):
     
 
     # throws Exception
+    @java_hints(eventObject="int")
     def fireEventForInteger(self, eventObject):
         from ab.org.allbinary.game.input.PlayerGameInput import PlayerGameInput
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
         from ab.org.allbinary.logic.util.event.EventStrings import EventStrings
         index = self.list_.size()
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             try:
                 playerGameInput = self.list_.objectArray[index]
                 playerGameInput.onUpKeyEvent(eventObject)
@@ -90,10 +96,11 @@ class UpKeyEventHandlerBase(BasicEventHandler):
                 self.processForInteger(eventObject, eventListenerInterface)
             except Exception as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
-            index += 1
+            index = index + 1 if index != 2147483647 else -2147483648
     
 
     # throws Exception
+    @java_hints(eventObject="int", eventListenerInterface="EventListenerInterface")
     def processForInteger(self, eventObject, eventListenerInterface):
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
         upKeyEventListenerInterface = eventListenerInterface
@@ -107,13 +114,15 @@ class UpKeyEventHandlerBase(BasicEventHandler):
         stringBuffer.append(java_super_call(super(UpKeyEventHandlerBase, self), "toString"))
         stringBuffer.append(UpKeyEventHandlerBase.TOTAL_LISTENERS)
         stringBuffer.appendint(self.list_.size())
-        for index in range(0, self.list_.size()):
+        index = 0
+        while index < self.list_.size():
             try:
                 eventListenerInterface = self.list_.get(index)
                 stringBuffer.append(UpKeyEventHandlerBase.LISTENER_LABEL)
                 stringBuffer.append(unicode(eventListenerInterface))
             except Exception as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.TOSTRING, e)
+            index += 1
         return unicode(stringBuffer)
 
     def __str__(self):

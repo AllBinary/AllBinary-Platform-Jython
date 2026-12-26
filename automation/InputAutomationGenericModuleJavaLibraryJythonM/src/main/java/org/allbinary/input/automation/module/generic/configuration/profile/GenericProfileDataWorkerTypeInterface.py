@@ -15,7 +15,9 @@
 # package org.allbinary.input.automation.module.generic.configuration.profile
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 # Java interface
@@ -26,6 +28,7 @@ class GenericProfileDataWorkerTypeInterface(object):
         raise NotImplementedError()
     
 
+    @java_hints(name="str")
     def setName(self, name):
         raise NotImplementedError()
     
@@ -38,6 +41,7 @@ class GenericProfileDataWorkerTypeInterface(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node

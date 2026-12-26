@@ -15,8 +15,10 @@
 # package org.allbinary.graphics.j2me.workarea
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 # from javax.swing.JPanel import JPanel
 
 
@@ -51,6 +53,7 @@ class WorkAreaJTreeJPanel(JPanel):
         if "workAreaPropertiesJPanel" not in vars(self): self.workAreaPropertiesJPanel = None
     
 
+    @java_hints(workAreaName="str")
     def __init__(self, workAreaName):
         WorkAreaJTreeJPanel._java_defaults(self)
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -63,6 +66,7 @@ class WorkAreaJTreeJPanel(JPanel):
         self.highlightedBasicArrayList = BasicArrayListD()
     
 
+    @java_hints(treeNode="MutableTreeNode")
     def add(self, treeNode):
         self.rootTreeNode.add(treeNode)
     
@@ -74,6 +78,7 @@ class WorkAreaJTreeJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "workAreaJTreeMousePressed") else _java_listener_owner).workAreaJTreeMousePressed(evt)
         self.workAreaJTree.addMouseListener(_JavaListenerN66826()
@@ -83,6 +88,7 @@ class WorkAreaJTreeJPanel(JPanel):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(treePathArray="list[TreePath]")
     def getNode_j1_1(self, treePathArray):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -94,6 +100,7 @@ class WorkAreaJTreeJPanel(JPanel):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(treePath="TreePath")
     def getNode_j1_2(self, treePath):
         if treePath is not None:
             obj = treePath.getPath()
@@ -126,6 +133,7 @@ class WorkAreaJTreeJPanel(JPanel):
     
 
     # throws Exception
+    @java_hints(node="DefaultMutableTreeNode")
     def selectGraphicItem(self, node):
         from ab.org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent import MyGraphicItemEvent
         from ab.org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventService import MyGraphicItemEventService
@@ -135,6 +143,7 @@ class WorkAreaJTreeJPanel(JPanel):
     
 
     # throws Exception
+    @java_hints(node="DefaultMutableTreeNode")
     def removeGraphicItem(self, node):
         from ab.org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent import MyGraphicItemEvent
         from ab.org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventService import MyGraphicItemEventService
@@ -143,6 +152,7 @@ class WorkAreaJTreeJPanel(JPanel):
     
 
     # throws Exception
+    @java_hints(node="DefaultMutableTreeNode")
     def removeCanvas(self, node):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
         from ab.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService import MyCanvasEventService
@@ -151,6 +161,7 @@ class WorkAreaJTreeJPanel(JPanel):
     
 
     # throws Exception
+    @java_hints(treePath="TreePath")
     def remove(self, treePath):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.CanvasTreeLabel import CanvasTreeLabel
         node = self.getNode(treePath)
@@ -173,6 +184,7 @@ class WorkAreaJTreeJPanel(JPanel):
     
 
     # throws Exception
+    @java_hints(treePath="TreePath")
     def copy_j1(self, treePath):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.CanvasTreeLabel import CanvasTreeLabel
         from ab.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
@@ -195,6 +207,7 @@ class WorkAreaJTreeJPanel(JPanel):
     
 
     # throws Exception
+    @java_hints(treePath="TreePath", angle="float")
     def rotate(self, treePath, angle):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.CanvasTreeLabel import CanvasTreeLabel
         from ab.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
@@ -220,6 +233,7 @@ class WorkAreaJTreeJPanel(JPanel):
         self.workAreaJTree.expandRow(1)
     
 
+    @java_hints(treePath="TreePath")
     def expand_j1(self, treePath):
         self.workAreaJTree.expandPath(treePath)
 
@@ -241,14 +255,17 @@ class WorkAreaJTreeJPanel(JPanel):
             
             
 
+            @java_hints(evt="PopupMenuEvent")
             def popupMenuCanceled(self, evt):
                 pass
             
 
+            @java_hints(evt="PopupMenuEvent")
             def popupMenuWillBecomeInvisible(self, evt):
                 (self if hasattr(self, "itemJPopupMenuPopupMenuWillBecomeInvisible") else _java_listener_owner).itemJPopupMenuPopupMenuWillBecomeInvisible(evt)
             
 
+            @java_hints(evt="PopupMenuEvent")
             def popupMenuWillBecomeVisible(self, evt):
                 (self if hasattr(self, "itemJPopupMenuPopupMenuWillBecomeVisible") else _java_listener_owner).itemJPopupMenuPopupMenuWillBecomeVisible(evt)
         self.itemJPopupMenu.addPopupMenuListener(_JavaListenerN69996()
@@ -259,6 +276,7 @@ class WorkAreaJTreeJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "deleteJMenuItemMousePressed") else _java_listener_owner).deleteJMenuItemMousePressed(evt)
         self.deleteJMenuItem.addMouseListener(_JavaListenerN70244()
@@ -270,6 +288,7 @@ class WorkAreaJTreeJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "copyJMenuItemMousePressed") else _java_listener_owner).copyJMenuItemMousePressed(evt)
         self.copyJMenuItem.addMouseListener(_JavaListenerN70420()
@@ -281,6 +300,7 @@ class WorkAreaJTreeJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "rotateJMenuItemMousePressed") else _java_listener_owner).rotateJMenuItemMousePressed(evt)
         self.rotateJMenuItem.addMouseListener(_JavaListenerN70596()
@@ -292,6 +312,7 @@ class WorkAreaJTreeJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "workAreaPropertiesJPanelMousePressed") else _java_listener_owner).workAreaPropertiesJPanelMousePressed(evt)
         self.workAreaPropertiesJPanel.addMouseListener(_JavaListenerN70780()
@@ -301,10 +322,11 @@ class WorkAreaJTreeJPanel(JPanel):
         self.add(self.itemJScrollPane1)
     
 
+    @java_hints(evt="MouseEvent")
     def rotateJMenuItemMousePressed(self, evt):
         try:
             treePath = self.workAreaJTree.getSelectionPath()
-            self.rotate(treePath, 45)
+            self.rotate(treePath, 45.0)
             self.updateTree()
             self.expand()
             self.repaint()
@@ -312,6 +334,7 @@ class WorkAreaJTreeJPanel(JPanel):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "rotateJMenuItemMousePressed", e)
     
 
+    @java_hints(evt="MouseEvent")
     def workAreaJTreeMousePressed(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.CanvasTreeLabel import CanvasTreeLabel
         from ab.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
@@ -341,14 +364,17 @@ class WorkAreaJTreeJPanel(JPanel):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "workAreaJTreeMousePressed", e)
     
 
+    @java_hints(evt="PopupMenuEvent")
     def itemJPopupMenuPopupMenuWillBecomeInvisible(self, evt):
         pass
     
 
+    @java_hints(evt="PopupMenuEvent")
     def itemJPopupMenuPopupMenuWillBecomeVisible(self, evt):
         pass
     
 
+    @java_hints(evt="MouseEvent")
     def copyJMenuItemMousePressed(self, evt):
         try:
             self.copy()
@@ -356,6 +382,7 @@ class WorkAreaJTreeJPanel(JPanel):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "copyJMenuItemMousePressed", e)
     
 
+    @java_hints(evt="MouseEvent")
     def deleteJMenuItemMousePressed(self, evt):
         try:
             selectedTreePathArray = self.workAreaJTree.getSelectionPaths()
@@ -369,6 +396,7 @@ class WorkAreaJTreeJPanel(JPanel):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "deleteJMenuItemMousePressed", e)
     
 
+    @java_hints(evt="MouseEvent")
     def workAreaPropertiesJPanelMousePressed(self, evt):
         pass
 # from javax.swing.JTree import JTree

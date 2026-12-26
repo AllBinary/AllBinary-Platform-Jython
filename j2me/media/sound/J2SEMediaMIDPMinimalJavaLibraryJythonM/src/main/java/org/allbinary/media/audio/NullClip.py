@@ -15,7 +15,9 @@
 # package org.allbinary.media.audio
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.javax.sound.sampled.Clip import Clip
 
@@ -25,6 +27,7 @@ class NullClip(Clip):
     
 
     # throws LineUnavailableException
+    @java_hints(format="AudioFormat", data="list[int]", offset="int", bufferSize="int")
     def open_j4(self, format, data, offset, bufferSize):
         from ab.javax.sound.sampled.AudioFormat import AudioFormat
         from ab.javax.sound.sampled.LineUnavailableException import LineUnavailableException
@@ -32,6 +35,7 @@ class NullClip(Clip):
     
 
     # throws LineUnavailableException, IOException
+    @java_hints(stream="AudioInputStream")
     def open_j1(self, stream):
         from ab.javax.sound.sampled.AudioInputStream import AudioInputStream
         from ab.javax.sound.sampled.LineUnavailableException import LineUnavailableException
@@ -46,18 +50,22 @@ class NullClip(Clip):
         return 0
     
 
+    @java_hints(frames="int")
     def setFramePosition(self, frames):
         pass
     
 
+    @java_hints(microseconds="long")
     def setMicrosecondPosition(self, microseconds):
         pass
     
 
+    @java_hints(start="int", end="int")
     def setLoopPoints(self, start, end):
         pass
     
 
+    @java_hints(count="int")
     def loop(self, count):
         pass
     
@@ -145,20 +153,24 @@ class NullClip(Clip):
         return [None] * (0)
     
 
+    @java_hints(control="Type")
     def isControlSupported(self, control):
         return False
     
 
+    @java_hints(control="Type")
     def getControl(self, control):
         from ab.javax.sound.sampled.Control import Control
         return NullClip.NULL_CONTROL
     
 
+    @java_hints(listener="LineListener")
     def addLineListener(self, listener):
         from ab.javax.sound.sampled.LineListener import LineListener
         pass
     
 
+    @java_hints(listener="LineListener")
     def removeLineListener(self, listener):
         from ab.javax.sound.sampled.LineListener import LineListener
         pass

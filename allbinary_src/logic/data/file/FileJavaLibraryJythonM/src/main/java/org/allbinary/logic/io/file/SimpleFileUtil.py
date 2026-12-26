@@ -15,7 +15,10 @@
 # package org.allbinary.logic.io.file
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -64,12 +67,14 @@ class SimpleFileUtil(object):
         return NullReader.NULL_READER
     
 
+    @java_hints(inputStream="InputStream", max="int", byteArray1="list[int]")
     def loadFileAsList(self, inputStream, max, byteArray1):
         from ab.java.io.InputStream import InputStream
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         return self.loadFileAsListReturnLine(inputStream, max, byteArray1, 0)
     
 
+    @java_hints(inputStream="InputStream", max="int", byteArray1="list[int]", includeReturnLine="int")
     def loadFileAsListReturnLine(self, inputStream, max, byteArray1, includeReturnLine):
         from ab.java.io.ByteArrayOutputStream import ByteArrayOutputStream
         from ab.java.io.InputStream import InputStream
@@ -94,19 +99,20 @@ class SimpleFileUtil(object):
         returnLine = 0
         while index < size:
             startIndex = index
-            while index < size - 1 and byteArray[index] != ord('\n'):
-                index += 1
+            while index < (_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) and byteArray[index] != ord('\n'):
+                index = index + 1 if index != 2147483647 else -2147483648
             if includeReturnLine == 0:
                 if index > 0 and byteArray[index - 1] == ord('\r'):
                     returnLine = 1
                 else:
                     returnLine = 0
-            s = bytes(byteArray, startIndex, (index + includeReturnLine - returnLine - startIndex)).decode()
+            s = bytes(byteArray, startIndex, ((_jw if [_jw for _jw in (index + includeReturnLine - returnLine - startIndex,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).decode()
             stringList.add(s)
-            index += 1
+            index = index + 1 if index != 2147483647 else -2147483648
         return stringList
     
 
+    @java_hints(stringArray="list[str]")
     def createStringFromArrayOfStrings(self, stringArray):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         stringMaker = StringMaker()

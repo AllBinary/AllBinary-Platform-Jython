@@ -15,7 +15,10 @@
 # package org.allbinary.business.user.commerce.money.payment.types
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class PaymentType(object):
@@ -32,6 +35,7 @@ class PaymentType(object):
             PaymentType._constructor3(self, *args)
     
 
+    @java_hints(basicPaymentType="BasicPaymentType")
     def _constructor1(self, basicPaymentType):
         from ab.org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil import PaymentTypeUtil
         PaymentType._init_fields(self)
@@ -41,6 +45,7 @@ class PaymentType(object):
         PaymentTypeUtil.getInstance().add(self)
     
 
+    @java_hints(basicPaymentType="BasicPaymentType", paymentTransactionInterfaceFactoryInterface="PaymentTransactionInterfaceFactoryInterface", paymentProcessorInterfaceFactoryInterface="PaymentProcessorInterfaceFactoryInterface")
     def _constructor3(self, basicPaymentType, paymentTransactionInterfaceFactoryInterface, paymentProcessorInterfaceFactoryInterface):
         from ab.org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil import PaymentTypeUtil
         from ab.org.allbinary.business.user.commerce.money.payment.gateway.processor.PaymentProcessorInterfaceFactoryInterface import PaymentProcessorInterfaceFactoryInterface

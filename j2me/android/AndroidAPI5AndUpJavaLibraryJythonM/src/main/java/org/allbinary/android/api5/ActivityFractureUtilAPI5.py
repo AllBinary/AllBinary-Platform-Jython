@@ -15,8 +15,11 @@
 # package org.allbinary.android.api5
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.android.api1.ActivityFractureUtilAPI1 import ActivityFractureUtilAPI1
 
@@ -45,6 +48,7 @@ class ActivityFractureUtilAPI5(ActivityFractureUtilAPI1):
         return ActivityFractureUtilAPI5.instance5
     
 
+    @java_hints(activity="Activity")
     def process(self, activity):
         from ab.android.app.Activity import Activity
         from ab.org.allbinary.input.motion.button.TouchScreenTypeFactory import TouchScreenTypeFactory
@@ -61,21 +65,25 @@ class ActivityFractureUtilAPI5(ActivityFractureUtilAPI1):
         PreLogUtil.put(unicode(touchScreenFactory), self, commonStrings.PROCESS)
     
 
+    @java_hints(activity="Activity")
     def isTouch(self, activity):
         from ab.android.app.Activity import Activity
         return self.isFeature(activity, self.FEATURE_TOUCHSCREEN)
     
 
+    @java_hints(activity="Activity")
     def isMultiTouch(self, activity):
         from ab.android.app.Activity import Activity
         return self.isFeature(activity, self.FEATURE_TOUCHSCREEN_MULTITOUCH)
     
 
+    @java_hints(activity="Activity")
     def isMultiTouchDistinct(self, activity):
         from ab.android.app.Activity import Activity
         return self.isFeature(activity, self.FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT)
     
 
+    @java_hints(activity="Activity", property="str")
     def isFeature(self, activity, property):
         from ab.android.app.Activity import Activity
         return activity.getPackageManager().hasSystemFeature(property)

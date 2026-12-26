@@ -15,7 +15,9 @@
 # package org.allbinary.logic.io
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -37,6 +39,7 @@ class StreamUtil(object):
     
 
     # throws Exception
+    @java_hints(inputStream="InputStream", outputStream="OutputStream", buffer="list[int]")
     def get(self, inputStream, outputStream, buffer):
         from ab.java.io.InputStream import InputStream
         from ab.java.io.OutputStream import OutputStream
@@ -52,6 +55,7 @@ class StreamUtil(object):
     
 
     # throws Exception
+    @java_hints(inputStream="InputStream", outputStream2="ByteArrayOutputStream", byteArray="list[int]")
     def getByteArray(self, inputStream, outputStream2, byteArray):
         from ab.java.io.ByteArrayOutputStream import ByteArrayOutputStream
         from ab.java.io.InputStream import InputStream
@@ -65,6 +69,7 @@ class StreamUtil(object):
             self.close(outputStream)
     
 
+    @java_hints(closeable="Closeable")
     def close(self, closeable):
         from ab.java.io.Closeable import Closeable
         from ab.org.allbinary.string.CommonStrings import CommonStrings

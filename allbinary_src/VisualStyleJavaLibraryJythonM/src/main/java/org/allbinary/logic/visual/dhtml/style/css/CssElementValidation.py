@@ -15,8 +15,11 @@
 # package org.allbinary.logic.visual.dhtml.style.css
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.control.validate.ValidationInterface import ValidationInterface
 from ab.org.allbinary.logic.visual.dhtml.style.css.CssElementView import CssElementView
@@ -45,6 +48,7 @@ class CssElementValidation(object):
         CssElementValidation._init_fields(self)
     
 
+    @java_hints(node="Node")
     def _constructor1(self, node):
         CssElementValidation._java_defaults(self)
         from ab.org.w3c.dom.Node import Node
@@ -60,7 +64,7 @@ class CssElementValidation(object):
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                 self.logUtil.putF("CssElementValidation", self, self.commonStrings.IS_VALID)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("CssElementValidation: " + unicode(valid), self, self.commonStrings.IS_VALID)
+                self.logUtil.putF("CssElementValidation: " + java_str(valid), self, self.commonStrings.IS_VALID)
             return valid
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
@@ -88,6 +92,7 @@ class CssElementValidation(object):
         return None
     
 
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node

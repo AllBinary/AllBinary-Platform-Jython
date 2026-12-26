@@ -15,7 +15,9 @@
 # package org.allbinary.logic.communication.smtp.email
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class NewPasswordEmail(object):
@@ -30,6 +32,7 @@ class NewPasswordEmail(object):
         if "newPassword" not in vars(self): self.newPassword = None
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", userInterface="UserInterface", newPassword="str")
     def __init__(self, abeClientInformation, userInterface, newPassword):
         from ab.org.allbinary.business.user.UserInterface import UserInterface
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
@@ -58,8 +61,8 @@ class NewPasswordEmail(object):
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
                 self.logUtil.putF("notifyStoreAdmin", self, "notifyStoreAdmin")
-            emailSubject = "New Password For User: " + unicode(self.userInterface.getUserName())
-            emailBody = "New Password: " + self.newPassword
+            emailSubject = "New Password For User: " + (_js if [_js for _js in (self.userInterface.getUserName(),)][0] is not None else "null")
+            emailBody = "New Password: " + (self.newPassword if self.newPassword is not None else "null")
             basicEmailInfo = AdminEmailInfo(emailSubject, emailBody)
             emailInfo = EmailInfo(basicEmailInfo)
             adminUserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstance(self.abeClientInformation, UserEmailEventNameData.NEWPASSWORD)
@@ -83,7 +86,7 @@ class NewPasswordEmail(object):
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
                 self.logUtil.putF("Email User", self, "notifyUser()")
             subject = "New Password"
-            body = "New Password: " + self.newPassword
+            body = "New Password: " + (self.newPassword if self.newPassword is not None else "null")
             basicEmailInfo = AdminEmailInfo(subject, body)
             emailInfo = EmailInfo(basicEmailInfo)
             userEmailEventHandler = UserEmailEventHandlerSingletons.getInstance().getInstance(self.abeClientInformation, UserEmailEventNameData.NEWPASSWORD, self.userInterface)

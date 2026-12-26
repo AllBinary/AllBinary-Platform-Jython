@@ -15,8 +15,10 @@
 # package org.allbinary.business.category.store.theme
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
 from ab.org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
@@ -30,6 +32,7 @@ class StoreThemeCategoryInterface(object):
     __metaclass__ = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_with_bases"]).java_class_with_bases(java_bases(CategoryInterface, TableMappingInterface, ValidationInterface, CompositeTransformInfoInterface))
     
 
+    @java_hints(themeValidation="ThemeValidation")
     def addTheme(self, themeValidation):
         from ab.org.allbinary.logic.visual.theme.ThemeValidation import ThemeValidation
         raise NotImplementedError()

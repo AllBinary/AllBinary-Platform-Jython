@@ -15,7 +15,9 @@
 # package org.allbinary.animation
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
 
 
@@ -25,12 +27,14 @@ class AnimationInterfaceFactoryInterfaceComposite(AnimationInterfaceFactoryInter
         if "animationInterfaceFactoryInterfaceArray" not in vars(self): self.animationInterfaceFactoryInterfaceArray = None
     
 
+    @java_hints(basicAnimationInterfaceFactoryInterfaceArray="list[AnimationInterfaceFactoryInterface]")
     def __init__(self, basicAnimationInterfaceFactoryInterfaceArray):
         AnimationInterfaceFactoryInterfaceComposite._init_fields(self)
         self.animationInterfaceFactoryInterfaceArray = basicAnimationInterfaceFactoryInterfaceArray
     
 
     # throws Exception
+    @java_hints(instanceId="int")
     def getInstance(self, instanceId):
         from ab.org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
         return NullAnimationFactory.getFactoryInstance().getInstance(0)
@@ -40,6 +44,7 @@ class AnimationInterfaceFactoryInterfaceComposite(AnimationInterfaceFactoryInter
         return self.animationInterfaceFactoryInterfaceArray
     
 
+    @java_hints(scaleProperties="ScaleProperties")
     def setInitialScale(self, scaleProperties):
         from ab.org.allbinary.media.ScaleProperties import ScaleProperties
         pass

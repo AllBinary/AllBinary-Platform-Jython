@@ -15,8 +15,10 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.input.PlayerGameInput import PlayerGameInput
 from ab.org.allbinary.input.motion.gesture.observer.BaseMotionGestureEventListener import BaseMotionGestureEventListener
@@ -36,6 +38,7 @@ class BasicMenuInputProcessor(object):
         self.canvas = NullCanvas.NULL_CANVAS
     
 
+    @java_hints(gameKeyEventList="BasicArrayList", playerInputId="int", gameCanvas="Canvas")
     def __init__(self, gameKeyEventList, playerInputId, gameCanvas):
         BasicMenuInputProcessor._java_defaults(self)
         from ab.javax.microedition.lcdui.Canvas import Canvas
@@ -46,16 +49,19 @@ class BasicMenuInputProcessor(object):
         self.canvas = gameCanvas
     
 
+    @java_hints(motionGestureEvent="MotionGestureEvent")
     def onMotionGestureEvent(self, motionGestureEvent):
         from ab.org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
         self.motionGestureEventList.add(motionGestureEvent)
     
 
+    @java_hints(motionGestureEvent="MotionGestureEvent")
     def onScrolledMotionGestureEvent(self, motionGestureEvent):
         from ab.org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
         pass
     
 
+    @java_hints(canvas="MyCanvas")
     def setCanvas(self, canvas):
         from ab.org.allbinary.graphics.displayable.MyCanvas import MyCanvas
         self.canvas = canvas

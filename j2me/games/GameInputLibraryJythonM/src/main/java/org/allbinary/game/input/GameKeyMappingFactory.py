@@ -15,7 +15,9 @@
 # package org.allbinary.game.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -29,7 +31,7 @@ class GameKeyMappingFactory(object):
     @staticmethod
     def getInstance():
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if GameKeyMappingFactory.instance == NullUtil.getInstance().NULL_OBJECT:
+        if GameKeyMappingFactory.instance is NullUtil.getInstance().NULL_OBJECT:
             GameKeyMappingFactory.instance = GameKeyMappingFactory()
         return GameKeyMappingFactory.instance
     
@@ -64,10 +66,12 @@ class GameKeyMappingFactory(object):
         self.setGameKey(gameKeyFactory.LEVEL_UP)
     
 
+    @java_hints(key="int")
     def getGameKey(self, key):
         return self.intKeyToGameKey[key]
     
 
+    @java_hints(gameKey="GameKey")
     def setGameKey(self, gameKey):
         self.intKeyToGameKey[gameKey.getId()] = gameKey
 # from org.allbinary.logic.NullUtil import NullUtil

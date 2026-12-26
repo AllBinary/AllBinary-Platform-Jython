@@ -15,10 +15,12 @@
 # package org.allbinary.game.layer.pickup
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.layer.pickup.PickupLayer import PickupLayer
 
 
@@ -45,6 +47,7 @@ class RaceTrackPickupLayer(PickupLayer):
         RaceTrackPickupLayer._init_fields(self)
     
 
+    @java_hints(tiledLayer="AllBinaryTiledLayer")
     def setTiledLayer(self, tiledLayer):
         from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
         from ab.org.allbinary.game.view.TileLayerPositionIntoViewPosition import TileLayerPositionIntoViewPosition
@@ -54,6 +57,7 @@ class RaceTrackPickupLayer(PickupLayer):
         self.viewPositionEventHandler.addListener(self)
     
 
+    @java_hints(destroyed="bool")
     def setDestroyed(self, destroyed):
         java_super_call(super(RaceTrackPickupLayer, self), "setDestroyed", destroyed)
         if java_predicate(self, "isDestroyed"):

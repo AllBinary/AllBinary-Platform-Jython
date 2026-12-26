@@ -15,7 +15,9 @@
 # package org.allbinary.game.input.event
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -35,7 +37,7 @@ class GameKeyEventFactory(object):
     @staticmethod
     def getInstance():
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if GameKeyEventFactory.instance == NullUtil.getInstance().NULL_OBJECT:
+        if GameKeyEventFactory.instance is NullUtil.getInstance().NULL_OBJECT:
             GameKeyEventFactory.instance = GameKeyEventFactory()
         return GameKeyEventFactory.instance
     
@@ -51,17 +53,14 @@ class GameKeyEventFactory(object):
         nullUtil = NullUtil.getInstance()
         size = InputFactory.getInstance().MAX
         index = self.MAX_SOURCES
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             index2 = size
-            while True:
-                index2 = index2 - 1
-                if not (index2 >= 0): break
-                self.ARRAY[index][index2] = GameKeyEvent.createEvent(nullUtil.NULL_OBJECT, index, index2)
+            while [index2 for index2 in (index2 - 1 if index2 > -1073741823 else (index2 - 1 if index2 != -2147483648 else 2147483647),)][0] >= 0:
+                self.ARRAY[index].__setitem__(index2, GameKeyEvent.createEvent(nullUtil.NULL_OBJECT, index, index2))
     
 
     # throws Exception
+    @java_hints(anyType="GameKeyEventSourceInterface", key="int")
     def getInstanceForKey(self, anyType, key):
         from ab.org.allbinary.game.input.GameKeyEventSourceInterface import GameKeyEventSourceInterface
         gameKeyEvent = self.ARRAY[anyType.getSourceId()][key]
@@ -69,6 +68,7 @@ class GameKeyEventFactory(object):
     
 
     # throws Exception
+    @java_hints(anyType="GameKeyEventSourceInterface", input="Input")
     def getInstanceForInput(self, anyType, input):
         from ab.org.allbinary.game.input.GameKeyEventSourceInterface import GameKeyEventSourceInterface
         from ab.org.allbinary.game.input.Input import Input

@@ -15,9 +15,11 @@
 # package org.allbinary.game.layer.special
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior import CollidableDestroyableDamageableBehavior
 
 
@@ -25,11 +27,13 @@ from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior
 class CollidableCharacterBehavior(CollidableDestroyableDamageableBehavior):
     
 
+    @java_hints(collidable="bool")
     def __init__(self, collidable):
         super(CollidableCharacterBehavior, self).__init__(collidable)
     
 
     # throws Exception
+    @java_hints(ownerLayer="CollidableCompositeLayer", collidableInterfaceCompositeInterface="CollidableCompositeLayer")
     def collide(self, ownerLayer, collidableInterfaceCompositeInterface):
         from ab.org.allbinary.game.collision.CollisionType import CollisionType
         from ab.org.allbinary.game.collision.CollisionTypeFactory import CollisionTypeFactory
@@ -37,7 +41,7 @@ class CollidableCharacterBehavior(CollidableDestroyableDamageableBehavior):
         from ab.org.allbinary.game.layer.pickup.PickedUpLayerInterface import PickedUpLayerInterface
         collisionTypeFactory = CollisionTypeFactory.getInstance()
         collisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
-        if collisionType == collisionTypeFactory.PICKUP:
+        if collisionType is collisionTypeFactory.PICKUP:
             collidableDestroyableDamageableLayer = ownerLayer
             collidableDestroyableDamageableLayer.getPickupBehavior().doPickupLayer(collidableInterfaceCompositeInterface)
         else:
@@ -45,6 +49,7 @@ class CollidableCharacterBehavior(CollidableDestroyableDamageableBehavior):
     
 
     # throws Exception
+    @java_hints(ownerLayer="CollidableCompositeLayer", collidableInterfaceCompositeInterface="CollidableInterfaceCompositeInterface")
     def collideInterface(self, ownerLayer, collidableInterfaceCompositeInterface):
         from ab.org.allbinary.game.collision.CollidableInterfaceCompositeInterface import CollidableInterfaceCompositeInterface
         from ab.org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer

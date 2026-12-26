@@ -15,8 +15,10 @@
 # package org.allbinary.graphics.j2me.workarea.tools
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 # from javax.swing.JPanel import JPanel
 
 
@@ -98,6 +100,7 @@ class ToolJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mouseClicked(self, evt):
                 (self if hasattr(self, "lineJButtonMouseClicked") else _java_listener_owner).lineJButtonMouseClicked(evt)
         self.lineJButton.addMouseListener(_JavaListenerN66526()
@@ -110,6 +113,7 @@ class ToolJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mouseClicked(self, evt):
                 (self if hasattr(self, "rectJButtonMouseClicked") else _java_listener_owner).rectJButtonMouseClicked(evt)
         self.rectJButton.addMouseListener(_JavaListenerN66744()
@@ -122,6 +126,7 @@ class ToolJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "arcJButtonMousePressed") else _java_listener_owner).arcJButtonMousePressed(evt)
         self.arcJButton.addMouseListener(_JavaListenerN66962()
@@ -134,6 +139,7 @@ class ToolJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "stringJButtonMousePressed") else _java_listener_owner).stringJButtonMousePressed(evt)
         self.stringJButton.addMouseListener(_JavaListenerN67180()
@@ -146,6 +152,7 @@ class ToolJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "charJButtonMousePressed") else _java_listener_owner).charJButtonMousePressed(evt)
         self.charJButton.addMouseListener(_JavaListenerN67398()
@@ -158,6 +165,7 @@ class ToolJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "roundRectJButtonMousePressed") else _java_listener_owner).roundRectJButtonMousePressed(evt)
         self.roundRectJButton.addMouseListener(_JavaListenerN67616()
@@ -170,6 +178,7 @@ class ToolJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "imageJButtonMousePressed") else _java_listener_owner).imageJButtonMousePressed(evt)
         self.imageJButton.addMouseListener(_JavaListenerN67834()
@@ -182,6 +191,7 @@ class ToolJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "fillArcJButtonMousePressed") else _java_listener_owner).fillArcJButtonMousePressed(evt)
         self.fillArcJButton.addMouseListener(_JavaListenerN68052()
@@ -194,6 +204,7 @@ class ToolJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "fillRectJButtonMousePressed") else _java_listener_owner).fillRectJButtonMousePressed(evt)
         self.fillRectJButton.addMouseListener(_JavaListenerN68270()
@@ -206,6 +217,7 @@ class ToolJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "fillRoundRectJButtonMousePressed") else _java_listener_owner).fillRoundRectJButtonMousePressed(evt)
         self.fillRoundRectJButton.addMouseListener(_JavaListenerN68488()
@@ -218,6 +230,7 @@ class ToolJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "dottedLineJButtonMousePressed") else _java_listener_owner).dottedLineJButtonMousePressed(evt)
         self.dottedLineJButton.addMouseListener(_JavaListenerN68706()
@@ -230,6 +243,7 @@ class ToolJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "dottedRectButtonMousePressed") else _java_listener_owner).dottedRectButtonMousePressed(evt)
         self.dottedRectButton.addMouseListener(_JavaListenerN68924()
@@ -242,6 +256,7 @@ class ToolJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "dottedArcJButtonMousePressed") else _java_listener_owner).dottedArcJButtonMousePressed(evt)
         self.dottedArcJButton.addMouseListener(_JavaListenerN69142()
@@ -254,6 +269,7 @@ class ToolJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "dottedFillRectJButtonMousePressed") else _java_listener_owner).dottedFillRectJButtonMousePressed(evt)
         self.dottedFillRectJButton.addMouseListener(_JavaListenerN69360()
@@ -266,6 +282,7 @@ class ToolJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "dottedFillArcJButtonMousePressed") else _java_listener_owner).dottedFillArcJButtonMousePressed(evt)
         self.dottedFillArcJButton.addMouseListener(_JavaListenerN69578()
@@ -278,6 +295,7 @@ class ToolJPanel(JPanel):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "dottedFillRountRectJButtonMousePressed") else _java_listener_owner).dottedFillRountRectJButtonMousePressed(evt)
         self.dottedFillRountRectJButton.addMouseListener(_JavaListenerN69796()
@@ -288,81 +306,97 @@ class ToolJPanel(JPanel):
         self.add(self.colorJPanel)
     
 
+    @java_hints(evt="MouseEvent")
     def dottedFillRountRectJButtonMousePressed(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
         ToolFactory.getInstance().setSelectedTool(self.dottedFillRountRectJButton.getText())
     
 
+    @java_hints(evt="MouseEvent")
     def dottedFillArcJButtonMousePressed(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
         ToolFactory.getInstance().setSelectedTool(self.dottedFillArcJButton.getText())
     
 
+    @java_hints(evt="MouseEvent")
     def dottedFillRectJButtonMousePressed(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
         ToolFactory.getInstance().setSelectedTool(self.dottedFillRectJButton.getText())
     
 
+    @java_hints(evt="MouseEvent")
     def dottedArcJButtonMousePressed(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
         ToolFactory.getInstance().setSelectedTool(self.dottedArcJButton.getText())
     
 
+    @java_hints(evt="MouseEvent")
     def dottedRectButtonMousePressed(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
         ToolFactory.getInstance().setSelectedTool(self.dottedRectButton.getText())
     
 
+    @java_hints(evt="MouseEvent")
     def dottedLineJButtonMousePressed(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
         ToolFactory.getInstance().setSelectedTool(self.dottedLineJButton.getText())
     
 
+    @java_hints(evt="MouseEvent")
     def fillRoundRectJButtonMousePressed(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
         ToolFactory.getInstance().setSelectedTool(self.fillRoundRectJButton.getText())
     
 
+    @java_hints(evt="MouseEvent")
     def fillRectJButtonMousePressed(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
         ToolFactory.getInstance().setSelectedTool(self.fillRectJButton.getText())
     
 
+    @java_hints(evt="MouseEvent")
     def fillArcJButtonMousePressed(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
         ToolFactory.getInstance().setSelectedTool(self.fillArcJButton.getText())
     
 
+    @java_hints(evt="MouseEvent")
     def imageJButtonMousePressed(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
         ToolFactory.getInstance().setSelectedTool(self.imageJButton.getText())
     
 
+    @java_hints(evt="MouseEvent")
     def roundRectJButtonMousePressed(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
         ToolFactory.getInstance().setSelectedTool(self.roundRectJButton.getText())
     
 
+    @java_hints(evt="MouseEvent")
     def charJButtonMousePressed(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
         ToolFactory.getInstance().setSelectedTool(self.charJButton.getText())
     
 
+    @java_hints(evt="MouseEvent")
     def stringJButtonMousePressed(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
         ToolFactory.getInstance().setSelectedTool(self.stringJButton.getText())
     
 
+    @java_hints(evt="MouseEvent")
     def arcJButtonMousePressed(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
         ToolFactory.getInstance().setSelectedTool(self.arcJButton.getText())
     
 
+    @java_hints(evt="MouseEvent")
     def rectJButtonMouseClicked(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
         ToolFactory.getInstance().setSelectedTool(self.rectJButton.getText())
     
 
+    @java_hints(evt="MouseEvent")
     def lineJButtonMouseClicked(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
         ToolFactory.getInstance().setSelectedTool(self.lineJButton.getText())

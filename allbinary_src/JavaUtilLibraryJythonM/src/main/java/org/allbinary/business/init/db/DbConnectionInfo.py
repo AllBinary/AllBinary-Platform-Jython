@@ -15,7 +15,10 @@
 # package org.allbinary.business.init.db
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.business.init.db.DatabaseConnectionInfoInterface import DatabaseConnectionInfoInterface
 
 
@@ -81,7 +84,7 @@ class DbConnectionInfo(DatabaseConnectionInfoInterface):
         stringBuffer.append(self.getSchema())
         stringBuffer.append(self.SCHEMA_SEP)
         stringBuffer.append(self.getServer())
-        if self.getPort() is not None and __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.getPort()) > 1:
+        if self.getPort() is not None and len(self.getPort()) > 1:
             stringBuffer.append(CommonSeps.getInstance().COLON)
             stringBuffer.append(self.getPort())
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
@@ -104,35 +107,42 @@ class DbConnectionInfo(DatabaseConnectionInfoInterface):
         return self.port
     
 
+    @java_hints(value="str")
     def setJdbcDriver(self, value):
         self.jdbcDriver = value
     
 
+    @java_hints(value="str")
     def setName(self, value):
         self.name = value
         self.updateUrl()
     
 
+    @java_hints(value="str")
     def setUserName(self, value):
         self.userName = value
         self.updateUrl()
     
 
+    @java_hints(value="str")
     def setPassword(self, value):
         self.password = value
         self.updateUrl()
     
 
+    @java_hints(value="str")
     def setSchema(self, value):
         self.schema = value
         self.updateUrl()
     
 
+    @java_hints(value="str")
     def setServer(self, value):
         self.server = value
         self.updateUrl()
     
 
+    @java_hints(value="str")
     def setPort(self, value):
         self.port = value
         self.updateUrl()

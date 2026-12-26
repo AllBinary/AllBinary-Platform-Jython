@@ -15,7 +15,9 @@
 # package org.allbinary.input.gyro
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class OrientationToGameKeyEvent(object):
@@ -36,6 +38,7 @@ class OrientationToGameKeyEvent(object):
             raise Exception("Not Such Feature")
     
 
+    @java_hints(allBinaryGyroSensor="AllBinaryOrientationSensor")
     def setAllBinaryGyroSensor(self, allBinaryGyroSensor):
         self.allBinaryGyroSensor = allBinaryGyroSensor
     
@@ -50,6 +53,7 @@ class OrientationToGameKeyEvent(object):
     
 
     # throws Exception
+    @java_hints(orientation="Orientation", yaw="int", pitch="int", roll="int")
     def updateGameKeyEvents(self, orientation, yaw, pitch, roll):
         from ab.org.allbinary.logic.math.Orientation import Orientation
         pass

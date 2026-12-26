@@ -15,7 +15,10 @@
 # package org.allbinary.logic.util.cache
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class CacheInterfaceFactory(object):
@@ -27,7 +30,8 @@ class CacheInterfaceFactory(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(cacheType="CacheType", cachePolicy="CachePolicy")
     def getInstance(cacheType, cachePolicy):
-        raise Exception("No such " + unicode(cacheType))
+        raise Exception("No such " + (_js if [_js for _js in (unicode(cacheType),)][0] is not None else "null"))
 
 

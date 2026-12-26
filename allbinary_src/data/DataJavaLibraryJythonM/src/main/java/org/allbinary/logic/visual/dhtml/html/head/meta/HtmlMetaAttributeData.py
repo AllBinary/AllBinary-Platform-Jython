@@ -15,8 +15,10 @@
 # package org.allbinary.logic.visual.dhtml.html.head.meta
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_equals
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class HtmlMetaAttributeData(object):
@@ -26,18 +28,21 @@ class HtmlMetaAttributeData(object):
         if "name" not in vars(self): self.name = None
     
 
+    @java_hints(id="int", value="str")
     def __init__(self, id, value):
         HtmlMetaAttributeData._init_fields(self)
         self.name = value
         self.id = id
     
 
+    @java_hints(htmlMetaAttributeData="HtmlMetaAttributeData")
     def equals(self, htmlMetaAttributeData):
         if htmlMetaAttributeData.id == self.id:
             return True
         else:
             return False
 
+    @java_hints(other="object")
     def __eq__(self, other):
         return self.equals(other)
 

@@ -15,10 +15,12 @@
 # package org.allbinary.media.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import math
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -35,6 +37,7 @@ class ImageRotationUtil(object):
         pass
     
 
+    @java_hints(originalImage="Image", image="Image", totalAngle="int")
     def rotateImage(self, originalImage, image, totalAngle):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
@@ -52,6 +55,7 @@ class ImageRotationUtil(object):
             return None
     
 
+    @java_hints(originalImage="Image", image="Image", canvasSurface="CanvasSurface", totalAngle="int")
     def rotateImageCanvasSurfaceClear(self, originalImage, image, canvasSurface, totalAngle):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.playn.core.CanvasSurface import CanvasSurface
@@ -64,21 +68,24 @@ class ImageRotationUtil(object):
             return None
     
 
+    @java_hints(originalImage="Image", image="Image", canvasSurface="CanvasSurface", totalAngle="int")
     def rotateImageCanvasSurface(self, originalImage, image, canvasSurface, totalAngle):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.playn.core.CanvasSurface import CanvasSurface
         if java_predicate(image, "isMutable"):
-            canvasSurface.rotate(float(math.radians(totalAngle)))
+            canvasSurface.rotate(math.radians(totalAngle))
             return image
         else:
             return None
     
 
+    @java_hints(originalImage="Image", image="Image", canvasSurface="CanvasSurface")
     def drawImage(self, originalImage, image, canvasSurface):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.microemu.device.playn.PlaynImmutableImage import PlaynImmutableImage
         from ab.org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
         from ab.playn.core.CanvasSurface import CanvasSurface
+        from ab.playn.core.CoreImage import CoreImage
         originalPlayNImage = None
         if java_predicate(originalImage, "isMutable"):
             originalHTMLImage = originalImage
@@ -90,6 +97,7 @@ class ImageRotationUtil(object):
     
 
     # throws Exception
+    @java_hints(originalImage="Image", rotationInDegrees="int")
     def createRotatedImage(self, originalImage, rotationInDegrees):
         from ab.org.allbinary.media.image.ImageCreationUtil import ImageCreationUtil
         from ab.javax.microedition.lcdui.Image import Image
@@ -103,6 +111,7 @@ class ImageRotationUtil(object):
 # from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
 # from playn.core.CanvasImage import CanvasImage
 # from playn.core.CanvasSurface import CanvasSurface
+# from playn.core.CoreImage import CoreImage
 
 
 def _ImageRotationUtil_instance():

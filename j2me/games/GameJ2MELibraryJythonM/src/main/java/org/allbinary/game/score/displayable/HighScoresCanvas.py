@@ -15,9 +15,12 @@
 # package org.allbinary.game.score.displayable
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.displayable.canvas.GameCommandCanvas import GameCommandCanvas
 from ab.org.allbinary.game.score.HighScoresResultsListener import HighScoresResultsListener
@@ -59,6 +62,7 @@ class HighScoresCanvas(object):
         self.hasPainted = False
     
 
+    @java_hints(commandListener="CommandListener", allBinaryGameLayerManager="AllBinaryGameLayerManager", gameInfo="GameInfo", paintable="HighScoresPaintable", highScoresFactoryInterface="HighScoresFactoryInterface", highScoresCanvasInputProcessorFactoryInterface="HighScoresCanvasInputProcessorFactoryInterface")
     def __init__(self, commandListener, allBinaryGameLayerManager, gameInfo, paintable, highScoresFactoryInterface, highScoresCanvasInputProcessorFactoryInterface):
         HighScoresCanvas._java_defaults(self)
         from ab.org.allbinary.game.score.displayable.HighScoreRunnable import HighScoreRunnable
@@ -90,6 +94,7 @@ class HighScoresCanvas(object):
         SecondaryThreadPool.getInstance().runTask(HighScoreRunnable(self))
     
 
+    @java_hints(cmdListener="CommandListener")
     def initCommands(self, cmdListener):
         from ab.javax.microedition.lcdui.CommandListener import CommandListener
         from ab.org.allbinary.game.commands.GameCommandsFactory import GameCommandsFactory
@@ -109,11 +114,12 @@ class HighScoresCanvas(object):
         self.highScoresCanvasInputProcessor.close()
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.colorFillPaintable.paint(graphics)
         self.paintable.paint(graphics)
-        if self.waitPaintable != self.paintable:
+        if self.waitPaintable is not self.paintable:
             self.highScoresCanvasInputProcessor.paint(graphics)
         java_super_call(super(HighScoresCanvas, self), "paint", graphics)
         self.hasPainted = True
@@ -131,6 +137,7 @@ class HighScoresCanvas(object):
         return self.highScoresPaintable
     
 
+    @java_hints(highScoresArray="list[HighScores]")
     def setHighScoresArray(self, highScoresArray):
         from ab.org.allbinary.game.score.HighScores import HighScores
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -147,6 +154,7 @@ class HighScoresCanvas(object):
     
 
     # throws Exception
+    @java_hints(command="Command")
     def updateCommand(self, command):
         from ab.javax.microedition.lcdui.Command import Command
         from ab.org.allbinary.game.commands.GameCommandsFactory import GameCommandsFactory
@@ -157,7 +165,7 @@ class HighScoresCanvas(object):
         gameCommandsFactory = GameCommandsFactory.getInstance()
         if self.highScoreCommandsFactory.isHighScoreCommand(command):
             index = self.highScoreCommandsFactory.getIndex(command)
-            nextIndex = index + 1
+            nextIndex = (_jw if [_jw for _jw in (index + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             highScoresArray = self.highScoresHelper.getHighScoresArray()
             if nextIndex >= len(highScoresArray):
                 nextIndex = 0
@@ -181,6 +189,7 @@ class HighScoresCanvas(object):
         return self.gameInfo
     
 
+    @java_hints(paintable="Paintable")
     def setPaintable(self, paintable):
         from ab.org.allbinary.graphics.paint.Paintable import Paintable
         self.paintable = paintable

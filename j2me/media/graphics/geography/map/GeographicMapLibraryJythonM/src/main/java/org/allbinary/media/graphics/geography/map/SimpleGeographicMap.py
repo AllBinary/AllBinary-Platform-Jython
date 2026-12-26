@@ -15,7 +15,9 @@
 # package org.allbinary.media.graphics.geography.map
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class SimpleGeographicMap(object):
@@ -33,6 +35,7 @@ class SimpleGeographicMap(object):
         self.geographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
     
 
+    @java_hints(id="int", name="str", cellTypeIdToGeographicMapCellType="list[int]", tiledLayer="AllBinaryTiledLayer", foregroundBasicColor="BasicColor", backgroundBasicColor="BasicColor")
     def __init__(self, id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor):
         from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
@@ -63,6 +66,7 @@ class SimpleGeographicMap(object):
     
 
     # throws Exception
+    @java_hints(cellPosition="GeographicMapCellPosition")
     def getCellTypeAt(self, cellPosition):
         i_column = cellPosition.getColumn()
         i_row = cellPosition.getRow()
@@ -72,6 +76,7 @@ class SimpleGeographicMap(object):
         return self.geographicMapCellTypeFactory.get(self.cellTypeIdToGeographicMapCellType[cellTypeId])
     
 
+    @java_hints(cellTypeId="int")
     def getCellTypeFromMapCellTypeInt(self, cellTypeId):
         return self.cellTypeIdToGeographicMapCellType[cellTypeId]
     
@@ -81,6 +86,7 @@ class SimpleGeographicMap(object):
         return self.foregroundBasicColor
     
 
+    @java_hints(foregroundBasicColor="BasicColor")
     def setForegroundBasicColor(self, foregroundBasicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         self.foregroundBasicColor = foregroundBasicColor
@@ -91,6 +97,7 @@ class SimpleGeographicMap(object):
         return self.backgroundBasicColor
     
 
+    @java_hints(backgroundBasicColor="BasicColor")
     def setBackgroundBasicColor(self, backgroundBasicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         self.backgroundBasicColor = backgroundBasicColor

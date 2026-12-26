@@ -15,8 +15,11 @@
 # package org.allbinary.animation.vector
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class VectorCenterGenerator(object):
@@ -41,6 +44,7 @@ class VectorCenterGenerator(object):
     
 
     # throws Exception
+    @java_hints(hashMap="HashMap")
     def calculate(self, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
@@ -54,22 +58,23 @@ class VectorCenterGenerator(object):
             if item.getName() == LinesGraphicItem.getStaticName():
                 self.getInstance(item.getPointsInterface().getPoints())
         self.logUtil.putF("minX: " + unicode(self.minX) + " minY: " + unicode(self.minY) + " maxX: " + unicode(self.maxX) + " maxY: " + unicode(self.maxY), self, self.commonStrings.GET_INSTANCE)
-        self.setWidth(self.maxX - self.minX)
-        self.setHeight(self.maxY - self.minY)
+        self.setWidth((_jw if [_jw for _jw in (self.maxX - self.minX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        self.setHeight((_jw if [_jw for _jw in (self.maxY - self.minY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         max = self.getWidth()
         if self.getHeight() > max:
             max = self.getHeight()
-        middle = int(max / 2)
+        middle = java_idiv(max, 2)
         commonLabels = CommonLabels.getInstance()
         s = unicode(StringMaker().append(commonLabels.WIDTH_LABEL).appendint(self.getWidth()).append(commonLabels.HEIGHT_LABEL).appendint(self.getHeight()).append(" max: ").appendint(max).append(" middle: ").appendint(middle))
         self.logUtil.putF(s, self, self.commonStrings.GET_INSTANCE)
-        currentMiddleX = self.minX + int(self.getWidth() / 2)
-        currentMiddleY = self.minY + int(self.getHeight() / 2)
-        self.dx = middle - currentMiddleX
-        self.dy = middle - currentMiddleY
+        currentMiddleX = (_jw if [_jw for _jw in (self.minX + java_idiv(self.getWidth(), 2),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        currentMiddleY = (_jw if [_jw for _jw in (self.minY + java_idiv(self.getHeight(), 2),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        self.dx = (_jw if [_jw for _jw in (middle - currentMiddleX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        self.dy = (_jw if [_jw for _jw in (middle - currentMiddleY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
     # throws Exception
+    @java_hints(hashMap="HashMap")
     def transform(self, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
@@ -89,6 +94,7 @@ class VectorCenterGenerator(object):
     
 
     # throws Exception
+    @java_hints(pointVector="BasicArrayList")
     def getInstance(self, pointVector):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -111,6 +117,7 @@ class VectorCenterGenerator(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(list_="BasicArrayList", x="int", y="int")
     def translate(list_, x, y):
         from ab.org.allbinary.graphics.pipeline.BasicGraphicsPipeline import BasicGraphicsPipeline
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -124,6 +131,7 @@ class VectorCenterGenerator(object):
         return self.width
     
 
+    @java_hints(width="int")
     def setWidth(self, width):
         self.width = width
     
@@ -132,6 +140,7 @@ class VectorCenterGenerator(object):
         return self.height
     
 
+    @java_hints(height="int")
     def setHeight(self, height):
         self.height = height
 # from java.util.HashMap import HashMap

@@ -15,8 +15,11 @@
 # package views.admin.inventory
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class InventoryUploadMediaUtil(object):
@@ -39,6 +42,7 @@ class InventoryUploadMediaUtil(object):
         if "itemInterface" not in vars(self): self.itemInterface = None
     
 
+    @java_hints(storeFrontInterface="StoreFrontInterface", itemInterface="ItemInterface")
     def __init__(self, storeFrontInterface, itemInterface):
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
         from ab.org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
@@ -48,6 +52,7 @@ class InventoryUploadMediaUtil(object):
     
 
     # throws Exception
+    @java_hints(byteArray="list[int]", fileName="str", mediaData="MediaData")
     def saveFiles(self, byteArray, fileName, mediaData):
         from ab.java.io.ByteArrayInputStream import ByteArrayInputStream
         from ab.org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
@@ -64,7 +69,7 @@ class InventoryUploadMediaUtil(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
-            self.logUtil.putF("Start FileName: " + fileName, self, "saveFiles()")
+            self.logUtil.putF("Start FileName: " + (fileName if fileName is not None else "null"), self, "saveFiles()")
         if StringValidationUtil.getInstance().isEmpty(fileName):
             raise Exception("Image File Name Was Null")
         fileUtil = FileUtil.getInstance()
@@ -83,7 +88,7 @@ class InventoryUploadMediaUtil(object):
         stringBuffer.append(mediaData.getName())
         originalImageFile = AbFile.createAbFile(unicode(stringBuffer))
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
-            self.logUtil.putF("Saving Original Image: " + unicode(originalImageFile), self, "saveFiles()")
+            self.logUtil.putF("Saving Original Image: " + java_str(originalImageFile), self, "saveFiles()")
         originalImageFile.createNewFile()
         fileUtil.write(ByteArrayInputStream(byteArray), originalImageFile)
         uploadMedia = UploadMediaSingleton.getInstance()
@@ -110,7 +115,7 @@ class InventoryUploadMediaUtil(object):
                 self.logUtil.putF(unicode(stringBuffer), self, "saveFiles()")
             if isMediaResizable:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
-                    self.logUtil.putF("Saving Small Image: " + unicode(self.itemInterface.getSmallImage()), self, "saveFiles()")
+                    self.logUtil.putF("Saving Small Image: " + (_js if [_js for _js in (self.itemInterface.getSmallImage(),)][0] is not None else "null"), self, "saveFiles()")
                 self.mediaUtil.saveImageFile(originalImageFile, self.itemInterface.getSmallImage(), fullPath, mediaData, self.SMALLWIDTH, self.SMALLHEIGHT)
                 self.mediaUtil.saveImageFile(originalImageFile, self.itemInterface.getMediumImage(), fullPath, mediaData, self.MEDIUMWIDTH, self.MEDIUMHEIGHT)
                 self.mediaUtil.saveImageFile(originalImageFile, self.itemInterface.getLargeImage(), fullPath, mediaData, self.LARGEWIDTH, self.LARGEHEIGHT)
@@ -127,7 +132,7 @@ class InventoryUploadMediaUtil(object):
                     self.logUtil.putF(unicode(stringBuffer), self, "saveFiles()")
                 if isConvertable:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
-                        self.logUtil.putF("Saving Small Image: " + unicode(self.itemInterface.getSmallImage()), self, "saveFiles()")
+                        self.logUtil.putF("Saving Small Image: " + (_js if [_js for _js in (self.itemInterface.getSmallImage(),)][0] is not None else "null"), self, "saveFiles()")
                     self.mediaUtil.saveImageFile(originalImageFile, self.itemInterface.getSmallImage(), fullPath, defaultMediaData, self.SMALLWIDTH, self.SMALLHEIGHT)
                     self.mediaUtil.saveImageFile(originalImageFile, self.itemInterface.getMediumImage(), fullPath, defaultMediaData, self.MEDIUMWIDTH, self.MEDIUMHEIGHT)
                     self.mediaUtil.saveImageFile(originalImageFile, self.itemInterface.getLargeImage(), fullPath, defaultMediaData, self.LARGEWIDTH, self.LARGEHEIGHT)
@@ -147,6 +152,7 @@ class InventoryUploadMediaUtil(object):
         return self.itemInterface
     
 
+    @java_hints(fileName="str")
     def setFileNames(self, fileName):
         from ab.org.allbinary.logic.io.path.AbPathData import AbPathData
         from ab.org.allbinary.logic.string.StringMaker import StringMaker

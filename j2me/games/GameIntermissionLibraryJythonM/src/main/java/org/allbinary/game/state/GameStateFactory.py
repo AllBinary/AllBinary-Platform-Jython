@@ -15,7 +15,9 @@
 # package org.allbinary.game.state
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -33,7 +35,7 @@ class GameStateFactory(object):
     @staticmethod
     def getInstance():
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if GameStateFactory.instance == NullUtil.getInstance().NULL_OBJECT:
+        if GameStateFactory.instance is NullUtil.getInstance().NULL_OBJECT:
             GameStateFactory.instance = GameStateFactory()
         return GameStateFactory.instance
     
@@ -42,9 +44,10 @@ class GameStateFactory(object):
         GameStateFactory._init_fields(self)
     
 
+    @java_hints(name="str")
     def createGameState(self, name):
         from ab.org.allbinary.game.state.GameState import GameState
-        return GameState(name, ((setattr(self, "index", self.index + 1) or self.index) - 1))
+        return GameState(name, (setattr(self, "index", _jo0 + 1 if [_jo0 for _jo0 in (self.index,)][0] < 1073741823 else (_jo0 + 1 if _jo0 != 2147483647 else -2147483648)) or _jo0))
 # from org.allbinary.logic.NullUtil import NullUtil
 
 

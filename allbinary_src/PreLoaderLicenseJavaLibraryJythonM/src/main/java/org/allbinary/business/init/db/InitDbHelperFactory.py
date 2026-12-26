@@ -15,7 +15,9 @@
 # package org.allbinary.business.init.db
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class InitDbHelperFactory(object):
@@ -28,6 +30,7 @@ class InitDbHelperFactory(object):
 
     # throws LicensingException
     @staticmethod
+    @java_hints(abeClientInformation="AbeClientInformationInterface", databaseConnectionInfoInterface="DatabaseConnectionInfoInterface")
     def getInstance_j2(abeClientInformation, databaseConnectionInfoInterface):
         from ab.org.allbinary.logic.system.loader.AbeFactory import AbeFactory
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
@@ -42,6 +45,7 @@ class InitDbHelperFactory(object):
 
     # throws LicensingException
     @staticmethod
+    @java_hints(abeClientInformation="AbeClientInformationInterface")
     def getInstance_j1(abeClientInformation):
         from ab.org.allbinary.logic.system.loader.AbeFactory import AbeFactory
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface

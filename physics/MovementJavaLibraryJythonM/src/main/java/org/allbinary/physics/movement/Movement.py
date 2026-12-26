@@ -15,7 +15,9 @@
 # package org.allbinary.physics.movement
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.physics.movement.MovementInterface import MovementInterface
 
 
@@ -26,12 +28,14 @@ class Movement(MovementInterface):
         pass
     
 
+    @java_hints(speedBasicDecimal="BasicDecimal", angle="int", otherAngle="int")
     def init(self, speedBasicDecimal, angle, otherAngle):
         from ab.org.allbinary.logic.math.BasicDecimal import BasicDecimal
         pass
     
 
     # throws Exception
+    @java_hints(layer="AllBinaryGameLayer")
     def process(self, layer):
         from ab.org.allbinary.game.layer.AllBinaryGameLayer import AllBinaryGameLayer
         pass

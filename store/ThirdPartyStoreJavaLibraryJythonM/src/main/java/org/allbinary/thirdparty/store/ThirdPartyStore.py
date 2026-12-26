@@ -15,7 +15,9 @@
 # package org.allbinary.thirdparty.store
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class ThirdPartyStore(object):
@@ -25,11 +27,13 @@ class ThirdPartyStore(object):
         if "name" not in vars(self): self.name = None
     
 
+    @java_hints(name="str")
     def __init__(self, name):
         ThirdPartyStore._init_fields(self)
         self.name = name
     
 
+    @java_hints(clientInformationInterface="AbeClientInformationInterface")
     def authorize(self, clientInformationInterface):
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         pass
@@ -39,6 +43,7 @@ class ThirdPartyStore(object):
         return self.authorized
     
 
+    @java_hints(authorized="bool")
     def setAuthorized(self, authorized):
         self.authorized = authorized
     

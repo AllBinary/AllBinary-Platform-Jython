@@ -15,8 +15,11 @@
 # package org.allbinary.business.category
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
 
@@ -47,6 +50,7 @@ class Category(CategoryInterface):
             Category._constructor3(self, *args)
     
 
+    @java_hints(categoryPropertiesFactoryInterface="CategoryPropertiesFactoryInterface")
     def _constructor1(self, categoryPropertiesFactoryInterface):
         from ab.org.allbinary.business.category.hierarchy.CategoryHierarchy import CategoryHierarchy
         from ab.org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
@@ -61,6 +65,7 @@ class Category(CategoryInterface):
         self.log()
     
 
+    @java_hints(categoryPropertiesFactoryInterface="CategoryPropertiesFactoryInterface", level="int")
     def _constructor2(self, categoryPropertiesFactoryInterface, level):
         from ab.org.allbinary.business.category.hierarchy.CategoryHierarchy import CategoryHierarchy
         from ab.org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
@@ -71,6 +76,7 @@ class Category(CategoryInterface):
         self.log()
     
 
+    @java_hints(rootCategoryInterface="CategoryInterface", parentCategoryInterface="CategoryInterface", categoryPropertiesFactoryInterface="CategoryPropertiesFactoryInterface")
     def _constructor3(self, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface):
         from ab.org.allbinary.business.category.hierarchy.CategoryHierarchy import CategoryHierarchy
         from ab.org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
@@ -103,7 +109,7 @@ class Category(CategoryInterface):
     # throws Exception
     def getFilePath(self):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
-        return AbPath(unicode(self.getRootFilePath()) + unicode(self.getProperties().getPath(self.getHierarchy())), self.getProperties().getFileName())
+        return AbPath((_js if [_js for _js in (unicode(self.getRootFilePath()),)][0] is not None else "null") + (_js if [_js for _js in (unicode(self.getProperties().getPath(self.getHierarchy())),)][0] is not None else "null"), self.getProperties().getFileName())
     
 
     # throws Exception
@@ -119,20 +125,24 @@ class Category(CategoryInterface):
         return self.categoryPropertiesInterface.getPath(self.categoryHierarchyInterface)
     
 
+    @java_hints(categoryPropertiesInterface="CategoryPropertiesInterface")
     def addChildProperty(self, categoryPropertiesInterface):
         with self._lock:
             return Category.__dict__["_addChildProperty_unlocked"].__get__(self, Category)(categoryPropertiesInterface)
 
+    @java_hints(categoryPropertiesInterface="CategoryPropertiesInterface")
     def _addChildProperty_unlocked(self, categoryPropertiesInterface):
         from ab.org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
         self.typeVector.add(self.PROPERTIES)
         return self.childCategoryVector.add(categoryPropertiesInterface)
     
 
+    @java_hints(categoryInterface="CategoryInterface")
     def addChild(self, categoryInterface):
         with self._lock:
             return Category.__dict__["_addChild_unlocked"].__get__(self, Category)(categoryInterface)
 
+    @java_hints(categoryInterface="CategoryInterface")
     def _addChild_unlocked(self, categoryInterface):
         from ab.org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -153,10 +163,12 @@ class Category(CategoryInterface):
         return self.childCategoryVector
     
 
+    @java_hints(categoryInterface="CategoryInterface")
     def removeChild(self, categoryInterface):
         with self._lock:
             return Category.__dict__["_removeChild_unlocked"].__get__(self, Category)(categoryInterface)
 
+    @java_hints(categoryInterface="CategoryInterface")
     def _removeChild_unlocked(self, categoryInterface):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -167,13 +179,14 @@ class Category(CategoryInterface):
             if self.CATEGORY == self.typeVector.get(index):
                 anyType = self.childCategoryVector.get(index)
                 currentCategoryInterface = anyType
-                if currentCategoryInterface.getProperties().getValue().compareTo(categoryInterface.getProperties().getValue()) == 0:
+                if java_compare_to(currentCategoryInterface.getProperties().getValue(), categoryInterface.getProperties().getValue()) == 0:
                     removalVector.add(currentCategoryInterface)
                     bool_return = True
         self.removal(removalVector)
         return bool_return
     
 
+    @java_hints(removalVector="BasicArrayList")
     def removal(self, removalVector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         removalSize = removalVector.size()
@@ -184,10 +197,12 @@ class Category(CategoryInterface):
             self.childCategoryVector.remove(objectIndex)
     
 
+    @java_hints(categoryInterface="CategoryInterface")
     def removeDuplicateChild(self, categoryInterface):
         with self._lock:
             return Category.__dict__["_removeDuplicateChild_unlocked"].__get__(self, Category)(categoryInterface)
 
+    @java_hints(categoryInterface="CategoryInterface")
     def _removeDuplicateChild_unlocked(self, categoryInterface):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -199,14 +214,14 @@ class Category(CategoryInterface):
             anyType = self.childCategoryVector.get(index)
             if self.PROPERTIES == self.typeVector.get(index):
                 categoryPropertiesInterface = anyType
-                if categoryInterface.getProperties().getValue().compareTo(categoryPropertiesInterface.getValue()) == 0:
+                if java_compare_to(categoryInterface.getProperties().getValue(), categoryPropertiesInterface.getValue()) == 0:
                     removalVector.add(categoryPropertiesInterface)
                     bool_return = True
                     break
             elif self.CATEGORY == self.typeVector.get(index):
                 existingCategoryInterface = anyType
                 categoryPropertiesInterface = existingCategoryInterface.getProperties()
-                if categoryInterface.getProperties().getValue().compareTo(categoryPropertiesInterface.getValue()) == 0:
+                if java_compare_to(categoryInterface.getProperties().getValue(), categoryPropertiesInterface.getValue()) == 0:
                     removalVector.add(existingCategoryInterface)
                     bool_return = True
                     break
@@ -229,6 +244,7 @@ class Category(CategoryInterface):
         return self.categoryPropertiesInterface
     
 
+    @java_hints(categoryPropertiesInterface="CategoryPropertiesInterface")
     def setProperties(self, categoryPropertiesInterface):
         from ab.org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
         self.categoryPropertiesInterface = categoryPropertiesInterface
@@ -239,6 +255,7 @@ class Category(CategoryInterface):
         return self.categoryHierarchyInterface
     
 
+    @java_hints(categoryHierarchyInterface="CategoryHierarchyInterface")
     def setHierarchy(self, categoryHierarchyInterface):
         from ab.org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
         self.categoryHierarchyInterface = categoryHierarchyInterface
@@ -274,6 +291,7 @@ class Category(CategoryInterface):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node

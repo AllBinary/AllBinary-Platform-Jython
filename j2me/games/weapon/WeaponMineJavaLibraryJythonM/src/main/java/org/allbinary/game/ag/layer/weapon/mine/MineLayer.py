@@ -15,10 +15,12 @@
 # package org.allbinary.game.ag.layer.weapon.mine
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.layer.weapon.SimpleWeaponLayer import SimpleWeaponLayer
 
 
@@ -33,6 +35,7 @@ class MineLayer(SimpleWeaponLayer):
         self.viewPositionEventHandler = ViewPositionEventHandler.getInstance()
     
 
+    @java_hints(viewPosition="ViewPositionBase")
     def __init__(self, viewPosition):
         MineLayer._java_defaults(self)
         from ab.org.allbinary.game.ag.layer.weapon.mine.MineWeaponResources import MineWeaponResources
@@ -46,24 +49,28 @@ class MineLayer(SimpleWeaponLayer):
         MineLayer._init_fields(self)
     
 
+    @java_hints(x="int", y="int", z="int")
     def initXYZ(self, x, y, z):
         from ab.org.allbinary.ag.weapon.media.audio.DropWeaponSound import DropWeaponSound
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         from ab.org.allbinary.media.audio.SecondaryPlayerQueueFactory import SecondaryPlayerQueueFactory
-        self.setPosition(x + 5, y + 5, z)
+        self.setPosition((_jw if [_jw for _jw in (x + 5,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + 5,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), z)
         self.viewPositionEventHandler.addListener(self)
         SecondaryPlayerQueueFactory.getInstance().add(DropWeaponSound.getInstance())
     
 
+    @java_hints(damage="int", damageType="int")
     def damage(self, damage, damageType):
         self.totalDamage = self.getInitDamage() + 1
     
 
+    @java_hints(damageType="int")
     def getDamage(self, damageType):
         java_super_call(super(MineLayer, self), "getDamage", damageType)
         return self.getInitDamage()
     
 
+    @java_hints(destroyed="bool")
     def setDestroyed(self, destroyed):
         java_super_call(super(MineLayer, self), "setDestroyed", destroyed)
         if java_predicate(self, "isDestroyed"):

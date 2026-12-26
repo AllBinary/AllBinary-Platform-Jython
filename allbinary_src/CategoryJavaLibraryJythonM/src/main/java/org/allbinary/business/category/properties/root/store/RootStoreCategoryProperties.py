@@ -15,7 +15,10 @@
 # package org.allbinary.business.category.properties.root.store
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
 from ab.org.allbinary.business.category.properties.root.RootCategoryPropertiesInterface import RootCategoryPropertiesInterface
@@ -51,6 +54,7 @@ class RootStoreCategoryProperties(object):
             RootStoreCategoryProperties._constructor2_3(self, *args)
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def _constructor1(self, transformInfoInterface):
         from ab.org.allbinary.business.category.CategoryData import CategoryData
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
@@ -64,6 +68,7 @@ class RootStoreCategoryProperties(object):
         self.log()
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", categoryAbPath="AbPath")
     def _constructor2_1(self, transformInfoInterface, categoryAbPath):
         from ab.org.allbinary.business.category.CategoryData import CategoryData
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
@@ -80,6 +85,7 @@ class RootStoreCategoryProperties(object):
         self.log()
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", node="Node")
     def _constructor2_2(self, transformInfoInterface, node):
         from ab.org.allbinary.business.category.CategoryData import CategoryData
         from ab.org.allbinary.business.category.CategoryUtil import CategoryUtil
@@ -100,6 +106,7 @@ class RootStoreCategoryProperties(object):
         self.log()
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", categoryPropertiesHashMap="HashMap")
     def _constructor2_3(self, transformInfoInterface, categoryPropertiesHashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.category.CategoryData import CategoryData
@@ -109,7 +116,7 @@ class RootStoreCategoryProperties(object):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
         RootStoreCategoryProperties._init_fields(self)
         self.transformInfoInterface = transformInfoInterface
-        categoryPath = unicode(categoryPropertiesHashMap.get(CategoryData.getInstance().NAME))
+        categoryPath = java_new_string(categoryPropertiesHashMap.get(CategoryData.getInstance().NAME))
         self.abPath = AbPath(categoryPath, StringUtil.getInstance().EMPTY_STRING)
         self.category = self.pathData.getNameFromPath(categoryPath)
         if StringValidationUtil.getInstance().isEmpty(self.category):
@@ -129,10 +136,10 @@ class RootStoreCategoryProperties(object):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
         transformInfoHttpStoreInterface = self.transformInfoInterface
         storeFrontInterface = StoreFrontFactory.getInstance(transformInfoHttpStoreInterface.getStoreName())
-        postPath = storeFrontInterface.getCurrentHostNamePath() + storeFrontInterface.getCategoryPath()
+        postPath = (_js if [_js for _js in (storeFrontInterface.getCurrentHostNamePath(),)][0] is not None else "null") + (_js if [_js for _js in (storeFrontInterface.getCategoryPath(),)][0] is not None else "null")
         httpServletRequest = transformInfoHttpStoreInterface.getPageContext().getRequest()
-        self.webAppAbPath = AbPath(unicode(httpServletRequest.getContextPath()) + postPath, StringUtil.getInstance().EMPTY_STRING)
-        self.setRootFilePath(AbPath(unicode(URLGLOBALS.getMainPath()) + postPath, StringUtil.getInstance().EMPTY_STRING))
+        self.webAppAbPath = AbPath(java_str(httpServletRequest.getContextPath()) + (postPath if postPath is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
+        self.setRootFilePath(AbPath((_js if [_js for _js in (URLGLOBALS.getMainPath(),)][0] is not None else "null") + (postPath if postPath is not None else "null"), StringUtil.getInstance().EMPTY_STRING))
     
 
     def isRealRoot(self):
@@ -147,11 +154,13 @@ class RootStoreCategoryProperties(object):
         return self.getValue()
     
 
+    @java_hints(path="AbPath")
     def setPath(self, path):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         self.abPath = path
     
 
+    @java_hints(value="AbPath")
     def setRootFilePath(self, value):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         self.fileAbPath = value
@@ -172,6 +181,7 @@ class RootStoreCategoryProperties(object):
         return self.webAppAbPath
     
 
+    @java_hints(categoryHierarchyInterface="CategoryHierarchyInterface")
     def getPath(self, categoryHierarchyInterface):
         from ab.org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
@@ -181,9 +191,10 @@ class RootStoreCategoryProperties(object):
     def getFileName(self):
         from ab.org.allbinary.business.category.CategoryData import CategoryData
         from ab.org.allbinary.logic.io.path.AbPathData import AbPathData
-        return self.getValue() + AbPathData.getInstance().EXTENSION_SEP + CategoryData.getInstance().UNCRYPTED_EXTENSION
+        return (_js if [_js for _js in (self.getValue(),)][0] is not None else "null") + (_js if [_js for _js in (AbPathData.getInstance().EXTENSION_SEP,)][0] is not None else "null") + (_js if [_js for _js in (CategoryData.getInstance().UNCRYPTED_EXTENSION,)][0] is not None else "null")
     
 
+    @java_hints(value="str")
     def setValue(self, value):
         self.category = value
     
@@ -216,6 +227,7 @@ class RootStoreCategoryProperties(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node

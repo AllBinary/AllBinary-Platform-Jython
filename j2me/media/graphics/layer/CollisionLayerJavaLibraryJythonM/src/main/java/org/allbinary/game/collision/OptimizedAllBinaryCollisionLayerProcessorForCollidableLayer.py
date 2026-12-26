@@ -15,8 +15,10 @@
 # package org.allbinary.game.collision
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.layer.LayerProcessor import LayerProcessor
 
 
@@ -30,6 +32,7 @@ class OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer(LayerProcessor
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager", layerInterface="AllBinaryLayer", startIndex="int")
     def processAt(self, allBinaryLayerManager, layerInterface, startIndex):
         from ab.org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
@@ -42,7 +45,7 @@ class OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer(LayerProcessor
             size = layerManager.getSize()
             collidableInterfaceCompositeInterface2 = None
             collidableBase2 = None
-            for index in range(startIndex + 1, size):
+            for index in range((_jw if [_jw for _jw in (startIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), size):
                 collidableInterfaceCompositeInterface2 = layerManager.getLayerAt(index)
                 collidableBase2 = collidableInterfaceCompositeInterface2.getCollidableInferface()
                 if collidableBase2.isCollidable(collidableInterfaceCompositeInterface) and collidableBase.isCollision(collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2):
@@ -50,6 +53,7 @@ class OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer(LayerProcessor
                     collidableBase2.collide(collidableInterfaceCompositeInterface2, collidableInterfaceCompositeInterface)
     
 
+    @java_hints(layerInterface="AllBinaryLayer")
     def isProcessorLayer(self, layerInterface):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         if layerInterface.implmentsCollidableInterface():

@@ -15,10 +15,12 @@
 # package org.allbinary.media.graphics.geography.map
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.media.graphics.geography.map.SimpleGeographicMap import SimpleGeographicMap
 from ab.org.allbinary.media.graphics.geography.map.GeographicMapInterface import GeographicMapInterface
@@ -42,6 +44,7 @@ class BasicGeographicMap(object):
         if "geographicMapCellTypeFactory" not in vars(self): self.geographicMapCellTypeFactory = None
     
 
+    @java_hints(id="int", name="str", cellTypeIdToGeographicMapCellType="list[int]", tiledLayer="AllBinaryTiledLayer", foregroundBasicColor="BasicColor", backgroundBasicColor="BasicColor", geographicMapCellPositionFactoryInterface="GeographicMapCellPositionFactoryInterface", geographicMapCellPositionBaseFactory="GeographicMapCellPositionBaseFactory", geographicMapCellTypeFactory="GeographicMapCellTypeFactory")
     def __init__(self, id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory):
         BasicGeographicMap._java_defaults(self)
         from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
@@ -54,6 +57,7 @@ class BasicGeographicMap(object):
     
 
     # throws Exception
+    @java_hints(direction="int", oldGeographicMapCellPosition="GeographicMapCellPosition")
     def getCellPosition(self, direction, oldGeographicMapCellPosition):
         switch_value = direction
         if switch_value in (0,):
@@ -69,6 +73,7 @@ class BasicGeographicMap(object):
     
 
     # throws Exception
+    @java_hints(direction="int", oldGeographicMapCellPosition="GeographicMapCellPosition")
     def getCellPositionNoThrow(self, direction, oldGeographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
         from ab.org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
@@ -129,14 +134,16 @@ class BasicGeographicMap(object):
     
 
     # throws Exception
+    @java_hints(oldGeographicMapCellPosition="GeographicMapCellPosition", newGeographicMapCellPosition="GeographicMapCellPosition")
     def isOfFourDirections(self, oldGeographicMapCellPosition, newGeographicMapCellPosition):
         for index in range(0, 4):
-            if newGeographicMapCellPosition == self.getCellPositionNoThrow(index, oldGeographicMapCellPosition):
+            if newGeographicMapCellPosition is self.getCellPositionNoThrow(index, oldGeographicMapCellPosition):
                 return True
         return False
     
 
     # throws Exception
+    @java_hints(x="int", y="int")
     def getCellPositionAtXY(self, x, y):
         from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
         allBinaryTiledLayer = self.getAllBinaryTiledLayer()
@@ -145,6 +152,7 @@ class BasicGeographicMap(object):
         return self.geographicMapCellPositionFactory.getAt(i_column, i_row)
     
 
+    @java_hints(x="int", y="int")
     def getCellPositionAtXYNoThrow(self, x, y):
         from ab.org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
         from ab.org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
@@ -162,6 +170,7 @@ class BasicGeographicMap(object):
     
 
     # throws Exception
+    @java_hints(geographicMapCellPosition="GeographicMapCellPosition")
     def isOnMap(self, geographicMapCellPosition):
         from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
         allBinaryTiledLayer = self.getAllBinaryTiledLayer()
@@ -174,6 +183,7 @@ class BasicGeographicMap(object):
     
 
     # throws Exception
+    @java_hints(x="int", y="int", x2="int", y2="int", geographicMapCellPositionList="BasicArrayList")
     def getCellPositionAtNoThrow(self, x, y, x2, y2, geographicMapCellPositionList):
         from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -191,24 +201,26 @@ class BasicGeographicMap(object):
     
 
     # throws Exception
+    @java_hints(layer="Layer", currentCellPositionArray="list[list[GeographicMapCellPosition]]", cellPositionArray="list[list[GeographicMapCellPosition]]")
     def getCellPositionsAt(self, layer, currentCellPositionArray, cellPositionArray):
         from ab.org.allbinary.layer.Layer import Layer
         hasChanged = False
         size = len(cellPositionArray)
         size2 = len(cellPositionArray[0])
-        xPortion = java_divide(layer.getXP(), (size - 1))
-        yPortion = java_divide(layer.getYP(), (size - 1))
+        xPortion = java_divide(layer.getXP(), ((_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+        yPortion = java_divide(layer.getYP(), ((_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
         for index in range(0, size):
             for index2 in range(0, size2):
-                x = xPortion * index
-                y = yPortion * index
-                cellPositionArray[index][index2] = self.getCellPositionAtXY(x, y)
-                if currentCellPositionArray[index][index2] != cellPositionArray[index][index2]:
+                x = (_jw if [_jw for _jw in (xPortion * index,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                y = (_jw if [_jw for _jw in (yPortion * index,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                cellPositionArray[index].__setitem__(index2, self.getCellPositionAtXY(x, y))
+                if currentCellPositionArray[index][index2] is not cellPositionArray[index][index2]:
                     hasChanged = True
         return hasChanged
     
 
     # throws Exception
+    @java_hints(x="int", y="int")
     def getCellTypeAtXY(self, x, y):
         cellPosition = self.getCellPositionAtXY(x, y)
         return self.getCellTypeAt(cellPosition)
@@ -243,11 +255,13 @@ class BasicGeographicMap(object):
         return java_super_call(super(BasicGeographicMap, self), "getAllBinaryTiledLayer")
     
 
+    @java_hints(cellTypeId="int")
     def getCellTypeFromMapCellTypeInt(self, cellTypeId):
         return java_super_call(super(BasicGeographicMap, self), "getCellTypeFromMapCellTypeInt", cellTypeId)
     
 
     # throws Exception
+    @java_hints(cellPosition="GeographicMapCellPosition")
     def getCellTypeAt(self, cellPosition):
         return java_super_call(super(BasicGeographicMap, self), "getCellTypeAt", cellPosition)
     

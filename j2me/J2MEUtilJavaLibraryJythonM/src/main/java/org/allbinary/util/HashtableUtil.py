@@ -15,7 +15,9 @@
 # package org.allbinary.util
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -34,6 +36,7 @@ class HashtableUtil(object):
         return HashtableUtil.instance
     
 
+    @java_hints(fromHashtable="ABHashtable[object, object]", hashtable="ABHashtable[object, object]")
     def putAll(self, fromHashtable, hashtable):
         from ab.java.util.Enumeration import Enumeration
         enumeration = fromHashtable.keys()
@@ -48,17 +51,18 @@ class HashtableUtil(object):
                 hashtable.put(keyCanBeNull, valueCanBeNull)
     
 
+    @java_hints(hashtable="ABHashtable[object, object]")
     def getKeysAsArray(self, hashtable):
         from ab.java.util.Enumeration import Enumeration
         objectArray = [None] * (hashtable.size())
         index = 0
         enumeration = hashtable.keys()
         while self.enumerationUtil.hasMoreElements(enumeration):
-            index = index + 1
-            objectArray[(index - 1)] = self.enumerationUtil.nextElement(enumeration)
+            objectArray[([index for index in (index + 1,)][0] - 1 if index < 1073741823 else ([index for index in (index + 1,)][0] - 1 if index != 2147483647 else [index for index in (-2147483648,)][0] + 4294967295))] = self.enumerationUtil.nextElement(enumeration)
         return objectArray
     
 
+    @java_hints(hashtable="ABHashtable[object, object]")
     def getKeysAsList(self, hashtable):
         from ab.org.allbinary.util.BasicArrayListS import BasicArrayListS
         from ab.java.util.Enumeration import Enumeration

@@ -15,8 +15,11 @@
 # package org.allbinary.animation.image.sprite
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.animation.IndexedAnimation import IndexedAnimation
 from ab.org.allbinary.graphics.color.ColorCompositeInterface import ColorCompositeInterface
@@ -36,6 +39,7 @@ class SpriteIndexedAnimation(object):
         if "basicColorArray" not in vars(self): self.basicColorArray = None
     
 
+    @java_hints(sprite="Sprite", image="Image", basicColorArray="list[BasicColor]", animationBehavior="AnimationBehavior")
     def __init__(self, sprite, image, basicColorArray, animationBehavior):
         SpriteIndexedAnimation._java_defaults(self)
         from ab.javax.microedition.lcdui.Image import Image
@@ -58,10 +62,11 @@ class SpriteIndexedAnimation(object):
         return self.getSize()
     
 
+    @java_hints(basicColor="BasicColor")
     def setBasicColorP(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         for index in range(0, len(self.basicColorArray)):
-            if basicColor == self.basicColorArray[index]:
+            if basicColor is self.basicColorArray[index]:
                 self.setFrame(index)
                 break
     
@@ -75,6 +80,7 @@ class SpriteIndexedAnimation(object):
             return BasicColorFactory.getInstance().WHITE
     
 
+    @java_hints(graphics="Graphics", frame="int", x="int", y="int")
     def paintFrame(self, graphics, frame, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.setFrame(frame)
@@ -82,12 +88,14 @@ class SpriteIndexedAnimation(object):
         self.sprite.paint(graphics)
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.sprite.setPosition(x, y)
         self.sprite.paint(graphics)
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.sprite.paint(graphics)
@@ -105,6 +113,7 @@ class SpriteIndexedAnimation(object):
         return self.sprite.getRawFrameCount()
     
 
+    @java_hints(frame="int")
     def setFrame(self, frame):
         self.sprite.setFrame(frame)
     
@@ -114,7 +123,7 @@ class SpriteIndexedAnimation(object):
     
 
     def isLastFrame(self):
-        if self.sprite.getFrame() == self.getSize() - 1:
+        if self.sprite.getFrame() == (_jw if [_jw for _jw in (self.getSize() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             return True
         else:
             return False
@@ -124,6 +133,7 @@ class SpriteIndexedAnimation(object):
         return self.getSize()
     
 
+    @java_hints(sequence="list[int]")
     def setSequence(self, sequence):
         pass
     

@@ -15,7 +15,10 @@
 # package org.allbinary.logic.visual.transform.generator
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -37,6 +40,7 @@ class TransformsGeneratorUtil(object):
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoInterface="TransformInfoInterface", group="str")
     def generateComponentsFromObjectConfig_j3(self, abeClientInformation, transformInfoInterface, group):
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
@@ -44,15 +48,16 @@ class TransformsGeneratorUtil(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Started Group: " + group, self, "generateComponentsFromObjectConfig(2)")
+            self.logUtil.putF("Started Group: " + (group if group is not None else "null"), self, "generateComponentsFromObjectConfig(2)")
         transformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface()
         result = self.generateComponentsFromObjectConfig(abeClientInformation, transformInfoObjectConfigInterface, transformInfoInterface, group)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("End Group: " + group, self, "generateComponentsFromObjectConfig(2)")
+            self.logUtil.putF("End Group: " + (group if group is not None else "null"), self, "generateComponentsFromObjectConfig(2)")
         return result
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoObjectConfigInterface="TransformInfoObjectConfigInterface", transformInfoInterface="TransformInfoInterface", group="str")
     def generateComponentsFromObjectConfig_j4(self, abeClientInformation, transformInfoObjectConfigInterface, transformInfoInterface, group):
         from ab.org.allbinary.logic.visual.transform.generator.TransformGeneratorUtil import TransformGeneratorUtil
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -64,7 +69,7 @@ class TransformsGeneratorUtil(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Started Group: " + group, self, "generateComponentsFromObjectConfig()")
+            self.logUtil.putF("Started Group: " + (group if group is not None else "null"), self, "generateComponentsFromObjectConfig()")
         transformInfoObjectConfigComponentVector = transformInfoObjectConfigInterface.getTransformsGroup(group)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             stringBuffer = StringMaker()
@@ -80,7 +85,7 @@ class TransformsGeneratorUtil(object):
             transformInfoObjectConfigComponent = transformInfoObjectConfigComponentVector.get(index)
             TransformGeneratorUtil.getInstance().generate(abeClientInformation, transformInfoObjectConfigComponent, transformInfoInterface)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Done Group: " + group, self, "generateComponentsFromObjectConfig()")
+            self.logUtil.putF("Done Group: " + (group if group is not None else "null"), self, "generateComponentsFromObjectConfig()")
         stringBuffer = StringMaker()
         stringBuffer.append("<!-- Generated all template views successfully for View: ")
         stringBuffer.append(transformInfoInterface.getName())

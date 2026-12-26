@@ -15,7 +15,10 @@
 # package org.allbinary.logic.io.file.directory
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -36,12 +39,14 @@ class SubDirectory(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(fileFilter="FileFilter", file="AbFile")
     def search_j2_1(self, fileFilter, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         return self.directory.search(fileFilter, file, True)
     
 
+    @java_hints(file="AbFile")
     def search_j1(self, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -49,6 +54,7 @@ class SubDirectory(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(searchValue="str", file="AbFile")
     def search_j2_2(self, searchValue, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -56,6 +62,7 @@ class SubDirectory(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(level="int", file="AbFile")
     def search_j2_3(self, level, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -74,6 +81,7 @@ class SubDirectory(object):
     
 
     @staticmethod
+    @java_hints(files="BasicArrayList")
     def toString(files):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.string.StringMaker import StringMaker

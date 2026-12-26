@@ -15,10 +15,12 @@
 # package views.generic.address.billing
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
 from ab.views.generic.address.billing.BillingAddressView import BillingAddressView
@@ -29,6 +31,7 @@ class UpdateValidationView(object):
     __metaclass__ = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_with_bases"]).java_class_with_bases(java_bases(BillingAddressView, ValidationComponentInterface))
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def __init__(self, transformInfoInterface):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
         super(UpdateValidationView, self).__init__(transformInfoInterface)
@@ -52,6 +55,7 @@ class UpdateValidationView(object):
         return None
     
 
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node

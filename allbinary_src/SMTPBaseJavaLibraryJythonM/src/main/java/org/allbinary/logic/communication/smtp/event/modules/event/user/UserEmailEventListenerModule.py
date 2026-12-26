@@ -15,7 +15,10 @@
 # package org.allbinary.logic.communication.smtp.event.modules.event.user
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface import UserEmailEventListenerInterface
 
 
@@ -27,6 +30,7 @@ class UserEmailEventListenerModule(UserEmailEventListenerInterface):
         if "userInterface" not in vars(self): self.userInterface = None
     
 
+    @java_hints(userInterface="UserInterface")
     def __init__(self, userInterface):
         from ab.org.allbinary.business.user.UserInterface import UserInterface
         UserEmailEventListenerModule._init_fields(self)
@@ -34,6 +38,7 @@ class UserEmailEventListenerModule(UserEmailEventListenerInterface):
     
 
     # throws Exception
+    @java_hints(emailEvent="EmailEvent")
     def onEmailSendFailure(self, emailEvent):
         from ab.org.allbinary.logic.communication.smtp.BasicEmail import BasicEmail
         from ab.org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
@@ -45,6 +50,7 @@ class UserEmailEventListenerModule(UserEmailEventListenerInterface):
     
 
     # throws Exception
+    @java_hints(emailEvent="EmailEvent")
     def onEmailSendRequest(self, emailEvent):
         from ab.org.allbinary.logic.communication.smtp.BasicEmail import BasicEmail
         from ab.org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
@@ -53,7 +59,7 @@ class UserEmailEventListenerModule(UserEmailEventListenerInterface):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            self.logUtil.putF("Add Email To Que For Sending: " + unicode(emailEvent), self, "onEmailSendRequest")
+            self.logUtil.putF("Add Email To Que For Sending: " + (_js if [_js for _js in (unicode(emailEvent),)][0] is not None else "null"), self, "onEmailSendRequest")
         to = self.userInterface.getMainEmail()
         email = BasicEmail(emailEvent.getEmailInfo(), to)
         EmailQueueFactory.getInstance().offer(email.getEmail())

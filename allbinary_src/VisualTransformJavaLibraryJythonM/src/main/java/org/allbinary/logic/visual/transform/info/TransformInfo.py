@@ -15,10 +15,12 @@
 # package org.allbinary.logic.visual.transform.info
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import datetime
 from ab.java.util.Calendar import Calendar
-from ab.java.util.Date import Date
 from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
 
 
@@ -57,11 +59,13 @@ class TransformInfo(TransformInfoInterface):
         TransformInfo._init_fields(self)
     
 
+    @java_hints(name="str")
     def _constructor1(self, name):
         TransformInfo._init_fields(self)
         self.setName(name)
     
 
+    @java_hints(name="str", objectFileName="str", objectConfigFileName="str", templateFileName="str", dataFileName="str")
     def _constructor5(self, name, objectFileName, objectConfigFileName, templateFileName, dataFileName):
         TransformInfo._init_fields(self)
         self.setName(name)
@@ -72,6 +76,7 @@ class TransformInfo(TransformInfoInterface):
     
 
     # throws Exception
+    @java_hints(hashMap="HashMap")
     def override(self, hashMap):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
         from ab.java.util.HashMap import HashMap
@@ -118,18 +123,18 @@ class TransformInfo(TransformInfoInterface):
         aObject = hashMap.get(transformInfoData.OBJECT)
         if not (stringValidationUtil.isEmpty(aObject)):
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("TransformInfo override view Object for: " + self.getName(), self, "override(HashMap hashMap)")
+                self.logUtil.putF("TransformInfo override view Object for: " + (_js if [_js for _js in (self.getName(),)][0] is not None else "null"), self, "override(HashMap hashMap)")
             fileDataString = CryptFileReader(TransformInfoObjectData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectData.getInstance().ENCRYPTED_EXTENSION).get(AbPath(unicode(fileAbPath), aObject))
             if fileDataString is not None:
                 self.anyType = fileDataString
         if not (stringValidationUtil.isEmpty(hashMap.get(transformInfoData.OBJECTCONFIG))):
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("TransformInfo override ObjectConfig for: " + self.getName(), self, "override(HashMap hashMap)")
+                self.logUtil.putF("TransformInfo override ObjectConfig for: " + (_js if [_js for _js in (self.getName(),)][0] is not None else "null"), self, "override(HashMap hashMap)")
             self.setObjectConfig(hashMap.get(transformInfoData.OBJECTCONFIG))
         objectConfigFileName = hashMap.get(transformInfoData.OBJECTCONFIGFILENAME)
         if not (stringValidationUtil.isEmpty(objectConfigFileName)):
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("TransformInfo override ObjectConfig File for: " + self.getName(), self, "override(HashMap hashMap)")
+                self.logUtil.putF("TransformInfo override ObjectConfig File for: " + (_js if [_js for _js in (self.getName(),)][0] is not None else "null"), self, "override(HashMap hashMap)")
             self.setObjectConfigFile(objectConfigFileName)
         type_ = hashMap.get(OutputTypeData.getInstance().NAME)
         if not (stringValidationUtil.isEmpty(type_)):
@@ -142,7 +147,7 @@ class TransformInfo(TransformInfoInterface):
         aTemplate = hashMap.get(transformInfoData.TEMPLATE)
         if not (stringValidationUtil.isEmpty(aTemplate)):
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("TransformInfo override Template for: " + self.getName(), self, "override(HashMap hashMap)")
+                self.logUtil.putF("TransformInfo override Template for: " + (_js if [_js for _js in (self.getName(),)][0] is not None else "null"), self, "override(HashMap hashMap)")
             fileDataString = CryptFileReader(TransformInfoTemplateData.getInstance().UNCRYPTED_EXTENSION, TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION).get(AbPath(unicode(fileAbPath), aTemplate))
             if not (stringValidationUtil.isEmpty(fileDataString)):
                 self.template = fileDataString
@@ -152,7 +157,7 @@ class TransformInfo(TransformInfoInterface):
         aData = hashMap.get(transformInfoData.DATA)
         if not (stringValidationUtil.isEmpty(aData)):
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("TransformInfo override Data for: " + self.getName(), self, "override(HashMap hashMap)")
+                self.logUtil.putF("TransformInfo override Data for: " + (_js if [_js for _js in (self.getName(),)][0] is not None else "null"), self, "override(HashMap hashMap)")
             fileDataString = CryptFileReader(TransformInfoDataData.getInstance().UNCRYPTED_EXTENSION, TransformInfoDataData.getInstance().ENCRYPTED_EXTENSION).get(AbPath(unicode(fileAbPath), aData))
             if not (stringValidationUtil.isEmpty(fileDataString)):
                 self.data = fileDataString
@@ -201,10 +206,12 @@ class TransformInfo(TransformInfoInterface):
         return unicode(stringBuffer)
     
 
+    @java_hints(value="str")
     def setName(self, value):
         self.name = value
     
 
+    @java_hints(value="str")
     def setStoreName(self, value):
         self.storeName = value
     
@@ -213,28 +220,34 @@ class TransformInfo(TransformInfoInterface):
         return self.storeName
     
 
+    @java_hints(anyType="object")
     def setObject(self, anyType):
         self.anyType = anyType
     
 
+    @java_hints(value="str")
     def setObjectFile(self, value):
         self.objectFileName = value
     
 
+    @java_hints(value="str")
     def setTemplate(self, value):
         self.template = value
     
 
+    @java_hints(value="str")
     def setTemplateFile(self, value):
         self.templateFileName = value
     
 
     # throws Exception
+    @java_hints(value="str")
     def setObjectConfigFileName(self, value):
         self.objectConfigFileName = value
     
 
     # throws Exception
+    @java_hints(value="str")
     def setObjectConfigFile(self, value):
         from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory import TransformInfoObjectConfigAndManipulatorFactory
         self.objectConfigFileName = value
@@ -242,6 +255,7 @@ class TransformInfo(TransformInfoInterface):
     
 
     # throws Exception
+    @java_hints(value="str")
     def setObjectConfig(self, value):
         from ab.org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
         from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory import TransformInfoObjectConfigAndManipulatorFactory
@@ -250,10 +264,12 @@ class TransformInfo(TransformInfoInterface):
         self.setObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(self.abeClientInformation, self, document))
     
 
+    @java_hints(value="str")
     def setDataFile(self, value):
         self.dataFileName = value
     
 
+    @java_hints(value="str")
     def setData(self, value):
         self.data = value
     
@@ -319,15 +335,15 @@ class TransformInfo(TransformInfoInterface):
                 fileData = CryptFileReader(TransformInfoDataData.getInstance().UNCRYPTED_EXTENSION, TransformInfoDataData.getInstance().ENCRYPTED_EXTENSION).get(self.getDataFilePath())
                 if not (stringValidationUtil.isEmpty(self.data)):
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("Data File overriding existing data: " + unicode(self.getDataFilePath()), self, "getData()")
+                        self.logUtil.putF("Data File overriding existing data: " + java_str(self.getDataFilePath()), self, "getData()")
                 self.data = fileData
             except Exception as e:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
-                    self.logUtil.put("Could Not Load Data from: " + unicode(self.getDataFile()), self, "getData()", e)
+                    self.logUtil.put("Could Not Load Data from: " + (_js if [_js for _js in (self.getDataFile(),)][0] is not None else "null"), self, "getData()", e)
         try:
             if not (stringValidationUtil.isEmpty(self.data)):
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
-                    self.logUtil.putF("Data: " + XmlDocumentHelper.toString(DomDocumentHelper.create(self.data)), self, "getData()")
+                    self.logUtil.putF("Data: " + (_js if [_js for _js in (XmlDocumentHelper.toString(DomDocumentHelper.create(self.data)),)][0] is not None else "null"), self, "getData()")
             else:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
                     stringBuffer = StringMaker()
@@ -341,7 +357,7 @@ class TransformInfo(TransformInfoInterface):
                         self.logUtil.putF(unicode(stringBuffer), self, "getData()")
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Could Not Preview Data: " + self.data, self, "getData()", e)
+                self.logUtil.put("Could Not Preview Data: " + (self.data if self.data is not None else "null"), self, "getData()", e)
         return self.data
     
 
@@ -381,13 +397,13 @@ class TransformInfo(TransformInfoInterface):
         hashMap.put(transformInfoData.OBJECTFILENAME, self.objectFileName)
         hashMap.put(transformInfoData.OBJECT, self.anyType)
         hashMap.put(transformInfoData.OBJECTCONFIGFILENAME, self.getObjectConfigFile())
-        hashMap.put(transformInfoData.OBJECTCONFIG, Encoder.encode(list(unicode(self.getObjectConfigInterface()).encode())))
+        hashMap.put(transformInfoData.OBJECTCONFIG, Encoder.encode(java_get_bytes(unicode(self.getObjectConfigInterface()))))
         hashMap.put(transformInfoData.TEMPLATEFILENAME, self.templateFileName)
         hashMap.put(transformInfoData.TEMPLATE, self.template)
         hashMap.put(transformInfoData.DATAFILENAME, self.dataFileName)
-        hashMap.put(transformInfoData.DATA, Encoder.encode(list(self.data.encode())))
+        hashMap.put(transformInfoData.DATA, Encoder.encode(java_get_bytes(self.data)))
         calendar = Calendar.getInstance()
-        time = unicode(unicode(int(calendar.getTimeInMillis())))
+        time = java_new_string(unicode(int(calendar.getTimeInMillis())))
         hashMap.put(EntryData.getInstance().LASTMODIFIED, time)
         return hashMap
     
@@ -402,13 +418,13 @@ class TransformInfo(TransformInfoInterface):
         vector.add(self.objectFileName)
         vector.add(self.anyType)
         vector.add(self.getObjectConfigFile())
-        vector.add(Encoder.encode(list(unicode(self.getObjectConfigInterface()).encode())))
+        vector.add(Encoder.encode(java_get_bytes(unicode(self.getObjectConfigInterface()))))
         vector.add(self.templateFileName)
         vector.add(self.template)
         vector.add(self.dataFileName)
-        vector.add(Encoder.encode(list(self.data.encode())))
+        vector.add(Encoder.encode(java_get_bytes(self.data)))
         calendar = Calendar.getInstance()
-        time = unicode(unicode(int(calendar.getTimeInMillis())))
+        time = java_new_string(unicode(int(calendar.getTimeInMillis())))
         vector.add(time)
         vector.add(time)
         return vector
@@ -431,6 +447,7 @@ class TransformInfo(TransformInfoInterface):
         return self.objectConfigInterface
     
 
+    @java_hints(objectConfigInterface="TransformInfoObjectConfigInterface")
     def setObjectConfigInterface(self, objectConfigInterface):
         from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
         self.objectConfigInterface = objectConfigInterface

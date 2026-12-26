@@ -15,8 +15,10 @@
 # package org.allbinary.game.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
 from ab.org.allbinary.game.input.CompleteMotionGestureInputInterface import CompleteMotionGestureInputInterface
@@ -39,6 +41,7 @@ class CompleteMotionGestureInputEvent(object):
         self.motionGestureInput = TouchMotionGestureFactory.getInstance().NO_MOTION
     
 
+    @java_hints(name="str", motionGestureInput="MotionGestureInput")
     def __init__(self, name, motionGestureInput):
         CompleteMotionGestureInputEvent._java_defaults(self)
         from ab.org.allbinary.input.motion.gesture.MotionGestureInput import MotionGestureInput
@@ -53,6 +56,7 @@ class CompleteMotionGestureInputEvent(object):
             self.logUtil.put(commonStrings.EXCEPTION, self, "InputToGameKeyEventAction", e)
     
 
+    @java_hints(name="str")
     def setName(self, name):
         self.name = name
     
@@ -61,6 +65,7 @@ class CompleteMotionGestureInputEvent(object):
         return self.name
     
 
+    @java_hints(motionGestureInput="MotionGestureInput")
     def setMotionGestureInput(self, motionGestureInput):
         from ab.org.allbinary.input.motion.gesture.MotionGestureInput import MotionGestureInput
         self.motionGestureInput = motionGestureInput

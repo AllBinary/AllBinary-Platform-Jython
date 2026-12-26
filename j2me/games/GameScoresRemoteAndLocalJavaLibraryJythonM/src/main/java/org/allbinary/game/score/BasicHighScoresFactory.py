@@ -15,8 +15,10 @@
 # package org.allbinary.game.score
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.score.HighScoresBase import HighScoresBase
 
 
@@ -46,6 +48,7 @@ class BasicHighScoresFactory(HighScoresBase):
         self.FETCH = "fetchHighScores"
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", softwareInformation="SoftwareInformation")
     def __init__(self, abeClientInformation, softwareInformation):
         BasicHighScoresFactory._java_defaults(self)
         from ab.org.allbinary.logic.system.SoftwareInformation import SoftwareInformation
@@ -56,12 +59,14 @@ class BasicHighScoresFactory(HighScoresBase):
         self.softwareInformation = softwareInformation
     
 
+    @java_hints(gameInfo="GameInfo", highScoresResultsListener="HighScoresResultsListener")
     def fetchHighScores(self, gameInfo, highScoresResultsListener):
         from ab.org.allbinary.game.GameInfo import GameInfo
         self.logUtil.putF("Getting Remote/Local HighScores", self, self.FETCH)
         self.fetchHighScoresPreload(gameInfo, highScoresResultsListener, True)
     
 
+    @java_hints(gameInfo="GameInfo", highScoresResultsListener="HighScoresResultsListener", preload="bool")
     def fetchHighScoresPreload(self, gameInfo, highScoresResultsListener, preload):
         from ab.org.allbinary.game.score.RecordStoreHighScores import RecordStoreHighScores
         from ab.org.allbinary.game.score.ScoreComparator import ScoreComparator
@@ -94,15 +99,15 @@ class BasicHighScoresFactory(HighScoresBase):
                 logUtil = LogUtil.getInstance()
                 try:
                     logUtil.putF(_java_listener_owner.commonStrings.START, self, _java_listener_owner.FETCH)
-                    _java_listener_owner.highScoresArray[0] = RecordStoreHighScores.getInstance(_java_listener_owner.abeClientInformation, gameInfo, _java_listener_owner.TOP, _java_listener_owner.PERSONAL_HIGH_SCORES, _java_listener_owner.SCORES, ScoreComparator(True))
+                    _java_listener_owner.highScoresArray.__setitem__(0, RecordStoreHighScores.getInstance(_java_listener_owner.abeClientInformation, gameInfo, _java_listener_owner.TOP, _java_listener_owner.PERSONAL_HIGH_SCORES, _java_listener_owner.SCORES, ScoreComparator(True)))
                     gameType = gameInfo.getGameType()
                     gameTypeFactory = GameTypeFactory.getInstance()
                     gameInfo2 = gameInfo
-                    if gameType == gameTypeFactory.SINGLE_PLAYER or gameType == gameTypeFactory.BOT:
+                    if gameType is gameTypeFactory.SINGLE_PLAYER or gameType is gameTypeFactory.BOT:
                         gameInfo2 = BasicHighScoresGameInfoFactory.getInstance().SINGLE_PLAYER_SERVER
-                    elif gameType == gameTypeFactory.MULTI_PLAYER:
+                    elif gameType is gameTypeFactory.MULTI_PLAYER:
                         gameInfo2 = BasicHighScoresGameInfoFactory.getInstance().MULTI_PLAYER_SERVER
-                    _java_listener_owner.highScoresArray[1] = RemoteHighScores.getInstancePreload(_java_listener_owner.abeClientInformation, _java_listener_owner.softwareInformation, gameInfo2, _java_listener_owner.WORLD_TOP_SCORES, _java_listener_owner.SCORES, BooleanFactory.getInstance().FALSE, preload)
+                    _java_listener_owner.highScoresArray.__setitem__(1, RemoteHighScores.getInstancePreload(_java_listener_owner.abeClientInformation, _java_listener_owner.softwareInformation, gameInfo2, _java_listener_owner.WORLD_TOP_SCORES, _java_listener_owner.SCORES, BooleanFactory.getInstance().FALSE, preload))
                     logUtil.putF(_java_listener_owner.commonStrings.END, self, _java_listener_owner.FETCH)
                     LastFetchHighScoresFactory.getInstance().highScoresArray = _java_listener_owner.highScoresArray
                     highScoresResultsListener.setHighScoresArray(_java_listener_owner.highScoresArray)
@@ -118,6 +123,7 @@ class BasicHighScoresFactory(HighScoresBase):
     
 
     @staticmethod
+    @java_hints(index2="int")
     def loaded(index2):
         if index2 >= 0:
             return True

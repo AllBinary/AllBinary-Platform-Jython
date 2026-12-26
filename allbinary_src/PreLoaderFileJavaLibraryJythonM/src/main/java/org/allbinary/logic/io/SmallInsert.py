@@ -15,8 +15,11 @@
 # package org.allbinary.logic.io
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.System import System
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class SmallInsert(object):
@@ -30,6 +33,7 @@ class SmallInsert(object):
         if "string" not in vars(self): self.string = None
     
 
+    @java_hints(fileName="str")
     def __init__(self, fileName):
         from ab.org.allbinary.logic.io.file.AbFileSystem import AbFileSystem
         SmallInsert._init_fields(self)
@@ -37,6 +41,7 @@ class SmallInsert(object):
         self.string = AbFileSystem.getInstance().readAsString(fileName)
     
 
+    @java_hints(text="str")
     def atBeginning(self, text):
         from ab.java.io.DataOutputStream import DataOutputStream
         from ab.java.io.FileOutputStream import FileOutputStream
@@ -45,7 +50,7 @@ class SmallInsert(object):
         try:
             idFile = FileOutputStream(self.fileName)
             idOutData = DataOutputStream(idFile)
-            idOutData.writeBytes(text + self.string)
+            idOutData.writeBytes((text if text is not None else "null") + (self.string if self.string is not None else "null"))
             return True
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING):
@@ -53,6 +58,7 @@ class SmallInsert(object):
             return False
     
 
+    @java_hints(text="str", after="str")
     def after(self, text, after):
         from ab.java.io.DataOutputStream import DataOutputStream
         from ab.java.io.FileOutputStream import FileOutputStream
@@ -61,14 +67,14 @@ class SmallInsert(object):
         try:
             index = self.string.find(after)
             if index < 0:
-                print("No such start: " + after + " in: " + self.string)
+                print("No such start: " + (after if after is not None else "null") + " in: " + (self.string if self.string is not None else "null"))
                 return False
-            index = index + len(after)
-            start = self.string[0:index]
-            end = self.string[index + 1:len(self.string)]
+            index = (_jw if [_jw for _jw in (index + len(after),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            start = java_substring(self.string, 0, index)
+            end = java_substring(self.string, (_jw if [_jw for _jw in (index + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), len(self.string))
             idFile = FileOutputStream(self.fileName)
             idOutData = DataOutputStream(idFile)
-            idOutData.writeBytes(start + text + end)
+            idOutData.writeBytes((start if start is not None else "null") + (text if text is not None else "null") + (end if end is not None else "null"))
             idOutData.close()
             idFile.close()
             return True
@@ -78,6 +84,7 @@ class SmallInsert(object):
             return False
     
 
+    @java_hints(text="str")
     def atEnd(self, text):
         from ab.java.io.DataOutputStream import DataOutputStream
         from ab.java.io.FileOutputStream import FileOutputStream
@@ -86,7 +93,7 @@ class SmallInsert(object):
         try:
             idFile = FileOutputStream(self.fileName)
             idOutData = DataOutputStream(idFile)
-            idOutData.writeBytes(self.string + text)
+            idOutData.writeBytes((self.string if self.string is not None else "null") + (text if text is not None else "null"))
             return True
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING):

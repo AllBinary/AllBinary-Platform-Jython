@@ -15,8 +15,10 @@
 # package org.allbinary.logic.communication.smtp.queue
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.java.lang.JavaRuntimeStatic import java_bases
@@ -57,21 +59,25 @@ class BasicEmailQueue(object):
     
 
     # throws Exception
+    @java_hints(emailInterface="EmailInterface")
     def offer(self, emailInterface):
         with self._lock:
             return BasicEmailQueue.__dict__["_offer_unlocked"].__get__(self, BasicEmailQueue)(emailInterface)
 
+    @java_hints(emailInterface="EmailInterface")
     def _offer_unlocked(self, emailInterface):
         from ab.org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
-        self.offer(emailInterface)
+        getattr(self, "offer_jsig_object", self.offer)(emailInterface)
         self.post(emailInterface)
         return True
     
 
+    @java_hints(emailInterface="EmailInterface")
     def remove_j1(self, emailInterface):
         with self._lock:
             return BasicEmailQueue.__dict__["_remove_j1_unlocked"].__get__(self, BasicEmailQueue)(emailInterface)
 
+    @java_hints(emailInterface="EmailInterface")
     def _remove_j1_unlocked(self, emailInterface):
         from ab.org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
         self.remove(emailInterface)
@@ -92,10 +98,12 @@ class BasicEmailQueue(object):
     
 
     # throws Exception
+    @java_hints(emailInterface="EmailInterface")
     def post(self, emailInterface):
         with self._lock:
             return BasicEmailQueue.__dict__["_post_unlocked"].__get__(self, BasicEmailQueue)(emailInterface)
 
+    @java_hints(emailInterface="EmailInterface")
     def _post_unlocked(self, emailInterface):
         from ab.org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
         if self.send(emailInterface):
@@ -118,24 +126,26 @@ class BasicEmailQueue(object):
                 self.processAllUnsent()
     
 
+    @java_hints(emailInterface="EmailInterface")
     def send(self, emailInterface):
         with self._lock:
             return BasicEmailQueue.__dict__["_send_unlocked"].__get__(self, BasicEmailQueue)(emailInterface)
 
+    @java_hints(emailInterface="EmailInterface")
     def _send_unlocked(self, emailInterface):
         from ab.org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
-                self.logUtil.putF("Sending: " + unicode(emailInterface.log()), self, "send")
+                self.logUtil.putF("Sending: " + (_js if [_js for _js in (emailInterface.log(),)][0] is not None else "null"), self, "send")
             Transport.send(emailInterface.getMimeMessage())
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
-                self.logUtil.putF("Email Send Debug: " + unicode(emailInterface.getDebugInfo()), self, "send")
+                self.logUtil.putF("Email Send Debug: " + (_js if [_js for _js in (emailInterface.getDebugInfo(),)][0] is not None else "null"), self, "send")
             return True
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
-                self.logUtil.put("Failed Email Send Debug: " + unicode(emailInterface.getDebugInfo()), self, "send", e)
+                self.logUtil.put("Failed Email Send Debug: " + (_js if [_js for _js in (emailInterface.getDebugInfo(),)][0] is not None else "null"), self, "send", e)
             return False
 # from javax.mail.Transport import Transport
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil

@@ -15,7 +15,10 @@
 # package org.allbinary.input.automation.log
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -31,15 +34,18 @@ class FrameLog(object):
         self.actionsStringBuffer = StringMaker()
     
 
+    @java_hints(frame="int")
     def __init__(self, frame):
         FrameLog._init_fields(self)
         self.frame = frame
     
 
+    @java_hints(infoString="str")
     def addInfo(self, infoString):
         self.infoStringBuffer.append(infoString)
     
 
+    @java_hints(vectorOfStrings="BasicArrayList")
     def addActions(self, vectorOfStrings):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         size = vectorOfStrings.size()
@@ -47,6 +53,7 @@ class FrameLog(object):
             self.addAction(vectorOfStrings.get(index))
     
 
+    @java_hints(action="str")
     def addAction(self, action):
         from ab.org.allbinary.string.CommonSeps import CommonSeps
         self.actionsStringBuffer.append(action)
@@ -67,13 +74,13 @@ class FrameLog(object):
         filePath = unicode(filePathStringBuffer)
         fileOutputStream = FileOutputStream(File(filePath))
         fileOutputStream.write(FrameLog.frameBytes)
-        fileOutputStream.write(list(unicode(self.getFrame()).encode()))
+        fileOutputStream.write(java_get_bytes(unicode(self.getFrame())))
         fileOutputStream.write('\n')
         fileOutputStream.write(FrameLog.info)
-        fileOutputStream.write(list(unicode(self.infoStringBuffer).encode()))
+        fileOutputStream.write(java_get_bytes(unicode(self.infoStringBuffer)))
         fileOutputStream.write('\n')
         fileOutputStream.write(FrameLog.actions)
-        fileOutputStream.write(list(unicode(self.actionsStringBuffer).encode()))
+        fileOutputStream.write(java_get_bytes(unicode(self.actionsStringBuffer)))
         fileOutputStream.close()
     
 
@@ -90,17 +97,17 @@ class FrameLog(object):
 
 
 def _FrameLog_frameBytes():
-    return list(unicode("Frame: ").encode())
+    return java_get_bytes(unicode("Frame: "))
 
 lazy_static(FrameLog, "frameBytes", _FrameLog_frameBytes)
 
 def _FrameLog_info():
-    return list(unicode("Info: \n").encode())
+    return java_get_bytes(unicode("Info: \n"))
 
 lazy_static(FrameLog, "info", _FrameLog_info)
 
 def _FrameLog_actions():
-    return list(unicode("Actions: \n").encode())
+    return java_get_bytes(unicode("Actions: \n"))
 
 lazy_static(FrameLog, "actions", _FrameLog_actions)
 

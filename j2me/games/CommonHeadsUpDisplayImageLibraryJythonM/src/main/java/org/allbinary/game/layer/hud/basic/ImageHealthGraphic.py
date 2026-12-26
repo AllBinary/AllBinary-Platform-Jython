@@ -15,8 +15,10 @@
 # package org.allbinary.game.layer.hud.basic
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.layer.hud.basic.HealthGraphic import HealthGraphic
 
 
@@ -29,6 +31,7 @@ class ImageHealthGraphic(HealthGraphic):
         if "image" not in vars(self): self.image = None
     
 
+    @java_hints(animationInterface="AnimationInterface", healthInterface="HealthInterface", location="int", direction="int")
     def __init__(self, animationInterface, healthInterface, location, direction):
         ImageHealthGraphic._java_defaults(self)
         from ab.javax.microedition.lcdui.Image import Image
@@ -40,12 +43,13 @@ class ImageHealthGraphic(HealthGraphic):
         self.image = [None] * (self.healthInterface.getMaxHealth())
         imageCacheFactory = ImageCacheFactory.getInstance()
         for numOfHealth in range(0, self.max + 1):
-            self.image[numOfHealth] = imageCacheFactory.get(self, numOfHealth + 1 * 10, 10)
+            self.image.__setitem__(numOfHealth, imageCacheFactory.get(self, (_jw if [_jw for _jw in (numOfHealth + 1 * 10,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 10))
         for numOfHealth in range(0, self.max + 1):
             for index in range(0, numOfHealth):
-                self.animationInterface.paint(self.image[numOfHealth].getGraphics(), numOfHealth * 10, 0)
+                self.animationInterface.paint(self.image[numOfHealth].getGraphics(), (_jw if [_jw for _jw in (numOfHealth * 10,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.graphics.Anchor import Anchor

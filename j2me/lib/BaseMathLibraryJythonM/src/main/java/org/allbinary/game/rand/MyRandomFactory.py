@@ -15,11 +15,14 @@
 # package org.allbinary.game.rand
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import random
 import time
 from ab.java.lang.System import System
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -45,22 +48,26 @@ class MyRandomFactory(object):
         self.rand = random.Random(int(time.time() * 1000))
     
 
+    @java_hints(seed="long")
     def setSeed(self, seed):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         self.rand = random.Random(seed)
     
 
+    @java_hints(range="int")
     def getNextInt(self, range):
         from ab.jsinterop.annotations.JsMethod import JsMethod
-        div = (java_divide(2147483647, range)) + 1
-        return int((java_divide(self.rand.randint(-2147483648, 2147483647), div)))
+        div = (_jw if [_jw for _jw in ((java_idiv(2147483647, range)) + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        return (java_idiv(self.rand.randint(-2147483648, 2147483647), div))
     
 
+    @java_hints(range="int")
     def getAbsoluteNextInt(self, range):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         return self.mathUtil.abs(self.getNextInt(range))
     
 
+    @java_hints(range="int")
     def getAbsoluteNextIntAllowZero(self, range):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         if range == 0:
@@ -69,11 +76,13 @@ class MyRandomFactory(object):
             return self.mathUtil.abs(self.getNextInt(range))
     
 
+    @java_hints(intArray="list[int]")
     def shuffle(self, intArray):
         from ab.jsinterop.annotations.JsMethod import JsMethod
-        self.shuffleTotal(intArray, len(intArray) * 7)
+        self.shuffleTotal(intArray, (_jw if [_jw for _jw in (len(intArray) * 7,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
+    @java_hints(intArray="list[int]", shuffleTotal="int")
     def shuffleTotal(self, intArray, shuffleTotal):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         size = len(intArray)
@@ -88,11 +97,13 @@ class MyRandomFactory(object):
             intArray[randomIndex2] = value
     
 
+    @java_hints(intArray="list[int]", intArray2="list[int]")
     def shuffle2(self, intArray, intArray2):
         from ab.jsinterop.annotations.JsMethod import JsMethod
-        self.shuffle2Total(intArray, intArray2, len(intArray) * 7)
+        self.shuffle2Total(intArray, intArray2, (_jw if [_jw for _jw in (len(intArray) * 7,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
+    @java_hints(intArray="list[int]", intArray2="list[int]", shuffleTotal="int")
     def shuffle2Total(self, intArray, intArray2, shuffleTotal):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         size = len(intArray)
@@ -112,6 +123,7 @@ class MyRandomFactory(object):
     
 
     @staticmethod
+    @java_hints(args="list[str]")
     def main(args):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -121,8 +133,8 @@ class MyRandomFactory(object):
         commonSeps = CommonSeps.getInstance()
         size2 = 100
         for index in range(0, size2):
-            stringBuilder.appendint(int(randomFactory.getAbsoluteNextInt(3))).append(commonSeps.COMMA)
-        print(unicode(stringBuilder))
+            stringBuilder.appendint(randomFactory.getAbsoluteNextInt(3)).append(commonSeps.COMMA)
+        print((_js if [_js for _js in (unicode(stringBuilder),)][0] is not None else "null"))
         stringBuilder.delete(0, stringBuilder.length())
         intArray = [0] * (52)
         intArray2 = [0] * (52)
@@ -133,11 +145,11 @@ class MyRandomFactory(object):
         randomFactory.shuffle2(intArray, intArray2)
         for index in range(0, size):
             stringBuilder.appendint(intArray[index]).append(commonSeps.COMMA)
-        print(unicode(stringBuilder))
+        print((_js if [_js for _js in (unicode(stringBuilder),)][0] is not None else "null"))
         stringBuilder.delete(0, stringBuilder.length())
         for index in range(0, size):
             stringBuilder.appendint(intArray2[index]).append(commonSeps.COMMA)
-        print(unicode(stringBuilder))
+        print((_js if [_js for _js in (unicode(stringBuilder),)][0] is not None else "null"))
         found = False
         for index in range(0, size):
             found = False

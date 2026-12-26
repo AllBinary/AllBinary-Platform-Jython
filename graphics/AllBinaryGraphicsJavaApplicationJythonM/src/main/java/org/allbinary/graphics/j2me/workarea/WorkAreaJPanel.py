@@ -15,12 +15,14 @@
 # package org.allbinary.graphics.j2me.workarea
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import time
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.java.util.EventListener import EventListener
@@ -64,6 +66,7 @@ class WorkAreaJPanel(object):
             WorkAreaJPanel._constructor2(self, *args)
     
 
+    @java_hints(name="str", dimension="Dimension", x="int", y="int")
     def _constructor4(self, name, dimension, x, y):
         WorkAreaJPanel._java_defaults(self)
         from ab.org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel import WorkAreaJTreeJPanel
@@ -84,6 +87,7 @@ class WorkAreaJPanel(object):
             raise e
     
 
+    @java_hints(workAreaDom="WorkAreaDom", dimension="Dimension")
     def _constructor2(self, workAreaDom, dimension):
         WorkAreaJPanel._java_defaults(self)
         from ab.org.allbinary.graphics.j2me.workarea.canvas.CanvasDom import CanvasDom
@@ -112,6 +116,7 @@ class WorkAreaJPanel(object):
             raise e
     
 
+    @java_hints(dimension="Dimension")
     def initMyComponents(self, dimension):
         from ab.org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel import WorkAreaJTreeJPanel
         from ab.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService import MyCanvasEventService
@@ -197,6 +202,7 @@ class WorkAreaJPanel(object):
         return self.name
     
 
+    @java_hints(value="str")
     def setName(self, value):
         self.name = value
     
@@ -221,6 +227,7 @@ class WorkAreaJPanel(object):
                 component.repaint()
     
 
+    @java_hints(factor="int")
     def changeZoom(self, factor):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
         size = self.canvasJPanelList.size()
@@ -234,15 +241,17 @@ class WorkAreaJPanel(object):
         return self.canvasJPanelList.get(self.selectedFrame)
     
 
+    @java_hints(newCanvasJPanel="CanvasJPanel")
     def initDuplicate(self, newCanvasJPanel):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
         if newCanvasJPanel is not None:
             self.canvasJPanelList.add(newCanvasJPanel)
-            self.select(self.canvasJPanelList.size() - 1)
+            self.select((_jw if [_jw for _jw in (self.canvasJPanelList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(treeNode="MutableTreeNode")
     def duplicate_j1_1(self, treeNode):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
@@ -254,13 +263,14 @@ class WorkAreaJPanel(object):
     
 
     # throws Exception
+    @java_hints(increments="int", totalAngle="int")
     def autoRotate(self, increments, totalAngle):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-        incrementAngle = (int(totalAngle / increments))
+        incrementAngle = (java_idiv(totalAngle, increments))
         for index in range(1, increments):
             canvasJPanel = self.getCurrentFrame()
             newCanvasJPanel = canvasJPanel.duplicate()
-            newCanvasJPanel.setAngle(incrementAngle * index)
+            newCanvasJPanel.setAngle(float((_jw if [_jw for _jw in (incrementAngle * index,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
             self.initDuplicate(newCanvasJPanel)
     
 
@@ -271,12 +281,13 @@ class WorkAreaJPanel(object):
     
 
     # throws Exception
+    @java_hints(numberOfFrames="int", explodeType="int")
     def autoExplode_j2(self, numberOfFrames, explodeType):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
         for index in range(1, numberOfFrames):
             canvasJPanel = self.getCurrentFrame()
             newCanvasJPanel = canvasJPanel.duplicate()
-            newCanvasJPanel.explode(index + 1, explodeType)
+            newCanvasJPanel.explode((_jw if [_jw for _jw in (index + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), explodeType)
             self.initDuplicate(newCanvasJPanel)
     
 
@@ -290,10 +301,12 @@ class WorkAreaJPanel(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(index="int")
     def select_j1_1(self, index):
         with self._lock:
             return WorkAreaJPanel.__dict__["_select_j1_1_unlocked"].__get__(self, WorkAreaJPanel)(index)
 
+    @java_hints(index="int")
     def _select_j1_1_unlocked(self, index):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
         if index < self.canvasJPanelList.size():
@@ -308,6 +321,7 @@ class WorkAreaJPanel(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(treeNode="MutableTreeNode")
     def select_j1_2(self, treeNode):
         from ab.java.util.HashMap import HashMap
         canvasJPanelHashMap = self.getCanvasHashMap()
@@ -355,14 +369,17 @@ class WorkAreaJPanel(object):
             
             
 
+            @java_hints(evt="KeyEvent")
             def keyTyped(self, evt):
                 (self if hasattr(self, "innerJPanelKeyTyped") else _java_listener_owner).innerJPanelKeyTyped(evt)
             
 
+            @java_hints(evt="KeyEvent")
             def keyPressed(self, evt):
                 (self if hasattr(self, "innerJPanelKeyPressed") else _java_listener_owner).innerJPanelKeyPressed(evt)
             
 
+            @java_hints(evt="KeyEvent")
             def keyReleased(self, evt):
                 (self if hasattr(self, "innerJPanelKeyReleased") else _java_listener_owner).innerJPanelKeyReleased(evt)
         self.innerJPanel.addKeyListener(_JavaListenerN73513()
@@ -370,33 +387,40 @@ class WorkAreaJPanel(object):
         self.add(self.innerJPanel)
     
 
+    @java_hints(evt="KeyEvent")
     def innerJPanelKeyReleased(self, evt):
         from ab.org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         StatusFactory.getInstance().setStatus("Key Pressed1")
     
 
+    @java_hints(evt="KeyEvent")
     def innerJPanelKeyPressed(self, evt):
         from ab.org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         StatusFactory.getInstance().setStatus("Key Pressed2")
     
 
+    @java_hints(evt="KeyEvent")
     def innerJPanelKeyTyped(self, evt):
         from ab.org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         StatusFactory.getInstance().setStatus("Key Pressed3")
     
 
+    @java_hints(keyEvent="KeyEvent")
     def keyPressed(self, keyEvent):
         self.getCurrentFrame().keyPressed(keyEvent)
     
 
+    @java_hints(keyEvent="KeyEvent")
     def keyReleased(self, keyEvent):
         pass
     
 
+    @java_hints(keyEvent="KeyEvent")
     def keyTyped(self, keyEvent):
         pass
     
 
+    @java_hints(evt="MyCanvasEvent")
     def delete(self, evt):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
@@ -410,6 +434,7 @@ class WorkAreaJPanel(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(evt="MyCanvasEvent")
     def duplicate_j1_2(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
         self.duplicate(evt.getTreeNode())
@@ -425,6 +450,7 @@ class WorkAreaJPanel(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(evt="MyCanvasEvent")
     def select_j1_3(self, evt):
         from ab.org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         from ab.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
@@ -443,6 +469,7 @@ class WorkAreaJPanel(object):
         return super(WorkAreaJPanel, self).select(*args)
     
 
+    @java_hints(evt="MyCanvasEvent")
     def rotate(self, evt):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.graphics.j2me.StatusFactory import StatusFactory
@@ -458,12 +485,14 @@ class WorkAreaJPanel(object):
         StatusFactory.getInstance().setStatus("Canvas Rotated")
     
 
+    @java_hints(evt="MyCanvasEvent")
     def explode(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
         self.explodeAll()
     
 
     # throws Exception
+    @java_hints(evt="MyCanvasEvent")
     def autoExplode_j1(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
         self.autoExplode(10, 0)
@@ -482,6 +511,7 @@ class WorkAreaJPanel(object):
     
 
     # throws Exception
+    @java_hints(evt="MyCanvasEvent")
     def center_j1(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
         self.center()

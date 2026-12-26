@@ -15,7 +15,10 @@
 # package org.allbinary.logic.system.hardware.linux
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -38,6 +41,7 @@ class PCComponentFactory(object):
         PCComponentFactory._init_fields(self)
     
 
+    @java_hints(component="str", componentData="str")
     def getInstance_j2(self, component, componentData):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
@@ -53,21 +57,21 @@ class PCComponentFactory(object):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         try:
             if component is not None:
-                if ((component > unicode(self.componentFactory.ETHERNET)) - (component < unicode(self.componentFactory.ETHERNET))) == 0:
+                if java_compare_to(component, unicode(self.componentFactory.ETHERNET)) == 0:
                     return Ethernet(componentData)
-                elif ((component > unicode(self.componentFactory.BRIDGE)) - (component < unicode(self.componentFactory.BRIDGE))) == 0:
+                elif java_compare_to(component, unicode(self.componentFactory.BRIDGE)) == 0:
                     return Bridge(componentData)
-                elif ((component > unicode(self.componentFactory.IDE)) - (component < unicode(self.componentFactory.IDE))) == 0:
+                elif java_compare_to(component, unicode(self.componentFactory.IDE)) == 0:
                     return HardDriveController(componentData)
-                elif ((component > unicode(self.componentFactory.MULTIMEDIA)) - (component < unicode(self.componentFactory.MULTIMEDIA))) == 0:
+                elif java_compare_to(component, unicode(self.componentFactory.MULTIMEDIA)) == 0:
                     return Media(componentData)
-                elif ((component > unicode(self.componentFactory.SCSI)) - (component < unicode(self.componentFactory.SCSI))) == 0:
+                elif java_compare_to(component, unicode(self.componentFactory.SCSI)) == 0:
                     return HardDriveController(componentData)
-                elif ((component > unicode(self.componentFactory.USB)) - (component < unicode(self.componentFactory.USB))) == 0:
+                elif java_compare_to(component, unicode(self.componentFactory.USB)) == 0:
                     return Usb(componentData)
-                elif ((component > unicode(self.componentFactory.VGA)) - (component < unicode(self.componentFactory.VGA))) == 0:
+                elif java_compare_to(component, unicode(self.componentFactory.VGA)) == 0:
                     return Video(componentData)
-                elif ((component > unicode(self.componentFactory.PCI)) - (component < unicode(self.componentFactory.PCI))) == 0:
+                elif java_compare_to(component, unicode(self.componentFactory.PCI)) == 0:
                     return PCI(componentData)
             return Unknown(componentData)
         except Exception as e:
@@ -83,6 +87,7 @@ class PCComponentFactory(object):
         return super(PCComponentFactory, self).getInstance(*args)
     
 
+    @java_hints(component="str")
     def getComponentType(self, component):
         from ab.org.allbinary.logic.system.hardware.components.linux.PCI import PCI
         if component.find(unicode(self.componentFactory.ETHERNET)) >= 0:
@@ -99,7 +104,7 @@ class PCComponentFactory(object):
             return unicode(self.componentFactory.USB)
         elif component.find(unicode(self.componentFactory.VGA)) >= 0:
             return unicode(self.componentFactory.VGA)
-        elif ((component > unicode(self.componentFactory.PCI)) - (component < unicode(self.componentFactory.PCI))) == 0:
+        elif java_compare_to(component, unicode(self.componentFactory.PCI)) == 0:
             return unicode(self.componentFactory.PCI)
         return unicode(self.componentFactory.UNKNOWN)
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil

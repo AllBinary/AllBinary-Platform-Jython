@@ -15,12 +15,14 @@
 # package views.admin.orderhistory
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import datetime
 from ab.java.util.Calendar import Calendar
-from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 from ab.org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
@@ -88,6 +90,7 @@ class DateRangeOrderHistoryView(object):
         self.MAXLEN = 15
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def __init__(self, transformInfoInterface):
         DateRangeOrderHistoryView._java_defaults(self)
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
@@ -134,6 +137,7 @@ class DateRangeOrderHistoryView(object):
             raise e
     
 
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
@@ -157,7 +161,7 @@ class DateRangeOrderHistoryView(object):
                 stringBuffer.append(") and status")
                 self.logUtil.putF(unicode(stringBuffer), self, "view")
             node = document.createElement(OrderData.ORDERS)
-            if self.preprocessing is not None and ((self.preprocessing > self.ON) - (self.preprocessing < self.ON)) == 0:
+            if self.preprocessing is not None and java_compare_to(self.preprocessing, self.ON) == 0:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                     self.logUtil.putF("Adding Preprocessing Orders", self, "toXmlNode")
                 orderHistoryVector = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.PREPROCESSING, self.fromDate, self.toDate)
@@ -165,7 +169,7 @@ class DateRangeOrderHistoryView(object):
                 for index in range(0, size):
                     orderHistory = orderHistoryVector.get(index)
                     node.appendChild(orderHistory.toXmlNode(document))
-            if self.shipped is not None and ((self.shipped > self.ON) - (self.shipped < self.ON)) == 0:
+            if self.shipped is not None and java_compare_to(self.shipped, self.ON) == 0:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                     self.logUtil.putF("Adding Shipped Orders", self, "toXmlNode")
                 orderHistoryVector = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.SHIPPED, self.fromDate, self.toDate)
@@ -173,7 +177,7 @@ class DateRangeOrderHistoryView(object):
                 for index in range(0, size):
                     orderHistory = orderHistoryVector.get(index)
                     node.appendChild(orderHistory.toXmlNode(document))
-            if self.partiallyShipped is not None and ((self.partiallyShipped > self.ON) - (self.partiallyShipped < self.ON)) == 0:
+            if self.partiallyShipped is not None and java_compare_to(self.partiallyShipped, self.ON) == 0:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                     self.logUtil.putF("Adding Partially Shipped Orders", self, "toDomNode")
                 orderHistoryVector = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.PARTIALLYSHIPPED, self.fromDate, self.toDate)
@@ -181,7 +185,7 @@ class DateRangeOrderHistoryView(object):
                 for index in range(0, size):
                     orderHistory = orderHistoryVector.get(index)
                     node.appendChild(orderHistory.toXmlNode(document))
-            if self.processing is not None and ((self.processing > self.ON) - (self.processing < self.ON)) == 0:
+            if self.processing is not None and java_compare_to(self.processing, self.ON) == 0:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                     self.logUtil.putF("Adding Processing Orders", self, "toXmlNode")
                 orderHistoryVector = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.PROCESSING, self.fromDate, self.toDate)
@@ -189,7 +193,7 @@ class DateRangeOrderHistoryView(object):
                 for index in range(0, size):
                     orderHistory = orderHistoryVector.get(index)
                     node.appendChild(orderHistory.toXmlNode(document))
-            if self.cancelled is not None and ((self.cancelled > self.ON) - (self.cancelled < self.ON)) == 0:
+            if self.cancelled is not None and java_compare_to(self.cancelled, self.ON) == 0:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                     self.logUtil.putF("Adding Cancelled Orders", self, "view")
                 orderHistoryVector = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.CANCELLED, self.fromDate, self.toDate)
@@ -220,32 +224,32 @@ class DateRangeOrderHistoryView(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             isValid = True
-            if self.dateType is None or (((self.dateType > OrderHistoryData.TYPELONG) - (self.dateType < OrderHistoryData.TYPELONG)) != 0 and ((self.dateType > OrderHistoryData.TYPECAESAR) - (self.dateType < OrderHistoryData.TYPECAESAR)) != 0):
+            if self.dateType is None or (java_compare_to(self.dateType, OrderHistoryData.TYPELONG) != 0 and java_compare_to(self.dateType, OrderHistoryData.TYPECAESAR) != 0):
                 isValid = False
             if self.dateType is not None:
-                if ((self.dateType > OrderHistoryData.TYPELONG) - (self.dateType < OrderHistoryData.TYPELONG)) == 0:
+                if java_compare_to(self.dateType, OrderHistoryData.TYPELONG) == 0:
                     calendar = Calendar.getInstance()
                     currentTime = calendar.getTimeInMillis()
                     rangeDate = StringUtil.getInstance().EMPTY_STRING
-                    if ((self.command > self.VIEWORDERSINLASTHOUR) - (self.command < self.VIEWORDERSINLASTHOUR)) == 0:
-                        oneHour = 60 * 60 * 1000
+                    if java_compare_to(self.command, self.VIEWORDERSINLASTHOUR) == 0:
+                        oneHour = (_jw if [_jw for _jw in (60 * 60 * 1000,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
                         rangeDate = unicode(int(oneHour))
-                    elif ((self.command > self.VIEWORDERSINLASTDAY) - (self.command < self.VIEWORDERSINLASTDAY)) == 0:
-                        oneDay = 24 * 60 * 60 * 1000
+                    elif java_compare_to(self.command, self.VIEWORDERSINLASTDAY) == 0:
+                        oneDay = (_jw if [_jw for _jw in (24 * 60 * 60 * 1000,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
                         rangeDate = unicode(int(oneDay))
-                    elif ((self.command > self.VIEWORDERSINLASTWEEK) - (self.command < self.VIEWORDERSINLASTWEEK)) == 0:
-                        oneWeek = 7 * 24 * 60 * 60 * 1000
+                    elif java_compare_to(self.command, self.VIEWORDERSINLASTWEEK) == 0:
+                        oneWeek = (_jw if [_jw for _jw in (7 * 24 * 60 * 60 * 1000,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
                         rangeDate = unicode(int(oneWeek))
-                    elif ((self.command > self.VIEWORDERSINLAST30DAYS) - (self.command < self.VIEWORDERSINLAST30DAYS)) == 0:
-                        thirtyDays = 30 * 24 * 60 * 60 * 1000
+                    elif java_compare_to(self.command, self.VIEWORDERSINLAST30DAYS) == 0:
+                        thirtyDays = (_jw if [_jw for _jw in (30 * 24 * 60 * 60 * 1000,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
                         rangeDate = unicode(int(thirtyDays))
-                    elif ((self.command > self.VIEWALLORDERS) - (self.command < self.VIEWALLORDERS)) == 0:
+                    elif java_compare_to(self.command, self.VIEWALLORDERS) == 0:
                         rangeDate = unicode(int(currentTime))
                     rangeDateLong = int(int(rangeDate))
-                    self.fromDate = unicode(int(currentTime - rangeDateLong))
-                    time = unicode(unicode(int(currentTime)))
+                    self.fromDate = unicode(int((_jw if [_jw for _jw in (currentTime - rangeDateLong,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)))
+                    time = java_new_string(unicode(int(currentTime)))
                     self.toDate = time
-                elif ((self.dateType > OrderHistoryData.TYPECAESAR) - (self.dateType < OrderHistoryData.TYPECAESAR)) == 0:
+                elif java_compare_to(self.dateType, OrderHistoryData.TYPECAESAR) == 0:
                     calendar = Calendar.getInstance()
                     TimeUtil.getInstance().setCalendar(calendar, self.fromYear, self.fromMonth, self.fromDay, self.fromHour)
                     self.fromDate = unicode(int(calendar.getTimeInMillis()))
@@ -275,6 +279,7 @@ class DateRangeOrderHistoryView(object):
         return None
     
 
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
@@ -290,7 +295,7 @@ class DateRangeOrderHistoryView(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             result = StringMaker()
-            if self.dateType is None or (((self.dateType > OrderHistoryData.TYPELONG) - (self.dateType < OrderHistoryData.TYPELONG)) != 0 and ((self.dateType > OrderHistoryData.TYPECAESAR) - (self.dateType < OrderHistoryData.TYPECAESAR)) != 0):
+            if self.dateType is None or (java_compare_to(self.dateType, OrderHistoryData.TYPELONG) != 0 and java_compare_to(self.dateType, OrderHistoryData.TYPECAESAR) != 0):
                 result.append("DATETYPE not recognized")
             if StringValidationUtil.getInstance().isEmpty(self.toDate) or len(self.toDate) > self.MAXLEN:
                 result.append("Invalid To Date")

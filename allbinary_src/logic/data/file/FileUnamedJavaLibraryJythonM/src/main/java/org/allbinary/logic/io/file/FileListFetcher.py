@@ -15,8 +15,10 @@
 # package org.allbinary.logic.io.file
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.System import System
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import traceback
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -37,6 +39,7 @@ class FileListFetcher(object):
         return FileListFetcher.instance
     
 
+    @java_hints(path="str")
     def getFiles_j1(self, path):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -45,11 +48,12 @@ class FileListFetcher(object):
             return files
         except Exception as e:
             traceback.print_exception(e)
-            print("Error: " + unicode(e) + "\nMsg: " + unicode(e))
+            print("Error: " + java_str(e) + "\nMsg: " + (_js if [_js for _js in (unicode(e),)][0] is not None else "null"))
         return None
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(path="str", includeExtensions="list[str]")
     def getFiles_j2_1(self, path, includeExtensions):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionBooleanFileVisitor import DirectoryOrIncludeFileExtensionBooleanFileVisitor
@@ -66,11 +70,12 @@ class FileListFetcher(object):
             return files
         except Exception as e:
             traceback.print_exception(e)
-            print("Error: " + unicode(e) + "\nMsg: " + unicode(e))
+            print("Error: " + java_str(e) + "\nMsg: " + (_js if [_js for _js in (unicode(e),)][0] is not None else "null"))
         return None
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(path="str", includeExtension="str")
     def getFiles_j2_2(self, path, includeExtension):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionBooleanFileVisitor import DirectoryOrIncludeFileExtensionBooleanFileVisitor
@@ -85,10 +90,11 @@ class FileListFetcher(object):
             return files
         except Exception as e:
             traceback.print_exception(e)
-            print("Error: " + unicode(e) + "\nMsg: " + unicode(e))
+            print("Error: " + java_str(e) + "\nMsg: " + (_js if [_js for _js in (unicode(e),)][0] is not None else "null"))
         return None
     
 
+    @java_hints(path="str", pathIncludes="str", includeExtension="str")
     def getFiles_j3(self, path, pathIncludes, includeExtension):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionBooleanFileVisitor import DirectoryOrIncludeFileExtensionBooleanFileVisitor
@@ -103,7 +109,7 @@ class FileListFetcher(object):
             return files
         except Exception as e:
             traceback.print_exception(e)
-            print("Error: " + unicode(e) + "\nMsg: " + unicode(e))
+            print("Error: " + java_str(e) + "\nMsg: " + (_js if [_js for _js in (unicode(e),)][0] is not None else "null"))
         return None
 
     def getFiles(self, *args):
@@ -117,6 +123,7 @@ class FileListFetcher(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(path="str", includeExtensions="list[str]")
     def getTrackedFiles_j2_1(self, path, includeExtensions):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor import DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor
@@ -133,11 +140,12 @@ class FileListFetcher(object):
             return files
         except Exception as e:
             traceback.print_exception(e)
-            print("Error: " + unicode(e) + "\nMsg: " + unicode(e))
+            print("Error: " + java_str(e) + "\nMsg: " + (_js if [_js for _js in (unicode(e),)][0] is not None else "null"))
         return None
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(path="str", includeExtension="str")
     def getTrackedFiles_j2_2(self, path, includeExtension):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor import DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor
@@ -152,7 +160,7 @@ class FileListFetcher(object):
             return files
         except Exception as e:
             traceback.print_exception(e)
-            print("Error: " + unicode(e) + "\nMsg: " + unicode(e))
+            print("Error: " + java_str(e) + "\nMsg: " + (_js if [_js for _js in (unicode(e),)][0] is not None else "null"))
         return None
 
     def getTrackedFiles(self, *args):
@@ -165,6 +173,7 @@ class FileListFetcher(object):
         return super(FileListFetcher, self).getTrackedFiles(*args)
     
 
+    @java_hints(path="str")
     def getDirectories(self, path):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.file.directory.DirectoryBooleanFileVisitor import DirectoryBooleanFileVisitor
@@ -176,7 +185,7 @@ class FileListFetcher(object):
             return files
         except Exception as e:
             traceback.print_exception(e)
-            print("Error: " + unicode(e) + "\nMsg: " + unicode(e))
+            print("Error: " + java_str(e) + "\nMsg: " + (_js if [_js for _js in (unicode(e),)][0] is not None else "null"))
         return None
 # from org.allbinary.logic.io.file.directory.DirectoryBooleanFileVisitor import DirectoryBooleanFileVisitor
 # from org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor import DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor

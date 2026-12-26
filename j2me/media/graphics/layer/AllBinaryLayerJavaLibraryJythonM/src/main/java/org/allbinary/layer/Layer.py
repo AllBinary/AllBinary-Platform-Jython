@@ -15,7 +15,9 @@
 # package org.allbinary.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -33,27 +35,31 @@ class Layer(object):
         self.visible = True
     
 
+    @java_hints(width="int", height="int")
     def __init__(self, width, height):
         Layer._init_fields(self)
         self.setLayerWidth(width)
         self.setLayerHeight(height)
     
 
+    @java_hints(x="int", y="int", z="int")
     def setPosition(self, x, y, z):
         self.x = x
         self.y = y
         self.z = z
     
 
+    @java_hints(dx="int", dy="int")
     def moveDXY(self, dx, dy):
-        self.x += dx
-        self.y += dy
+        self.x = (_jw if [_jw for _jw in (self.x + dx,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        self.y = (_jw if [_jw for _jw in (self.y + dy,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
+    @java_hints(dx="int", dy="int", dz="int")
     def moveDXYZ(self, dx, dy, dz):
-        self.x += dx
-        self.y += dy
-        self.z += dz
+        self.x = (_jw if [_jw for _jw in (self.x + dx,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        self.y = (_jw if [_jw for _jw in (self.y + dy,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        self.z = (_jw if [_jw for _jw in (self.z + dz,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
     def getXP(self):
@@ -80,6 +86,7 @@ class Layer(object):
         return 0
     
 
+    @java_hints(visible="bool")
     def setVisible(self, visible):
         self.visible = visible
     
@@ -88,6 +95,7 @@ class Layer(object):
         return self.visible
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.graphics.displayable.CanvasStrings import CanvasStrings
@@ -97,18 +105,21 @@ class Layer(object):
         self.logUtil.putF(commonStrings.NOT_IMPLEMENTED, self, canvasStrings.PAINT)
     
 
+    @java_hints(width="int")
     def setLayerWidth(self, width):
         if width < 0:
             raise ValueError()
         self.width = width
     
 
+    @java_hints(height="int")
     def setLayerHeight(self, height):
         if height < 0:
             raise ValueError()
         self.height = height
     
 
+    @java_hints(stringBuffer="StringMaker")
     def toStringAppend(self, stringBuffer):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         pass

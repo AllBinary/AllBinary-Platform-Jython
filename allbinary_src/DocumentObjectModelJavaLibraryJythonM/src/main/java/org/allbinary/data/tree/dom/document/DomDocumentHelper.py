@@ -15,8 +15,10 @@
 # package org.allbinary.data.tree.dom.document
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.System import System
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class DomDocumentHelper(object):
@@ -53,6 +55,7 @@ class DomDocumentHelper(object):
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(inputStream="InputStream")
     def create_j1_1(inputStream):
         from ab.java.io.InputStream import InputStream
         from ab.org.w3c.dom.Document import Document
@@ -68,6 +71,7 @@ class DomDocumentHelper(object):
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(xmlString="str")
     def create_j1_2(xmlString):
         from ab.org.w3c.dom.Document import Document
         try:

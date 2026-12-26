@@ -15,12 +15,14 @@
 # package org.allbinary.game.layer.unit
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import math
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
@@ -116,6 +118,7 @@ class UnitLayer(object):
         self.CAPITAL_EVENT = CapitalEvent(self)
     
 
+    @java_hints(remoteInfo="RemoteInfo", parentLayer="PathFindingLayerInterface", advancedRTSProperties="AdvancedRTSProperties", groupInterface="list[Group]", rootName="str", name="str", vehicleProperties="VehicleProperties", healthInterface="Health", maxResourceLoad="int", moveSoundInterface="Sound", waypointLayerInterfaceFactoryInterface="LayerInterfaceFactoryInterface", animationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", emptyAnimationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", baseAnimationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", buildAnimationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", verticleBuildAnimationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", decalAnimationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", resourceAnimationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", proceduralAnimationInterfaceFactoryInterface="ProceduralAnimationInterfaceFactoryInterface", rectangle="Rectangle", direction="Direction", x="int", y="int", z="int", viewPosition="ViewPositionBase")
     def __init__(self, remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, vehicleProperties, healthInterface, maxResourceLoad, moveSoundInterface, waypointLayerInterfaceFactoryInterface, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, decalAnimationInterfaceFactoryInterface, resourceAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, direction, x, y, z, viewPosition):
         UnitLayer._java_defaults(self)
         from ab.org.allbinary.game.layer.unit.CollidableUnitBehavior import CollidableUnitBehavior
@@ -175,6 +178,7 @@ class UnitLayer(object):
     
 
     # throws Exception
+    @java_hints(allBinaryGameLayerManager="AllBinaryGameLayerManager")
     def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager):
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
         java_super_call(super(UnitLayer, self), "setAllBinaryGameLayerManager", allBinaryGameLayerManager)
@@ -182,6 +186,7 @@ class UnitLayer(object):
     
 
     # throws Exception
+    @java_hints(geographicMapInterface="BasicGeographicMap")
     def updateWaypointBehavior(self, geographicMapInterface):
         from ab.org.allbinary.game.layer.unit.UnitWaypointBehavior2 import UnitWaypointBehavior2
         from ab.org.allbinary.J2MEUtil import J2MEUtil
@@ -208,6 +213,7 @@ class UnitLayer(object):
     
 
     # throws Exception
+    @java_hints(rtsPlayerLayerInterface="RTSPlayerLayerInterface")
     def construct(self, rtsPlayerLayerInterface):
         from ab.org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
         from ab.org.allbinary.game.layer.building.event.BuildingEventHandler import BuildingEventHandler
@@ -234,7 +240,7 @@ class UnitLayer(object):
             currentGeographicMapCellPosition = self.getCurrentGeographicMapCellPosition()
             self.sensorGeographicMapCellPositionList.clear()
             self.sensorGeographicMapCellPositionList.add(currentGeographicMapCellPosition)
-            sensorRange = self.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER
+            sensorRange = (_jw if [_jw for _jw in (self.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             geographicMapCompositeInterface = self.allBinaryGameLayerManagerP
             geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]
             tiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
@@ -242,20 +248,20 @@ class UnitLayer(object):
             geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
             column = currentGeographicMapCellPosition.getColumn()
             row = currentGeographicMapCellPosition.getRow()
-            lastColumn = column + totalCells
-            lastRow = row + totalCells
+            lastColumn = (_jw if [_jw for _jw in (column + totalCells,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            lastRow = (_jw if [_jw for _jw in (row + totalCells,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if lastColumn > tiledLayer.getColumns():
                 lastColumn = tiledLayer.getColumns()
             if lastRow > tiledLayer.getRows():
                 lastRow = tiledLayer.getRows()
-            firstColumn = column - totalCells
-            firstRow = row - totalCells
+            firstColumn = (_jw if [_jw for _jw in (column - totalCells,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            firstRow = (_jw if [_jw for _jw in (row - totalCells,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if firstColumn < 0:
                 firstColumn = 0
             if firstRow < 0:
                 firstRow = 0
-            for index in range(lastColumn - 1, firstColumn - 1, -1):
-                for index2 in range(lastRow - 1, firstRow - 1, -1):
+            for index in range((_jw if [_jw for _jw in (lastColumn - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), firstColumn - 1, -1):
+                for index2 in range((_jw if [_jw for _jw in (lastRow - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), firstRow - 1, -1):
                     geographicMapCellPosition = geographicMapCellPositionFactory.getAt(index, index2)
                     if not (self.sensorGeographicMapCellPositionList.contains(geographicMapCellPosition)):
                         self.sensorGeographicMapCellPositionList.add(geographicMapCellPosition)
@@ -277,6 +283,7 @@ class UnitLayer(object):
         java_super_call(super(UnitLayer, self), "deselect")
     
 
+    @java_hints(selected="bool")
     def setSelected(self, selected):
         from ab.org.allbinary.game.layer.RTSLayer2LogHelper import RTSLayer2LogHelper
         from ab.org.allbinary.game.layer.RTSLayer2SelectedLogHelper import RTSLayer2SelectedLogHelper
@@ -294,6 +301,7 @@ class UnitLayer(object):
     
 
     # throws Exception
+    @java_hints(pathsList="BasicArrayList")
     def setClosestGeographicMapCellHistory(self, pathsList):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -301,9 +309,9 @@ class UnitLayer(object):
         closestIndex = -1
         shortestDistance = 2147483647
         currentDistance = 2147483647
-        for index in range(pathsList.size() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (pathsList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             geographicMapCellPositionBasicArrayList = pathsList.get(index)
-            geographicMapCellPosition = geographicMapCellPositionBasicArrayList.get(geographicMapCellPositionBasicArrayList.size() - 1)
+            geographicMapCellPosition = geographicMapCellPositionBasicArrayList.get((_jw if [_jw for _jw in (geographicMapCellPositionBasicArrayList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             currentDistance = self.layerDistanceUtil.getDistanceAt(self, geographicMapCellPosition.getMidPoint())
             if currentDistance < shortestDistance:
                 shortestDistance = currentDistance
@@ -315,12 +323,14 @@ class UnitLayer(object):
     
 
     # throws Exception
+    @java_hints(geographicMapCellHistory="GeographicMapCellHistory", geographicMapCellPositionBasicArrayList="BasicArrayList")
     def init(self, geographicMapCellHistory, geographicMapCellPositionBasicArrayList):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         geographicMapCellHistory.trackAll(geographicMapCellPositionBasicArrayList)
     
 
+    @java_hints(trackingEvent="TrackingEvent")
     def onMovement(self, trackingEvent):
         from ab.org.allbinary.game.tracking.TrackingEvent import TrackingEvent
         try:
@@ -333,6 +343,7 @@ class UnitLayer(object):
     
 
     # throws Exception
+    @java_hints(trackingEvent="TrackingEvent")
     def onMovementFound(self, trackingEvent):
         from ab.org.allbinary.game.tracking.TrackingEvent import TrackingEvent
         layerInterface = trackingEvent.getLayerInterface()
@@ -348,13 +359,14 @@ class UnitLayer(object):
         weaponProperties = basicWeaponPart.getWeaponProperties()
         self.weaponRange = weaponProperties.getRange()
         self.initRangeAnimation = AdjustedCircleAnimation.createW(self.weaponRange, self.weaponRange, self.getWidth(), self.basicColorFactory.GREEN)
-        sensorRange = self.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER
+        sensorRange = (_jw if [_jw for _jw in (self.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         self.initSensorRangeAnimation = AdjustedCircleAnimation.createW(sensorRange, sensorRange, self.getWidth(), self.basicColorFactory.RED)
         self.getUnitWaypointBehavior().initRange(self.weaponRange)
-        self.fireTimeHelper.delay = (int(weaponProperties.getReloadTime()))
+        setattr(self.fireTimeHelper, "delay", (int(weaponProperties.getReloadTime())))
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processBuiltTick(self, allBinaryLayerManager):
         from ab.org.allbinary.ag.weapon.media.audio.ExplosionBasicSound import ExplosionBasicSound
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
@@ -380,6 +392,7 @@ class UnitLayer(object):
         self.getUnitWaypointBehavior().processTick(allBinaryLayerManager)
     
 
+    @java_hints(geographicMapCellPosition="GeographicMapCellPosition")
     def teleportTo(self, geographicMapCellPosition):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
@@ -398,11 +411,12 @@ class UnitLayer(object):
         geographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(self.x + self.getHalfWidth(), self.y + self.getHalfHeight())
         raceTrackGeographicMap = geographicMapInterface
         if not (raceTrackGeographicMap.isValid(geographicMapCellPosition)):
-            raise Exception("Position is not really on the map: " + unicode(geographicMapCellPosition))
+            raise Exception("Position is not really on the map: " + java_str(geographicMapCellPosition))
         return geographicMapCellPosition
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager", gameKeyEvent="GameKeyEvent")
     def fire(self, layerManager, gameKeyEvent):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
@@ -447,16 +461,17 @@ class UnitLayer(object):
         from ab.org.allbinary.game.layer.special.SpecialLeftGameInputProcessor import SpecialLeftGameInputProcessor
         from ab.org.allbinary.game.layer.special.SpecialRightGameInputProcessor import SpecialRightGameInputProcessor
         from ab.org.allbinary.game.layer.special.SpecialUpGameInputProcessor import SpecialUpGameInputProcessor
-        self.inputProcessorArray[Canvas.RIGHT] = SpecialRightGameInputProcessor(self)
-        self.inputProcessorArray[Canvas.LEFT] = SpecialLeftGameInputProcessor(self)
-        self.inputProcessorArray[Canvas.KEY_NUM0] = SpecialFireGameInputProcessor(self)
+        self.inputProcessorArray.__setitem__(Canvas.RIGHT, SpecialRightGameInputProcessor(self))
+        self.inputProcessorArray.__setitem__(Canvas.LEFT, SpecialLeftGameInputProcessor(self))
+        self.inputProcessorArray.__setitem__(Canvas.KEY_NUM0, SpecialFireGameInputProcessor(self))
         self.inputProcessorArray[Canvas.KEY_POUND] = self.inputProcessorArray[Canvas.KEY_NUM0]
-        self.inputProcessorArray[Canvas.DOWN] = SpecialDownGameInputProcessor(self)
-        self.inputProcessorArray[Canvas.UP] = SpecialUpGameInputProcessor(self)
+        self.inputProcessorArray.__setitem__(Canvas.DOWN, SpecialDownGameInputProcessor(self))
+        self.inputProcessorArray.__setitem__(Canvas.UP, SpecialUpGameInputProcessor(self))
         java_super_call(super(UnitLayer, self), "initInputProcessors")
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager")
     def processInput(self, layerManager):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.game.input.event.GameKeyEventUtil import GameKeyEventUtil
@@ -473,12 +488,14 @@ class UnitLayer(object):
         self.move()
     
 
+    @java_hints(accelerate="BasicDecimal")
     def accelerate(self, accelerate):
         from ab.org.allbinary.logic.math.BasicDecimal import BasicDecimal
         self.getVehicleProperties().getVelocityProperties().addVelocityi(accelerate.getUnscaled(), int(self.rotationAnimationInterfaceP.getAngleInfoP().getAngle()), 90)
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager")
     def fireAll(self, layerManager):
         from ab.org.allbinary.game.part.weapon.SalvoInterface import SalvoInterface
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
@@ -509,6 +526,7 @@ class UnitLayer(object):
     
 
     # throws Exception
+    @java_hints(reason="str")
     def trackTo(self, reason):
         from ab.org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
         from ab.org.allbinary.graphics.GPoint import GPoint
@@ -523,12 +541,14 @@ class UnitLayer(object):
     
 
     # throws Exception
+    @java_hints(dx="int", dy="int")
     def trackToDXY(self, dx, dy):
         angleOfTarget = 0
         self.trackToDXYTargetAngle(dx, dy, angleOfTarget)
     
 
     # throws Exception
+    @java_hints(dx="int", dy="int", targetAngle="int")
     def turnTo(self, dx, dy, targetAngle):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         from ab.org.allbinary.game.input.event.GameKeyEventFactory import GameKeyEventFactory
@@ -541,10 +561,10 @@ class UnitLayer(object):
         waypointBehaviorBase = self.waypointBehaviorBase
         nextUnvisitedPathGeographicMapCellPosition = waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition()
         evading = False
-        if self.getUnitWaypointBehavior().getSensorAction() == SensorActionFactory.getInstance().EVADE:
+        if self.getUnitWaypointBehavior().getSensorAction() is SensorActionFactory.getInstance().EVADE:
             self.rtsLogHelper.evade(self)
             evading = True
-            targetAngle += 180
+            targetAngle = targetAngle + 180 if targetAngle <= 2147483467 else targetAngle - 4294967116
         angleInfo = self.rotationAnimationInterfaceP.getAngleInfoP()
         angle = FrameUtil.getInstance().adjustAngleToFrameAngle(angleInfo.getAngle() - 270)
         self.rtsLogHelper.turnTo(self, dx, dy, angleInfo, angle, self.movementAngle, evading, targetAngle)
@@ -553,27 +573,27 @@ class UnitLayer(object):
             self.rtsLogHelper.doneMoving(self)
             return True
         elif (int(self.movementAngle.getValue())) == angle:
-            if dx > 0 and self.movementAngle == self.angleFactory.LEFT:
+            if dx > 0 and self.movementAngle is self.angleFactory.LEFT:
                 self.rtsLogHelper.movingLeft(self)
                 return False
-            if dx < 0 and self.movementAngle == self.angleFactory.RIGHT:
+            if dx < 0 and self.movementAngle is self.angleFactory.RIGHT:
                 self.rtsLogHelper.movingRight(self)
                 return False
-            if dy > 0 and self.movementAngle == self.angleFactory.UP:
+            if dy > 0 and self.movementAngle is self.angleFactory.UP:
                 self.rtsLogHelper.movingUp(self)
                 return False
-            if dy < 0 and self.movementAngle == self.angleFactory.DOWN:
+            if dy < 0 and self.movementAngle is self.angleFactory.DOWN:
                 self.rtsLogHelper.movingDown(self)
                 return False
             self.rtsLogHelper.currentMoveEnded(self)
-            if self.movementAngle == self.angleFactory.LEFT or self.movementAngle == self.angleFactory.RIGHT:
+            if self.movementAngle is self.angleFactory.LEFT or self.movementAngle is self.angleFactory.RIGHT:
                 self.handleDeltalY(dx, dy)
-            elif self.movementAngle == self.angleFactory.UP or self.movementAngle == self.angleFactory.DOWN:
+            elif self.movementAngle is self.angleFactory.UP or self.movementAngle is self.angleFactory.DOWN:
                 self.handleDeltalX(dx, dy)
             return True
         else:
-            if nextUnvisitedPathGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
-                if self.steeringInsideGeographicMapCellPosition != nextUnvisitedPathGeographicMapCellPosition:
+            if nextUnvisitedPathGeographicMapCellPosition is not SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
+                if self.steeringInsideGeographicMapCellPosition is not nextUnvisitedPathGeographicMapCellPosition:
                     if abs(dx) > abs(dy) and dy != 0:
                         self.handleDeltalY(dx, dy)
                     elif dx != 0:
@@ -593,6 +613,7 @@ class UnitLayer(object):
             return False
     
 
+    @java_hints(dx="int", dy="int")
     def handleDeltalX(self, dx, dy):
         from ab.org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
@@ -607,6 +628,7 @@ class UnitLayer(object):
         self.rtsLogHelper.handle(self, self.movementAngle)
     
 
+    @java_hints(dx="int", dy="int")
     def handleDeltalY(self, dx, dy):
         from ab.org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
@@ -622,12 +644,13 @@ class UnitLayer(object):
     
 
     # throws Exception
+    @java_hints(dx="int", dy="int", targetAngle="int")
     def trackToDXYTargetAngle(self, dx, dy, targetAngle):
         from ab.org.allbinary.game.layer.SteeringVisitor import SteeringVisitor
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         list_ = self.getUnitWaypointBehavior().getSteeringVisitorList()
         if list_.size() > 0:
-            for index in range(list_.size() - 1, 0 - 1, -1):
+            for index in range((_jw if [_jw for _jw in (list_.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                 steeringVisitor = list_.get(index)
                 anyType = steeringVisitor.visit(self)
                 if anyType is None:
@@ -677,13 +700,13 @@ class UnitLayer(object):
                 self.getUnitWaypointBehavior().setMoving(True)
                 geographicMapCompositeInterface = self.allBinaryGameLayerManagerP
                 geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-                self.layerPartialCellPositionsUtil.getAllDXY(geographicMapInterface, self, velocityXScaled, velocityYScaled, UnitLayer.getPartialpositionlist())
+                self.layerPartialCellPositionsUtil.getAllDXY(geographicMapInterface, self, (_jw if [_jw for _jw in (velocityXScaled,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (velocityYScaled,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), UnitLayer.getPartialpositionlist())
                 cellPosition = DropCellPositionHistory.getInstance().getCellPositionWithDrop(UnitLayer.getPartialpositionlist())
-                if cellPosition == self.cellPositionFactory.NONE:
+                if cellPosition is self.cellPositionFactory.NONE:
                     tiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
                     tiledLayerUtil = TiledLayerUtil.getInstance()
-                    x = self.x + velocityXScaled
-                    y = self.y + velocityYScaled
+                    x = (_jw if [_jw for _jw in (self.x + (_jw if [_jw for _jw in (velocityXScaled,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    y = (_jw if [_jw for _jw in (self.y + (_jw if [_jw for _jw in (velocityYScaled,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     x = tiledLayerUtil.keepOnMapX(tiledLayer, x, self.getWidth())
                     y = tiledLayerUtil.keepOnMapY(tiledLayer, y, self.getHeight())
                     self.setPosition(x, y, self.z)
@@ -708,6 +731,7 @@ class UnitLayer(object):
         velocityProperties.getVelocityYBasicDecimalP().setint(0)
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.view.ViewPositionBase import ViewPositionBase
@@ -727,6 +751,7 @@ class UnitLayer(object):
     
 
     # throws Exception
+    @java_hints(event="RTSLayerEvent")
     def onBuildingEvent(self, event):
         from ab.org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
         from ab.org.allbinary.game.layer.building.BuildingLayer import BuildingLayer
@@ -740,6 +765,7 @@ class UnitLayer(object):
     
 
     # throws Exception
+    @java_hints(damage="int", damageType="int")
     def damage(self, damage, damageType):
         java_super_call(super(UnitLayer, self), "damage", damage, damageType)
         self.damageFloaters.add(damage)
@@ -748,11 +774,13 @@ class UnitLayer(object):
     
 
     # throws Exception
+    @java_hints(damageType="int")
     def getDamage(self, damageType):
         return 0
     
 
     # throws Exception
+    @java_hints(destroyed="bool")
     def setDestroyed(self, destroyed):
         from ab.org.allbinary.ag.weapon.media.audio.ExplosionBasicSound import ExplosionBasicSound
         from ab.org.allbinary.game.layer.building.event.BuildingEventHandler import BuildingEventHandler
@@ -774,10 +802,10 @@ class UnitLayer(object):
                         self.vibration.vibrate(self.duration, 0, 0)
                     elif damage < 1000:
                         self.shakeListener.onMediumShakeEvent()
-                        self.vibration.vibrate(self.duration * 2, 0, 0)
+                        self.vibration.vibrate((_jw if [_jw for _jw in (self.duration * 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0, 0)
                     elif damage < 3000:
                         self.shakeListener.onLargeShakeEvent()
-                        self.vibration.vibrate(self.duration * 4, 0, 0)
+                        self.vibration.vibrate((_jw if [_jw for _jw in (self.duration * 4,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0, 0)
     
 
     def getLoad(self):
@@ -792,6 +820,7 @@ class UnitLayer(object):
     
 
     # throws Exception
+    @java_hints(resource="int")
     def setLoad(self, resource):
         if resource > 0:
             self.resourceAnimation = self.initResourceAnimation
@@ -800,11 +829,13 @@ class UnitLayer(object):
         self.resourceLoad = resource
     
 
+    @java_hints(resource="int")
     def addLoad(self, resource):
-        self.resourceLoad += resource
+        self.resourceLoad = (_jw if [_jw for _jw in (self.resourceLoad + resource,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
     # throws Exception
+    @java_hints(ownerLayer="PathFindingLayerInterface")
     def handleCost(self, ownerLayer):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.game.layer.capital.event.CapitalEventHandlerFactory import CapitalEventHandlerFactory

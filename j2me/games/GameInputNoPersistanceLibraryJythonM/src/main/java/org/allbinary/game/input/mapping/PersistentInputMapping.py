@@ -15,7 +15,10 @@
 # package org.allbinary.game.input.mapping
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -42,11 +45,12 @@ class PersistentInputMapping(object):
     def getNullInstance():
         from ab.org.allbinary.game.configuration.persistance.GamePersistanceStrings import GamePersistanceStrings
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if PersistentInputMapping.instance == NullUtil.getInstance().NULL_OBJECT:
+        if PersistentInputMapping.instance is NullUtil.getInstance().NULL_OBJECT:
             PersistentInputMapping.instance = PersistentInputMapping(GamePersistanceStrings.getInstance().SAVED_INPUT_CONFIGURATION_RECORD_ID)
         return PersistentInputMapping.instance
     
 
+    @java_hints(name="str")
     def __init__(self, name):
         from ab.org.allbinary.game.input.InputPersistance import InputPersistance
         PersistentInputMapping._init_fields(self)
@@ -67,6 +71,7 @@ class PersistentInputMapping(object):
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface")
     def setDefault(self, abeClientInformation):
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         self.getInputMapping().removeAll()
@@ -75,6 +80,7 @@ class PersistentInputMapping(object):
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface")
     def update(self, abeClientInformation):
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         self.inputPersistance.deleteAll(abeClientInformation)
@@ -82,6 +88,7 @@ class PersistentInputMapping(object):
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface")
     def save(self, abeClientInformation):
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         self.inputPersistance.save(abeClientInformation, self.getInputMapping().getHashtable())
@@ -91,6 +98,7 @@ class PersistentInputMapping(object):
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface")
     def init(self, abeClientInformation):
         from ab.java.util.Enumeration import Enumeration
         from ab.org.allbinary.game.input.Input import Input
@@ -120,7 +128,7 @@ class PersistentInputMapping(object):
             while self.enumerationUtil.hasMoreElements(enumeration):
                 mappedToInput = self.enumerationUtil.nextElement(enumeration)
                 gameActionInput = hashtable.get(mappedToInput)
-                totalMappedTo += 1
+                totalMappedTo = totalMappedTo + 1 if totalMappedTo != 2147483647 else -2147483648
                 self.getInputMapping().add(gameActionInput, mappedToInput)
         stringBuffer = StringMaker()
         stringBuffer.append("End - Total Loaded Keys Mapped: ")
@@ -130,6 +138,7 @@ class PersistentInputMapping(object):
         self.logUtil.putF(unicode(stringBuffer), self, self.commonStrings.INIT)
     
 
+    @java_hints(inputMappingEventListenerInterface="InputMappingEventListenerInterface")
     def setInputMappingEventListenerInterface(self, inputMappingEventListenerInterface):
         from ab.org.allbinary.game.input.mapping.event.InputMappingEventListenerInterface import InputMappingEventListenerInterface
         self.inputMappingEventListenerInterface = inputMappingEventListenerInterface
@@ -145,12 +154,14 @@ class PersistentInputMapping(object):
     
 
     # throws Exception
+    @java_hints(input="Input")
     def isDelete(self, input):
         from ab.org.allbinary.game.input.Input import Input
         raise Exception(self.commonStrings.NOT_IMPLEMENTED)
     
 
     # throws Exception
+    @java_hints(input="Input")
     def isSystemInput(self, input):
         from ab.org.allbinary.game.input.Input import Input
         raise Exception(self.commonStrings.NOT_IMPLEMENTED)

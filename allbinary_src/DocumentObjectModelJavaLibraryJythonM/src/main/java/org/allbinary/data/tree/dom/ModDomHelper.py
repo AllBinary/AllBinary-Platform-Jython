@@ -15,7 +15,10 @@
 # package org.allbinary.data.tree.dom
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class ModDomHelper(object):
@@ -27,6 +30,7 @@ class ModDomHelper(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(document="Document", name="str", text="str")
     def createTextNode(document, name, text):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
@@ -38,6 +42,7 @@ class ModDomHelper(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(document="Document", text="str")
     def createValueNode(document, text):
         from ab.org.allbinary.data.tree.dom.DomData import DomData
         from ab.org.w3c.dom.Document import Document
@@ -47,6 +52,7 @@ class ModDomHelper(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(document="Document", text="str")
     def createNameNode(document, text):
         from ab.org.allbinary.data.tree.dom.DomData import DomData
         from ab.org.w3c.dom.Document import Document
@@ -56,6 +62,7 @@ class ModDomHelper(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(document="Document", index="int")
     def createIndexNode(document, index):
         from ab.org.allbinary.data.tree.dom.DomData import DomData
         from ab.org.w3c.dom.Document import Document
@@ -66,6 +73,7 @@ class ModDomHelper(object):
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(document="Document", elementName="str", nameText="str", valueText="str")
     def createNameValueNodes_j4_1(document, elementName, nameText, valueText):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
@@ -78,6 +86,7 @@ class ModDomHelper(object):
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(document="Document", elementNameAndNameText="str", valueText="str")
     def createNameValueNodes_j3_1(document, elementNameAndNameText, valueText):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
@@ -88,6 +97,7 @@ class ModDomHelper(object):
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(document="Document", elementNameAndNameText="str", index="int", valueText="str")
     def createNameValueIndexNodes_j4_1(document, elementNameAndNameText, index, valueText):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
@@ -99,6 +109,7 @@ class ModDomHelper(object):
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(document="Document", rootNode="str", hashMap="HashMap")
     def createNameValueNodes_j3_2(document, rootNode, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.w3c.dom.Document import Document
@@ -110,6 +121,7 @@ class ModDomHelper(object):
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(document="Document", node="Node", hashMap="HashMap")
     def createNameValueNodes_j3_3(document, node, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.java.util.Set import Set
@@ -135,13 +147,14 @@ class ModDomHelper(object):
             elif isinstance(anyType, HashMap):
                 node.appendChild(ModDomHelper.createNameValueNodes(document, name, hashMap))
             else:
-                raise Exception("HashMap value is the wrong instance and is: " + unicode(ClassUtil.viewAll(anyType, CommonSeps.getInstance().NEW_LINE)))
+                raise Exception("HashMap value is the wrong instance and is: " + java_str(ClassUtil.viewAll(anyType, CommonSeps.getInstance().NEW_LINE)))
         return node
     
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(document="Document", rootNodeName="str", duplicateNodeName="str", valueVector="BasicArrayList")
     def createNameValueNodes_j4_2(document, rootNodeName, duplicateNodeName, valueVector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
@@ -173,6 +186,7 @@ class ModDomHelper(object):
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(document="Document", rootNodeName="str", duplicateNodeName="str", valueVector="BasicArrayList")
     def createNameValueIndexNodes_j4_2(document, rootNodeName, duplicateNodeName, valueVector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
@@ -198,6 +212,7 @@ class ModDomHelper(object):
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(document="Document", rootNode="str", hashMap="HashMap")
     def createNodeWithValueNodes_j3_1(document, rootNode, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.w3c.dom.Document import Document
@@ -209,6 +224,7 @@ class ModDomHelper(object):
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(document="Document", node="Node", hashMap="HashMap")
     def createNodeWithValueNodes_j3_2(document, node, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.java.util.Set import Set

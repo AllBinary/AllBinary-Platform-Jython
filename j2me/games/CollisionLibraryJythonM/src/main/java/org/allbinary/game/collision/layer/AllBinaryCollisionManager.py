@@ -15,7 +15,9 @@
 # package org.allbinary.game.collision.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -33,16 +35,18 @@ class AllBinaryCollisionManager(object):
     
 
     # throws Exception
+    @java_hints(layerManager="LayerManager", collidableInterfaceCompositeInterface="CollidableInterfaceCompositeInterface", startIndex="int")
     def process(self, layerManager, collidableInterfaceCompositeInterface, startIndex):
         from ab.org.allbinary.game.collision.CollidableInterfaceCompositeInterface import CollidableInterfaceCompositeInterface
         from ab.org.allbinary.layer.LayerManager import LayerManager
         size = layerManager.getSize()
-        for index in range(startIndex + 1, size):
+        for index in range((_jw if [_jw for _jw in (startIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), size):
             collidableInterfaceCompositeInterface2 = layerManager.getLayerAt(index)
             self.collide(layerManager, collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2)
     
 
     # throws Exception
+    @java_hints(layerManager="LayerManager", collidableInterfaceCompositeInterface="CollidableInterfaceCompositeInterface", collidableInterfaceCompositeInterface2="CollidableInterfaceCompositeInterface")
     def collide(self, layerManager, collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2):
         from ab.org.allbinary.game.collision.CollidableBaseBehavior import CollidableBaseBehavior
         from ab.org.allbinary.game.collision.CollidableInterfaceCompositeInterface import CollidableInterfaceCompositeInterface

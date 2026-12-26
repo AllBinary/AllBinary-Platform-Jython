@@ -15,9 +15,11 @@
 # package org.allbinary.animation
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.animation.IndexedAnimation import IndexedAnimation
 from ab.org.allbinary.animation.VectorAnimationInterface import VectorAnimationInterface
@@ -38,6 +40,7 @@ class VectorAnimation(object):
     
 
     @staticmethod
+    @java_hints(currentPoints2="list[list[int]]", basicColor="BasicColor", animationBehavior="AnimationBehavior")
     def createVectorAnimation(currentPoints2, basicColor, animationBehavior):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         currentPoints = [[[0] * (2) for _ in range(len(currentPoints2))] for _ in range(1)]
@@ -48,6 +51,7 @@ class VectorAnimation(object):
         return VectorAnimation(currentPoints, basicColor, animationBehavior)
     
 
+    @java_hints(currentPoints="list[list[list[int]]]", basicColor="BasicColor", animationBehavior="AnimationBehavior")
     def __init__(self, currentPoints, basicColor, animationBehavior):
         VectorAnimation._java_defaults(self)
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
@@ -57,6 +61,7 @@ class VectorAnimation(object):
         self.setBasicColorP(basicColor)
     
 
+    @java_hints(basicColor="BasicColor")
     def setBasicColorP(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         changed = False
@@ -67,6 +72,7 @@ class VectorAnimation(object):
             self.updateModifiers()
     
 
+    @java_hints(basicColor="BasicColor")
     def changeBasicColor(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         changed = False
@@ -77,6 +83,7 @@ class VectorAnimation(object):
             self.updateModifiers()
     
 
+    @java_hints(alpha="int")
     def setAlpha(self, alpha):
         changed = False
         if self.alphaP != alpha:
@@ -86,10 +93,12 @@ class VectorAnimation(object):
             self.updateModifiers()
     
 
+    @java_hints(scaleX="float", scaleY="float")
     def setScale(self, scaleX, scaleY):
         pass
     
 
+    @java_hints(maxScaleX="float", maxScaleY="float")
     def setMaxScale(self, maxScaleX, maxScaleY):
         pass
     
@@ -107,6 +116,7 @@ class VectorAnimation(object):
         return len(self.currentPoints)
     
 
+    @java_hints(sequence="list[int]")
     def setSequence(self, sequence):
         pass
     
@@ -124,6 +134,7 @@ class VectorAnimation(object):
         self.circularIndexUtil.previous()
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintVectors(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         try:
@@ -133,22 +144,21 @@ class VectorAnimation(object):
             point = None
             currentPointsFrame = self.currentPoints[self.circularIndexUtil.getIndex()]
             size = len(currentPointsFrame)
-            index = size - 2
-            while True:
-                index = index - 1
-                if not (index >= 0): break
+            index = (_jw if [_jw for _jw in (size - 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
                 nextPoint = currentPointsFrame[index]
                 point = currentPointsFrame[index + 1]
                 nextPointX = nextPoint[0]
                 nextPointY = nextPoint[1]
                 if nextPointX != 1000:
-                    graphics.drawLine(point[0] + x, point[1] + y, nextPointX + x, nextPointY + y)
+                    graphics.drawLine((_jw if [_jw for _jw in (point[0] + x,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (point[1] + y,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (nextPointX + x,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (nextPointY + y,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 else:
-                    index -= 1
+                    index = index - 1 if index != -2147483648 else 2147483647
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "paintVectors", e)
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.basicSetColorUtil.setBasicColorP(graphics, self.basicColor)
@@ -159,14 +169,17 @@ class VectorAnimation(object):
         return self.circularIndexUtil.getIndex()
     
 
+    @java_hints(index="int")
     def setFrame(self, index):
         self.circularIndexUtil.setIndex(index)
     
 
+    @java_hints(frame="int")
     def getPoints(self, frame):
         return self.currentPoints[frame]
     
 
+    @java_hints(currentPoints="list[list[list[int]]]")
     def setPoints(self, currentPoints):
         from ab.org.allbinary.util.CircularIndexUtil import CircularIndexUtil
         self.currentPoints = currentPoints

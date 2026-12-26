@@ -15,9 +15,11 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.canvas.Processor import Processor
 
 
@@ -35,6 +37,7 @@ class EndGameProcessor(Processor):
         self.WAIT = 5000
     
 
+    @java_hints(gameCanvas="AllBinaryGameCanvas")
     def __init__(self, gameCanvas):
         EndGameProcessor._java_defaults(self)
         super(EndGameProcessor, self).__init__()
@@ -50,15 +53,15 @@ class EndGameProcessor(Processor):
         from ab.org.allbinary.graphics.paint.NullPaintable import NullPaintable
         if java_predicate(self.gameCanvas, "isHighScoreSubmitted"):
             if self.gameCanvas.getGameStateTimeHelper().isElapsedTNT(self.WAIT):
-                if self.gameCanvas.getGameState() == self.gameStateFactory.SHOW_END_RESULT_GAME_STATE:
+                if self.gameCanvas.getGameState() is self.gameStateFactory.SHOW_END_RESULT_GAME_STATE:
                     highScoresBase = self.gameCanvas.highScoresHelper
                     highScores = highScoresBase.getSelectedHighScores()
-                    if highScores != NullHighScoresSingletonFactory.getInstance():
+                    if highScores is not NullHighScoresSingletonFactory.getInstance():
                         highScoresBase.selectHighScores()
                         self.gameCanvas.getRealHighScoresPaintable().setHighScores(highScores)
                         self.gameCanvas.setGameState(self.gameStateFactory.SHOW_HIGH_SCORE_GAME_STATE)
                         self.gameCanvas.setHighScoresPaintable(self.gameCanvas.getRealHighScoresPaintable())
-                elif self.gameCanvas.getGameState() == self.gameStateFactory.SHOW_HIGH_SCORE_GAME_STATE:
+                elif self.gameCanvas.getGameState() is self.gameStateFactory.SHOW_HIGH_SCORE_GAME_STATE:
                     self.gameCanvas.setGameState(self.gameStateFactory.SHOW_END_RESULT_GAME_STATE)
                     self.gameCanvas.setHighScoresPaintable(NullPaintable.getInstance())
 # from org.allbinary.game.score.HighScores import HighScores

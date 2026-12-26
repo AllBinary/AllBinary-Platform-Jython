@@ -15,8 +15,11 @@
 # package org.allbinary.thread
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaMonitor import java_monitor, java_wait
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -44,6 +47,7 @@ class ThreadPool(object):
         if "runningTask" not in vars(self): self.runningTask = False
     
 
+    @java_hints(poolName="str", numThreads="int", priority="int")
     def __init__(self, poolName, numThreads, priority):
         ThreadPool._init_fields(self)
         self.poolName = poolName
@@ -69,6 +73,7 @@ class ThreadPool(object):
         raise RuntimeError()
     
 
+    @java_hints(task="PriorityRunnable")
     def runTaskWithPriority(self, task):
         with java_monitor(self):
             if not (self.isAlive):
@@ -82,7 +87,7 @@ class ThreadPool(object):
                     if runnable.getPriority() > task.getPriority():
                         lowerPriorityRunnable = runnable
                         break
-                if lowerPriorityRunnable == self.threadObjectUtil.NULL_PRIORITY_RUNNABLE:
+                if lowerPriorityRunnable is self.threadObjectUtil.NULL_PRIORITY_RUNNABLE:
                     self.taskQueue.add(task)
                 else:
                     index = self.taskQueue.indexOf(lowerPriorityRunnable)
@@ -90,6 +95,7 @@ class ThreadPool(object):
                 java_monitor(self).notify()
     
 
+    @java_hints(task="object")
     def runTask(self, task):
         with java_monitor(self):
             if not (self.isAlive):
@@ -150,17 +156,19 @@ class ThreadPool(object):
             self.taskQueue.clear()
     
 
+    @java_hints(task="object")
     def startTask(self, task):
         pass
     
 
+    @java_hints(task="object")
     def completedTask(self, task):
         pass
     
 
     def createName(self):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
-        return unicode(StringMaker().append(self.poolName).append(ThreadPool.ROOT_NAME).appendint(((setattr(self, "threadID", self.threadID + 1) or self.threadID) - 1)))
+        return unicode(StringMaker().append(self.poolName).append(ThreadPool.ROOT_NAME).appendint((setattr(self, "threadID", _jo0 + 1 if [_jo0 for _jo0 in (self.threadID,)][0] < 1073741823 else (_jo0 + 1 if _jo0 != 2147483647 else -2147483648)) or _jo0)))
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil
 # from org.allbinary.logic.string.StringMaker import StringMaker
 # from org.allbinary.string.CommonStrings import CommonStrings

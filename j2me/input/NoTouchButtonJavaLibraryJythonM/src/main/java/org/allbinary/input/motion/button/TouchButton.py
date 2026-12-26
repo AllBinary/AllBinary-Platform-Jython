@@ -15,8 +15,11 @@
 # package org.allbinary.input.motion.button
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.graphics.paint.Paintable import Paintable
 
 
@@ -52,6 +55,7 @@ class TouchButton(Paintable):
         if "animationY" not in vars(self): self.animationY = 0
     
 
+    @java_hints(touchButtonInput="TouchButtonInput", animationInterface="AnimationInterface", rawRectangle="Rectangle", cellPosition="CellPosition", xBorder="int", yBorder="int")
     def __init__(self, touchButtonInput, animationInterface, rawRectangle, cellPosition, xBorder, yBorder):
         TouchButton._java_defaults(self)
         from ab.org.allbinary.animation.Animation import Animation
@@ -71,6 +75,7 @@ class TouchButton(Paintable):
         self.logUtil.putF(unicode(StringMaker().append("Created: ").append(unicode(self))), self, self.commonStrings.CONSTRUCTOR)
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.animationInterface.paintXY(graphics, self.animationX, self.animationY)
@@ -84,7 +89,7 @@ class TouchButton(Paintable):
             x = self.rawRectangle.getWidth() * self.cellPosition.getColumn()
             y = self.rawRectangle.getHeight() * self.cellPosition.getRow()
             pointFactory = PointFactory.getInstance()
-            self.rectangle = Rectangle(pointFactory.createXY(x + self.xBorder, y + self.yBorder), self.rawRectangle.getWidth(), self.rawRectangle.getHeight())
+            self.rectangle = Rectangle(pointFactory.createXY((_jw if [_jw for _jw in (x + self.xBorder,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + self.yBorder,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), self.rawRectangle.getWidth(), self.rawRectangle.getHeight())
             point = self.rectangle.getPoint()
             self.animationX = point.getX()
             self.animationY = point.getY()

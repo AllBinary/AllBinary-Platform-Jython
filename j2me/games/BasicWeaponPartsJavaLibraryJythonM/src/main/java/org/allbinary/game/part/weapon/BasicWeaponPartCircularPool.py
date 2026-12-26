@@ -15,7 +15,9 @@
 # package org.allbinary.game.part.weapon
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -32,15 +34,18 @@ class BasicWeaponPartCircularPool(object):
     
 
     # throws Exception
+    @java_hints(basicWeaponPartFactoryInterface="BasicWeaponPartFactoryInterface")
     def init(self, basicWeaponPartFactoryInterface):
         self.basicWeaponPart = basicWeaponPartFactoryInterface.getInstance()
     
 
     # throws Exception
+    @java_hints(sourceLayerInterface="AllBinaryLayer", weaponProperties="WeaponProperties", scoreableInterface="ScoreableInterface", relativeRelationship="RelativeRelationship")
     def getInstance(self, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship):
         with self._lock:
             return BasicWeaponPartCircularPool.__dict__["_getInstance_unlocked"].__get__(self, BasicWeaponPartCircularPool)(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
 
+    @java_hints(sourceLayerInterface="AllBinaryLayer", weaponProperties="WeaponProperties", scoreableInterface="ScoreableInterface", relativeRelationship="RelativeRelationship")
     def _getInstance_unlocked(self, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship):
         from ab.org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
         from ab.org.allbinary.game.score.ScoreableInterface import ScoreableInterface

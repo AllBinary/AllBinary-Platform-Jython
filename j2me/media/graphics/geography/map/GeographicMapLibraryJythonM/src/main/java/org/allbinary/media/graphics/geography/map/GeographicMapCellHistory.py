@@ -15,8 +15,10 @@
 # package org.allbinary.media.graphics.geography.map
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
 
 
@@ -51,6 +53,7 @@ class GeographicMapCellHistory(UpdateMyFontInterface):
         self.init()
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -65,13 +68,14 @@ class GeographicMapCellHistory(UpdateMyFontInterface):
     
 
     def getTotalNotVisited(self):
-        return self.getSize() - self.totalVisited
+        return (_jw if [_jw for _jw in (self.getSize() - self.totalVisited,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
     def getSize(self):
         return self.list_.size()
     
 
+    @java_hints(list_="BasicArrayList")
     def trackAll(self, list_):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         size = list_.size()
@@ -83,6 +87,7 @@ class GeographicMapCellHistory(UpdateMyFontInterface):
             self.track(geographicMapCellPosition)
     
 
+    @java_hints(geographicMapCellPosition="GeographicMapCellPosition")
     def track(self, geographicMapCellPosition):
         if not (self.list_.contains(geographicMapCellPosition)):
             self.list_.add(geographicMapCellPosition)
@@ -99,12 +104,13 @@ class GeographicMapCellHistory(UpdateMyFontInterface):
         return self.visitedList
     
 
+    @java_hints(geographicMapCellPosition="GeographicMapCellPosition")
     def getAfterIfNotLast(self, geographicMapCellPosition):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         localList = self.list_
         index = localList.indexOf(geographicMapCellPosition)
-        if localList.size() > index + 1:
-            return localList.get(index + 1)
+        if localList.size() > (_jw if [_jw for _jw in (index + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
+            return localList.get((_jw if [_jw for _jw in (index + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         return geographicMapCellPosition
     
 
@@ -116,7 +122,7 @@ class GeographicMapCellHistory(UpdateMyFontInterface):
         value = None
         for index in range(0, size):
             value = self.visitedList.get(index)
-            if value == self.booleanFactory.FALSE:
+            if java_box_same(value, self.booleanFactory.FALSE):
                 return localList.get(index)
         return localList.get(0)
     
@@ -128,11 +134,12 @@ class GeographicMapCellHistory(UpdateMyFontInterface):
         value = None
         for index in range(0, size):
             value = self.visitedList.get(index)
-            if value == self.booleanFactory.FALSE:
+            if java_box_same(value, self.booleanFactory.FALSE):
                 return index
         return 0
     
 
+    @java_hints(pathList="BasicArrayList")
     def getInPathButNotTracked(self, pathList):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -147,26 +154,28 @@ class GeographicMapCellHistory(UpdateMyFontInterface):
         return inPathButNotTrackedList
     
 
+    @java_hints(geographicMapCellPosition="GeographicMapCellPosition")
     def isVisited(self, geographicMapCellPosition):
         index = self.list_.indexOf(geographicMapCellPosition)
         if index != -1:
             value = self.visitedList.get(index)
-            if value == self.booleanFactory.TRUE:
+            if java_box_same(value, self.booleanFactory.TRUE):
                 return True
         else:
             pass
         return False
     
 
+    @java_hints(geographicMapCellPosition="GeographicMapCellPosition")
     def visit(self, geographicMapCellPosition):
         index = self.list_.indexOf(geographicMapCellPosition)
         value = None
         if index != -1:
             value = self.visitedList.get(index)
             TRUE = self.booleanFactory.TRUE
-            if value != TRUE:
+            if not java_box_same(value, TRUE):
                 self.visitedList.set(index, TRUE)
-                self.totalVisited += 1
+                self.totalVisited = self.totalVisited + 1 if self.totalVisited != 2147483647 else -2147483648
                 return True
         else:
             pass
@@ -175,7 +184,7 @@ class GeographicMapCellHistory(UpdateMyFontInterface):
 
     # throws Exception
     def isAllVisited(self):
-        if self.totalVisited == self.getSize() - 1:
+        if self.totalVisited == (_jw if [_jw for _jw in (self.getSize() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             return True
         else:
             return False
@@ -190,12 +199,13 @@ class GeographicMapCellHistory(UpdateMyFontInterface):
     
 
     # throws Exception
+    @java_hints(basicDecimal="BasicDecimal")
     def isPortionVisited(self, basicDecimal):
         from ab.org.allbinary.logic.math.BasicDecimal import BasicDecimal
         size = self.getSize()
-        numberRequired = int((((((size) << ((basicDecimal.getScaledFactor()) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) / int(basicDecimal.getUnscaled()))
-        numberNotVisited = self.getSize() - 1 - self.totalVisited
-        if size - numberNotVisited > numberRequired:
+        numberRequired = java_idiv((((((size) << ((basicDecimal.getScaledFactor()) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)), int(basicDecimal.getUnscaled()))
+        numberNotVisited = (_jw if [_jw for _jw in (self.getSize() - 1 - self.totalVisited,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        if (_jw if [_jw for _jw in (size - numberNotVisited,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) > numberRequired:
             return True
         else:
             return False
@@ -207,11 +217,12 @@ class GeographicMapCellHistory(UpdateMyFontInterface):
         localVisitedList = self.visitedList
         localFalseBoolean = self.booleanFactory.FALSE
         size = localVisitedList.size()
-        for index in range(size - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             localVisitedList.set(index, localFalseBoolean)
         self.totalVisited = 0
     
 
+    @java_hints(graphics="Graphics", tiledLayer="AllBinaryTiledLayer", point="GPoint")
     def paintNotVisitedRelativeToPoint(self, graphics, tiledLayer, point):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
@@ -220,10 +231,11 @@ class GeographicMapCellHistory(UpdateMyFontInterface):
         y = point.getY() - tiledLayer.getYP()
         if self.halfWidth == 0:
             self.halfWidth = (graphics.getFont().stringWidth(self.MISSED_INFO) >> 1)
-        height = 2 * self.fontHeight
-        self.animation.paintXY(graphics, x + self.halfWidth, y + (height))
+        height = (_jw if [_jw for _jw in (2 * self.fontHeight,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        self.animation.paintXY(graphics, (_jw if [_jw for _jw in (x + self.halfWidth,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + (height),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
+    @java_hints(graphics="Graphics", geographicMapInterface="BasicGeographicMap")
     def paintNotVisited(self, graphics, geographicMapInterface):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -236,9 +248,7 @@ class GeographicMapCellHistory(UpdateMyFontInterface):
             geographicMapCellPosition = None
             isCellVisitedBoolean = None
             index = size
-            while True:
-                index = index - 1
-                if not (index >= 0): break
+            while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
                 geographicMapCellPosition = self.list_.get(index)
                 isCellVisitedBoolean = localVisitedList.get(index)
                 if not (isCellVisitedBoolean):

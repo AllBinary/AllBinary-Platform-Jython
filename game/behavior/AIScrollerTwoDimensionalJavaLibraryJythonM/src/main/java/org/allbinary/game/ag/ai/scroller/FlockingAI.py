@@ -15,8 +15,10 @@
 # package org.allbinary.game.ag.ai.scroller
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.ai.BasicAI import BasicAI
 
 
@@ -29,6 +31,7 @@ class FlockingAI(BasicAI):
         if "allowedDistance" not in vars(self): self.allowedDistance = 0
     
 
+    @java_hints(hashtable="ABHashtable[object, object]", ownerLayerInterface="AllBinaryLayer", gameInput="GameInput")
     def __init__(self, hashtable, ownerLayerInterface, gameInput):
         FlockingAI._java_defaults(self)
         from ab.org.allbinary.game.ag.ai.scroller.BasePatrolAI import BasePatrolAI
@@ -42,6 +45,7 @@ class FlockingAI(BasicAI):
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processAI(self, allBinaryLayerManager):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         from ab.org.allbinary.game.identification.BasicGroupFactory import BasicGroupFactory
@@ -67,7 +71,7 @@ class FlockingAI(BasicAI):
                     if distance > self.allowedDistance:
                         break
         if maxDistance > self.allowedDistance:
-            if farAllbinaryLayer != AllBinaryLayer.NULL_ALLBINARY_LAYER:
+            if farAllbinaryLayer is not AllBinaryLayer.NULL_ALLBINARY_LAYER:
                 ownerLayerInterface = self.getOwnerLayerInterface()
                 if farAllbinaryLayer.getXP() < ownerLayerInterface.getXP():
                     self.processKeyAI(Canvas.LEFT)
@@ -79,6 +83,7 @@ class FlockingAI(BasicAI):
                     self.processKeyAI(Canvas.DOWN)
     
 
+    @java_hints(allBinaryLayer="AllBinaryLayer")
     def getXYDistance(self, allBinaryLayer):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         from ab.org.allbinary.logic.math.MathUtil import MathUtil

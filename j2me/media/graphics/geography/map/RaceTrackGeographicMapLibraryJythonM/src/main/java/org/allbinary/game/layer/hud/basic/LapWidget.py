@@ -15,9 +15,12 @@
 # package org.allbinary.game.layer.hud.basic
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.game.graphics.hud.BasicHud import BasicHud
 
 
@@ -35,6 +38,7 @@ class LapWidget(BasicHud):
         self.string = StringUtil.getInstance().EMPTY_STRING
     
 
+    @java_hints(location="int", direction="int", basicColor="BasicColor")
     def __init__(self, location, direction, basicColor):
         LapWidget._java_defaults(self)
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
@@ -44,6 +48,7 @@ class LapWidget(BasicHud):
         self.updateMaxWidth = 40
     
 
+    @java_hints(lapInfo="LapInfo")
     def update(self, lapInfo):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.game.layer.hud.LapInfo import LapInfo
@@ -56,6 +61,7 @@ class LapWidget(BasicHud):
         self.string = unicode(stringBuffer)
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         java_super_call(super(LapWidget, self), "paintString", graphics, self.string)

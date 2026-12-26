@@ -15,7 +15,10 @@
 # package org.allbinary.data.resource
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -42,6 +45,7 @@ class ResourceUtil(object):
         ResourceUtil._init_fields(self)
     
 
+    @java_hints(path="str", ext="str")
     def setLoadingPaths(self, path, ext):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         self.logUtil.putF(CommonStrings.getInstance().NOT_IMPLEMENTED, self, "setLoadingPaths")
@@ -52,16 +56,19 @@ class ResourceUtil(object):
         return self.context
     
 
+    @java_hints(activity="Activity")
     def setContextFromActivity(self, activity):
         from ab.android.app.Activity import Activity
         self.context = activity
     
 
+    @java_hints(aContext="Context")
     def setContext(self, aContext):
         from ab.android.content.Context import Context
         self.context = aContext
     
 
+    @java_hints(resource="str")
     def getResourceId(self, resource):
         from ab.org.allbinary.debug.DebugFactory import DebugFactory
         from ab.org.allbinary.debug.NoDebug import NoDebug
@@ -69,11 +76,12 @@ class ResourceUtil(object):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonSeps import CommonSeps
         value = self.hashMap.get(resource)
-        if DebugFactory.getInstance() != NoDebug.getInstance():
+        if DebugFactory.getInstance() is not NoDebug.getInstance():
             PreLogUtil.put(unicode(StringMaker().append(resource).append(CommonSeps.getInstance().COLON).append(unicode(value))), self, "getResourceId")
         return value
     
 
+    @java_hints(resource="str", value="int")
     def addResource(self, resource, value):
         from ab.org.allbinary.debug.DebugFactory import DebugFactory
         from ab.org.allbinary.debug.NoDebug import NoDebug
@@ -81,28 +89,28 @@ class ResourceUtil(object):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonSeps import CommonSeps
-        if DebugFactory.getInstance() != NoDebug.getInstance():
+        if DebugFactory.getInstance() is not NoDebug.getInstance():
             PreLogUtil.put(unicode(StringMaker().append(resource).append(CommonSeps.getInstance().COLON).append(unicode(value))), self, "addResource")
             if self.containsDuplicate(resource, value):
                 ForcedLogUtil.log(unicode(StringMaker().append("Found Duplicate Resource: ").append(resource)), self)
         self.hashMap.put(resource, value)
     
 
+    @java_hints(resource="str", value="int")
     def containsDuplicate(self, resource, value):
         from ab.org.allbinary.util.HashtableUtil import HashtableUtil
         objectArray = HashtableUtil.getInstance().getKeysAsArray(self.hashMap)
         index = len(objectArray)
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             integer = self.hashMap.get(objectArray[index])
             if resource != objectArray[index]:
-                if value != integer:
+                if not java_box_same(value, integer):
                     if int(value) == int(integer):
                         return True
         return False
     
 
+    @java_hints(resources="Resources")
     def setResources(self, resources):
         from ab.android.content.res.Resources import Resources
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -111,6 +119,7 @@ class ResourceUtil(object):
     
 
     # throws Exception
+    @java_hints(resource="str")
     def getResourceAsStream(self, resource):
         from ab.java.io.InputStream import InputStream
         from ab.android.content.res.Resources import Resources

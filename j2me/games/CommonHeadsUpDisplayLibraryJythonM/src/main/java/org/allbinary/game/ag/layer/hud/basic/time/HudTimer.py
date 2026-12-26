@@ -15,8 +15,10 @@
 # package org.allbinary.game.ag.layer.hud.basic.time
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class HudTimer(object):
@@ -35,6 +37,7 @@ class HudTimer(object):
         self.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()
     
 
+    @java_hints(maxTime="int")
     def __init__(self, maxTime):
         from ab.org.allbinary.logic.math.PrimitiveLongUtil import PrimitiveLongUtil
         HudTimer._init_fields(self)
@@ -53,24 +56,26 @@ class HudTimer(object):
 
     def update(self):
         lastLowerTime = self.hundredthTime
-        currentTime = ((self.modifier + self.gameTickTimeDelayHelper.startTime) - self.startTime)
+        currentTime = ((_jw if [_jw for _jw in ((self.modifier + self.gameTickTimeDelayHelper.startTime) - self.startTime,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000))
         if currentTime < 0:
             currentTime = 0
-        self.hundredthTime = int(currentTime / 100)
+        self.hundredthTime = java_ldiv(currentTime, 100)
         if self.hundredthTime >= self.maxTime:
             if self.startTime > 0:
                 self.hundrethsString = self.MAX
         elif lastLowerTime != self.hundredthTime:
-            self.hundrethsString = self.primitiveLongUtil.getCharArray(self.hundredthTime)
+            self.hundrethsString = self.primitiveLongUtil.getCharArray((_jw if [_jw for _jw in (self.hundredthTime,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             self.totalDigits = self.primitiveLongUtil.getCurrentTotalDigits()
     
 
+    @java_hints(value="int")
     def reduce(self, value):
-        self.modifier -= value
+        self.modifier = (_jw if [_jw for _jw in (self.modifier - value,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
     
 
+    @java_hints(value="int")
     def add(self, value):
-        self.modifier += value
+        self.modifier = (_jw if [_jw for _jw in (self.modifier + value,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
     
 
     def getTimeChars(self):

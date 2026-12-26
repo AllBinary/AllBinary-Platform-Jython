@@ -15,7 +15,10 @@
 # package org.allbinary.business.user.commerce.money.payment.types
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class BasicPaymentType(object):
@@ -33,11 +36,13 @@ class BasicPaymentType(object):
             BasicPaymentType._constructor3(self, *args)
     
 
+    @java_hints(paymentMethod="str")
     def _constructor1(self, paymentMethod):
         BasicPaymentType._init_fields(self)
         self.init(paymentMethod)
     
 
+    @java_hints(paymentMethod="str", paymentGatewayInterfaceFactoryInterface="PaymentGatewayInterfaceFactoryInterface", paymentGatewayDomNodeFactoryInterface="PaymentGatewayDomNodeFactoryInterface")
     def _constructor3(self, paymentMethod, paymentGatewayInterfaceFactoryInterface, paymentGatewayDomNodeFactoryInterface):
         from ab.org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterfaceFactoryInterface import PaymentGatewayInterfaceFactoryInterface
         from ab.org.allbinary.business.user.commerce.money.payment.gateway.modules.gateway.PaymentGatewayDomNodeFactoryInterface import PaymentGatewayDomNodeFactoryInterface
@@ -47,6 +52,7 @@ class BasicPaymentType(object):
         self.paymentGatewayDomNodeFactoryInterface = paymentGatewayDomNodeFactoryInterface
     
 
+    @java_hints(paymentMethod="str")
     def init(self, paymentMethod):
         from ab.org.allbinary.business.user.commerce.money.payment.types.BasicPaymentTypeUtil import BasicPaymentTypeUtil
         from ab.java.util.HashMap import HashMap

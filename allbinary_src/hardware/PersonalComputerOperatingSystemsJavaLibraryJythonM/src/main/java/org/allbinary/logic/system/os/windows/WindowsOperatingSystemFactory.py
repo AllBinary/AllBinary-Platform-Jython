@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -56,23 +57,23 @@ class WindowsOperatingSystemFactory(object):
             operatingSystems = OperatingSystems.getInstance()
             osName = SystemProperties.getInstance().getName()
             operatingSystemInterface = None
-            if ((osName > operatingSystems.WINDOWS_NT) - (osName < operatingSystems.WINDOWS_NT)) == 0:
+            if java_compare_to(osName, operatingSystems.WINDOWS_NT) == 0:
                 operatingSystemInterface = WindowsOS()
-            elif ((osName > operatingSystems.WINDOWS_10) - (osName < operatingSystems.WINDOWS_10)) == 0:
+            elif java_compare_to(osName, operatingSystems.WINDOWS_10) == 0:
                 operatingSystemInterface = WindowsOS()
-            elif ((osName > operatingSystems.WINDOWS_11) - (osName < operatingSystems.WINDOWS_11)) == 0:
+            elif java_compare_to(osName, operatingSystems.WINDOWS_11) == 0:
                 operatingSystemInterface = WindowsOS()
-            elif ((osName > operatingSystems.WINDOWS2000) - (osName < operatingSystems.WINDOWS2000)) == 0:
+            elif java_compare_to(osName, operatingSystems.WINDOWS2000) == 0:
                 operatingSystemInterface = WindowsOS()
-            elif ((osName > operatingSystems.WINDOWS_XP) - (osName < operatingSystems.WINDOWS_XP)) == 0:
+            elif java_compare_to(osName, operatingSystems.WINDOWS_XP) == 0:
                 operatingSystemInterface = WindowsOS()
-            elif ((osName > operatingSystems.WINDOWS_VISTA) - (osName < operatingSystems.WINDOWS_VISTA)) == 0:
+            elif java_compare_to(osName, operatingSystems.WINDOWS_VISTA) == 0:
                 operatingSystemInterface = WindowsOS()
             else:
                 if java_predicate(operatingSystems, "isUnknownSpecificOSAllowed"):
                     operatingSystemInterface = WindowsOS()
                 else:
-                    raise Exception("Specific Windows OS Not Supported: " + osName)
+                    raise Exception("Specific Windows OS Not Supported: " + (osName if osName is not None else "null"))
             return operatingSystemInterface
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):

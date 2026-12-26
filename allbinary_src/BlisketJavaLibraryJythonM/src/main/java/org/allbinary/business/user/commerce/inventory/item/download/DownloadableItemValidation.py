@@ -15,8 +15,11 @@
 # package org.allbinary.business.user.commerce.inventory.item.download
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.control.validate.Validation import Validation
 
 
@@ -32,6 +35,7 @@ class DownloadableItemValidation(Validation):
         if "downloadableItem" not in vars(self): self.downloadableItem = None
     
 
+    @java_hints(downloadableItem="DownloadableItem")
     def __init__(self, downloadableItem):
         DownloadableItemValidation._java_defaults(self)
         super(DownloadableItemValidation, self).__init__()
@@ -45,19 +49,19 @@ class DownloadableItemValidation(Validation):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
-            if self.downloadableItem.getId() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getId()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getId()) > AbSqlData.MAXNUM:
+            if self.downloadableItem.getId() is None or len(self.downloadableItem.getId()) < 1 or len(self.downloadableItem.getId()) > AbSqlData.MAXNUM:
                 return False
             if self.downloadableItem.getId() is not None and not (StringValidationUtil.getInstance().isNumber(self.downloadableItem.getId())):
                 return False
-            if self.downloadableItem.getSystem() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getSystem()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getSystem()) > AbSqlData.MAXSTRING:
+            if self.downloadableItem.getSystem() is None or len(self.downloadableItem.getSystem()) < 1 or len(self.downloadableItem.getSystem()) > AbSqlData.MAXSTRING:
                 return False
-            if self.downloadableItem.getPlatform() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getPlatform()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getPlatform()) > AbSqlData.MAXSTRING:
+            if self.downloadableItem.getPlatform() is None or len(self.downloadableItem.getPlatform()) < 1 or len(self.downloadableItem.getPlatform()) > AbSqlData.MAXSTRING:
                 return False
-            if self.downloadableItem.getSpecialName() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getSpecialName()) < 0 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getSpecialName()) > AbSqlData.MAXSTRING:
+            if self.downloadableItem.getSpecialName() is None or len(self.downloadableItem.getSpecialName()) < 0 or len(self.downloadableItem.getSpecialName()) > AbSqlData.MAXSTRING:
                 return False
-            if self.downloadableItem.getVersion() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getVersion()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getVersion()) > AbSqlData.MAXSTRING:
+            if self.downloadableItem.getVersion() is None or len(self.downloadableItem.getVersion()) < 1 or len(self.downloadableItem.getVersion()) > AbSqlData.MAXSTRING:
                 return False
-            if self.downloadableItem.getChanges() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getChanges()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getChanges()) > AbSqlData.MAXBLOB:
+            if self.downloadableItem.getChanges() is None or len(self.downloadableItem.getChanges()) < 1 or len(self.downloadableItem.getChanges()) > AbSqlData.MAXBLOB:
                 return False
             if self.downloadableItem.getSize() is None:
                 return False
@@ -74,7 +78,7 @@ class DownloadableItemValidation(Validation):
             if self.downloadableItem.getRetries() is None:
                 return False
             else:
-                size = unicode(self.downloadableItem.getRetries())
+                size = self.downloadableItem.getRetries()
                 if len(size) < 1 or len(size) > AbSqlData.MAXNUM:
                     return False
             return True
@@ -92,31 +96,31 @@ class DownloadableItemValidation(Validation):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             stringBuffer = StringMaker()
-            if self.downloadableItem.getId() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getId()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getId()) > AbSqlData.MAXNUM:
+            if self.downloadableItem.getId() is None or len(self.downloadableItem.getId()) < 1 or len(self.downloadableItem.getId()) > AbSqlData.MAXNUM:
                 stringBuffer.append("Id is invalid. Must be number < ")
-                stringBuffer.appendint(int(AbSqlData.MAXNUM))
+                stringBuffer.appendint(AbSqlData.MAXNUM)
                 stringBuffer.append(" and > 0 digits.<br/>")
             if self.downloadableItem.getId() is not None and not (StringValidationUtil.getInstance().isNumber(self.downloadableItem.getId())):
                 stringBuffer.append("Id is invalid. Must be > 0.<br/>")
-            if self.downloadableItem.getSystem() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getSystem()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getSystem()) > AbSqlData.MAXSTRING:
+            if self.downloadableItem.getSystem() is None or len(self.downloadableItem.getSystem()) < 1 or len(self.downloadableItem.getSystem()) > AbSqlData.MAXSTRING:
                 stringBuffer.append("System value is invalid. Must be < ")
-                stringBuffer.appendint(int(AbSqlData.MAXSTRING))
+                stringBuffer.appendint(AbSqlData.MAXSTRING)
                 stringBuffer.append(" and > 0 characters long.<br/>")
-            if self.downloadableItem.getPlatform() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getPlatform()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getPlatform()) > AbSqlData.MAXSTRING:
+            if self.downloadableItem.getPlatform() is None or len(self.downloadableItem.getPlatform()) < 1 or len(self.downloadableItem.getPlatform()) > AbSqlData.MAXSTRING:
                 stringBuffer.append("Platform value is invalid. Must be < ")
-                stringBuffer.appendint(int(AbSqlData.MAXSTRING))
+                stringBuffer.appendint(AbSqlData.MAXSTRING)
                 stringBuffer.append(" and > 0 characters long.<br/>")
-            if self.downloadableItem.getSpecialName() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getSpecialName()) < 0 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getSpecialName()) > AbSqlData.MAXSTRING:
+            if self.downloadableItem.getSpecialName() is None or len(self.downloadableItem.getSpecialName()) < 0 or len(self.downloadableItem.getSpecialName()) > AbSqlData.MAXSTRING:
                 stringBuffer.append("Special Name value is invalid. Must be < ")
-                stringBuffer.appendint(int(AbSqlData.MAXSTRING))
+                stringBuffer.appendint(AbSqlData.MAXSTRING)
                 stringBuffer.append(" and > 0 characters long.<br/>")
-            if self.downloadableItem.getVersion() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getVersion()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getVersion()) > AbSqlData.MAXSTRING:
+            if self.downloadableItem.getVersion() is None or len(self.downloadableItem.getVersion()) < 1 or len(self.downloadableItem.getVersion()) > AbSqlData.MAXSTRING:
                 stringBuffer.append("Version value is invalid. Must be < ")
-                stringBuffer.appendint(int(AbSqlData.MAXSTRING))
+                stringBuffer.appendint(AbSqlData.MAXSTRING)
                 stringBuffer.append(" and > 0 characters long.<br/>")
-            if self.downloadableItem.getChanges() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getChanges()) < 0 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.downloadableItem.getChanges()) > AbSqlData.MAXBLOB:
+            if self.downloadableItem.getChanges() is None or len(self.downloadableItem.getChanges()) < 0 or len(self.downloadableItem.getChanges()) > AbSqlData.MAXBLOB:
                 stringBuffer.append("Changes value is invalid. Must be < ")
-                stringBuffer.appendint(int(AbSqlData.MAXBLOB))
+                stringBuffer.appendint(AbSqlData.MAXBLOB)
                 stringBuffer.append(" and >= 0 characters long.<br/>")
             if self.downloadableItem.getSize() is None:
                 stringBuffer.append("File Size is null")
@@ -124,7 +128,7 @@ class DownloadableItemValidation(Validation):
                 size = unicode(self.downloadableItem.getSize())
                 if len(size) < 1 or len(size) > AbSqlData.MAXNUM:
                     stringBuffer.append("File Size is invalid. Must be number < ")
-                    stringBuffer.appendint(int(AbSqlData.MAXNUM))
+                    stringBuffer.appendint(AbSqlData.MAXNUM)
                     stringBuffer.append(" and > 0 digits.<br/>")
             if self.downloadableItem.getValidTime() is None:
                 stringBuffer.append("Valid Time is null")
@@ -132,15 +136,15 @@ class DownloadableItemValidation(Validation):
                 size = unicode(self.downloadableItem.getValidTime())
                 if len(size) < 1 or len(size) > AbSqlData.MAXNUM:
                     stringBuffer.append("Valid Time is invalid. Must be number < ")
-                    stringBuffer.appendint(int(AbSqlData.MAXNUM))
+                    stringBuffer.appendint(AbSqlData.MAXNUM)
                     stringBuffer.append(" and > 0 digits.<br/>")
             if self.downloadableItem.getRetries() is None:
                 stringBuffer.append("Retries is null")
             else:
-                size = unicode(self.downloadableItem.getRetries())
+                size = self.downloadableItem.getRetries()
                 if len(size) < 1 or len(size) > AbSqlData.MAXNUM:
                     stringBuffer.append("Retries is invalid. Must be number < ")
-                    stringBuffer.appendint(int(AbSqlData.MAXNUM))
+                    stringBuffer.appendint(AbSqlData.MAXNUM)
                     stringBuffer.append(" and > 0 digits.<br/>")
             return unicode(stringBuffer)
         except Exception as e:
@@ -154,6 +158,7 @@ class DownloadableItemValidation(Validation):
         return None
     
 
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node

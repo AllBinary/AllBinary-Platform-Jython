@@ -15,9 +15,11 @@
 # package org.allbinary.media.graphics.geography.map.racetrack.drop
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackDropCellPositionGenerator import RaceTrackDropCellPositionGenerator
 
@@ -58,6 +60,7 @@ class RaceTrackAdjacentDropCellPositionGenerator(RaceTrackDropCellPositionGenera
     
 
     # throws Exception
+    @java_hints(column="int", row="int")
     def getFirstNonRoadAdjacentCellPosition(self, column, row):
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
@@ -67,18 +70,16 @@ class RaceTrackAdjacentDropCellPositionGenerator(RaceTrackDropCellPositionGenera
         from ab.org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory import RaceTrackGeographicMapCellTypeFactory
         nonRoadGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
         geographicMapCellPositionFactory = self.raceTrackGeographicMap.getGeographicMapCellPositionFactory()
-        self.surroundingCellPositions[0] = geographicMapCellPositionFactory.getAt(column, row - 1)
-        self.surroundingCellPositions[1] = geographicMapCellPositionFactory.getAt(column, row + 1)
-        self.surroundingCellPositions[2] = geographicMapCellPositionFactory.getAt(column - 1, row)
-        self.surroundingCellPositions[3] = geographicMapCellPositionFactory.getAt(column + 1, row)
+        self.surroundingCellPositions.__setitem__(0, geographicMapCellPositionFactory.getAt(column, (_jw if [_jw for _jw in (row - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+        self.surroundingCellPositions.__setitem__(1, geographicMapCellPositionFactory.getAt(column, (_jw if [_jw for _jw in (row + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+        self.surroundingCellPositions.__setitem__(2, geographicMapCellPositionFactory.getAt((_jw if [_jw for _jw in (column - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), row))
+        self.surroundingCellPositions.__setitem__(3, geographicMapCellPositionFactory.getAt((_jw if [_jw for _jw in (column + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), row))
         baseRaceTrackGeographicMap = self.raceTrackGeographicMap
         raceTrackGeographicMapCellTypeFactory = baseRaceTrackGeographicMap.getGeographicMapCellTypeFactory()
         geographicMapCellPosition = None
         raceTrackGeographicMapCellType = None
         index = len(self.surroundingCellPositions)
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             geographicMapCellPosition = self.surroundingCellPositions[index]
             raceTrackGeographicMapCellType = self.raceTrackGeographicMap.getCellTypeAt(geographicMapCellPosition)
             if not (raceTrackGeographicMapCellTypeFactory.isPath(raceTrackGeographicMapCellType)):
@@ -88,6 +89,7 @@ class RaceTrackAdjacentDropCellPositionGenerator(RaceTrackDropCellPositionGenera
     
 
     # throws Exception
+    @java_hints(allBinaryGameLayerManager="AllBinaryGameLayerManager", geographicMapInterface="BasicGeographicMap")
     def update(self, allBinaryGameLayerManager, geographicMapInterface):
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
@@ -96,6 +98,7 @@ class RaceTrackAdjacentDropCellPositionGenerator(RaceTrackDropCellPositionGenera
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager", index="int")
     def drop(self, allBinaryLayerManager, index):
         from ab.org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackAdjacentDropLayerFactory import RaceTrackAdjacentDropLayerFactory
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -134,9 +137,7 @@ class RaceTrackAdjacentDropCellPositionGenerator(RaceTrackDropCellPositionGenera
                 return
             geographicMapCellType = None
             index2 = list_.size()
-            while True:
-                index2 = index2 - 1
-                if not (index2 >= 0): break
+            while [index2 for index2 in (index2 - 1 if index2 > -1073741823 else (index2 - 1 if index2 != -2147483648 else 2147483647),)][0] >= 0:
                 geographicMapCellType = self.raceTrackGeographicMap.getCellTypeAt(list_.get(index2))
                 if self.raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType):
                     return

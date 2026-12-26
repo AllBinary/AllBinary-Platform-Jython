@@ -15,7 +15,10 @@
 # package org.allbinary.business.user.commerce.money.payment.gateway
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface import PaymentGatewayInterface
 
 
@@ -58,12 +61,14 @@ class PaymentGateway(PaymentGatewayInterface):
         if "timeEntered" not in vars(self): self.timeEntered = None
     
 
+    @java_hints(hashMap="HashMap")
     def __init__(self, hashMap):
         from ab.java.util.HashMap import HashMap
         PaymentGateway._init_fields(self)
         self.getFormData(hashMap)
     
 
+    @java_hints(hashMap="HashMap")
     def getFormData(self, hashMap):
         from ab.org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
         from ab.org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
@@ -100,10 +105,10 @@ class PaymentGateway(PaymentGatewayInterface):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         stringUtil = StringUtil.getInstance()
         empty = stringUtil.EMPTY_STRING
-        self.storeName = hashMap.get(unicode(StoreFrontData.getInstance().NAME))
+        self.storeName = hashMap.get(StoreFrontData.getInstance().NAME)
         self.name = hashMap.get(unicode(PaymentGatewayData.NAME))
-        self.enable = stringUtil.getNonNull(hashMap.get(unicode(EntryData.getInstance().ENABLE)))
-        self.paymentMethod = stringUtil.getNonNull(hashMap.get(unicode(PaymentData.METHOD)))
+        self.enable = stringUtil.getNonNull(hashMap.get(EntryData.getInstance().ENABLE))
+        self.paymentMethod = stringUtil.getNonNull(hashMap.get(PaymentData.METHOD))
         self.mode = stringUtil.getNonNull(hashMap.get(unicode(PaymentGatewayData.MODE)))
         self.testProtocol = stringUtil.getNonNull(hashMap.get(unicode(PaymentGatewayData.TESTPROTOCOL)))
         self.testServer = stringUtil.getNonNull(hashMap.get(unicode(PaymentGatewayData.TESTSERVER)))
@@ -123,10 +128,10 @@ class PaymentGateway(PaymentGatewayInterface):
         self.serverPath = hashMap.get(unicode(PaymentGatewayData.SERVERPATH))
         if self.serverPath is None:
             self.serverPath = empty
-        self.userName = hashMap.get(unicode(UserData.USERNAME))
+        self.userName = hashMap.get(UserData.USERNAME)
         if self.userName is None:
             self.userName = empty
-        self.password = hashMap.get(unicode(UserData.PASSWORD))
+        self.password = hashMap.get(UserData.PASSWORD)
         if self.password is None:
             self.password = empty
         self.timeout = hashMap.get(unicode(PaymentGatewayData.TIMEOUT))
@@ -180,10 +185,10 @@ class PaymentGateway(PaymentGatewayInterface):
         self.special9 = hashMap.get(unicode(PaymentGatewayData.SPECIAL9))
         if self.special9 is None:
             self.special9 = empty
-        self.lastModified = hashMap.get(unicode(EntryData.getInstance().LASTMODIFIED))
+        self.lastModified = hashMap.get(EntryData.getInstance().LASTMODIFIED)
         if self.lastModified is None:
             self.lastModified = empty
-        self.timeEntered = hashMap.get(unicode(EntryData.getInstance().TIMECREATED))
+        self.timeEntered = hashMap.get(EntryData.getInstance().TIMECREATED)
         if self.timeEntered is None:
             self.timeEntered = empty
     
@@ -324,138 +329,172 @@ class PaymentGateway(PaymentGatewayInterface):
         return self.timeEntered
     
 
+    @java_hints(value="str")
     def setEnable(self, value):
         self.enable = value
     
 
+    @java_hints(value="str")
     def setStoreName(self, value):
         self.storeName = value
     
 
+    @java_hints(value="str")
     def setName(self, value):
         self.name = value
     
 
+    @java_hints(value="str")
     def setPaymentMethod(self, value):
         self.paymentMethod = value
     
 
+    @java_hints(value="str")
     def setMode(self, value):
         self.mode = value
     
 
+    @java_hints(value="str")
     def setTestProtocol(self, value):
         self.testProtocol = value
     
 
+    @java_hints(value="str")
     def setTestServer(self, value):
         self.testServer = value
     
 
+    @java_hints(value="str")
     def setTestPort(self, value):
         self.testPort = value
     
 
+    @java_hints(value="str")
     def setTestPath(self, value):
         self.testPath = value
     
 
+    @java_hints(value="str")
     def setServerProtocol(self, value):
         self.serverProtocol = value
     
 
+    @java_hints(value="str")
     def setServer(self, value):
         self.server = value
     
 
+    @java_hints(value="str")
     def setServerPort(self, value):
         self.serverPort = value
     
 
+    @java_hints(value="str")
     def setServerPath(self, value):
         self.serverPath = value
     
 
+    @java_hints(value="str")
     def setTimeout(self, value):
         self.timeout = value
     
 
+    @java_hints(value="str")
     def setUserName(self, value):
         self.userName = value
     
 
+    @java_hints(value="str")
     def setPassword(self, value):
         self.password = value
     
 
+    @java_hints(value="str")
     def setProxyProtocol(self, value):
         self.proxyProtocol = value
     
 
+    @java_hints(value="str")
     def setProxyServer(self, value):
         self.proxyServer = value
     
 
+    @java_hints(value="str")
     def setProxyPort(self, value):
         self.proxyPort = value
     
 
+    @java_hints(value="str")
     def setProxyPath(self, value):
         self.proxyPath = value
     
 
+    @java_hints(value="str")
     def setProxyUserName(self, value):
         self.proxyUserName = value
     
 
+    @java_hints(value="str")
     def setProxyPassword(self, value):
         self.proxyPassword = value
     
 
+    @java_hints(value="str")
     def setProxyTimeout(self, value):
         self.proxyTimeout = value
     
 
+    @java_hints(value="str")
     def setSpecial1(self, value):
         self.special1 = value
     
 
+    @java_hints(value="str")
     def setSpecial2(self, value):
         self.special2 = value
     
 
+    @java_hints(value="str")
     def setSpecial3(self, value):
         self.special3 = value
     
 
+    @java_hints(value="str")
     def setSpecial4(self, value):
         self.special4 = value
     
 
+    @java_hints(value="str")
     def setSpecial5(self, value):
         self.special5 = value
     
 
+    @java_hints(value="str")
     def setSpecial6(self, value):
         self.special6 = value
     
 
+    @java_hints(value="str")
     def setSpecial7(self, value):
         self.special7 = value
     
 
+    @java_hints(value="str")
     def setSpecial8(self, value):
         self.special8 = value
     
 
+    @java_hints(value="str")
     def setSpecial9(self, value):
         self.special9 = value
     
 
+    @java_hints(value="str")
     def setLastModified(self, value):
         self.lastModified = value
     
 
+    @java_hints(value="str")
     def setTimeEntered(self, value):
         self.timeEntered = value
     
@@ -467,6 +506,7 @@ class PaymentGateway(PaymentGatewayInterface):
     
 
     # throws Exception
+    @java_hints(isEncrypted="bool")
     def toHashMap_j1(self, isEncrypted):
         from ab.org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
         from ab.org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
@@ -514,9 +554,9 @@ class PaymentGateway(PaymentGatewayInterface):
         from ab.org.allbinary.logic.control.crypt.SuperCrypt import SuperCrypt
         paymentGatewayHashMap = StdUtil.getInstance().createHashMap()
         paymentGatewayHashMap.put(EntryData.getInstance().ENABLE, self.enable)
-        paymentGatewayHashMap.put(unicode(StoreFrontData.getInstance().NAME), self.storeName)
+        paymentGatewayHashMap.put(StoreFrontData.getInstance().NAME, self.storeName)
         paymentGatewayHashMap.put(unicode(PaymentGatewayData.NAME), self.getName())
-        paymentGatewayHashMap.put(unicode(PaymentData.METHOD), self.paymentMethod)
+        paymentGatewayHashMap.put(PaymentData.METHOD, self.paymentMethod)
         paymentGatewayHashMap.put(unicode(PaymentGatewayData.MODE), self.mode)
         paymentGatewayHashMap.put(unicode(PaymentGatewayData.TESTPROTOCOL), self.testProtocol)
         paymentGatewayHashMap.put(unicode(PaymentGatewayData.TESTSERVER), self.testServer)
@@ -528,11 +568,11 @@ class PaymentGateway(PaymentGatewayInterface):
         paymentGatewayHashMap.put(unicode(PaymentGatewayData.SERVERPATH), self.serverPath)
         if isEncrypted:
             superCrypt = SuperCrypt(PaymentGatewayData.CRYPTNUM)
-            paymentGatewayHashMap.put(unicode(UserData.USERNAME), superCrypt.encrypt(self.userName))
-            paymentGatewayHashMap.put(unicode(UserData.PASSWORD), superCrypt.encrypt(self.password))
+            paymentGatewayHashMap.put(UserData.USERNAME, superCrypt.encrypt(self.userName))
+            paymentGatewayHashMap.put(UserData.PASSWORD, superCrypt.encrypt(self.password))
         else:
-            paymentGatewayHashMap.put(unicode(UserData.USERNAME), self.userName)
-            paymentGatewayHashMap.put(unicode(UserData.PASSWORD), self.password)
+            paymentGatewayHashMap.put(UserData.USERNAME, self.userName)
+            paymentGatewayHashMap.put(UserData.PASSWORD, self.password)
         paymentGatewayHashMap.put(unicode(PaymentGatewayData.TIMEOUT), self.timeout)
         paymentGatewayHashMap.put(unicode(PaymentGatewayData.PROXYPROTOCOL), self.proxyProtocol)
         paymentGatewayHashMap.put(unicode(PaymentGatewayData.PROXYSERVER), self.proxyServer)
@@ -561,7 +601,7 @@ class PaymentGateway(PaymentGatewayInterface):
             paymentGatewayHashMap.put(unicode(PaymentGatewayData.SPECIAL7), self.special7)
             paymentGatewayHashMap.put(unicode(PaymentGatewayData.SPECIAL8), self.special8)
             paymentGatewayHashMap.put(unicode(PaymentGatewayData.SPECIAL9), self.special9)
-        paymentGatewayHashMap.put(unicode(EntryData.getInstance().LASTMODIFIED), self.lastModified)
+        paymentGatewayHashMap.put(EntryData.getInstance().LASTMODIFIED, self.lastModified)
         return paymentGatewayHashMap
 
     def toHashMap(self, *args):
@@ -575,6 +615,7 @@ class PaymentGateway(PaymentGatewayInterface):
         return self.toVector(True)
     
 
+    @java_hints(isEncrypted="bool")
     def toVector_j1(self, isEncrypted):
         from ab.org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
         from ab.org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData

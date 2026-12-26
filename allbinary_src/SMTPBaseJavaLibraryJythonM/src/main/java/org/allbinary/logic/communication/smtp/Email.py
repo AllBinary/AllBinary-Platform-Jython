@@ -15,7 +15,10 @@
 # package org.allbinary.logic.communication.smtp
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
 
 
@@ -44,12 +47,14 @@ class Email(EmailInterface):
             Email._constructor8(self, *args)
     
 
+    @java_hints(from_="str", to="str", subject="str", server="str", textBody="str", htmlAttachment="str", contentBase="str")
     def _constructor7(self, from_, to, subject, server, textBody, htmlAttachment, contentBase):
         Email._init_fields(self)
         self.isDebug = False
         self.init(from_, to, subject, server, textBody, htmlAttachment, contentBase)
     
 
+    @java_hints(from_="str", to="str", subject="str", server="str", textBody="str", htmlAttachment="str", contentBase="str", isDebug="bool")
     def _constructor8(self, from_, to, subject, server, textBody, htmlAttachment, contentBase, isDebug):
         Email._init_fields(self)
         self.isDebug = isDebug
@@ -57,6 +62,7 @@ class Email(EmailInterface):
     
 
     # throws Exception
+    @java_hints(from_="str", to="str", subject="str", server="str", textBody="str", htmlAttachment="str", contentBase="str")
     def init_j7(self, from_, to, subject, server, textBody, htmlAttachment, contentBase):
         from ab.org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
         from ab.org.allbinary.string.CommonStrings import CommonStrings
@@ -72,7 +78,7 @@ class Email(EmailInterface):
                 internetHeaders.addHeader("Content-Type", "text/html")
                 if not (stringValidationUtil.isEmpty(contentBase)):
                     internetHeaders.addHeader("Content-Base", contentBase)
-                mimeBodyParts[1] = MimeBodyPart(internetHeaders, list(htmlAttachment.encode()))
+                mimeBodyParts[1] = MimeBodyPart(internetHeaders, java_get_bytes(htmlAttachment))
             self.init(server, None, [InternetAddress(from_)], [InternetAddress(to)], None, None, subject, mimeBodyParts)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):
@@ -82,6 +88,7 @@ class Email(EmailInterface):
     
 
     # throws MessagingException
+    @java_hints(server="str", authenticator="Authenticator", addresses_from="list[InternetAddress]", addresses_to="list[InternetAddress]", addresses_cc="list[InternetAddress]", addresses_bcc="list[InternetAddress]", subject="str", mimeBodyParts="list[MimeBodyPart]")
     def init_j8(self, server, authenticator, addresses_from, addresses_to, addresses_cc, addresses_bcc, subject, mimeBodyParts):
         from ab.java.io.ByteArrayOutputStream import ByteArrayOutputStream
         from ab.java.io.PrintStream import PrintStream
@@ -133,14 +140,14 @@ class Email(EmailInterface):
 
     def getDebugInfo(self):
         if self.isDebug:
-            return "More Logging Before This To Standard Out: " + unicode(unicode(unicode(self.bs)))
+            return "More Logging Before This To Standard Out: " + java_str(java_new_string(unicode(self.bs)))
         else:
             return "Debugging Is Off"
     
 
     # throws Exception
     def log(self):
-        return "\nHashMap: " + unicode(self.toHashMap())
+        return "\nHashMap: " + (_js if [_js for _js in (unicode(self.toHashMap()),)][0] is not None else "null")
     
 
     # throws Exception
@@ -178,9 +185,11 @@ class Email(EmailInterface):
             hashMap.put(EmailData.SUBJECT, self.msg.getSubject())
             mimeMultipart = self.msg.getContent()
             if mimeMultipart is not None:
-                for index in range(0, mimeMultipart.getCount()):
+                index = 0
+                while index < mimeMultipart.getCount():
                     content = mimeMultipart.getBodyPart(index).getContent()
                     hashMap.put(EmailData.CONTENT, content)
+                    index += 1
             return hashMap
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):
@@ -189,6 +198,7 @@ class Email(EmailInterface):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.logic.communication.smtp.EmailData import EmailData
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper

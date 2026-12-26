@@ -15,10 +15,13 @@
 # package org.allbinary.game.ag.ai
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.ai.BasicAI import BasicAI
 from ab.org.allbinary.game.combat.destroy.event.DestroyedEventListenerInterface import DestroyedEventListenerInterface
@@ -73,6 +76,7 @@ class DiveAndDirectionalTrackingAI(object):
         self.lastDirection = DirectionFactory.getInstance().NO_DIRECTION
     
 
+    @java_hints(ownerLayerInterface="AllBinaryLayer", artificialIntelligenceInterface="ArtificialIntelligenceInterface", gameInput="GameInput", visitor="Visitor")
     def __init__(self, ownerLayerInterface, artificialIntelligenceInterface, gameInput, visitor):
         DiveAndDirectionalTrackingAI._java_defaults(self)
         from ab.org.allbinary.ai.ArtificialIntelligenceInterface import ArtificialIntelligenceInterface
@@ -95,6 +99,7 @@ class DiveAndDirectionalTrackingAI(object):
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processAI(self, allBinaryLayerManager):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         if java_predicate(self, "isBeyondTarget"):
@@ -117,6 +122,7 @@ class DiveAndDirectionalTrackingAI(object):
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def target(self, allBinaryLayerManager):
         from ab.org.allbinary.direction.DirectionFactory import DirectionFactory
         from ab.org.allbinary.game.identification.Group import Group
@@ -131,7 +137,7 @@ class DiveAndDirectionalTrackingAI(object):
         ownerLayerInterface = self.getOwnerLayerInterface()
         groupArray = layerInterface.getGroupInterface()
         ownerGroupArray = ownerLayerInterface.getGroupInterface()
-        if groupArray == ownerGroupArray:
+        if groupArray is ownerGroupArray:
             return
         x = self.lastTrackingLayerInterface.getXP()
         y = self.lastTrackingLayerInterface.getYP()
@@ -141,25 +147,26 @@ class DiveAndDirectionalTrackingAI(object):
         if self.mathUtil.abs(yDistance) > self.mathUtil.abs(xDistance):
             if yDistance > self.MIN_DISTANCE:
                 self.directionOfTarget = directionFactory.UP
-            elif yDistance < -self.MIN_DISTANCE:
+            elif yDistance < (_jw if [_jw for _jw in (-self.MIN_DISTANCE,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                 self.directionOfTarget = directionFactory.DOWN
         else:
             if xDistance > self.MIN_DISTANCE:
                 self.directionOfTarget = directionFactory.LEFT
-            elif xDistance < -self.MIN_DISTANCE:
+            elif xDistance < (_jw if [_jw for _jw in (-self.MIN_DISTANCE,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                 self.directionOfTarget = directionFactory.RIGHT
-        if not (self.initialDropped) and self.directionOfTarget != directionFactory.NOT_BORDERED_WITH:
+        if not (self.initialDropped) and self.directionOfTarget is not directionFactory.NOT_BORDERED_WITH:
             self.drop()
         if self.initialDropped:
-            if self.directionOfTarget == directionFactory.UP or self.directionOfTarget == directionFactory.DOWN:
+            if self.directionOfTarget is directionFactory.UP or self.directionOfTarget is directionFactory.DOWN:
                 self.verticalTargeting(x)
-            elif self.directionOfTarget == directionFactory.LEFT or self.directionOfTarget == directionFactory.RIGHT:
+            elif self.directionOfTarget is directionFactory.LEFT or self.directionOfTarget is directionFactory.RIGHT:
                 self.horizontalTargeting(y)
             else:
                 self.artificialIntelligenceInterface.processAI(allBinaryLayerManager)
     
 
     # throws Exception
+    @java_hints(x="int")
     def verticalTargeting(self, x):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         ownerLayerInterface = self.getOwnerLayerInterface()
@@ -167,11 +174,12 @@ class DiveAndDirectionalTrackingAI(object):
             self.moveRight()
         if ownerLayerInterface.getXP() > x:
             self.moveLeft()
-        if ownerLayerInterface.getXP() > x - 3 and ownerLayerInterface.getXP() < x + 3:
+        if ownerLayerInterface.getXP() > (_jw if [_jw for _jw in (x - 3,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) and ownerLayerInterface.getXP() < (_jw if [_jw for _jw in (x + 3,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             self.setDive()
     
 
     # throws Exception
+    @java_hints(y="int")
     def horizontalTargeting(self, y):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         ownerLayerInterface = self.getOwnerLayerInterface()
@@ -179,7 +187,7 @@ class DiveAndDirectionalTrackingAI(object):
             self.moveDown()
         if ownerLayerInterface.getYP() > y:
             self.moveUp()
-        if ownerLayerInterface.getYP() > y - 3 and ownerLayerInterface.getYP() < y + 3:
+        if ownerLayerInterface.getYP() > (_jw if [_jw for _jw in (y - 3,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) and ownerLayerInterface.getYP() < (_jw if [_jw for _jw in (y + 3,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             self.setDive()
     
 
@@ -238,22 +246,22 @@ class DiveAndDirectionalTrackingAI(object):
     
 
     def isBeyondTarget(self):
-        if self.directionOfTarget == self.directionFactory.DOWN:
+        if self.directionOfTarget is self.directionFactory.DOWN:
             if self.getOwnerLayerInterface().getYP() > self.lastTrackingLayerInterface.getYP() + self.MIN_DISTANCE:
                 return True
             else:
                 return False
-        elif self.directionOfTarget == self.directionFactory.UP:
+        elif self.directionOfTarget is self.directionFactory.UP:
             if self.getOwnerLayerInterface().getYP() < self.lastTrackingLayerInterface.getYP() + self.MIN_DISTANCE:
                 return True
             else:
                 return False
-        elif self.directionOfTarget == self.directionFactory.RIGHT:
+        elif self.directionOfTarget is self.directionFactory.RIGHT:
             if self.getOwnerLayerInterface().getXP() > self.lastTrackingLayerInterface.getXP() + self.MIN_DISTANCE:
                 return True
             else:
                 return False
-        elif self.directionOfTarget == self.directionFactory.LEFT:
+        elif self.directionOfTarget is self.directionFactory.LEFT:
             if self.getOwnerLayerInterface().getXP() < self.lastTrackingLayerInterface.getXP() + self.MIN_DISTANCE:
                 return True
             else:
@@ -262,6 +270,7 @@ class DiveAndDirectionalTrackingAI(object):
             return False
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -269,20 +278,24 @@ class DiveAndDirectionalTrackingAI(object):
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     
 
+    @java_hints(trackingEvent="TrackingEvent")
     def onMovement(self, trackingEvent):
         from ab.org.allbinary.game.tracking.TrackingEvent import TrackingEvent
         self.list_.add(trackingEvent)
     
 
+    @java_hints(destroyedEvent="DestroyedEvent")
     def onDestroyed(self, destroyedEvent):
         from ab.org.allbinary.game.combat.destroy.event.DestroyedEvent import DestroyedEvent
         from ab.org.allbinary.game.combat.destroy.event.DestroyedEventHandler import DestroyedEventHandler
         from ab.org.allbinary.game.tracking.TrackingEventHandler import TrackingEventHandler
-        if self.getOwnerLayerInterface() == destroyedEvent.getLayerInterface():
+        if self.getOwnerLayerInterface() is destroyedEvent.getLayerInterface():
             TrackingEventHandler.getInstance().removeListener(self)
             DestroyedEventHandler.getInstance().removeListener(self)
+            self.list_.clear()
     
 
+    @java_hints(lastDirection="Direction")
     def setLastDirection(self, lastDirection):
         from ab.org.allbinary.direction.Direction import Direction
         self.lastDirection = lastDirection
@@ -291,6 +304,7 @@ class DiveAndDirectionalTrackingAI(object):
             java_super_call(super(DiveAndDirectionalTrackingAI, self), "setLastKey", self.directionToKeyMap[value])
     
 
+    @java_hints(lastKey="int")
     def setLastKey(self, lastKey):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         from ab.org.allbinary.direction.DirectionFactory import DirectionFactory

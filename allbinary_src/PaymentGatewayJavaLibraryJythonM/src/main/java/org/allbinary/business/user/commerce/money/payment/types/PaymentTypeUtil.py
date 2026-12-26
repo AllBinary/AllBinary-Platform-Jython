@@ -15,7 +15,10 @@
 # package org.allbinary.business.user.commerce.money.payment.types
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -66,21 +69,24 @@ class PaymentTypeUtil(object):
         self.PAYMENTGATEWAYFILEPATHSTRING = unicode(stringBuffer)
     
 
+    @java_hints(paymentType="PaymentType")
     def add(self, paymentType):
         self.paymentTypeVector.add(paymentType)
     
 
     # throws Exception
+    @java_hints(paymentTypeString="str")
     def get(self, paymentTypeString):
         size = self.paymentTypeVector.size()
         for i in range(0, size):
             paymentType = self.paymentTypeVector.get(i)
-            if paymentType.getBasicPaymentType().getName().compareTo(paymentTypeString) == 0:
+            if java_compare_to(paymentType.getBasicPaymentType().getName(), paymentTypeString) == 0:
                 return paymentType
-        raise Exception("Unknown PaymentType: " + paymentTypeString)
+        raise Exception("Unknown PaymentType: " + (paymentTypeString if paymentTypeString is not None else "null"))
     
 
     # throws Exception
+    @java_hints(storeName="str")
     def initDefault(self, storeName):
         from ab.org.allbinary.business.entry.EntryData import EntryData
         from ab.org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewaysData import PaymentGatewaysData
@@ -101,7 +107,7 @@ class PaymentTypeUtil(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT):
-            self.logUtil.putF("initDefault Payment: " + self.defaultName, self, "initDefault")
+            self.logUtil.putF("initDefault Payment: " + (self.defaultName if self.defaultName is not None else "null"), self, "initDefault")
         if StringValidationUtil.getInstance().isEmpty(self.defaultName):
             stringBuffer = StringMaker()
             stringBuffer.append(URLGLOBALS.getMainPath())
@@ -113,17 +119,20 @@ class PaymentTypeUtil(object):
             data = CryptFileReader(TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(abPath)
             document = DomDocumentHelper.create(data)
             nodeList = document.getElementsByTagName(PaymentGatewaysData.NAME)
-            for index in range(0, nodeList.getLength()):
+            index = 0
+            while index < nodeList.getLength():
                 node = nodeList.item(index)
                 defaultPaymentGatewayNode = DomSearchHelper.getNode(EntryData.getInstance().DEFAULT, node.getChildNodes())
                 defaultPaymentGatewayNodeValue = DomNodeHelper.getTextNodeValue(defaultPaymentGatewayNode)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT):
-                    self.logUtil.putF("DefaultPaymentGatewayNodeValue: " + defaultPaymentGatewayNodeValue, self, "initDefault")
+                    self.logUtil.putF("DefaultPaymentGatewayNodeValue: " + (defaultPaymentGatewayNodeValue if defaultPaymentGatewayNodeValue is not None else "null"), self, "initDefault")
                 if not (StringValidationUtil.getInstance().isEmpty(defaultPaymentGatewayNodeValue)):
                     self.defaultName = defaultPaymentGatewayNodeValue
+                index += 1
     
 
     # throws Exception
+    @java_hints(storeName="str")
     def getDefault(self, storeName):
         from ab.org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -133,13 +142,15 @@ class PaymentTypeUtil(object):
         self.initDefault(storeName)
         if not (StringValidationUtil.getInstance().isEmpty(self.defaultName)):
             return self.get(self.defaultName)
-        raise Exception("No Default: " + self.defaultName)
+        raise Exception("No Default: " + (self.defaultName if self.defaultName is not None else "null"))
     
 
+    @java_hints(paymentType="PaymentType")
     def isContain(self, paymentType):
         return self.paymentTypeVector.contains(paymentType)
     
 
+    @java_hints(a_PaymentTypeVector="BasicArrayList")
     def difference(self, a_PaymentTypeVector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD

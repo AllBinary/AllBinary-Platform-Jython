@@ -3,7 +3,9 @@
 # package org.allbinary.game.input.analog
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -18,6 +20,7 @@ class AnalogLocationInput(object):
         if "leftTrigger" not in vars(self): self.leftTrigger = 0
     
 
+    @java_hints(playerId="int")
     def __init__(self, playerId):
         from ab.org.allbinary.graphics.CustomGPoint import CustomGPoint
         AnalogLocationInput._init_fields(self)
@@ -38,6 +41,7 @@ class AnalogLocationInput(object):
         return self.rz
     
 
+    @java_hints(rz="int")
     def setRz(self, rz):
         self.rz = rz
     
@@ -46,6 +50,7 @@ class AnalogLocationInput(object):
         return self.rightTrigger
     
 
+    @java_hints(rightTrigger="int")
     def setRightTrigger(self, rightTrigger):
         self.rightTrigger = rightTrigger
     
@@ -54,6 +59,7 @@ class AnalogLocationInput(object):
         return self.leftTrigger
     
 
+    @java_hints(leftTrigger="int")
     def setLeftTrigger(self, leftTrigger):
         self.leftTrigger = leftTrigger
 # from org.allbinary.graphics.CustomGPoint import CustomGPoint

@@ -15,7 +15,9 @@
 # package org.allbinary.media.image.comparison.motion
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.org.allbinary.media.image.comparison.motion.MotionRectanglesResultsListener import MotionRectanglesResultsListener
 
@@ -43,11 +45,13 @@ class SaveMotionRectanglesResultsWorker(MotionRectanglesResultsListener):
         return self.motionRectanglesVector
     
 
+    @java_hints(motionRectanglesResultsEvent="MotionRectanglesResultsEvent")
     def onMotionRectanglesImageComparisonResultsEvent(self, motionRectanglesResultsEvent):
         self.getMotionRectanglesVector().add(motionRectanglesResultsEvent)
         self.run()
     
 
+    @java_hints(allBinaryEventObject="AllBinaryEventObject")
     def onEvent(self, allBinaryEventObject):
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         self.onMotionRectanglesImageComparisonResultsEvent(allBinaryEventObject)
@@ -61,10 +65,12 @@ class SaveMotionRectanglesResultsWorker(MotionRectanglesResultsListener):
         return self.running
     
 
+    @java_hints(running="bool")
     def setRunning(self, running):
         with self._lock:
             return SaveMotionRectanglesResultsWorker.__dict__["_setRunning_unlocked"].__get__(self, SaveMotionRectanglesResultsWorker)(running)
 
+    @java_hints(running="bool")
     def _setRunning_unlocked(self, running):
         self.running = running
     
@@ -82,7 +88,7 @@ class SaveMotionRectanglesResultsWorker(MotionRectanglesResultsListener):
             motionRectangles = motionRectanglesResultsEvent.getMotionRectangles()
             MotionRectanglesImageInputOutput().save(motionRectangles, motionRectanglesResultsEvent.getFrame())
             self.getMotionRectanglesVector().remove(motionRectangles)
-            self.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, self.commonStrings.RUN)
+            self.logUtil.putF((_js if [_js for _js in (CommonLabels.getInstance().ELAPSED,)][0] is not None else "null") + java_str(timeHelper.getElapsedTNT()), self, self.commonStrings.RUN)
             self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)

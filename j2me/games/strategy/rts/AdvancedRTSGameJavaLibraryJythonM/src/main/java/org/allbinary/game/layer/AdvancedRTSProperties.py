@@ -15,7 +15,9 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class AdvancedRTSProperties(object):
@@ -41,9 +43,10 @@ class AdvancedRTSProperties(object):
         from ab.org.allbinary.animation.transition.shake.ShakeAnimationListenerFactory import ShakeAnimationListenerFactory
         from ab.org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
         from ab.org.allbinary.media.AllBinaryVibration import AllBinaryVibration
-        return AdvancedRTSProperties(ShakeAnimationListenerFactory.getInstance(), AllBinaryVibration.getInstance(), int(GameConfigurationCentral.getInstance().VIBRATION.getValue()) * 100, WaypointBehaviorBase())
+        return AdvancedRTSProperties(ShakeAnimationListenerFactory.getInstance(), AllBinaryVibration.getInstance(), (_jw if [_jw for _jw in (int(GameConfigurationCentral.getInstance().VIBRATION.getValue()) * 100,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), WaypointBehaviorBase())
     
 
+    @java_hints(shakeListener="ShakeAnimationListener", vibration="AllBinaryVibrationME", duration="int", waypointBehaviorBase="TickableInterface")
     def __init__(self, shakeListener, vibration, duration, waypointBehaviorBase):
         from ab.org.allbinary.animation.transition.shake.ShakeAnimationListener import ShakeAnimationListener
         from ab.org.allbinary.game.tick.TickableInterface import TickableInterface

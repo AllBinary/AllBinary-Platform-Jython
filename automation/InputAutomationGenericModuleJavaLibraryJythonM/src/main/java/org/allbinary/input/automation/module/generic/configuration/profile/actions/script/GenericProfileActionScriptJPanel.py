@@ -15,8 +15,10 @@
 # package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.input.automation.actions.script.JTreeInterface import JTreeInterface
 # from javax.swing.JPanel import JPanel
@@ -63,6 +65,7 @@ class GenericProfileActionScriptJPanel(object):
         return self.genericProfileActionScript
     
 
+    @java_hints(genericProfileActionScript="GenericProfileActionScript")
     def setGenericProfileActionScript(self, genericProfileActionScript):
         self.genericProfileActionScript = genericProfileActionScript
     
@@ -71,6 +74,7 @@ class GenericProfileActionScriptJPanel(object):
         return self.actionScriptJTree
     
 
+    @java_hints(actionScriptJTree="JTree")
     def setActionScriptJTree(self, actionScriptJTree):
         self.actionScriptJTree = actionScriptJTree
     
@@ -85,10 +89,12 @@ class GenericProfileActionScriptJPanel(object):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mouseClicked(self, evt):
                 (self if hasattr(self, "actionScriptJTreeMouseClicked") else _java_listener_owner).actionScriptJTreeMouseClicked(evt)
             
 
+            @java_hints(evt="MouseEvent")
             def mouseReleased(self, evt):
                 (self if hasattr(self, "actionScriptJTreeMouseReleased") else _java_listener_owner).actionScriptJTreeMouseReleased(evt)
         self.actionScriptJTree.addMouseListener(_JavaListenerN66909()
@@ -97,6 +103,7 @@ class GenericProfileActionScriptJPanel(object):
         self.add(self.jScrollPane1)
     
 
+    @java_hints(evt="MouseEvent")
     def actionScriptJTreeMouseReleased(self, evt):
         from ab.org.allbinary.input.automation.actions.script.condition.CustomTreeNodeInterface import CustomTreeNodeInterface
         button = evt.getButton()
@@ -110,6 +117,7 @@ class GenericProfileActionScriptJPanel(object):
                     jPopupMenu.show(evt.getSource(), evt.getX(), evt.getY())
     
 
+    @java_hints(evt="MouseEvent")
     def actionScriptJTreeMouseClicked(self, evt):
         pass
 # from java.awt.event.MouseEvent import MouseEvent

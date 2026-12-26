@@ -15,7 +15,11 @@
 # package org.allbinary.media.graphics.geography.map.racetrack
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_new_inner
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInitVisitorInterface import GeographicMapCellPositionFactoryInitVisitorInterface
 
 
@@ -30,6 +34,7 @@ class BasePathFindingInfoFactory(object):
     
 
     # throws Exception
+    @java_hints(geographicMapInterface="BasicGeographicMap", pathFindingInfo="PathFindingInfo", mapArray="list[list[int]]")
     def init(self, geographicMapInterface, pathFindingInfo, mapArray):
         from ab.org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory import RaceTrackRoadsGeographicMapCellHistoryFactory
         from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
@@ -50,6 +55,7 @@ class BasePathFindingInfoFactory(object):
                 if "mapArray" not in vars(self): self.mapArray = None
             
 
+            @java_hints(pathFindingInfoFactory="BasePathFindingInfoFactory", geographicMapInterface="BasicGeographicMap", pathFindingInfo="PathFindingInfo", mapArray="list[list[int]]")
             def __init__(self, pathFindingInfoFactory, geographicMapInterface, pathFindingInfo, mapArray):
                 from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
                 from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
@@ -65,6 +71,7 @@ class BasePathFindingInfoFactory(object):
             
 
             # throws Exception
+            @java_hints(tiledLayer="AllBinaryTiledLayer", cellPosition="GeographicMapCellPosition")
             def visit(self, tiledLayer, cellPosition):
                 from ab.org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory import RaceTrackRoadsGeographicMapCellHistoryFactory
                 from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
@@ -98,6 +105,7 @@ class BasePathFindingInfoFactory(object):
     
 
     # throws Exception
+    @java_hints(pathFindingInfo="PathFindingInfo", startGeographicMapCellPosition="GeographicMapCellPosition")
     def addStartPathFindingNode(self, pathFindingInfo, startGeographicMapCellPosition):
         from ab.org.allbinary.logic.NullUtil import NullUtil
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
@@ -107,6 +115,7 @@ class BasePathFindingInfoFactory(object):
     
 
     # throws Exception
+    @java_hints(pathFindingInfo="PathFindingInfo", endGeographicMapCellPosition="GeographicMapCellPosition")
     def addEndPathFindingNode(self, pathFindingInfo, endGeographicMapCellPosition):
         from ab.org.allbinary.logic.NullUtil import NullUtil
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
@@ -116,6 +125,7 @@ class BasePathFindingInfoFactory(object):
     
 
     # throws Exception
+    @java_hints(geographicMapInterface="BasicGeographicMap", graphArray="list[list[int]]")
     def getInstancePathFindingInfo(self, geographicMapInterface, graphArray):
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
         from ab.org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo

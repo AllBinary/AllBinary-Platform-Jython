@@ -15,7 +15,10 @@
 # package org.allbinary.media.image.comparison.pixel
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.util.cache.CacheableInterface import CacheableInterface
 
 
@@ -27,6 +30,7 @@ class PixelDelta(CacheableInterface):
         if "key" not in vars(self): self.key = None
     
 
+    @java_hints(point="GPoint", colorDelta="ColorDelta")
     def __init__(self, point, colorDelta):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.media.image.comparison.color.ColorDelta import ColorDelta
@@ -42,6 +46,7 @@ class PixelDelta(CacheableInterface):
     
 
     @staticmethod
+    @java_hints(point="GPoint", colorDelta="ColorDelta")
     def getKey_j2(point, colorDelta):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.TsUtil import TsUtil
@@ -61,6 +66,7 @@ class PixelDelta(CacheableInterface):
         return self.point
     
 
+    @java_hints(point="GPoint")
     def setPoint(self, point):
         from ab.org.allbinary.graphics.GPoint import GPoint
         self.point = point
@@ -71,6 +77,7 @@ class PixelDelta(CacheableInterface):
         return self.colorDelta
     
 
+    @java_hints(colorDelta="ColorDelta")
     def setColorDelta(self, colorDelta):
         from ab.org.allbinary.media.image.comparison.color.ColorDelta import ColorDelta
         self.colorDelta = colorDelta

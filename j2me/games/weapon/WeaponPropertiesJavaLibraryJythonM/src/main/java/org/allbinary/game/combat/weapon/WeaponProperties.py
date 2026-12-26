@@ -15,9 +15,12 @@
 # package org.allbinary.game.combat.weapon
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.combat.weapon.SimpleWeaponProperties import SimpleWeaponProperties
 
@@ -45,6 +48,7 @@ class WeaponProperties(SimpleWeaponProperties):
         self.ZERO = 0
     
 
+    @java_hints(reloadTime="long", targetingTime="long", speed="long", damage="int", dissipation="int")
     def __init__(self, reloadTime, targetingTime, speed, damage, dissipation):
         WeaponProperties._java_defaults(self)
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
@@ -66,10 +70,11 @@ class WeaponProperties(SimpleWeaponProperties):
         if dissipation != self.ZERO:
             unscaledDamage = self.speed.getUnscaled() * damage
             scaledDissipation = dissipation * self.speed.getScaledFactorValue()
-            value = (int(unscaledDamage / scaledDissipation))
-            self.setRange(int((value * 9) / 10))
+            value = (java_ldiv(unscaledDamage, scaledDissipation))
+            self.setRange(java_idiv((_jw if [_jw for _jw in (((_jw if [_jw for _jw in (value * 9,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 10))
     
 
+    @java_hints(reloadTime="long")
     def setReloadTime(self, reloadTime):
         self.reloadTime = reloadTime
     
@@ -78,6 +83,7 @@ class WeaponProperties(SimpleWeaponProperties):
         return self.reloadTime
     
 
+    @java_hints(targetingTime="long")
     def setTargetingTime(self, targetingTime):
         self.targetingTime = targetingTime
     
@@ -91,11 +97,13 @@ class WeaponProperties(SimpleWeaponProperties):
         return self.speed
     
 
+    @java_hints(speed="BasicDecimal")
     def setSpeed(self, speed):
         from ab.org.allbinary.logic.math.BasicDecimal import BasicDecimal
         self.speed = speed
     
 
+    @java_hints(range="int")
     def getDamageI(self, range):
         return self.getDamage() - (java_divide((self.getDissipation() * range), self.speed.getScaled()))
     
@@ -105,14 +113,11 @@ class WeaponProperties(SimpleWeaponProperties):
         index = 0
         stringArray = [None] * (3)
         stringBuffer = StringMaker()
-        index = index + 1
-        stringArray[(index - 1)] = unicode(stringBuffer.append(WeaponProperties.DAMAGE).appendint(int(self.getDamage())))
+        stringArray[([index for index in (index + 1,)][0] - 1 if index < 1073741823 else ([index for index in (index + 1,)][0] - 1 if index != 2147483647 else [index for index in (-2147483648,)][0] + 4294967295))] = unicode(stringBuffer.append(WeaponProperties.DAMAGE).appendint(int(self.getDamage())))
         stringBuffer.delete(0, stringBuffer.length())
-        index = index + 1
-        stringArray[(index - 1)] = unicode(stringBuffer.append(WeaponProperties.RANGE).appendint(int(self.getRange())))
+        stringArray[([index for index in (index + 1,)][0] - 1 if index < 1073741823 else ([index for index in (index + 1,)][0] - 1 if index != 2147483647 else [index for index in (-2147483648,)][0] + 4294967295))] = unicode(stringBuffer.append(WeaponProperties.RANGE).appendint(int(self.getRange())))
         stringBuffer.delete(0, stringBuffer.length())
-        index = index + 1
-        stringArray[(index - 1)] = unicode(stringBuffer.append(WeaponProperties.RELOAD).appendlong(self.getReloadTime()))
+        stringArray[([index for index in (index + 1,)][0] - 1 if index < 1073741823 else ([index for index in (index + 1,)][0] - 1 if index != 2147483647 else [index for index in (-2147483648,)][0] + 4294967295))] = unicode(stringBuffer.append(WeaponProperties.RELOAD).appendlong(self.getReloadTime()))
         return stringArray
     
 

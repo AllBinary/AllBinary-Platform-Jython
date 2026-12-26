@@ -15,7 +15,9 @@
 # package org.allbinary.logic.communication.log
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -37,6 +39,7 @@ class LogUtil(object):
         LogUtil._init_fields(self)
     
 
+    @java_hints(log="Log")
     def putL(self, log):
         specialMessage = log.getSpecialMessage()
         anyType = log.getObject()
@@ -45,16 +48,19 @@ class LogUtil(object):
         self.put(specialMessage, anyType, functionName, exception)
     
 
+    @java_hints(specialMessage="str", anyType="object", functionName="str")
     def putF(self, specialMessage, anyType, functionName):
         from ab.org.allbinary.logic.NullUtil import NullUtil
         self.put(specialMessage, anyType, functionName, NullUtil.getInstance().NULL_OBJECT)
     
 
+    @java_hints(specialMessage="str", className="str", functionName="str")
     def putFS(self, specialMessage, className, functionName):
         from ab.org.allbinary.logic.NullUtil import NullUtil
         self.putS(specialMessage, className, functionName, NullUtil.getInstance().NULL_OBJECT)
     
 
+    @java_hints(specialMessage="str", anyType="object", functionName="str", exception="object")
     def put(self, specialMessage, anyType, functionName, exception):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         try:
@@ -71,6 +77,7 @@ class LogUtil(object):
             pass
     
 
+    @java_hints(specialMessage="str", className="str", functionName="str", exception="object")
     def putS(self, specialMessage, className, functionName, exception):
         try:
             message = self.logFormatUtil.getS(className, functionName, specialMessage)

@@ -15,8 +15,11 @@
 # package org.allbinary.logic.io.path
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class AbPath(object):
@@ -46,6 +49,7 @@ class AbPath(object):
             raise RuntimeError()
     
 
+    @java_hints(aPath="str", name="str")
     def __init__(self, aPath, name):
         from ab.org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
         AbPath._init_fields(self)
@@ -66,11 +70,12 @@ class AbPath(object):
         self.nameP = self.EMPTY_STRING
     
 
+    @java_hints(aPath="str")
     def getSchema(self, aPath):
         beginIndex = aPath.find(self.commonSeps.COLON)
         if beginIndex >= 0:
             self.hasSchemaP = True
-            return aPath[0:beginIndex]
+            return java_substring(aPath, 0, beginIndex)
         self.hasSchemaP = False
         return self.EMPTY_STRING
     
@@ -80,6 +85,7 @@ class AbPath(object):
     
 
     # throws Exception
+    @java_hints(aPath="str")
     def getPathFromPath(self, aPath):
         from ab.org.allbinary.logic.io.file.FilePathData import FilePathData
         filePathData = FilePathData.getInstance()
@@ -89,16 +95,17 @@ class AbPath(object):
         else:
             beginIndex = tempPath.find(self.commonSeps.COLON)
             if beginIndex >= 0:
-                beginIndex += 1
+                beginIndex = beginIndex + 1 if beginIndex != 2147483647 else -2147483648
                 while tempPath[beginIndex] == self.abPathData.SEPARATORCHAR or tempPath[beginIndex] == filePathData.SEPARATORCHAR:
-                    beginIndex += 1
-                    self.numberOfSeps += 1
+                    beginIndex = beginIndex + 1 if beginIndex != 2147483647 else -2147483648
+                    self.numberOfSeps = self.numberOfSeps + 1 if self.numberOfSeps != 2147483647 else -2147483648
                     if self.numberOfSeps > 2:
                         raise Exception("Should Not Have More Than Two Seps")
-                tempPath = tempPath[beginIndex:len(tempPath)]
+                tempPath = java_substring(tempPath, beginIndex, len(tempPath))
         return tempPath
     
 
+    @java_hints(name="str")
     def setName(self, name):
         self.nameP = name
     
@@ -135,13 +142,14 @@ class AbPath(object):
             stringBuffer.append(self.nameP)
             return unicode(stringBuffer)
         else:
-            return unicode(FilePathUtil.adjust(self.getPath())) + self.nameP
+            return (_js if [_js for _js in (FilePathUtil.adjust(self.getPath()),)][0] is not None else "null") + (self.nameP if self.nameP is not None else "null")
     
 
     def getPath(self):
         return self.path
     
 
+    @java_hints(path="str")
     def setPath(self, path):
         self.path = path
 # from org.allbinary.logic.io.file.FilePathData import FilePathData

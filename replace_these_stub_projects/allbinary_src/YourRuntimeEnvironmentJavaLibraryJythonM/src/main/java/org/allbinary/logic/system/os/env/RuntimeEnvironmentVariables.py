@@ -3,9 +3,12 @@
 # package org.allbinary.logic.system.os.env
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.System import System
 from ab.java.lang.Runtime import Runtime
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import os
 import platform
 
@@ -27,6 +30,7 @@ class RuntimeEnvironmentVariables(object):
         return System.getProperty("java.java.home")
     
 
+    @java_hints(var="str")
     def getVariable(self, var):
         from ab.java.util.Properties import Properties
         environmentVariables = self.get()
@@ -51,23 +55,21 @@ class RuntimeEnvironmentVariables(object):
             windowsCommand = "cmd.exe /c set"
             solarisCommand = linuxCommand
             operatingSystems = OperatingSystems.getInstance()
-            if ((osName > operatingSystems.LINUX) - (osName < operatingSystems.LINUX)) == 0:
+            if java_compare_to(osName, operatingSystems.LINUX) == 0:
                 process = Runtime.getRuntime().exec_(linuxCommand)
             elif osName.find(operatingSystems.WINDOWS) >= 0:
                 process = Runtime.getRuntime().exec_(windowsCommand)
-            elif ((osName > operatingSystems.SOLARIS) - (osName < operatingSystems.SOLARIS)) == 0:
+            elif java_compare_to(osName, operatingSystems.SOLARIS) == 0:
                 process = Runtime.getRuntime().exec_(solarisCommand)
             else:
                 raise Exception()
             processInputStreamReader = InputStreamReader(process.getInputStream())
             bufferedReader = BufferedReader(processInputStreamReader)
             keyValuePair = None
-            while True:
-                keyValuePair = bufferedReader.readLine()
-                if not ((keyValuePair) is not None): break
+            while ([keyValuePair for keyValuePair in (bufferedReader.readLine(),)][0]) is not None:
                 index = keyValuePair.find('=')
-                key = keyValuePair[0:index]
-                value = keyValuePair[index + 1:]
+                key = java_substring(keyValuePair, 0, index)
+                value = java_substring(keyValuePair, (_jw if [_jw for _jw in (index + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 environmentVariables.put(key, value)
             return environmentVariables
         except Exception as e:
@@ -109,12 +111,13 @@ class RuntimeEnvironmentVariables(object):
             return None
     
 
+    @java_hints(libPath="str")
     def updateLibraryPath(self, libPath):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             existingPath = self.getLibraryPath()
-            System.setProperty("java.library.path", libPath + ":" + existingPath)
+            System.setProperty("java.library.path", (libPath if libPath is not None else "null") + ":" + (existingPath if existingPath is not None else "null"))
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR):
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, "updateLibraryPath()", e)
@@ -152,6 +155,7 @@ class RuntimeEnvironmentVariables(object):
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, "get()", e)
     
 
+    @java_hints(var="str", val="str")
     def setVariable(self, var, val):
         from ab.org.allbinary.logic.system.os.GenericOperatingSystem import GenericOperatingSystem
         from ab.org.allbinary.logic.system.os.OperatingSystemFactory import OperatingSystemFactory
@@ -163,12 +167,12 @@ class RuntimeEnvironmentVariables(object):
             operatingSystemInterface = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
             operatingSystems = OperatingSystems.getInstance()
             osName = operatingSystemInterface.getName()
-            windowsCommand = "cmd.exe /c set" + var + "=" + val
-            if ((osName > operatingSystems.LINUX) - (osName < operatingSystems.LINUX)) == 0:
+            windowsCommand = "cmd.exe /c set" + (var if var is not None else "null") + "=" + (val if val is not None else "null")
+            if java_compare_to(osName, operatingSystems.LINUX) == 0:
                 raise Exception()
             elif osName.find(operatingSystems.WINDOWS) >= 0:
                 process = Runtime.getRuntime().exec_(windowsCommand)
-            elif ((osName > operatingSystems.SOLARIS) - (osName < operatingSystems.SOLARIS)) == 0:
+            elif java_compare_to(osName, operatingSystems.SOLARIS) == 0:
                 raise Exception()
             else:
                 raise Exception()

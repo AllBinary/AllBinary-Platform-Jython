@@ -15,8 +15,11 @@
 # package org.allbinary.input.motion.gesture.observer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
 
 
@@ -42,6 +45,7 @@ class MotionGestureEvent(AllBinaryEventObject):
         self.commonLabels = CommonLabels.getInstance()
     
 
+    @java_hints(source="object", id="int", motionGesture="MotionGestureInput")
     def __init__(self, source, id, motionGesture):
         MotionGestureEvent._java_defaults(self)
         from ab.org.allbinary.input.motion.gesture.MotionGestureInput import MotionGestureInput
@@ -56,6 +60,7 @@ class MotionGestureEvent(AllBinaryEventObject):
         return self.motionGesture
     
 
+    @java_hints(motionGesture="MotionGestureInput")
     def setMotionGesture(self, motionGesture):
         from ab.org.allbinary.input.motion.gesture.MotionGestureInput import MotionGestureInput
         self.motionGesture = motionGesture
@@ -66,6 +71,7 @@ class MotionGestureEvent(AllBinaryEventObject):
         return self.previousPoint
     
 
+    @java_hints(previousPoint="GPoint")
     def setPreviousPoint(self, previousPoint):
         from ab.org.allbinary.graphics.GPoint import GPoint
         self.previousPoint = previousPoint
@@ -76,6 +82,7 @@ class MotionGestureEvent(AllBinaryEventObject):
         return self.currentPoint
     
 
+    @java_hints(currentPoint="GPoint")
     def setCurrentPoint(self, currentPoint):
         from ab.org.allbinary.graphics.GPoint import GPoint
         self.currentPoint = currentPoint

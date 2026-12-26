@@ -15,8 +15,10 @@
 # package org.allbinary.graphics.paint
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
 from ab.org.allbinary.graphics.paint.Paintable import Paintable
@@ -49,6 +51,7 @@ class SimpleTextPaintable(object):
         self.anchor = Anchor.TOP_LEFT
     
 
+    @java_hints(text="str", basicColor="BasicColor")
     def __init__(self, text, basicColor):
         SimpleTextPaintable._java_defaults(self)
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
@@ -58,6 +61,7 @@ class SimpleTextPaintable(object):
         self.basicColor = basicColor
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -68,14 +72,16 @@ class SimpleTextPaintable(object):
         self.myFontProcessor = MyFontProcessor.getInstance()
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.myFontProcessor.process(graphics)
         width = self.displayInfoSingleton.getLast()[self.displayInfoSingleton.WIDTH]
         graphics.setColor(int(self.getBasicColorP()))
-        graphics.drawString(self.text, (int(width) >> (int(1) & 31)) - self.topScoresWidth, self.fontHeight, self.anchor)
+        graphics.drawString(self.text, (_jw if [_jw for _jw in ((int(width) >> (int(1) & 31)) - self.topScoresWidth,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.fontHeight, self.anchor)
     
 
+    @java_hints(basicColor="BasicColor")
     def setBasicColorP(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         self.basicColor = basicColor
@@ -86,6 +92,7 @@ class SimpleTextPaintable(object):
         return self.basicColor
     
 
+    @java_hints(text="str")
     def setText(self, text):
         self.text = text
         self.myFontProcessor = self.updateMyFontProcessor

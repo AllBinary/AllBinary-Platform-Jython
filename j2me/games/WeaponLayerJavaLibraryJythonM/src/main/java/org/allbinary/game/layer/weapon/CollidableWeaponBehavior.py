@@ -15,9 +15,11 @@
 # package org.allbinary.game.layer.weapon
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior import CollidableDestroyableDamageableBehavior
 
@@ -37,11 +39,12 @@ class CollidableWeaponBehavior(CollidableDestroyableDamageableBehavior):
     @staticmethod
     def getNullInstance():
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR == NullUtil.getInstance().NULL_OBJECT:
+        if CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR is NullUtil.getInstance().NULL_OBJECT:
             CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR = CollidableWeaponBehavior(False)
         return CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR
     
 
+    @java_hints(collidable="bool")
     def __init__(self, collidable):
         CollidableWeaponBehavior._java_defaults(self)
         from ab.org.allbinary.game.collision.CollidableHelperFactory import CollidableHelperFactory
@@ -52,12 +55,14 @@ class CollidableWeaponBehavior(CollidableDestroyableDamageableBehavior):
         self.collisionHelper = CollidableHelperFactory.getInstance()
     
 
+    @java_hints(sourceLayerInterface="AllBinaryLayer")
     def init(self, sourceLayerInterface):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         self.setCollided(False)
         self.collisionHelper.setOwnerLayerInterface(sourceLayerInterface)
     
 
+    @java_hints(ownerLayer="CollidableCompositeLayer", collisionLayer="CollidableCompositeLayer")
     def isCollision(self, ownerLayer, collisionLayer):
         from ab.org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
         if self.collisionHelper.isCollidable(collisionLayer):
@@ -67,12 +72,14 @@ class CollidableWeaponBehavior(CollidableDestroyableDamageableBehavior):
     
 
     # throws Exception
+    @java_hints(ownerLayer="CollidableCompositeLayer", collisionLayer="CollidableCompositeLayer")
     def collide(self, ownerLayer, collisionLayer):
         from ab.org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
         java_super_call(super(CollidableWeaponBehavior, self), "collide", ownerLayer, collisionLayer)
         self.collided = True
     
 
+    @java_hints(ownerLayer="CollidableCompositeLayer", collidableInterfaceCompositeInterface="CollidableInterfaceCompositeInterface")
     def isCollisionInterface(self, ownerLayer, collidableInterfaceCompositeInterface):
         from ab.org.allbinary.game.collision.CollidableInterfaceCompositeInterface import CollidableInterfaceCompositeInterface
         from ab.org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
@@ -86,6 +93,7 @@ class CollidableWeaponBehavior(CollidableDestroyableDamageableBehavior):
     
 
     # throws Exception
+    @java_hints(ownerLayer="CollidableCompositeLayer", collidableInterfaceCompositeInterface="CollidableInterfaceCompositeInterface")
     def collideInterface(self, ownerLayer, collidableInterfaceCompositeInterface):
         from ab.org.allbinary.game.collision.CollidableInterfaceCompositeInterface import CollidableInterfaceCompositeInterface
         from ab.org.allbinary.game.combat.damage.DamageableInterface import DamageableInterface
@@ -96,6 +104,7 @@ class CollidableWeaponBehavior(CollidableDestroyableDamageableBehavior):
         self.collided = True
     
 
+    @java_hints(layerInterface="AllBinaryLayer")
     def getCollisionTypeWith(self, layerInterface):
         from ab.org.allbinary.game.collision.CollisionType import CollisionType
         from ab.org.allbinary.game.collision.CollisionTypeFactory import CollisionTypeFactory
@@ -107,6 +116,7 @@ class CollidableWeaponBehavior(CollidableDestroyableDamageableBehavior):
         return self.collided
     
 
+    @java_hints(collided="bool")
     def setCollided(self, collided):
         self.collided = collided
 # from org.allbinary.game.collision.CollidableHelperFactory import CollidableHelperFactory

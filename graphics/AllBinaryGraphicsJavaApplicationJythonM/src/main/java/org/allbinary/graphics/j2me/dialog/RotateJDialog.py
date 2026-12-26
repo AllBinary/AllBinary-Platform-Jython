@@ -15,8 +15,10 @@
 # package org.allbinary.graphics.j2me.dialog
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import sys
 # from javax.swing.JDialog import JDialog
 
@@ -46,6 +48,7 @@ class RotateJDialog(JDialog):
         if "totalRotationJTextField" not in vars(self): self.totalRotationJTextField = None
     
 
+    @java_hints(parent="Frame", modal="bool")
     def __init__(self, parent, modal):
         RotateJDialog._java_defaults(self)
         super(RotateJDialog, self).__init__(parent, modal)
@@ -71,27 +74,29 @@ class RotateJDialog(JDialog):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "jButton1ActionPerformed") else _java_listener_owner).jButton1ActionPerformed(evt)
         self.jButton1.addActionListener(_JavaListenerN66686()
             )
         jPanel1Layout = GroupLayout(self.jPanel1)
         self.jPanel1.setLayout(jPanel1Layout)
-        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(jPanel1Layout.createSequentialGroup().addGap(62, 62, 62).addComponent(self.jButton1).addContainerGap(62, Short.MAX_VALUE)))
+        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(jPanel1Layout.createSequentialGroup().addGap(62, 62, 62).addComponent(self.jButton1).addContainerGap(62, 32767)))
         jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.jButton1))
         layout = GroupLayout(self.getContentPane())
         self.getContentPane().setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addGroup(layout.createParallelGroup(GroupLayout.Alignment.TRAILING).addComponent(self.jLabel1).addComponent(self.jLabel2)).addPreferredGap(LayoutStyle.ComponentPlacement.UNRELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.totalRotationJTextField, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 31, Short.MAX_VALUE).addComponent(self.angleIncrementJTextField, GroupLayout.Alignment.TRAILING, GroupLayout.PREFERRED_SIZE, 31, GroupLayout.PREFERRED_SIZE)).addContainerGap()).addComponent(self.jPanel1, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.angleIncrementJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.jLabel1)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.totalRotationJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.jLabel2)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 16, Short.MAX_VALUE).addComponent(self.jPanel1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addContainerGap()))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addGroup(layout.createParallelGroup(GroupLayout.Alignment.TRAILING).addComponent(self.jLabel1).addComponent(self.jLabel2)).addPreferredGap(LayoutStyle.ComponentPlacement.UNRELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.totalRotationJTextField, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 31, 32767).addComponent(self.angleIncrementJTextField, GroupLayout.Alignment.TRAILING, GroupLayout.PREFERRED_SIZE, 31, GroupLayout.PREFERRED_SIZE)).addContainerGap()).addComponent(self.jPanel1, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.angleIncrementJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.jLabel1)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.totalRotationJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.jLabel2)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 16, 32767).addComponent(self.jPanel1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addContainerGap()))
         self.pack()
     
 
+    @java_hints(evt="ActionEvent")
     def jButton1ActionPerformed(self, evt):
         from ab.org.allbinary.gui.dialog.HashMapJDialogListenerInterface import HashMapJDialogListenerInterface
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         try:
-            self.hashMap.put(unicode(0), unicode(self.angleIncrementJTextField.getText()))
-            self.hashMap.put(unicode(1), unicode(self.totalRotationJTextField.getText()))
+            self.hashMap.put((0), int(self.angleIncrementJTextField.getText()))
+            self.hashMap.put((1), int(self.totalRotationJTextField.getText()))
             (self.getParent()).onHashMap(self.hashMap)
             self.setVisible(False)
         except Exception as e:
@@ -100,6 +105,7 @@ class RotateJDialog(JDialog):
     
 
     @staticmethod
+    @java_hints(args="list[str]")
     def main(args):
         from ab.org.allbinary.thread.ARunnable import ARunnable
         class _JavaListenerN68780(ARunnable):
@@ -112,6 +118,7 @@ class RotateJDialog(JDialog):
             
                     
 
+                    @java_hints(e="WindowEvent")
                     def windowClosing(self, e):
                         __import__("ab.java.lang.System", fromlist=["System"]).System.exit(0)
                 dialog.addWindowListener(_JavaListenerN68879()

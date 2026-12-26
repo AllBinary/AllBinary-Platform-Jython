@@ -15,10 +15,12 @@
 # package org.allbinary.game.layer.building
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.ag.layer.hud.basic.NumberStringHud import NumberStringHud
 from ab.org.allbinary.game.layer.SelectionHudPaintable import SelectionHudPaintable
@@ -44,6 +46,7 @@ class BuildingInfoHudPaintable(SelectionHudPaintable):
             if "positionBeforeMeasurement" not in vars(self): self.positionBeforeMeasurement = False
         
 
+        @java_hints(label="str", maximum="int", basicHudFactory="BasicHudFactory", basicColor="BasicColor", baseTextX="int", baseY="int", row="int", prefixLength="int", positionBeforeMeasurement="bool")
         def __init__(self, label, maximum, basicHudFactory, basicColor, baseTextX, baseY, row, prefixLength, positionBeforeMeasurement):
             BuildingInfoHudPaintable.BuildingNumberHud._java_defaults(self)
             from ab.org.allbinary.game.graphics.hud.BasicHudFactory import BasicHudFactory
@@ -57,6 +60,7 @@ class BuildingInfoHudPaintable(SelectionHudPaintable):
             self.positionBeforeMeasurement = positionBeforeMeasurement
         
 
+        @java_hints(graphics="Graphics")
         def updateMeasurement(self, graphics):
             from ab.javax.microedition.lcdui.Font import Font
             from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -116,7 +120,7 @@ class BuildingInfoHudPaintable(SelectionHudPaintable):
             productivityHud = BuildingInfoHudPaintable.BuildingNumberHud("Productivity:", 999, basicHudFactory, basicColor, textX, y, 1, 0, True)
             efficiencyHud = BuildingInfoHudPaintable.BuildingNumberHud("Efficiency:", 999, basicHudFactory, basicColor, textX, y, 2, 0, False)
             healthHud = BuildingInfoHudPaintable.BuildingNumberHud(self.HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, True)
-            maxHealthHud = BuildingInfoHudPaintable.BuildingNumberHud("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, len(self.HEALTH) + 1, False)
+            maxHealthHud = BuildingInfoHudPaintable.BuildingNumberHud("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, (_jw if [_jw for _jw in (len(self.HEALTH) + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), False)
         except Exception as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)
@@ -126,6 +130,7 @@ class BuildingInfoHudPaintable(SelectionHudPaintable):
         self.maxHealthHud = maxHealthHud
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -137,6 +142,7 @@ class BuildingInfoHudPaintable(SelectionHudPaintable):
         self.myFontProcessor = MyFontProcessor.getInstance()
     
 
+    @java_hints(basicColor="BasicColor")
     def setBasicColorP(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         java_super_call(super(BuildingInfoHudPaintable, self), "setBasicColorP", basicColor)
@@ -146,6 +152,7 @@ class BuildingInfoHudPaintable(SelectionHudPaintable):
         self.maxHealthHud.setBasicColorP(basicColor)
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         java_super_call(super(BuildingInfoHudPaintable, self), "paint", graphics)
@@ -169,6 +176,7 @@ class BuildingInfoHudPaintable(SelectionHudPaintable):
         self.maxHealthHud.set(buildingLayer.getHealthInterface().getMaxHealth())
     
 
+    @java_hints(rtsLayer="PathFindingLayerInterface")
     def setRtsLayer(self, rtsLayer):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         self.rtsLayer = rtsLayer

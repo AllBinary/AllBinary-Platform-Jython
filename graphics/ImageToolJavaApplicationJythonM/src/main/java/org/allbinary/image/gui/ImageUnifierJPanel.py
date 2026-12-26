@@ -15,9 +15,12 @@
 # package org.allbinary.image.gui
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.media.image.ImageProcessorInputCompositeInterface import ImageProcessorInputCompositeInterface
 # from javax.swing.JPanel import JPanel
@@ -97,6 +100,7 @@ class ImageUnifierJPanel(object):
         if "upJButton" not in vars(self): self.upJButton = None
     
 
+    @java_hints(imageProcessorInput="ImageProcessorInput")
     def __init__(self, imageProcessorInput):
         ImageUnifierJPanel._java_defaults(self)
         from ab.org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
@@ -119,10 +123,10 @@ class ImageUnifierJPanel(object):
                 width = bufferedImageArray[index].getWidth()
                 height = bufferedImageArray[index].getHeight()
                 newWidth = 52
-                oldRatio = width / height
-                newHeight = int((float(newWidth) / oldRatio))
+                oldRatio = (width / height if height else java_fdiv(width, height))
+                newHeight = java_d2i(((float(newWidth) / oldRatio if oldRatio else java_fdiv(float(newWidth), oldRatio))))
                 iconBufferedImage = ImageUtil.getInstance().createBufferedImage(bufferedImageArray[index], newWidth, newHeight, True)
-                self.icon[index] = ImageIconUnique(iconBufferedImage, index)
+                self.icon.__setitem__(index, ImageIconUnique(iconBufferedImage, index))
                 defaultListModel.addElement(self.icon[index])
             self.imageJList.setModel(defaultListModel)
             self.updateOnPropertiesChange()
@@ -139,11 +143,11 @@ class ImageUnifierJPanel(object):
                 indexedImageIcon = self.imageJList.getModel().getElementAt(index)
                 bufferedImage = ImageUtil.getInstance().createBufferedImage(bufferedImageArray[indexedImageIcon.getId()], self.imageUnifierProperties.getImageUnifierCell().getWidth(), self.imageUnifierProperties.getImageUnifierCell().getHeight(), False)
                 tempBufferedImageArray[index] = bufferedImage
-            totalImages = self.imageUnifierProperties.getRows() * self.imageUnifierProperties.getColumns()
+            totalImages = (_jw if [_jw for _jw in (self.imageUnifierProperties.getRows() * self.imageUnifierProperties.getColumns(),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             averageRatio = self.imagesRatioUtil.getAverage(tempBufferedImageArray, totalImages)
             averageRatioString = unicode(float(averageRatio))
             if len(averageRatioString) > 4:
-                averageRatioString = averageRatioString[0:4]
+                averageRatioString = java_substring(averageRatioString, 0, 4)
             self.avgRatioJTextField.setText(averageRatioString)
             self.fudgeItJButton.setEnabled(False)
             if not (self.imagesRatioUtil.isEqual(tempBufferedImageArray, totalImages)):
@@ -163,7 +167,7 @@ class ImageUnifierJPanel(object):
                 indexedImageIcon = self.imageJList.getModel().getElementAt(index)
                 bufferedImage = ImageUtil.getInstance().createBufferedImage(bufferedImageArray[indexedImageIcon.getId()], self.imageUnifierProperties.getImageUnifierCell().getWidth(), self.imageUnifierProperties.getImageUnifierCell().getHeight(), False)
                 tempBufferedImageArray[index] = bufferedImage
-            totalImages = self.imageUnifierProperties.getRows() * self.imageUnifierProperties.getColumns()
+            totalImages = (_jw if [_jw for _jw in (self.imageUnifierProperties.getRows() * self.imageUnifierProperties.getColumns(),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             averageRatio = self.imagesRatioUtil.getAverage(tempBufferedImageArray, totalImages)
             fudgedBufferedImageArray = self.imagesRatioUtil.fudge(tempBufferedImageArray, totalImages, averageRatio)
             self.updateImage(fudgedBufferedImageArray)
@@ -171,6 +175,7 @@ class ImageUnifierJPanel(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "updateImageWithFudgedImages", e)
     
 
+    @java_hints(tempBufferedImageArray="list[BufferedImage]")
     def updateImage_j1(self, tempBufferedImageArray):
         from ab.org.allbinary.media.image.ImageUnifierUtil import ImageUnifierUtil
         self.result = ImageUnifierUtil.getInstance().getImage(tempBufferedImageArray, self.imageUnifierProperties)
@@ -194,10 +199,10 @@ class ImageUnifierJPanel(object):
             self.imageUnifierProperties.setColumns(int(self.columnsJTextField.getText()))
             imageUnifierCell = ImageUnifierCell(int(self.cellWidthJTextField.getText()), int(self.cellHeightJTextField.getText()))
             self.imageUnifierProperties.setImageUnifierCell(imageUnifierCell)
-            cellRatio = (float(imageUnifierCell.getWidth()) / imageUnifierCell.getHeight())
+            cellRatio = (java_fdiv(float(imageUnifierCell.getWidth()), float(imageUnifierCell.getHeight())))
             cellRatioString = unicode(float(cellRatio))
             if len(cellRatioString) > 4:
-                cellRatioString = cellRatioString[0:4]
+                cellRatioString = java_substring(cellRatioString, 0, 4)
             self.cellRatioJTextField.setText(cellRatioString)
             self.updateImage()
     
@@ -237,6 +242,7 @@ class ImageUnifierJPanel(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "jButton1ActionPerformed") else _java_listener_owner).jButton1ActionPerformed(evt)
         self.jButton1.addActionListener(_JavaListenerN71869()
@@ -247,6 +253,7 @@ class ImageUnifierJPanel(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "upJButtonActionPerformed") else _java_listener_owner).upJButtonActionPerformed(evt)
         self.upJButton.addActionListener(_JavaListenerN72008()
@@ -257,6 +264,7 @@ class ImageUnifierJPanel(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "downJButtonActionPerformed") else _java_listener_owner).downJButtonActionPerformed(evt)
         self.downJButton.addActionListener(_JavaListenerN72147()
@@ -267,6 +275,7 @@ class ImageUnifierJPanel(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "fudgeItJButtonActionPerformed") else _java_listener_owner).fudgeItJButtonActionPerformed(evt)
         self.fudgeItJButton.addActionListener(_JavaListenerN72286()
@@ -278,6 +287,7 @@ class ImageUnifierJPanel(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "columnsJTextFieldActionPerformed") else _java_listener_owner).columnsJTextFieldActionPerformed(evt)
         self.columnsJTextField.addActionListener(_JavaListenerN72467()
@@ -287,6 +297,7 @@ class ImageUnifierJPanel(object):
             
             
 
+            @java_hints(evt="PropertyChangeEvent")
             def propertyChange(self, evt):
                 (self if hasattr(self, "columnsJTextFieldPropertyChange") else _java_listener_owner).columnsJTextFieldPropertyChange(evt)
         self.columnsJTextField.addPropertyChangeListener(_JavaListenerN72576()
@@ -296,10 +307,12 @@ class ImageUnifierJPanel(object):
             
             
 
+            @java_hints(evt="KeyEvent")
             def keyPressed(self, evt):
                 (self if hasattr(self, "columnsJTextFieldKeyPressed") else _java_listener_owner).columnsJTextFieldKeyPressed(evt)
             
 
+            @java_hints(evt="KeyEvent")
             def keyTyped(self, evt):
                 (self if hasattr(self, "columnsJTextFieldKeyTyped") else _java_listener_owner).columnsJTextFieldKeyTyped(evt)
         self.columnsJTextField.addKeyListener(_JavaListenerN72685()
@@ -311,6 +324,7 @@ class ImageUnifierJPanel(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "rowsJTextFieldActionPerformed") else _java_listener_owner).rowsJTextFieldActionPerformed(evt)
         self.rowsJTextField.addActionListener(_JavaListenerN72934()
@@ -322,6 +336,7 @@ class ImageUnifierJPanel(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "cellWidthJTextFieldActionPerformed") else _java_listener_owner).cellWidthJTextFieldActionPerformed(evt)
         self.cellWidthJTextField.addActionListener(_JavaListenerN73103()
@@ -333,6 +348,7 @@ class ImageUnifierJPanel(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "cellHeightJTextFieldActionPerformed") else _java_listener_owner).cellHeightJTextFieldActionPerformed(evt)
         self.cellHeightJTextField.addActionListener(_JavaListenerN73272()
@@ -347,6 +363,7 @@ class ImageUnifierJPanel(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "jButton2ActionPerformed") else _java_listener_owner).jButton2ActionPerformed(evt)
         self.jButton2.addActionListener(_JavaListenerN73546()
@@ -357,56 +374,67 @@ class ImageUnifierJPanel(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "jButtonOrderActionPerformed") else _java_listener_owner).jButtonOrderActionPerformed(evt)
         self.jButtonOrder.addActionListener(_JavaListenerN73685()
             )
         jPanel1Layout = GroupLayout(self.jPanel1)
         self.jPanel1.setLayout(jPanel1Layout)
-        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup().addContainerGap().addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.TRAILING).addComponent(self.jButton1, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addGroup(jPanel1Layout.createSequentialGroup().addComponent(self.upJButton, GroupLayout.PREFERRED_SIZE, 71, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 10, Short.MAX_VALUE).addComponent(self.downJButton, GroupLayout.PREFERRED_SIZE, 70, GroupLayout.PREFERRED_SIZE)).addComponent(self.fudgeItJButton, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup().addComponent(self.jLabel3).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 99, GroupLayout.PREFERRED_SIZE)).addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup().addComponent(self.jLabel4).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 96, GroupLayout.PREFERRED_SIZE)).addComponent(self.avgRatioJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addComponent(self.jLabel6, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addComponent(self.cellRatioJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addComponent(self.jLabel5, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addComponent(self.cellHeightJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addComponent(self.cellWidthJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addComponent(self.jButton2, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup().addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.jLabel2).addComponent(self.jLabel1)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.rowsJTextField, GroupLayout.DEFAULT_SIZE, 103, Short.MAX_VALUE).addGroup(jPanel1Layout.createSequentialGroup().addComponent(self.columnsJTextField, GroupLayout.DEFAULT_SIZE, 102, Short.MAX_VALUE).addGap(1, 1, 1)))).addComponent(self.jButtonOrder, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)).addContainerGap()))
-        jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(jPanel1Layout.createSequentialGroup().addContainerGap().addComponent(self.jButton1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.upJButton).addComponent(self.downJButton)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jButtonOrder).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.fudgeItJButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel2).addComponent(self.columnsJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel1).addComponent(self.rowsJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jLabel3).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.cellWidthJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jLabel4).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.cellHeightJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jButton2).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jLabel5).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addComponent(self.cellRatioJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addGap(7, 7, 7).addComponent(self.jLabel6).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.avgRatioJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addGap(66, 66, 66)))
+        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup().addContainerGap().addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.TRAILING).addComponent(self.jButton1, GroupLayout.DEFAULT_SIZE, 151, 32767).addGroup(jPanel1Layout.createSequentialGroup().addComponent(self.upJButton, GroupLayout.PREFERRED_SIZE, 71, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 10, 32767).addComponent(self.downJButton, GroupLayout.PREFERRED_SIZE, 70, GroupLayout.PREFERRED_SIZE)).addComponent(self.fudgeItJButton, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, 32767).addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup().addComponent(self.jLabel3).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 99, GroupLayout.PREFERRED_SIZE)).addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup().addComponent(self.jLabel4).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 96, GroupLayout.PREFERRED_SIZE)).addComponent(self.avgRatioJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, 32767).addComponent(self.jLabel6, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, 32767).addComponent(self.cellRatioJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, 32767).addComponent(self.jLabel5, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, 32767).addComponent(self.cellHeightJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, 32767).addComponent(self.cellWidthJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, 32767).addComponent(self.jButton2, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, 32767).addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup().addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.jLabel2).addComponent(self.jLabel1)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.rowsJTextField, GroupLayout.DEFAULT_SIZE, 103, 32767).addGroup(jPanel1Layout.createSequentialGroup().addComponent(self.columnsJTextField, GroupLayout.DEFAULT_SIZE, 102, 32767).addGap(1, 1, 1)))).addComponent(self.jButtonOrder, GroupLayout.DEFAULT_SIZE, 151, 32767)).addContainerGap()))
+        jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(jPanel1Layout.createSequentialGroup().addContainerGap().addComponent(self.jButton1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.upJButton).addComponent(self.downJButton)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jButtonOrder).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.fudgeItJButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel2).addComponent(self.columnsJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel1).addComponent(self.rowsJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jLabel3).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.cellWidthJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jLabel4).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.cellHeightJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jButton2).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jLabel5).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, 32767).addComponent(self.cellRatioJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addGap(7, 7, 7).addComponent(self.jLabel6).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.avgRatioJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addGap(66, 66, 66)))
         layout = GroupLayout(self)
         self.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.jScrollPane1, GroupLayout.PREFERRED_SIZE, 84, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jPanel1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jScrollPane2, GroupLayout.DEFAULT_SIZE, 527, Short.MAX_VALUE)))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(GroupLayout.Alignment.TRAILING, layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout.Alignment.TRAILING).addComponent(self.jPanel1, GroupLayout.Alignment.LEADING, 0, 445, Short.MAX_VALUE).addComponent(self.jScrollPane2, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 445, Short.MAX_VALUE).addComponent(self.jScrollPane1, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 445, Short.MAX_VALUE)).addContainerGap()))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.jScrollPane1, GroupLayout.PREFERRED_SIZE, 84, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jPanel1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jScrollPane2, GroupLayout.DEFAULT_SIZE, 527, 32767)))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(GroupLayout.Alignment.TRAILING, layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout.Alignment.TRAILING).addComponent(self.jPanel1, GroupLayout.Alignment.LEADING, 0, 445, 32767).addComponent(self.jScrollPane2, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 445, 32767).addComponent(self.jScrollPane1, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 445, 32767)).addContainerGap()))
     
 
+    @java_hints(evt="ActionEvent")
     def jButton2ActionPerformed(self, evt):
         self.updateOnPropertiesChange()
     
 
+    @java_hints(evt="KeyEvent")
     def columnsJTextFieldKeyPressed(self, evt):
         pass
     
 
+    @java_hints(evt="KeyEvent")
     def columnsJTextFieldKeyTyped(self, evt):
         pass
     
 
+    @java_hints(evt="PropertyChangeEvent")
     def columnsJTextFieldPropertyChange(self, evt):
         pass
     
 
+    @java_hints(evt="ActionEvent")
     def fudgeItJButtonActionPerformed(self, evt):
         self.updateImageWithFudgedImages()
     
 
+    @java_hints(evt="ActionEvent")
     def cellHeightJTextFieldActionPerformed(self, evt):
         self.updateOnPropertiesChange()
     
 
+    @java_hints(evt="ActionEvent")
     def cellWidthJTextFieldActionPerformed(self, evt):
         self.updateOnPropertiesChange()
     
 
+    @java_hints(evt="ActionEvent")
     def columnsJTextFieldActionPerformed(self, evt):
         self.updateOnPropertiesChange()
     
 
+    @java_hints(evt="ActionEvent")
     def rowsJTextFieldActionPerformed(self, evt):
         self.updateOnPropertiesChange()
     
 
+    @java_hints(evt="ActionEvent")
     def jButton1ActionPerformed(self, evt):
         from ab.java.io.File import File
         from ab.org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
@@ -419,41 +447,44 @@ class ImageUnifierJPanel(object):
             file = fileArray[0]
             filePath = file.getAbsolutePath()
             extensionIndex = filePath.find(self.imageStrings.PNG_EXTENSION)
-            filePath = unicode(StringMaker().append(filePath[0:extensionIndex]).append(CommonSeps.getInstance().UNDERSCORE).appendint(int(self.imageUnifierProperties.getColumns())).append("_By_").appendint(int(self.imageUnifierProperties.getRows())).append("_Unified").append(self.imageStrings.PNG_EXTENSION))
-            self.logUtil.putF("New File Path: " + filePath, self, StringUtil.getInstance().EMPTY_STRING)
+            filePath = unicode(StringMaker().append(java_substring(filePath, 0, extensionIndex)).append(CommonSeps.getInstance().UNDERSCORE).appendint(self.imageUnifierProperties.getColumns()).append("_By_").appendint(self.imageUnifierProperties.getRows()).append("_Unified").append(self.imageStrings.PNG_EXTENSION))
+            self.logUtil.putF("New File Path: " + (filePath if filePath is not None else "null"), self, StringUtil.getInstance().EMPTY_STRING)
             outputFile = File(filePath)
             ImagePersistanceUtil.getInstance().saveWithBatik(FileWrapperUtil.wrapFile(outputFile), self.result)
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "jButton1ActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def downJButtonActionPerformed(self, evt):
         index = self.imageJList.getSelectedIndex()
         defaultListModel = self.imageJList.getModel()
-        if index >= 0 and index + 1 < defaultListModel.size():
+        if index >= 0 and (_jw if [_jw for _jw in (index + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < defaultListModel.size():
             indexedImageIcon = defaultListModel.remove(index)
-            defaultListModel.insertElementAt(indexedImageIcon, index + 1)
-            self.imageJList.setSelectedIndex(index + 1)
+            defaultListModel.insertElementAt(indexedImageIcon, (_jw if [_jw for _jw in (index + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            self.imageJList.setSelectedIndex((_jw if [_jw for _jw in (index + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             self.updateImage()
     
 
+    @java_hints(evt="ActionEvent")
     def upJButtonActionPerformed(self, evt):
         index = self.imageJList.getSelectedIndex()
         if index > 0:
             defaultListModel = self.imageJList.getModel()
             indexedImageIcon = defaultListModel.remove(index)
-            defaultListModel.insertElementAt(indexedImageIcon, index - 1)
-            self.imageJList.setSelectedIndex(index - 1)
+            defaultListModel.insertElementAt(indexedImageIcon, (_jw if [_jw for _jw in (index - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            self.imageJList.setSelectedIndex((_jw if [_jw for _jw in (index - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             self.updateImage()
     
 
+    @java_hints(evt="ActionEvent")
     def jButtonOrderActionPerformed(self, evt):
         defaultListModel = self.imageJList.getModel()
         size = defaultListModel.size()
-        last = size - 1
+        last = (_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         for index in range(last, 0 - 1, -1):
             indexedImageIcon = defaultListModel.remove(last)
-            defaultListModel.insertElementAt(indexedImageIcon, last - index)
+            defaultListModel.insertElementAt(indexedImageIcon, (_jw if [_jw for _jw in (last - index,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         if size > 0:
             self.imageJList.setSelectedIndex(0)
             self.updateImage()
@@ -464,6 +495,7 @@ class ImageUnifierJPanel(object):
         return self.imageProcessorInput
     
 
+    @java_hints(imageProcessorInput="ImageProcessorInput")
     def setImageProcessorInput(self, imageProcessorInput):
         from ab.org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
         self.imageProcessorInput = imageProcessorInput

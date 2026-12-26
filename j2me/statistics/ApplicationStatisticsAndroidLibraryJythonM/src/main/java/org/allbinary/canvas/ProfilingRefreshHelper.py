@@ -15,10 +15,13 @@
 # package org.allbinary.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import time
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.canvas.AndroidGameStatistics import AndroidGameStatistics
 
@@ -50,6 +53,7 @@ class ProfilingRefreshHelper(AndroidGameStatistics):
         ProfilingRefreshHelper._init_fields(self)
     
 
+    @java_hints(view="View")
     def initView(self, view):
         from ab.android.view.View import View
         java_super_call(super(ProfilingRefreshHelper, self), "initView", view)
@@ -62,9 +66,9 @@ class ProfilingRefreshHelper(AndroidGameStatistics):
         self.frameProcessingTimeElapsed = int(time.time() * 1000) - self.frameProcessingTimeElapsed
         if self.firstTime != True:
             if self.frameProcessingTimeElapsed > self.worstFrameProcessingTime:
-                self.worstFrameProcessingTime = self.frameProcessingTimeElapsed
+                self.worstFrameProcessingTime = (_jw if [_jw for _jw in (self.frameProcessingTimeElapsed,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if self.frameProcessingTimeElapsed < self.bestFrameProcessingTime:
-                self.bestFrameProcessingTime = self.frameProcessingTimeElapsed
+                self.bestFrameProcessingTime = (_jw if [_jw for _jw in (self.frameProcessingTimeElapsed,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         else:
             self.firstTime = False
         java_super_call(super(ProfilingRefreshHelper, self), "nextFrame")

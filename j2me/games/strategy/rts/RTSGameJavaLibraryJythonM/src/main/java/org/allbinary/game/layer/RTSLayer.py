@@ -15,11 +15,13 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer import MultiPlayerGameLayer
 from ab.org.allbinary.game.input.GameInputInterface import GameInputInterface
@@ -123,6 +125,7 @@ class RTSLayer(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(remoteInfo="RemoteInfo")
     def createSimulatedInstance(remoteInfo):
         from ab.org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
         from ab.org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
@@ -139,6 +142,7 @@ class RTSLayer(object):
         return RTSLayer(RemoteInfo.REMOTE_INFO, GroupFactory.getInstance().NULL_GROUP_ARRAY, StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, Health.NULL_HEALTH, NullRTSFormInputFactory.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance(), RectangleFactory.SINGLETON, 0, 0, TileLayerPositionIntoViewPosition())
     
 
+    @java_hints(remoteInfo="RemoteInfo", groupInterface="list[Group]", rootName="str", name="str", healthInterface="Health", rtsFormInput="RTSFormInput", animationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", emptyAnimationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", baseAnimationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", buildAnimationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", verticleBuildAnimationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", proceduralAnimationInterfaceFactoryInterface="ProceduralAnimationInterfaceFactoryInterface", rectangle="Rectangle", x="int", y="int", viewPosition="ViewPositionBase")
     def __init__(self, remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition):
         RTSLayer._java_defaults(self)
         from ab.org.allbinary.game.layer.GeographicMapCellPositionArea import GeographicMapCellPositionArea
@@ -177,6 +181,7 @@ class RTSLayer(object):
     
 
     # throws Exception
+    @java_hints(allBinaryGameLayerManager="AllBinaryGameLayerManager")
     def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager):
         from ab.org.allbinary.game.view.TileLayerPositionIntoViewPosition import TileLayerPositionIntoViewPosition
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
@@ -191,12 +196,14 @@ class RTSLayer(object):
     
 
     # throws Exception
+    @java_hints(geographicMapInterface="BasicGeographicMap")
     def updateWaypointBehavior(self, geographicMapInterface):
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
         self.geographicMapCellPositionAreaBase.update(geographicMapInterface)
     
 
     # throws Exception
+    @java_hints(rtsPlayerLayerInterface="RTSPlayerLayerInterface")
     def construct(self, rtsPlayerLayerInterface):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         from ab.org.allbinary.view.event.ViewPositionEventHandler import ViewPositionEventHandler
@@ -220,6 +227,7 @@ class RTSLayer(object):
         self.setSelected(False)
     
 
+    @java_hints(selected="bool")
     def setSelected(self, selected):
         self.selected = selected
     
@@ -243,11 +251,13 @@ class RTSLayer(object):
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processBuiltTick(self, allBinaryLayerManager):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         self.animationInterface = self.indexedButShouldBeRotationAnimationInterface
     
 
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processTick(self, allBinaryLayerManager):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         try:
@@ -260,6 +270,7 @@ class RTSLayer(object):
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager")
     def processInput(self, layerManager):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         pass
@@ -269,17 +280,20 @@ class RTSLayer(object):
         pass
     
 
+    @java_hints(trackingEvent="TrackingEvent")
     def onMovement(self, trackingEvent):
         from ab.org.allbinary.game.tracking.TrackingEvent import TrackingEvent
         pass
     
 
     # throws Exception
+    @java_hints(trackingEvent="TrackingEvent")
     def onMovementFound(self, trackingEvent):
         from ab.org.allbinary.game.tracking.TrackingEvent import TrackingEvent
         pass
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.view.ViewPositionBase import ViewPositionBase
@@ -291,6 +305,7 @@ class RTSLayer(object):
     
 
     # throws Exception
+    @java_hints(damage="int", damageType="int")
     def damage(self, damage, damageType):
         pass
     
@@ -319,8 +334,8 @@ class RTSLayer(object):
         if java_predicate(self.buildFrameTimeHelper, "isTimeTNT"):
             self.animationInterface = self.buildAnimationInterface
             self.verticleBuildAnimationInterface.nextFrame()
-            self.hackVerticleBuild += 1
-        self.percentCompleteP = int(100 * self.hackVerticleBuild / self.BUILD_VALUE)
+            self.hackVerticleBuild = self.hackVerticleBuild + 1 if self.hackVerticleBuild != 2147483647 else -2147483648
+        self.percentCompleteP = java_idiv((_jw if [_jw for _jw in (100 * self.hackVerticleBuild,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.BUILD_VALUE)
         self.getHudPaintable().updateInfo()
     
 
@@ -358,6 +373,7 @@ class RTSLayer(object):
         return self.level
     
 
+    @java_hints(level="int")
     def setLevel(self, level):
         self.level = level
     
@@ -372,12 +388,14 @@ class RTSLayer(object):
         return self.animationInterface
     
 
+    @java_hints(animationInterface="Animation")
     def setAnimationInterface(self, animationInterface):
         from ab.org.allbinary.animation.Animation import Animation
         self.animationInterface = animationInterface
     
 
     # throws Exception
+    @java_hints(targetGameLayer="PathFindingLayerInterface")
     def setTarget(self, targetGameLayer):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         anotherTargetDistance = self.layerDistanceUtil.getDistance(self, targetGameLayer)
@@ -397,6 +415,7 @@ class RTSLayer(object):
         return self.maxLevel
     
 
+    @java_hints(maxLevel="int")
     def setMaxLevel(self, maxLevel):
         self.maxLevel = maxLevel
     
@@ -406,6 +425,7 @@ class RTSLayer(object):
         return self.healthInterface
     
 
+    @java_hints(healthInterface="Health")
     def setHealthInterface(self, healthInterface):
         from ab.org.allbinary.game.health.Health import Health
         self.healthInterface = healthInterface
@@ -422,6 +442,7 @@ class RTSLayer(object):
     
 
     # throws Exception
+    @java_hints(destroyed="bool")
     def setDestroyed(self, destroyed):
         from ab.org.allbinary.game.combat.destroy.DestroyedLayerProcessor import DestroyedLayerProcessor
         from ab.org.allbinary.view.event.ViewPositionEventHandler import ViewPositionEventHandler
@@ -445,6 +466,7 @@ class RTSLayer(object):
     
 
     # throws Exception
+    @java_hints(ownerLayer="PathFindingLayerInterface")
     def handleCost(self, ownerLayer):
         pass
     
@@ -490,6 +512,7 @@ class RTSLayer(object):
     
 
     # throws Exception
+    @java_hints(geographicMapCellHistory="GeographicMapCellHistory", geographicMapCellPositionBasicArrayList="BasicArrayList")
     def init(self, geographicMapCellHistory, geographicMapCellPositionBasicArrayList):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -508,6 +531,7 @@ class RTSLayer(object):
         raise RuntimeError()
     
 
+    @java_hints(geographicMapCellPosition="GeographicMapCellPosition")
     def getMoveOutOfBuildAreaPath(self, geographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -515,17 +539,20 @@ class RTSLayer(object):
     
 
     # throws Exception
+    @java_hints(pathsList="BasicArrayList")
     def setClosestGeographicMapCellHistory(self, pathsList):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         pass
     
 
+    @java_hints(geographicMapCellPosition="GeographicMapCellPosition")
     def teleportTo(self, geographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         pass
     
 
     # throws Exception
+    @java_hints(resource="int")
     def setLoad(self, resource):
         pass
     
@@ -537,11 +564,13 @@ class RTSLayer(object):
     
 
     # throws Exception
+    @java_hints(reason="str")
     def trackTo(self, reason):
         pass
     
 
     # throws Exception
+    @java_hints(dx="int", dy="int")
     def trackToDXY(self, dx, dy):
         pass
     
@@ -556,6 +585,7 @@ class RTSLayer(object):
     
 
     # throws Exception
+    @java_hints(allbinaryLayer="AllBinaryLayer", cellPosition="GeographicMapCellPosition")
     def buildingChase(self, allbinaryLayer, cellPosition):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
@@ -577,6 +607,7 @@ class RTSLayer(object):
     
 
     @staticmethod
+    @java_hints(layerInterface="AllBinaryLayer")
     def isRTSLayer(layerInterface):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         if layerInterface.getType() >= RTSLayer.getMinStaticType() and layerInterface.getType() <= RTSLayer.getMaxStaticType():
@@ -601,10 +632,12 @@ class RTSLayer(object):
         return self.indexedButShouldBeRotationAnimationInterface
     
 
+    @java_hints(index="int")
     def setFrame(self, index):
         self.getRotationAnimationInterface().setFrame(index)
     
 
+    @java_hints(rotationAnimationInterface="RotationAnimation")
     def setRotationAnimationInterface(self, rotationAnimationInterface):
         from ab.org.allbinary.animation.RotationAnimation import RotationAnimation
         self.indexedButShouldBeRotationAnimationInterface = rotationAnimationInterface

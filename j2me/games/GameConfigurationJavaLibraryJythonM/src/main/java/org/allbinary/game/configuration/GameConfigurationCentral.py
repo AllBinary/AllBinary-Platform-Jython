@@ -15,7 +15,10 @@
 # package org.allbinary.game.configuration
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -46,7 +49,7 @@ class GameConfigurationCentral(object):
     @staticmethod
     def getInstance():
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if GameConfigurationCentral.SINGLETON == NullUtil.getInstance().NULL_OBJECT:
+        if GameConfigurationCentral.SINGLETON is NullUtil.getInstance().NULL_OBJECT:
             GameConfigurationCentral.SINGLETON = GameConfigurationCentral()
         return GameConfigurationCentral.SINGLETON
     
@@ -87,6 +90,7 @@ class GameConfigurationCentral(object):
         self.MAX_LAYERS = GameConfiguration("Max Layers", smallIntegerSingletonFactory.getAt(20), smallIntegerSingletonFactory.getAt(1), smallIntegerSingletonFactory.getAt(50))
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface")
     def load(self, abeClientInformation):
         from ab.org.allbinary.game.configuration.persistance.GameConfigurationPersistanceSingleton import GameConfigurationPersistanceSingleton
         from ab.org.allbinary.game.configuration.persistance.KeyValuePersistance import KeyValuePersistance
@@ -106,13 +110,14 @@ class GameConfigurationCentral(object):
                 hashtable = keyValuePersistance.get(0)
                 anyType = self.SCALE.getName()
                 value = hashtable.get(anyType)
-                self.SCALE.setValue(smallIntegerSingletonFactory.getAt(int(unicode(value))))
+                self.SCALE.setValue(smallIntegerSingletonFactory.getAt(int(int(value))))
             else:
                 self.logUtil.putF("No Game Configuration To Load", self, commonStrings.LOAD)
         except Exception as e:
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.LOAD, e)
     
 
+    @java_hints(gameControlFidelity="int")
     def setGameControlFidelity(self, gameControlFidelity):
         self.gameControlFidelity = gameControlFidelity
     
@@ -129,55 +134,55 @@ class GameConfigurationCentral(object):
         stringBuffer.append(commonStrings.COMMA_SEP)
         stringBuffer.append(self.SCALE.getName())
         stringBuffer.append(commonStrings.EQUALS)
-        stringBuffer.appendint(int(int(self.SCALE.getValue())))
+        stringBuffer.appendint(int(self.SCALE.getValue()))
         stringBuffer.append(commonStrings.COMMA_SEP)
         stringBuffer.append(self.ORIENTATION.getName())
         stringBuffer.append(commonStrings.EQUALS)
-        stringBuffer.appendint(int(int(self.ORIENTATION.getValue())))
+        stringBuffer.appendint(int(self.ORIENTATION.getValue()))
         stringBuffer.append(commonStrings.COMMA_SEP)
         stringBuffer.append(self.SENSOR_UPDATE_RATE.getName())
         stringBuffer.append(commonStrings.EQUALS)
-        stringBuffer.appendint(int(int(self.SENSOR_UPDATE_RATE.getValue())))
+        stringBuffer.appendint(int(self.SENSOR_UPDATE_RATE.getValue()))
         stringBuffer.append(commonStrings.COMMA_SEP)
         stringBuffer.append(self.VIBRATION.getName())
         stringBuffer.append(commonStrings.EQUALS)
-        stringBuffer.appendint(int(int(self.VIBRATION.getValue())))
+        stringBuffer.appendint(int(self.VIBRATION.getValue()))
         stringBuffer.append(commonStrings.COMMA_SEP)
         stringBuffer.append(self.CHALLENGE_LEVEL.getName())
         stringBuffer.append(commonStrings.EQUALS)
-        stringBuffer.appendint(int(int(self.CHALLENGE_LEVEL.getValue())))
+        stringBuffer.appendint(int(self.CHALLENGE_LEVEL.getValue()))
         stringBuffer.append(commonStrings.COMMA_SEP)
         stringBuffer.append(self.COLLIDE_DAMAGE.getName())
         stringBuffer.append(commonStrings.EQUALS)
-        stringBuffer.appendint(int(int(self.COLLIDE_DAMAGE.getValue())))
+        stringBuffer.appendint(int(self.COLLIDE_DAMAGE.getValue()))
         stringBuffer.append(commonStrings.COMMA_SEP)
         stringBuffer.append(self.DURABILITY_CHALLENGE_LEVEL.getName())
         stringBuffer.append(commonStrings.EQUALS)
-        stringBuffer.appendint(int(int(self.DURABILITY_CHALLENGE_LEVEL.getValue())))
+        stringBuffer.appendint(int(self.DURABILITY_CHALLENGE_LEVEL.getValue()))
         stringBuffer.append(commonStrings.COMMA_SEP)
         stringBuffer.append(self.SPEED_CHALLENGE_LEVEL.getName())
         stringBuffer.append(commonStrings.EQUALS)
-        stringBuffer.appendint(int(int(self.SPEED_CHALLENGE_LEVEL.getValue())))
+        stringBuffer.appendint(int(self.SPEED_CHALLENGE_LEVEL.getValue()))
         stringBuffer.append(commonStrings.COMMA_SEP)
         stringBuffer.append(self.ATTACK_CHALLENGE_LEVEL.getName())
         stringBuffer.append(commonStrings.EQUALS)
-        stringBuffer.appendint(int(int(self.ATTACK_CHALLENGE_LEVEL.getValue())))
+        stringBuffer.appendint(int(self.ATTACK_CHALLENGE_LEVEL.getValue()))
         stringBuffer.append(commonStrings.COMMA_SEP)
         stringBuffer.append(self.CONTROL_LEVEL.getName())
         stringBuffer.append(commonStrings.EQUALS)
-        stringBuffer.appendint(int(int(self.CONTROL_LEVEL.getValue())))
+        stringBuffer.appendint(int(self.CONTROL_LEVEL.getValue()))
         stringBuffer.append(commonStrings.COMMA_SEP)
         stringBuffer.append(self.SPEED.getName())
         stringBuffer.append(commonStrings.EQUALS)
-        stringBuffer.appendint(int(int(self.SPEED.getValue())))
+        stringBuffer.appendint(int(self.SPEED.getValue()))
         stringBuffer.append(commonStrings.COMMA_SEP)
         stringBuffer.append(self.MAX_GAME_OBJECTS.getName())
         stringBuffer.append(commonStrings.EQUALS)
-        stringBuffer.appendint(int(int(self.MAX_GAME_OBJECTS.getValue())))
+        stringBuffer.appendint(int(self.MAX_GAME_OBJECTS.getValue()))
         stringBuffer.append(commonStrings.COMMA_SEP)
         stringBuffer.append(self.MAX_LAYERS.getName())
         stringBuffer.append(commonStrings.EQUALS)
-        stringBuffer.appendint(int(int(self.MAX_LAYERS.getValue())))
+        stringBuffer.appendint(int(self.MAX_LAYERS.getValue()))
         return unicode(stringBuffer)
 
     def __str__(self):

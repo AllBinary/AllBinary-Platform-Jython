@@ -15,7 +15,10 @@
 # package org.allbinary.business.user.commerce.money.tax.modules
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.business.user.commerce.money.tax.modules.TaxModuleInterface import TaxModuleInterface
 
 
@@ -40,6 +43,7 @@ class SimpleStateTaxModule(TaxModuleInterface):
     
 
     # throws Exception
+    @java_hints(streetAddress="StreetAddress", storeFrontInterface="StoreFrontInterface")
     def getTaxRate(self, streetAddress, storeFrontInterface):
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
         from ab.org.allbinary.business.user.address.StreetAddress import StreetAddress
@@ -61,11 +65,11 @@ class SimpleStateTaxModule(TaxModuleInterface):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         self.streetAddress = streetAddress
         self.storeFrontInterface = storeFrontInterface
-        fileAbPath = AbPath(unicode(URLGLOBALS.getMainPath() + FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH) + self.storeFrontInterface.getName() + self.STATETAXPATH, self.STATETAXFILE)
+        fileAbPath = AbPath((_js if [_js for _js in (URLGLOBALS.getMainPath(),)][0] is not None else "null") + (_js if [_js for _js in (FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH,)][0] is not None else "null") + (_js if [_js for _js in (self.storeFrontInterface.getName(),)][0] is not None else "null") + (self.STATETAXPATH if self.STATETAXPATH is not None else "null"), self.STATETAXFILE)
         data = CryptFileReader(TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(fileAbPath)
         self.document = DomDocumentHelper.create(data)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAX):
-            self.logUtil.putF("Tax Doc: " + XmlDocumentHelper.toString(self.document), self, "getTaxRate")
+            self.logUtil.putF("Tax Doc: " + (_js if [_js for _js in (XmlDocumentHelper.toString(self.document),)][0] is not None else "null"), self, "getTaxRate")
         state = self.streetAddress.getState()
         country = self.streetAddress.getCountry()
         state = state.upper()
@@ -76,8 +80,8 @@ class SimpleStateTaxModule(TaxModuleInterface):
             streetAddressNode = DomSearchHelper.getNode(StreetAddressData.NAME, taxNodeChildren)
             taxableStreetAddress = StreetAddress(streetAddressNode)
             stringValidationUtil = StringValidationUtil.getInstance()
-            if not (stringValidationUtil.isEmpty(country)) and not (stringValidationUtil.isEmpty(taxableStreetAddress.getCountry())) and ((country > taxableStreetAddress.getCountry()) - (country < taxableStreetAddress.getCountry())) == 0:
-                if state is not None and taxableStreetAddress.getState() is not None and ((state > taxableStreetAddress.getState()) - (state < taxableStreetAddress.getState())) == 0:
+            if not (stringValidationUtil.isEmpty(country)) and not (stringValidationUtil.isEmpty(taxableStreetAddress.getCountry())) and java_compare_to(country, taxableStreetAddress.getCountry()) == 0:
+                if state is not None and taxableStreetAddress.getState() is not None and java_compare_to(state, taxableStreetAddress.getState()) == 0:
                     rateNode = DomSearchHelper.getNode(TaxData.RATE, taxNodeChildren)
                     taxRate = DomNodeHelper.getTextNodeValue(rateNode)
                     taxRateFloat = float(float(float(taxRate)) * .01)
@@ -85,6 +89,7 @@ class SimpleStateTaxModule(TaxModuleInterface):
         return float(0)
     
 
+    @java_hints(streetAddress="StreetAddress", storeFrontInterface="StoreFrontInterface")
     def isValid(self, streetAddress, storeFrontInterface):
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
         from ab.org.allbinary.business.user.address.StreetAddress import StreetAddress
@@ -107,15 +112,16 @@ class SimpleStateTaxModule(TaxModuleInterface):
         try:
             self.streetAddress = streetAddress
             self.storeFrontInterface = storeFrontInterface
-            fileAbPath = AbPath(unicode(URLGLOBALS.getMainPath() + FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH) + self.storeFrontInterface.getName() + self.STATETAXPATH, self.STATETAXFILE)
+            fileAbPath = AbPath((_js if [_js for _js in (URLGLOBALS.getMainPath(),)][0] is not None else "null") + (_js if [_js for _js in (FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH,)][0] is not None else "null") + (_js if [_js for _js in (self.storeFrontInterface.getName(),)][0] is not None else "null") + (self.STATETAXPATH if self.STATETAXPATH is not None else "null"), self.STATETAXFILE)
             data = CryptFileReader(TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(fileAbPath)
             self.document = DomDocumentHelper.create(data)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAX):
-                self.logUtil.putF("Tax Doc: " + XmlDocumentHelper.toString(self.document), self, self.commonStrings.IS_VALID)
+                self.logUtil.putF("Tax Doc: " + (_js if [_js for _js in (XmlDocumentHelper.toString(self.document),)][0] is not None else "null"), self, self.commonStrings.IS_VALID)
             country = self.streetAddress.getCountry()
             rootNode = self.document.getElementsByTagName(TransformInfoObjectConfigData.getInstance().NAME).item(0)
             nodeList = self.document.getElementsByTagName(TaxData.NAME)
-            for index in range(0, nodeList.getLength()):
+            index = 0
+            while index < nodeList.getLength():
                 node = nodeList.item(index)
                 taxNodeChildren = node.getChildNodes()
                 streetAddressNode = DomSearchHelper.getNode(StreetAddressData.NAME, taxNodeChildren)
@@ -130,12 +136,13 @@ class SimpleStateTaxModule(TaxModuleInterface):
                     self.logUtil.putF(unicode(stringBuffer), self, self.commonStrings.IS_VALID)
                 taxableStreetAddress = StreetAddress(streetAddressNode)
                 stringValidationUtil = StringValidationUtil.getInstance()
-                if not (stringValidationUtil.isEmpty(country)) and not (stringValidationUtil.isEmpty(taxableStreetAddress.getCountry())) and taxableStreetAddress.getCountry().compareTo(self.ALL) == 0:
+                if not (stringValidationUtil.isEmpty(country)) and not (stringValidationUtil.isEmpty(taxableStreetAddress.getCountry())) and java_compare_to(taxableStreetAddress.getCountry(), self.ALL) == 0:
                     return True
-                if not (stringValidationUtil.isEmpty(country)) and not (stringValidationUtil.isEmpty(taxableStreetAddress.getCountry())) and ((country > taxableStreetAddress.getCountry()) - (country < taxableStreetAddress.getCountry())) == 0:
+                if not (stringValidationUtil.isEmpty(country)) and not (stringValidationUtil.isEmpty(taxableStreetAddress.getCountry())) and java_compare_to(country, taxableStreetAddress.getCountry()) == 0:
                     state = self.streetAddress.getState()
                     if state is not None:
                         return True
+                index += 1
             return False
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):

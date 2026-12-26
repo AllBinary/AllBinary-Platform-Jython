@@ -15,7 +15,10 @@
 # package org.allbinary.business.category.hierarchy
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
 
 
@@ -39,6 +42,7 @@ class CategoryHierarchy(CategoryHierarchyInterface):
             CategoryHierarchy._constructor3_2(self, *args)
     
 
+    @java_hints(rootCategoryInterface="CategoryInterface", parentCategoryInterface="CategoryInterface")
     def _constructor2(self, rootCategoryInterface, parentCategoryInterface):
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
         CategoryHierarchy._init_fields(self)
@@ -47,6 +51,7 @@ class CategoryHierarchy(CategoryHierarchyInterface):
         self.setParent(parentCategoryInterface)
     
 
+    @java_hints(rootCategoryInterface="CategoryInterface", parentCategoryInterface="CategoryInterface", level="int")
     def _constructor3_1(self, rootCategoryInterface, parentCategoryInterface, level):
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
         CategoryHierarchy._init_fields(self)
@@ -55,6 +60,7 @@ class CategoryHierarchy(CategoryHierarchyInterface):
         self.setParent(parentCategoryInterface)
     
 
+    @java_hints(rootCategoryInterface="CategoryInterface", parentCategoryInterface="CategoryInterface", categoryPropertiesHashMap="HashMap")
     def _constructor3_2(self, rootCategoryInterface, parentCategoryInterface, categoryPropertiesHashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.category.CategoryData import CategoryData
@@ -62,7 +68,7 @@ class CategoryHierarchy(CategoryHierarchyInterface):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         CategoryHierarchy._init_fields(self)
         levelString = StringUtil.getInstance().getNonNull(categoryPropertiesHashMap.get(CategoryData.getInstance().LEVEL))
-        self.level = int(unicode(levelString))
+        self.level = int(int(levelString))
         self.setRoot(rootCategoryInterface)
         self.setParent(parentCategoryInterface)
     
@@ -72,18 +78,21 @@ class CategoryHierarchy(CategoryHierarchyInterface):
     
 
     def getLevelString(self):
-        return unicode(self.level)
+        return java_str(self.level)
     
 
+    @java_hints(level="int")
     def setLevel(self, level):
         self.level = level
     
 
+    @java_hints(categoryInterface="CategoryInterface")
     def setParent(self, categoryInterface):
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
         self.parentCategoryInterface = categoryInterface
     
 
+    @java_hints(categoryInterface="CategoryInterface")
     def setRoot(self, categoryInterface):
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
         self.rootCategoryInterface = categoryInterface

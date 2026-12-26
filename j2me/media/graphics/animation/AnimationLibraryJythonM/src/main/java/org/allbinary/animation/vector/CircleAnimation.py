@@ -15,9 +15,11 @@
 # package org.allbinary.animation.vector
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.animation.Animation import Animation
 from ab.org.allbinary.graphics.color.ColorCompositeInterface import ColorCompositeInterface
@@ -33,11 +35,12 @@ class CircleAnimation(object):
 
     def _init_fields(self):
         from ab.org.allbinary.math.AngleFactory import AngleFactory
-        self.TOTAL_ANGLE = int(AngleFactory.getInstance().TOTAL_ANGLE)
+        self.TOTAL_ANGLE = AngleFactory.getInstance().TOTAL_ANGLE
         if "width" not in vars(self): self.width = 0
         if "height" not in vars(self): self.height = 0
     
 
+    @java_hints(width="int", height="int", basicColor="BasicColor")
     def __init__(self, width, height, basicColor):
         CircleAnimation._java_defaults(self)
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
@@ -52,6 +55,7 @@ class CircleAnimation(object):
         pass
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
@@ -63,6 +67,7 @@ class CircleAnimation(object):
         return java_super_call(super(CircleAnimation, self), "getBasicColorP")
     
 
+    @java_hints(basicColor="BasicColor")
     def setBasicColorP(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         java_super_call(super(CircleAnimation, self), "setBasicColorP", basicColor)

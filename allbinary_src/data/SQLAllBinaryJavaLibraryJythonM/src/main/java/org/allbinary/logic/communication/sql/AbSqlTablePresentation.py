@@ -15,8 +15,10 @@
 # package org.allbinary.logic.communication.sql
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.logic.communication.sql.AbSqlBasic import AbSqlBasic
 
 
@@ -24,6 +26,7 @@ from ab.org.allbinary.logic.communication.sql.AbSqlBasic import AbSqlBasic
 class AbSqlTablePresentation(AbSqlBasic):
     
 
+    @java_hints(databaseConnectionInfoInterface="DbConnectionInfo")
     def __init__(self, databaseConnectionInfoInterface):
         from ab.org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
         super(AbSqlTablePresentation, self).__init__(databaseConnectionInfoInterface)

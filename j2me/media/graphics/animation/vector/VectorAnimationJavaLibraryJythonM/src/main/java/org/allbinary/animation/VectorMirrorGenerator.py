@@ -15,7 +15,9 @@
 # package org.allbinary.animation
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -38,6 +40,7 @@ class VectorMirrorGenerator(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(points="list[list[list[int]]]", width="int")
     def getInstance_j2_1(self, points, width):
         from ab.org.allbinary.graphics.PointFactory import PointFactory
         from ab.org.allbinary.logic.NullUtil import NullUtil
@@ -70,6 +73,7 @@ class VectorMirrorGenerator(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(pointBasicArrayList="BasicArrayList", width="int")
     def getInstance_j2_2(self, pointBasicArrayList, width):
         from ab.org.allbinary.graphics.pipeline.BasicGraphicsPipeline import BasicGraphicsPipeline
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList

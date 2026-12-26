@@ -15,8 +15,10 @@
 # package org.allbinary.graphics
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.logic.util.cache.BaseCircularPool import BaseCircularPool
 
 
@@ -24,14 +26,15 @@ from ab.org.allbinary.logic.util.cache.BaseCircularPool import BaseCircularPool
 class GPointCircularPool(BaseCircularPool):
     
 
+    @java_hints(size="int")
     def __init__(self, size):
         from ab.org.allbinary.graphics.CustomGPoint import CustomGPoint
         from ab.org.allbinary.util.CircularIndexUtil import CircularIndexUtil
         super(GPointCircularPool, self).__init__()
         self.circularIndexUtil = CircularIndexUtil.createInstance(size)
         self.OBJECT_ARRAY = [None] * (size)
-        for index in range(size - 1, 0 - 1, -1):
-            self.OBJECT_ARRAY[index] = CustomGPoint.getInstance3(0, 0)
+        for index in range((_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
+            self.OBJECT_ARRAY.__setitem__(index, CustomGPoint.getInstance3(0, 0))
 # from org.allbinary.util.CircularIndexUtil import CircularIndexUtil
 
 

@@ -3,7 +3,9 @@
 # package org.allbinary.graphics.opengles.shader
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class OpenGLObject3dProcessor(object):
@@ -16,11 +18,13 @@ class OpenGLObject3dProcessor(object):
         OpenGLObject3dProcessor._init_fields(self)
     
 
+    @java_hints(gl="GL10", object3d="object")
     def process_j2(self, gl, object3d):
         from ab.javax.microedition.khronos.opengles.GL10 import GL10
         pass
     
 
+    @java_hints(gl="GL10", object3d="object", index="int")
     def process_j3(self, gl, object3d, index):
         from ab.javax.microedition.khronos.opengles.GL10 import GL10
         pass

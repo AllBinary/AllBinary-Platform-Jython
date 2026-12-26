@@ -15,8 +15,11 @@
 # package org.allbinary.logic.visual.theme
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 from ab.org.allbinary.logic.control.validate.ValidationInterface import ValidationInterface
@@ -53,6 +56,7 @@ class ThemeValidation(object):
             ThemeValidation._constructor2_2(self, *args)
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", cssStyleValidation="CssStyleValidation", categoryThemePath="str")
     def _constructor3(self, transformInfoInterface, cssStyleValidation, categoryThemePath):
         from ab.org.allbinary.logic.io.path.AbPathData import AbPathData
         from ab.org.allbinary.logic.io.path.PathUtil import PathUtil
@@ -68,6 +72,7 @@ class ThemeValidation(object):
         self.init()
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", hashMap="HashMap")
     def _constructor2_1(self, transformInfoInterface, hashMap):
         from ab.org.allbinary.logic.visual.theme.ThemeData import ThemeData
         from ab.java.util.HashMap import HashMap
@@ -98,6 +103,7 @@ class ThemeValidation(object):
         self.init()
     
 
+    @java_hints(storeThemeCategoryInterface="StoreThemeCategoryInterface", node="Node")
     def _constructor2_2(self, storeThemeCategoryInterface, node):
         from ab.org.allbinary.logic.visual.theme.ThemeData import ThemeData
         from ab.org.allbinary.logic.visual.theme.ThemeData import ThemeData
@@ -133,11 +139,12 @@ class ThemeValidation(object):
     
 
     # throws Exception
+    @java_hints(storeThemeCategoryInterface="StoreThemeCategoryInterface")
     def init_j1(self, storeThemeCategoryInterface):
         from ab.org.allbinary.business.category.store.theme.StoreThemeCategoryInterface import StoreThemeCategoryInterface
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
-        self.fileAbPath = AbPath(unicode(storeThemeCategoryInterface.getRootFilePath()) + unicode(self.categoryAbPath), StringUtil.getInstance().EMPTY_STRING)
+        self.fileAbPath = AbPath((_js if [_js for _js in (unicode(storeThemeCategoryInterface.getRootFilePath()),)][0] is not None else "null") + (_js if [_js for _js in (unicode(self.categoryAbPath),)][0] is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
         self.webAppAbPath = storeThemeCategoryInterface.getWebAppPath()
 
     def init(self, *args):
@@ -161,7 +168,7 @@ class ThemeValidation(object):
     
 
     def getPreviewImagePath(self):
-        return unicode(self.webAppAbPath) + unicode(self.categoryAbPath)
+        return (_js if [_js for _js in (unicode(self.webAppAbPath),)][0] is not None else "null") + (_js if [_js for _js in (unicode(self.categoryAbPath),)][0] is not None else "null")
     
 
     def getPath(self):
@@ -178,7 +185,7 @@ class ThemeValidation(object):
         from ab.org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail.CssStyleValidation import CssStyleValidation
         from ab.org.w3c.dom.Document import Document
         if self.styleValidationInterface is None:
-            cssStyleFileAbPath = AbPath(unicode(self.fileAbPath), self.themeName + unicode(AbPathData.getInstance().EXTENSION_SEP) + unicode(CategoryData.getInstance().UNCRYPTED_EXTENSION))
+            cssStyleFileAbPath = AbPath(unicode(self.fileAbPath), (self.themeName if self.themeName is not None else "null") + (_js if [_js for _js in (AbPathData.getInstance().EXTENSION_SEP,)][0] is not None else "null") + (_js if [_js for _js in (CategoryData.getInstance().UNCRYPTED_EXTENSION,)][0] is not None else "null"))
             cryptFileReader = CryptFileReader(CategoryData.getInstance().UNCRYPTED_EXTENSION, CategoryData.getInstance().ENCRYPTED_EXTENSION)
             document = DomDocumentHelper.create(cryptFileReader.get(cssStyleFileAbPath))
             self.styleValidationInterface = CssStyleValidation(document)
@@ -201,7 +208,7 @@ class ThemeValidation(object):
             if not (java_predicate(self.getCssStyleValidation(), "isValid")):
                 isValid = False
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("End: " + unicode(isValid), self, self.commonStrings.IS_VALID)
+                self.logUtil.putF("End: " + java_str(isValid), self, self.commonStrings.IS_VALID)
             return isValid
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
@@ -228,6 +235,7 @@ class ThemeValidation(object):
         return None
     
 
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
@@ -263,6 +271,7 @@ class ThemeValidation(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.logic.visual.theme.ThemeData import ThemeData
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper

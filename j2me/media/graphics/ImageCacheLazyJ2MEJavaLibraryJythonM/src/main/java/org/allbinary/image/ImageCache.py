@@ -15,6 +15,7 @@
 # package org.allbinary.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import time
 from ab.java.lang.JavaMonitor import java_monitor, java_wait
@@ -22,6 +23,8 @@ from ab.java.lang.JavaRuntimeStatic import java_new_inner
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.canvas.Processor import Processor
@@ -67,7 +70,7 @@ class ImageCache(ImageCacheBase):
             if size == 0:
                 progressCanvas = ProgressCanvasFactory.getInstance()
                 progressCanvas.endIfPaintedSinceStart()
-            elif self._java_outer.totalLoaded > int(size / 12):
+            elif self._java_outer.totalLoaded > java_idiv(size, 12):
                 progressCanvas = ProgressCanvasFactory.getInstance()
                 progressCanvas.endIfPaintedSinceStart()
                 self._java_outer.endProcessor = java_new_inner(self, ImageCache.NotHTMLEndProcessor)
@@ -127,7 +130,7 @@ class ImageCache(ImageCacheBase):
         self.totalLoaded = 0
         self.progressEnded = False
         self.hasAnyLazyAnimationFactories = False
-        self.processor = java_new_inner(self, FirstProcessor)
+        self.processor = java_new_inner(self, ImageCache.FirstProcessor)
         self.endProcessor = Processor.getInstance()
         self.LOAD_IMAGE_FOR_ANIMATION = "Load Image Animation"
     
@@ -155,6 +158,7 @@ class ImageCache(ImageCacheBase):
                 logUtil.putF(self.commonStrings.EXCEPTION, self, self.commonStrings.END_METHOD_NAME)
     
 
+    @java_hints(renderer="object")
     def addListener(self, renderer):
         pass
     
@@ -215,7 +219,7 @@ class ImageCache(ImageCacheBase):
             if java_predicate(self.loadNowList, "isEmpty") and (not (isHTML) or self.firstTime):
                 progressCanvas.endFromInitialLazyLoadingComplete()
             else:
-                if self.totalLoaded % 10 == 0:
+                if java_irem(self.totalLoaded, 10) == 0:
                     progressCanvas.addNormalPortion(1, self.LOAD_IMAGE_FOR_ANIMATION)
     
 
@@ -247,6 +251,7 @@ class ImageCache(ImageCacheBase):
     
 
     # throws Exception
+    @java_hints(lazyImageRotationAnimation="LazyImageRotationAnimation")
     def loadImageForLazyAnimation(self, lazyImageRotationAnimation):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.allbinary.animation.image.LazyImageRotationAnimation import LazyImageRotationAnimation
@@ -269,6 +274,7 @@ class ImageCache(ImageCacheBase):
     
 
     # throws Exception
+    @java_hints(image="Image")
     def loadImage(self, image):
         from ab.javax.microedition.lcdui.Image import Image
         if java_predicate(image, "isReady"):
@@ -277,7 +283,7 @@ class ImageCache(ImageCacheBase):
             if image.getImage() is not None:
                 if image.setReady():
                     if java_predicate(image, "isReady"):
-                        self.totalLoaded += 1
+                        self.totalLoaded = self.totalLoaded + 1 if self.totalLoaded != 2147483647 else -2147483648
                         return True
             else:
                 key = image.getName()
@@ -291,12 +297,14 @@ class ImageCache(ImageCacheBase):
     
 
     # throws Exception
+    @java_hints(image="Image", image2="Image")
     def init(self, image, image2):
         from ab.javax.microedition.lcdui.Image import Image
         image.init(image2.getImage())
     
 
     # throws Exception
+    @java_hints(key="str")
     def creatImage(self, key):
         from ab.org.allbinary.image.ImageFactory import ImageFactory
         from ab.java.io.InputStream import InputStream
@@ -308,28 +316,30 @@ class ImageCache(ImageCacheBase):
     
 
     # throws Exception
+    @java_hints(caller="str", width="int", height="int")
     def get(self, caller, width, height):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.javax.microedition.lcdui.NullImage import NullImage
         foundIndex = self.getIndexWH(width, height)
         image = self.getFromAvailable(foundIndex, width, height)
-        if image == NullImage.NULL_IMAGE:
-            self.volume += width * height
+        if image is NullImage.NULL_IMAGE:
+            self.volume = (_jw if [_jw for _jw in (self.volume + width * height,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if self.volume > 32000:
                 self.tsUtil.gc()
                 self.volume = 0
             image = self.createImage(caller, width, height)
-            if self.nextIndex > len(self.widths) - 1:
+            if self.nextIndex > (_jw if [_jw for _jw in (len(self.widths) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                 if foundIndex == -1:
                     foundIndex = self.nextIndex
                     self.widths[self.nextIndex] = width
                     self.heights[self.nextIndex] = height
-                    self.nextIndex += 1
+                    self.nextIndex = self.nextIndex + 1 if self.nextIndex != 2147483647 else -2147483648
                 self.listOfList[foundIndex].add(image)
         return image
     
 
     # throws Exception
+    @java_hints(key="object")
     def getWithKey(self, key):
         from ab.java.io.InputStream import InputStream
         from ab.javax.microedition.lcdui.Image import Image
@@ -338,7 +348,7 @@ class ImageCache(ImageCacheBase):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         from ab.org.allbinary.system.Memory import Memory
         image = self.getImage(key)
-        if image == NullImage.NULL_IMAGE:
+        if image is NullImage.NULL_IMAGE:
             inputStream = None
             try:
                 image = self.createImageFromInputStream(key, inputStream)
@@ -354,6 +364,7 @@ class ImageCache(ImageCacheBase):
         return image
     
 
+    @java_hints(key="object")
     def getIndex(self, key):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.game.gd.resource.GDResources import GDResources
@@ -369,6 +380,7 @@ class ImageCache(ImageCacheBase):
     
 
     # throws Exception
+    @java_hints(key="object", inputStream="InputStream")
     def createImageFromInputStream(self, key, inputStream):
         from ab.java.io.InputStream import InputStream
         from ab.javax.microedition.lcdui.Image import Image
@@ -390,11 +402,13 @@ class ImageCache(ImageCacheBase):
     
 
     # throws Exception
+    @java_hints(key="str", width="int", height="int")
     def createImageLater(self, key, width, height):
         from ab.javax.microedition.lcdui.Image import Image
         return Image.createImageLater(key, width, height)
     
 
+    @java_hints(lazyImageRotationAnimation="LazyImageRotationAnimation")
     def getAssociated(self, lazyImageRotationAnimation):
         from ab.org.allbinary.animation.image.LazyImageRotationAnimation import LazyImageRotationAnimation
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -413,6 +427,7 @@ class ImageCache(ImageCacheBase):
         return list_
     
 
+    @java_hints(lazyImageRotationAnimation="LazyImageRotationAnimation")
     def add(self, lazyImageRotationAnimation):
         from ab.org.allbinary.animation.image.LazyImageRotationAnimation import LazyImageRotationAnimation
         with java_monitor(self.lock):
@@ -420,6 +435,7 @@ class ImageCache(ImageCacheBase):
     
 
     # throws Exception
+    @java_hints(lazyImageRotationAnimation="LazyImageRotationAnimation")
     def insertFirst(self, lazyImageRotationAnimation):
         from ab.org.allbinary.animation.image.LazyImageRotationAnimation import LazyImageRotationAnimation
         if self.loadNowList.contains(lazyImageRotationAnimation):

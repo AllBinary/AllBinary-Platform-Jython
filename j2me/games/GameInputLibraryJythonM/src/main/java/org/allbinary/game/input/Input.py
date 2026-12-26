@@ -15,7 +15,10 @@
 # package org.allbinary.game.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class Input(object):
@@ -26,6 +29,7 @@ class Input(object):
         self.name = StringUtil.getInstance().EMPTY_STRING
     
 
+    @java_hints(id="int", name="str")
     def __init__(self, id, name):
         Input._init_fields(self)
         self.setId(id)
@@ -36,6 +40,7 @@ class Input(object):
         return self.id
     
 
+    @java_hints(key="int")
     def setId(self, key):
         self.id = key
     
@@ -44,6 +49,7 @@ class Input(object):
         return self.name
     
 
+    @java_hints(keyName="str")
     def setName(self, keyName):
         self.name = keyName
     

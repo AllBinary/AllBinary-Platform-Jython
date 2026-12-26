@@ -15,7 +15,10 @@
 # package org.allbinary.graphics.j2me.workarea.tools
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -40,6 +43,7 @@ class PointsDomUtil(object):
     
 
     # throws Exception
+    @java_hints(canvasDom="CanvasDom", pointVector="BasicArrayList")
     def toDom(self, canvasDom, pointVector):
         from ab.org.allbinary.graphics.j2me.workarea.tools.PointsUtil import PointsUtil
         from ab.org.allbinary.graphics.GPoint import GPoint
@@ -60,7 +64,7 @@ class PointsDomUtil(object):
         if index < size and index < size2:
             rotatedFirstPoint = tempPointVector.get(index)
             firstPoint = pointVector.get(index)
-            index += 1
+            index = index + 1 if index != 2147483647 else -2147483648
         while index < size and index < size2:
             lineNode = document.createElement(self.LINE)
             rotatedSecondPoint = tempPointVector.get(index)
@@ -76,10 +80,11 @@ class PointsDomUtil(object):
             firstPoint = secondPoint
             rotatedFirstPoint = rotatedSecondPoint
             linesNode.appendChild(lineNode)
-            index += 1
+            index = index + 1 if index != 2147483647 else -2147483648
         return linesNode
     
 
+    @java_hints(point="GPoint", pointName="str")
     def getPointNode(self, point, pointName):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.graphics.j2me.workarea.WorkAreaJPanel import WorkAreaJPanel
@@ -89,10 +94,10 @@ class PointsDomUtil(object):
         document = WorkAreaJPanel.getDocument()
         pointNode = document.createElement(pointName)
         xNode = document.createElement(PositionStrings.getInstance().X)
-        xTextNode = document.createTextNode(unicode(point.getX()))
+        xTextNode = document.createTextNode(java_str(point.getX()))
         xNode.appendChild(xTextNode)
         yNode = document.createElement(PositionStrings.getInstance().Y)
-        yTextNode = document.createTextNode(unicode(point.getY()))
+        yTextNode = document.createTextNode(java_str(point.getY()))
         yNode.appendChild(yTextNode)
         pointNode.appendChild(xNode)
         pointNode.appendChild(yNode)

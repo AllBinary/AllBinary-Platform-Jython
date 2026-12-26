@@ -15,7 +15,9 @@
 # package org.allbinary.logic.system.security.licensing.client
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 
 
@@ -35,10 +37,12 @@ class AbeLicenseClient(object):
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface")
     def get(self, abeClientInformation):
         with self._lock:
             return AbeLicenseClient.__dict__["_get_unlocked"].__get__(self, AbeLicenseClient)(abeClientInformation)
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface")
     def _get_unlocked(self, abeClientInformation):
         from ab.org.allbinary.logic.system.security.licensing.client.XmlRpcAbeLicenseRetrievalClient import XmlRpcAbeLicenseRetrievalClient
         from ab.org.allbinary.business.init.LicenseInitInfo import LicenseInitInfo

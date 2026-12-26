@@ -15,9 +15,11 @@
 # package org.allbinary.input.motion.gesture
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import math
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class MotionGestureRecognizer(object):
@@ -39,6 +41,7 @@ class MotionGestureRecognizer(object):
         if "motionEventCircularPool" not in vars(self): self.motionEventCircularPool = None
     
 
+    @java_hints(id="int")
     def __init__(self, id):
         from ab.org.allbinary.input.motion.gesture.observer.BasicMotionGesturesHandler import BasicMotionGesturesHandler
         from ab.org.allbinary.input.motion.gesture.observer.MotionEventCircularPool import MotionEventCircularPool
@@ -64,6 +67,7 @@ class MotionGestureRecognizer(object):
     
 
     # throws Exception
+    @java_hints(current="GPoint", deviceId="int", button="int")
     def processPressedMotionEvent(self, current, deviceId, button):
         from ab.org.allbinary.input.motion.gesture.TouchMotionGestureFactory import TouchMotionGestureFactory
         from ab.org.allbinary.graphics.GPoint import GPoint
@@ -78,6 +82,7 @@ class MotionGestureRecognizer(object):
     
 
     # throws Exception
+    @java_hints(current="GPoint", deviceId="int", button="int")
     def processReleasedMotionEvent(self, current, deviceId, button):
         from ab.org.allbinary.input.motion.gesture.TouchMotionGestureFactory import TouchMotionGestureFactory
         from ab.org.allbinary.graphics.GPoint import GPoint
@@ -90,13 +95,14 @@ class MotionGestureRecognizer(object):
     
 
     # throws Exception
+    @java_hints(current="GPoint", deviceId="int", buttonMask="int")
     def processDraggedMotionEvent(self, current, deviceId, buttonMask):
         from ab.org.allbinary.input.motion.gesture.TouchMotionGestureFactory import TouchMotionGestureFactory
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.input.motion.gesture.configuration.MotionGestureConfiguration import MotionGestureConfiguration
         from ab.org.allbinary.input.motion.gesture.configuration.MotionGestureConfigurationFactory import MotionGestureConfigurationFactory
         from ab.org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
-        if self.previous == self.origin or self.intermediate == self.origin:
+        if self.previous is self.origin or self.intermediate is self.origin:
             self.previous = current
             self.intermediate = current
             return
@@ -148,6 +154,7 @@ class MotionGestureRecognizer(object):
     
 
     # throws Exception
+    @java_hints(current="GPoint", deviceId="int", button="int")
     def processMovedMotionEvent(self, current, deviceId, button):
         from ab.org.allbinary.input.motion.gesture.TouchMotionGestureFactory import TouchMotionGestureFactory
         from ab.org.allbinary.graphics.GPoint import GPoint
@@ -160,6 +167,7 @@ class MotionGestureRecognizer(object):
     
 
     # throws Exception
+    @java_hints(current="GPoint", deviceId="int", button="int")
     def processScrolledMotionEvent(self, current, deviceId, button):
         from ab.org.allbinary.input.motion.gesture.TouchMotionGestureFactory import TouchMotionGestureFactory
         from ab.org.allbinary.graphics.GPoint import GPoint

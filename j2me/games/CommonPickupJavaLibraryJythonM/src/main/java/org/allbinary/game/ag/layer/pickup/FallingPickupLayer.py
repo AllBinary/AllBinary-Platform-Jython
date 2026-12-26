@@ -15,8 +15,10 @@
 # package org.allbinary.game.ag.layer.pickup
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.layer.pickup.PickupLayer import PickupLayer
 from ab.org.allbinary.game.tick.TickableInterface import TickableInterface
@@ -28,6 +30,7 @@ class FallingPickupLayer(object):
     NAME = "FallingPickupLayer"
     
 
+    @java_hints(remoteInfo="RemoteInfo")
     def __init__(self, remoteInfo):
         from ab.org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
         from ab.org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory import CountedPickedUpLayerInterfaceFactory
@@ -38,9 +41,10 @@ class FallingPickupLayer(object):
         super(FallingPickupLayer, self).__init__(FallingPickupLayer.NAME, remoteInfo, 0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory.getFactoryInstance().getInstance(0), Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0), ViewPosition.getInstanceD())
     
 
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processTick(self, allBinaryLayerManager):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        self.setPosition(self.x, self.y + 1, self.z)
+        self.setPosition(self.x, (_jw if [_jw for _jw in (self.y + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.z)
     
 
     def implmentsTickableInterface(self):

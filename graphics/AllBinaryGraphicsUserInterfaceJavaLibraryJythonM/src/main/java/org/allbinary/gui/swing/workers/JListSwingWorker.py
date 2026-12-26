@@ -15,8 +15,10 @@
 # package org.allbinary.gui.swing.workers
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 # from javax.swing.SwingWorker import SwingWorker
 
 
@@ -31,6 +33,7 @@ class JListSwingWorker(SwingWorker):
         if "listModel" not in vars(self): self.listModel = None
     
 
+    @java_hints(jList="JList", listModel="ListModel")
     def __init__(self, jList, listModel):
         JListSwingWorker._java_defaults(self)
         super(JListSwingWorker, self).__init__()
@@ -51,6 +54,7 @@ class JListSwingWorker(SwingWorker):
         return self.jList
     
 
+    @java_hints(jList="JList")
     def setJList(self, jList):
         self.jList = jList
     
@@ -59,6 +63,7 @@ class JListSwingWorker(SwingWorker):
         return self.listModel
     
 
+    @java_hints(listModel="ListModel")
     def setListModel(self, listModel):
         self.listModel = listModel
 # from javax.swing.JList import JList

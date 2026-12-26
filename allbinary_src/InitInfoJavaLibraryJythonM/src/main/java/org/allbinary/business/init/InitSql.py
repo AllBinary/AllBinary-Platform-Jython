@@ -15,7 +15,10 @@
 # package org.allbinary.business.init
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 
 
@@ -54,21 +57,25 @@ class InitSql(object):
         self.INSERT_END = "')"
     
 
+    @java_hints(databaseConnectionInfoInterface="DbConnectionInfo")
     def __init__(self, databaseConnectionInfoInterface):
         from ab.org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
         InitSql._init_fields(self)
         self.setDatabaseConnectionInfoInterface(databaseConnectionInfoInterface)
     
 
+    @java_hints(tableName="str")
     def setTable(self, tableName):
         self.tableName = tableName
     
 
+    @java_hints(databaseConnectionInfoInterface="DbConnectionInfo")
     def setDatabaseConnectionInfoInterface(self, databaseConnectionInfoInterface):
         from ab.org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
         self.databaseConnectionInfoInterface = databaseConnectionInfoInterface
     
 
+    @java_hints(tableData="str")
     def createTable(self, tableData):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -91,7 +98,7 @@ class InitSql(object):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        sqlStatement = unicode(self.sqlStrings.DROP_TABLE) + self.tableName
+        sqlStatement = (self.sqlStrings.DROP_TABLE if self.sqlStrings.DROP_TABLE is not None else "null") + (self.tableName if self.tableName is not None else "null")
         try:
             self.executeSQLStatement(sqlStatement)
             return True
@@ -101,6 +108,7 @@ class InitSql(object):
             return False
     
 
+    @java_hints(keysAndValues="HashMap")
     def getRow(self, keysAndValues):
         from ab.java.util.HashMap import HashMap
         from ab.java.util.Set import Set
@@ -119,16 +127,16 @@ class InitSql(object):
             size = len(keyArray)
             for i in range(0, size):
                 key = keyArray[i]
-                value = unicode(keysAndValues.get(key))
+                value = java_new_string(keysAndValues.get(key))
                 stringBuffer.append(key)
                 stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
                 stringBuffer.append(self.getValue(value))
                 stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-                if i < size - 1:
+                if i < (_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                     stringBuffer.append(self.sqlStrings.AND)
             sqlStatement = unicode(stringBuffer)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                PreLogUtil.put(unicode(self.sqlStrings.SQL_STATEMENT_LABEL) + sqlStatement, self.INIT_SQL, self.METHOD_GET_ROW)
+                PreLogUtil.put((self.sqlStrings.SQL_STATEMENT_LABEL if self.sqlStrings.SQL_STATEMENT_LABEL is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self.INIT_SQL, self.METHOD_GET_ROW)
             rset = self.executeSQLStatement(sqlStatement)
             resultSetMetaData = rset.getMetaData()
             while rset.next():
@@ -139,21 +147,23 @@ class InitSql(object):
                     field = rset.getString(columnName)
                     result.put(columnName, field)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    PreLogUtil.put(self.ROW_VALUE_LABEL + unicode(result), self.INIT_SQL, self.METHOD_GET_ROW)
+                    PreLogUtil.put((self.ROW_VALUE_LABEL if self.ROW_VALUE_LABEL is not None else "null") + (_js if [_js for _js in (unicode(result),)][0] is not None else "null"), self.INIT_SQL, self.METHOD_GET_ROW)
                 return result
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
                 PreLogUtil.put(self.NO_RESULTS_IN_RESULT_SET, self.INIT_SQL, self.METHOD_GET_ROW)
             return None
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                PreLogUtil.putOE(self.FAILED_SQL_STATEMENT + unicode(stringBuffer), self.INIT_SQL, self.METHOD_GET_ROW, e)
+                PreLogUtil.putOE((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + java_str(stringBuffer), self.INIT_SQL, self.METHOD_GET_ROW, e)
             return None
     
 
+    @java_hints(key="str", value="str", updatedKeyValuePairs="HashMap")
     def updateWhere(self, key, value, updatedKeyValuePairs):
         with self._lock:
             return InitSql.__dict__["_updateWhere_unlocked"].__get__(self, InitSql)(key, value, updatedKeyValuePairs)
 
+    @java_hints(key="str", value="str", updatedKeyValuePairs="HashMap")
     def _updateWhere_unlocked(self, key, value, updatedKeyValuePairs):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
@@ -179,7 +189,7 @@ class InitSql(object):
                     pass
                 stringBuffer.append(self.getValue(columnValue))
                 stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-                if i < size - 1:
+                if i < (_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                     stringBuffer.append(self.commonSeps.COMMA)
             stringBuffer.append(self.sqlStrings.WHERE)
             stringBuffer.append(key)
@@ -189,12 +199,13 @@ class InitSql(object):
             sqlStatement = unicode(stringBuffer)
             self.executeSQLStatement(sqlStatement)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                PreLogUtil.put(self.SUCCESS_SQL_STATEMENT + sqlStatement, self.INIT_SQL, self.METHOD_UPDATE_WHERE)
+                PreLogUtil.put((self.SUCCESS_SQL_STATEMENT if self.SUCCESS_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self.INIT_SQL, self.METHOD_UPDATE_WHERE)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                PreLogUtil.putOE(self.FAILED_SQL_STATEMENT + unicode(stringBuffer), self.INIT_SQL, self.METHOD_UPDATE_WHERE, e)
+                PreLogUtil.putOE((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + java_str(stringBuffer), self.INIT_SQL, self.METHOD_UPDATE_WHERE, e)
     
 
+    @java_hints(values="BasicArrayList")
     def insert(self, values):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
@@ -207,26 +218,28 @@ class InitSql(object):
         stringBuffer.append(self.sqlStrings.VALUES)
         try:
             size = values.size()
-            for i in range(0, size - 1):
+            for i in range(0, (_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
                 value = self.getValue(values.get(i))
                 stringBuffer.append(value)
                 stringBuffer.append(self.sqlStrings.SINGLE_QUOTE_COMMA_SEP)
-            value = self.getValue(values.get(values.size() - 1))
+            value = self.getValue(values.get((_jw if [_jw for _jw in (values.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
             stringBuffer.append(value)
             stringBuffer.append(self.INSERT_END)
             sqlStatement = unicode(stringBuffer)
             self.executeSQLStatement(sqlStatement)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                PreLogUtil.put(self.SUCCESS_SQL_STATEMENT + sqlStatement, self.INIT_SQL, self.INSERT)
+                PreLogUtil.put((self.SUCCESS_SQL_STATEMENT if self.SUCCESS_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self.INIT_SQL, self.INSERT)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                PreLogUtil.putOE(self.FAILED_SQL_STATEMENT + unicode(stringBuffer), self.INIT_SQL, self.INSERT, e)
+                PreLogUtil.putOE((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + (_js if [_js for _js in (unicode(stringBuffer),)][0] is not None else "null"), self.INIT_SQL, self.INSERT, e)
     
 
+    @java_hints(value="str")
     def getValue(self, value):
         with self._lock:
             return InitSql.__dict__["_getValue_unlocked"].__get__(self, InitSql)(value)
 
+    @java_hints(value="str")
     def _getValue_unlocked(self, value):
         from ab.org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
         if StringValidationUtil.getInstance().isEmpty(value):
@@ -236,6 +249,7 @@ class InitSql(object):
     
 
     # throws Exception, SQLException
+    @java_hints(statement="str")
     def executeSQLStatement(self, statement):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -284,7 +298,7 @@ class InitSql(object):
                 (lambda jname: getattr(__import__("ab." + (jname), fromlist=["*"]), jname.rsplit(".", 1)[-1]))(jdbcDriver).newInstance()
             except Exception as e:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                    PreLogUtil.putOE("LoadDriver Failed: " + unicode(self.databaseConnectionInfoInterface.getJdbcDriver()), self.INIT_SQL, "initialize()", e)
+                    PreLogUtil.putOE("LoadDriver Failed: " + (_js if [_js for _js in (self.databaseConnectionInfoInterface.getJdbcDriver(),)][0] is not None else "null"), self.INIT_SQL, "initialize()", e)
                 raise e
             if self.userid is None and self.password is None:
                 self.useridAndPassword = True

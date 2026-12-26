@@ -15,9 +15,12 @@
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 # from javax.swing.JPanel import JPanel
 
 
@@ -80,6 +83,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
         if "titleJLabel" not in vars(self): self.titleJLabel = None
     
 
+    @java_hints(keyActionScriptInputInterface="KeyboardActionScriptInputInterface")
     def __init__(self, keyActionScriptInputInterface):
         KeyboardActionScriptInputJPanel._java_defaults(self)
         from ab.org.allbinary.input.automation.actions.script.condition.processors.input.KeyNameDefaultComboBoxModelFactory import KeyNameDefaultComboBoxModelFactory
@@ -116,8 +120,8 @@ class KeyboardActionScriptInputJPanel(JPanel):
         inputTypeComboBoxModel = self.inputAutomationTypeJComboBox.getModel()
         inputTypeComboBoxModel.setSelectedItem(self.keyActionScriptInputInterface.getInputRobotInterface().getName())
         self.textJTextField.setText(self.keyActionScriptInputInterface.getText())
-        self.delayJTextField.setText(unicode(self.keyActionScriptInputInterface.getDelayBetweenKeys()))
-        self.timeJTextField.setText(unicode(self.keyActionScriptInputInterface.getTime()))
+        self.delayJTextField.setText(java_str(self.keyActionScriptInputInterface.getDelayBetweenKeys()))
+        self.timeJTextField.setText(java_str(self.keyActionScriptInputInterface.getTime()))
         self.keyActionScriptInputInterface.log()
     
 
@@ -150,7 +154,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
     def update(self):
         self.updateInputType()
         self.updateKeys()
-        self.keyActionScriptInputInterface.setTime(int(unicode(self.timeJTextField.getText())))
+        self.keyActionScriptInputInterface.setTime(int(int(self.timeJTextField.getText())))
         self.keyActionScriptInputInterface.log()
     
 
@@ -158,6 +162,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
         return self.keyActionJDialog
     
 
+    @java_hints(keyActionJDialog="JDialog")
     def setKeyActionJDialog(self, keyActionJDialog):
         self.keyActionJDialog = keyActionJDialog
     
@@ -195,6 +200,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "keyNameJComboBoxActionPerformed") else _java_listener_owner).keyNameJComboBoxActionPerformed(evt)
         self.keyNameJComboBox.addActionListener(_JavaListenerN69196()
@@ -214,6 +220,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "pressJRadioButtonActionPerformed") else _java_listener_owner).pressJRadioButtonActionPerformed(evt)
         self.pressJRadioButton.addActionListener(_JavaListenerN69723()
@@ -226,6 +233,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "releaseJRadioButtonActionPerformed") else _java_listener_owner).releaseJRadioButtonActionPerformed(evt)
         self.releaseJRadioButton.addActionListener(_JavaListenerN69980()
@@ -239,6 +247,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "normalJRadioButtonActionPerformed") else _java_listener_owner).normalJRadioButtonActionPerformed(evt)
         self.normalJRadioButton.addActionListener(_JavaListenerN70267()
@@ -252,6 +261,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "simultaneousJRadioButtonActionPerformed") else _java_listener_owner).simultaneousJRadioButtonActionPerformed(evt)
         self.simultaneousJRadioButton.addActionListener(_JavaListenerN70554()
@@ -264,6 +274,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "sequenceJRadioButtonActionPerformed") else _java_listener_owner).sequenceJRadioButtonActionPerformed(evt)
         self.sequenceJRadioButton.addActionListener(_JavaListenerN70811()
@@ -275,6 +286,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "okJButtonActionPerformed") else _java_listener_owner).okJButtonActionPerformed(evt)
         self.okJButton.addActionListener(_JavaListenerN70992()
@@ -285,13 +297,14 @@ class KeyboardActionScriptInputJPanel(JPanel):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "keyIntegerJComboBoxActionPerformed") else _java_listener_owner).keyIntegerJComboBoxActionPerformed(evt)
         self.keyIntegerJComboBox.addActionListener(_JavaListenerN71138()
             )
         keyActionJDialogLayout = GroupLayout(self.keyActionJDialog.getContentPane())
         self.keyActionJDialog.getContentPane().setLayout(keyActionJDialogLayout)
-        keyActionJDialogLayout.setHorizontalGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(keyActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(keyActionJDialogLayout.createSequentialGroup().addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING, False).addComponent(self.addKeyJLabel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addComponent(self.inputTypeJLabel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.TRAILING).addComponent(self.inputAutomationTypeJComboBox, 0, 148, Short.MAX_VALUE).addComponent(self.textJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 148, Short.MAX_VALUE).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(self.keyNameJComboBox, 0, 101, Short.MAX_VALUE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.keyIntegerJComboBox, GroupLayout.PREFERRED_SIZE, 41, GroupLayout.PREFERRED_SIZE)))).addComponent(self.testJLabel, GroupLayout.PREFERRED_SIZE, 60, GroupLayout.PREFERRED_SIZE).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(self.normalJRadioButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.pressJRadioButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.releaseJRadioButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 48, GroupLayout.PREFERRED_SIZE)).addGroup(GroupLayout.Alignment.TRAILING, keyActionJDialogLayout.createSequentialGroup().addComponent(self.holdTimeJLabel).addGap(22, 22, 22).addComponent(self.timeJTextField, GroupLayout.DEFAULT_SIZE, 113, Short.MAX_VALUE)).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(self.delayBetweenJLabel).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 15, Short.MAX_VALUE).addComponent(self.delayJTextField, GroupLayout.PREFERRED_SIZE, 68, GroupLayout.PREFERRED_SIZE)).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(self.simultaneousJRadioButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.sequenceJRadioButton))).addContainerGap()).addComponent(self.titleJLabel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE).addComponent(self.jPanel1, GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE))
+        keyActionJDialogLayout.setHorizontalGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(keyActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(keyActionJDialogLayout.createSequentialGroup().addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING, False).addComponent(self.addKeyJLabel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767).addComponent(self.inputTypeJLabel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.TRAILING).addComponent(self.inputAutomationTypeJComboBox, 0, 148, 32767).addComponent(self.textJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 148, 32767).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(self.keyNameJComboBox, 0, 101, 32767).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.keyIntegerJComboBox, GroupLayout.PREFERRED_SIZE, 41, GroupLayout.PREFERRED_SIZE)))).addComponent(self.testJLabel, GroupLayout.PREFERRED_SIZE, 60, GroupLayout.PREFERRED_SIZE).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(self.normalJRadioButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.pressJRadioButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.releaseJRadioButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 48, GroupLayout.PREFERRED_SIZE)).addGroup(GroupLayout.Alignment.TRAILING, keyActionJDialogLayout.createSequentialGroup().addComponent(self.holdTimeJLabel).addGap(22, 22, 22).addComponent(self.timeJTextField, GroupLayout.DEFAULT_SIZE, 113, 32767)).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(self.delayBetweenJLabel).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 15, 32767).addComponent(self.delayJTextField, GroupLayout.PREFERRED_SIZE, 68, GroupLayout.PREFERRED_SIZE)).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(self.simultaneousJRadioButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.sequenceJRadioButton))).addContainerGap()).addComponent(self.titleJLabel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 229, 32767).addComponent(self.jPanel1, GroupLayout.DEFAULT_SIZE, 229, 32767))
         keyActionJDialogLayout.setVerticalGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(self.titleJLabel).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.inputTypeJLabel).addComponent(self.inputAutomationTypeJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.addKeyJLabel).addComponent(self.keyIntegerJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.keyNameJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.testJLabel).addComponent(self.textJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.pressJRadioButton).addComponent(self.normalJRadioButton).addComponent(self.releaseJRadioButton)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.holdTimeJLabel).addComponent(self.timeJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.delayBetweenJLabel).addComponent(self.delayJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.simultaneousJRadioButton).addComponent(self.sequenceJRadioButton)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jPanel1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addContainerGap()))
         self.setMinimumSize(Dimension(100, 0))
         self.keyActionJButton.setText("Edit")
@@ -300,6 +313,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "keyActionJButtonActionPerformed") else _java_listener_owner).keyActionJButtonActionPerformed(evt)
         self.keyActionJButton.addActionListener(_JavaListenerN74410()
@@ -307,21 +321,24 @@ class KeyboardActionScriptInputJPanel(JPanel):
         self.jLabel1.setText("Key:")
         layout = GroupLayout(self)
         self.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.jLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 49, Short.MAX_VALUE).addComponent(self.keyActionJButton)))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.jLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 49, 32767).addComponent(self.keyActionJButton)))
         layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel1).addComponent(self.keyActionJButton)))
     
 
+    @java_hints(integer="int")
     def prependText(self, integer):
         if integer is not None:
-            newKey = "&#" + unicode(integer) + ";"
-            self.textJTextField.setText(newKey + unicode(self.textJTextField.getText()))
+            newKey = "&#" + (_js if [_js for _js in (unicode(integer),)][0] is not None else "null") + ";"
+            self.textJTextField.setText((newKey if newKey is not None else "null") + java_str(self.textJTextField.getText()))
     
 
+    @java_hints(evt="ActionEvent")
     def keyIntegerJComboBoxActionPerformed(self, evt):
         self.keyIntegerJComboBox.getSelectedIndex()
         self.keyNameJComboBox.setSelectedIndex(self.keyIntegerJComboBox.getSelectedIndex())
     
 
+    @java_hints(evt="ActionEvent")
     def sequenceJRadioButtonActionPerformed(self, evt):
         from ab.org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
         if java_predicate(self.sequenceJRadioButton, "isSelected"):
@@ -329,6 +346,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
             self.simultaneousJRadioButton.setSelected(False)
     
 
+    @java_hints(evt="ActionEvent")
     def simultaneousJRadioButtonActionPerformed(self, evt):
         from ab.org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
         if java_predicate(self.simultaneousJRadioButton, "isSelected"):
@@ -336,12 +354,14 @@ class KeyboardActionScriptInputJPanel(JPanel):
             self.sequenceJRadioButton.setSelected(False)
     
 
+    @java_hints(evt="ActionEvent")
     def keyNameJComboBoxActionPerformed(self, evt):
         integer = self.getSelectedKey()
         self.prependText(integer)
         self.keyIntegerJComboBox.setSelectedIndex(self.keyNameJComboBox.getSelectedIndex())
     
 
+    @java_hints(evt="ActionEvent")
     def okJButtonActionPerformed(self, evt):
         try:
             self.update()
@@ -350,10 +370,12 @@ class KeyboardActionScriptInputJPanel(JPanel):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "okButtonActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def keyActionJButtonActionPerformed(self, evt):
         self.getKeyActionJDialog().setVisible(True)
     
 
+    @java_hints(evt="ActionEvent")
     def normalJRadioButtonActionPerformed(self, evt):
         if java_predicate(self.normalJRadioButton, "isSelected"):
             self.keyActionScriptInputInterface.setNormal()
@@ -361,6 +383,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
             self.releaseJRadioButton.setSelected(False)
     
 
+    @java_hints(evt="ActionEvent")
     def releaseJRadioButtonActionPerformed(self, evt):
         if java_predicate(self.releaseJRadioButton, "isSelected"):
             self.keyActionScriptInputInterface.setRelease(True)
@@ -369,6 +392,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
             self.normalJRadioButton.setSelected(False)
     
 
+    @java_hints(evt="ActionEvent")
     def pressJRadioButtonActionPerformed(self, evt):
         if java_predicate(self.pressJRadioButton, "isSelected"):
             self.keyActionScriptInputInterface.setPress(True)

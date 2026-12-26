@@ -15,7 +15,10 @@
 # package org.allbinary.logic.io
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class SmallDelete(object):
@@ -29,6 +32,7 @@ class SmallDelete(object):
         if "string" not in vars(self): self.string = None
     
 
+    @java_hints(fileName="str")
     def __init__(self, fileName):
         from ab.org.allbinary.logic.io.file.AbFileSystem import AbFileSystem
         SmallDelete._init_fields(self)
@@ -36,6 +40,7 @@ class SmallDelete(object):
         self.string = AbFileSystem.getInstance().readAsString(fileName)
     
 
+    @java_hints(start="str", end="str")
     def deleteAtStart(self, start, end):
         from ab.java.io.DataOutputStream import DataOutputStream
         from ab.java.io.FileOutputStream import FileOutputStream
@@ -47,7 +52,7 @@ class SmallDelete(object):
             beginIndex = self.string.find(start)
             endIndex = self.string.find(end)
             if endIndex > beginIndex and beginIndex >= 0 and endIndex >= 0 and beginIndex < 10 and endIndex < 525:
-                text = self.string[endIndex:len(self.string)]
+                text = java_substring(self.string, endIndex, len(self.string))
                 idFile = FileOutputStream(self.fileName)
                 idOutData = DataOutputStream(idFile)
                 idOutData.writeBytes(text)
@@ -59,6 +64,7 @@ class SmallDelete(object):
             return False
     
 
+    @java_hints(start="str", end="str", newText="str")
     def deleteBetween(self, start, end, newText):
         from ab.java.io.DataOutputStream import DataOutputStream
         from ab.java.io.FileOutputStream import FileOutputStream
@@ -70,11 +76,11 @@ class SmallDelete(object):
             beginIndex = self.string.find(start)
             endIndex = self.string.find(end)
             if endIndex > beginIndex and beginIndex >= 0 and endIndex >= 0 and beginIndex < 50 and endIndex < 425:
-                newStart = self.string[0:beginIndex]
-                text = self.string[endIndex + len(end):len(self.string)]
+                newStart = java_substring(self.string, 0, beginIndex)
+                text = java_substring(self.string, (_jw if [_jw for _jw in (endIndex + len(end),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), len(self.string))
                 idFile = FileOutputStream(self.fileName)
                 idOutData = DataOutputStream(idFile)
-                idOutData.writeBytes(newStart + newText + text)
+                idOutData.writeBytes((newStart if newStart is not None else "null") + (newText if newText is not None else "null") + (text if text is not None else "null"))
                 return True
             return False
         except Exception as e:

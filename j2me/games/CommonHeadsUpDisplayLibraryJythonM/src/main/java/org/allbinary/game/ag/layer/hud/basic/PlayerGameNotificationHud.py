@@ -15,9 +15,12 @@
 # package org.allbinary.game.ag.layer.hud.basic
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHud import GameNotificationHud
 from ab.org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
@@ -68,6 +71,7 @@ class PlayerGameNotificationHud(object):
         if "width" not in vars(self): self.width = 0
     
 
+    @java_hints(location="int", direction="int", bufferZone="int", basicColor="BasicColor")
     def __init__(self, location, direction, bufferZone, basicColor):
         PlayerGameNotificationHud._java_defaults(self)
         from ab.org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
@@ -81,6 +85,7 @@ class PlayerGameNotificationHud(object):
         gameNotificationEventHandler.addListenerInterface(self)
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -99,6 +104,7 @@ class PlayerGameNotificationHud(object):
             logUtil.put(commonStrings.EXCEPTION, self, commonStrings.UPDATE, e)
     
 
+    @java_hints(x="int", y="int")
     def getPoint(self, x, y):
         from ab.org.allbinary.graphics.CustomGPoint import CustomGPoint
         from ab.org.allbinary.graphics.GPoint import GPoint
@@ -108,6 +114,7 @@ class PlayerGameNotificationHud(object):
         return self.point
     
 
+    @java_hints(string="str", seconds="int", basicColor="BasicColor", permanent="bool")
     def add(self, string, seconds, basicColor, permanent):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -143,6 +150,7 @@ class PlayerGameNotificationHud(object):
     def setAndRemove(self):
         self.string = self.gameNotification.stringList.removeAt(0)
         self.processor = self.setAndRemoveProcessor
+        self.myFontProcessor = self.updateMyFontProcessor
     
 
     # throws Exception
@@ -152,7 +160,7 @@ class PlayerGameNotificationHud(object):
         self.point.setX(self.getX())
         self.point.setY(self.getY())
         time = self.gameNotification.timeList.removeAt(0)
-        iTime = int(time) * 1000
+        iTime = (_jw if [_jw for _jw in (int(time) * 1000,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if iTime == 0:
             iTime = 500
         self.timeDelayHelper.delay = iTime
@@ -164,6 +172,7 @@ class PlayerGameNotificationHud(object):
         index = self.circularIndexUtil.getIndex()
         self.string = self.permanentGameNotification.stringList.objectArray[index]
         self.processor = self.nextUnremoveableProcessor
+        self.myFontProcessor = self.updateMyFontProcessor
     
 
     # throws Exception
@@ -174,7 +183,7 @@ class PlayerGameNotificationHud(object):
         self.point.setX(self.getX())
         self.point.setY(self.getY())
         time = self.permanentGameNotification.timeList.objectArray[index]
-        self.timeDelayHelper.delay = int(time) * 1000
+        setattr(self.timeDelayHelper, "delay", (_jw if [_jw for _jw in (int(time) * 1000,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         self.setBasicColorP(self.permanentGameNotification.colorList.objectArray[index])
         self.circularIndexUtil.next()
     
@@ -184,6 +193,7 @@ class PlayerGameNotificationHud(object):
         self.permanentGameNotification.clear()
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.myFontProcessor.process(graphics)

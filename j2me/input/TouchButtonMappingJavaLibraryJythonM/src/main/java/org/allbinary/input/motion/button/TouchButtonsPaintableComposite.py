@@ -15,9 +15,12 @@
 # package org.allbinary.input.motion.button
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.input.CompleteMotionGestureInputEventListenerInterface import CompleteMotionGestureInputEventListenerInterface
 from ab.org.allbinary.graphics.paint.ProcessPaintable import ProcessPaintable
@@ -54,6 +57,7 @@ class TouchButtonsPaintableComposite(object):
         self.IGNORE = "Ignoring: Until Released"
     
 
+    @java_hints(inputMappingInterface="InputMappingInterface", basicColor="BasicColor")
     def __init__(self, inputMappingInterface, basicColor):
         TouchButtonsPaintableComposite._java_defaults(self)
         from ab.org.allbinary.input.motion.button.TouchButtonsMappingPaintable import TouchButtonsMappingPaintable
@@ -67,6 +71,7 @@ class TouchButtonsPaintableComposite(object):
         self.touchButtonsPaintable = TouchButtonsMappingPaintable(basicColor)
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -74,6 +79,7 @@ class TouchButtonsPaintableComposite(object):
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     
 
+    @java_hints(completeMotionGestureInputEvent="CompleteMotionGestureInputEvent")
     def onCompleteMotionGestureInputEvent(self, completeMotionGestureInputEvent):
         from ab.org.allbinary.game.input.CompleteMotionGestureInputEvent import CompleteMotionGestureInputEvent
         from ab.org.allbinary.game.input.GameKey import GameKey
@@ -88,11 +94,11 @@ class TouchButtonsPaintableComposite(object):
             gameKeyCompleteMotionGestureInputEvent = completeMotionGestureInputEvent
             gameKey = gameKeyCompleteMotionGestureInputEvent.getGameKey()
             motionGestureInput = completeMotionGestureInputEvent.getMotionGestureInput()
-            if motionGestureInput == touchMotionGestureFactory.RELEASED:
+            if motionGestureInput is touchMotionGestureFactory.RELEASED:
                 self.logUtil.putF(self.RELEASE, self, self.METHOD_NAME)
                 self.released = True
                 return
-            if motionGestureInput == TouchMotionGestureFactory.getInstance().NO_MOTION and not (java_predicate(self.timeHelper, "isTimeTNT")):
+            if motionGestureInput is TouchMotionGestureFactory.getInstance().NO_MOTION and not (java_predicate(self.timeHelper, "isTimeTNT")):
                 self.logUtil.putF(self.FAST_REPEAT, self, self.METHOD_NAME)
                 return
             if not (self.released):

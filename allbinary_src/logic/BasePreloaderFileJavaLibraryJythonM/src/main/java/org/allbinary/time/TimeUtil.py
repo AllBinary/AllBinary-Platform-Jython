@@ -15,10 +15,11 @@
 # package org.allbinary.time
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import datetime
 from ab.java.util.Calendar import Calendar
-from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -32,6 +33,7 @@ class TimeUtil(object):
         return TimeUtil.instance
     
 
+    @java_hints(calendar="Calendar", yearString="str", monthString="str", dayString="str", hourString="str")
     def setCalendar(self, calendar, yearString, monthString, dayString, hourString):
         year = int(int(yearString))
         month = int(int(monthString))
@@ -40,6 +42,7 @@ class TimeUtil(object):
         calendar.set(year, month, day, hour, 0)
     
 
+    @java_hints(calendar="Calendar", yearString="str", monthString="str", dayString="str", hourString="str", minuteString="str", secondString="str")
     def setCalendarWithTime(self, calendar, yearString, monthString, dayString, hourString, minuteString, secondString):
         year = int(int(yearString))
         month = int(int(monthString))
@@ -50,6 +53,7 @@ class TimeUtil(object):
         calendar.set(year, month, day, hour, minute, second)
     
 
+    @java_hints(calendar="Calendar", yearsString="str", monthsString="str", daysString="str", hoursString="str", minutesString="str", secondsString="str")
     def setExpirationCalendar(self, calendar, yearsString, monthsString, daysString, hoursString, minutesString, secondsString):
         year = calendar.get(Calendar.YEAR) + int(int(yearsString))
         month = calendar.get(Calendar.MONTH) + int(int(monthsString))
@@ -60,11 +64,12 @@ class TimeUtil(object):
         calendar.set(year, month, day, hour, minute, second)
     
 
+    @java_hints(yearString="str", monthString="str", dayString="str", hourString="str", minuteString="str", secondString="str")
     def getTotalTime(self, yearString, monthString, dayString, hourString, minuteString, secondString):
         time = TimeUtil.calendar.getTimeInMillis()
         self.setExpirationCalendar(TimeUtil.calendar, yearString, monthString, dayString, hourString, minuteString, secondString)
         timeDelta = TimeUtil.calendar.getTimeInMillis()
-        return timeDelta - time
+        return (_jw if [_jw for _jw in (timeDelta - time,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
 # from java.util.Calendar import Calendar
 
 

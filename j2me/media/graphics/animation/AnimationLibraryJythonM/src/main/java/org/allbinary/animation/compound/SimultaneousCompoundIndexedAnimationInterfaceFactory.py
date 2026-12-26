@@ -15,8 +15,10 @@
 # package org.allbinary.animation.compound
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.compound.CompoundAnimationInterfaceFactory import CompoundAnimationInterfaceFactory
 
 
@@ -24,17 +26,20 @@ from ab.org.allbinary.animation.compound.CompoundAnimationInterfaceFactory impor
 class SimultaneousCompoundIndexedAnimationInterfaceFactory(CompoundAnimationInterfaceFactory):
     
 
+    @java_hints(basicAnimationInterfaceFactoryInterfaceArray="list[AnimationInterfaceFactoryInterface]", animationBehaviorFactory="AnimationBehaviorFactory")
     def __init__(self, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory):
         from ab.org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
         from ab.org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
         super(SimultaneousCompoundIndexedAnimationInterfaceFactory, self).__init__(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
     
 
+    @java_hints(size="int")
     def createArray(self, size):
         from ab.org.allbinary.animation.Animation import Animation
         return [None] * (size)
     
 
+    @java_hints(animationArray="list[Animation]")
     def createAnimation(self, animationArray):
         from ab.org.allbinary.animation.compound.SimultaneousCompoundIndexedAnimation import SimultaneousCompoundIndexedAnimation
         from ab.org.allbinary.animation.Animation import Animation

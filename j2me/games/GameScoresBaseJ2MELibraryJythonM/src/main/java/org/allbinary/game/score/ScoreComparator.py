@@ -15,7 +15,9 @@
 # package org.allbinary.game.score
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.javax.microedition.rms.RecordComparator import RecordComparator
 
 
@@ -27,6 +29,7 @@ class ScoreComparator(RecordComparator):
         if "isHighestBest" not in vars(self): self.isHighestBest = False
     
 
+    @java_hints(isHighestBest="bool")
     def __init__(self, isHighestBest):
         ScoreComparator._init_fields(self)
         self.isHighestBest = isHighestBest
@@ -36,6 +39,7 @@ class ScoreComparator(RecordComparator):
         return (9223372036854775807 if self.isHighestBest else 0)
     
 
+    @java_hints(recordOne="list[int]", recordTwo="list[int]")
     def compare(self, recordOne, recordTwo):
         from ab.java.io.ByteArrayInputStream import ByteArrayInputStream
         from ab.java.io.DataInputStream import DataInputStream
@@ -66,6 +70,7 @@ class ScoreComparator(RecordComparator):
             return self.getLowTooHigh(scoreOne, scoreTwo)
     
 
+    @java_hints(scoreOne="long", scoreTwo="long")
     def getHighTooLow(self, scoreOne, scoreTwo):
         if scoreOne > scoreTwo:
             return RecordComparator.PRECEDES
@@ -75,6 +80,7 @@ class ScoreComparator(RecordComparator):
             return RecordComparator.EQUIVALENT
     
 
+    @java_hints(scoreOne="long", scoreTwo="long")
     def getLowTooHigh(self, scoreOne, scoreTwo):
         if scoreOne < scoreTwo:
             return RecordComparator.PRECEDES

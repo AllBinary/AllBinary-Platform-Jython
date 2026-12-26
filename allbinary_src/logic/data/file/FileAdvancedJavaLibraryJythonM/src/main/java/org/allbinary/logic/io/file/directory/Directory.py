@@ -15,8 +15,10 @@
 # package org.allbinary.logic.io.file.directory
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -34,6 +36,7 @@ class Directory(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(directoryAbPath="AbPath")
     def create_j1_1(self, directoryAbPath):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         return self.create(directoryAbPath.toFileSystemString())
@@ -41,12 +44,14 @@ class Directory(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(existingDirectoryAbPath="AbPath")
     def remove_j1_1(self, existingDirectoryAbPath):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         self.remove(existingDirectoryAbPath.toFileSystemString())
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(directory="str")
     def create_j1_2(self, directory):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
@@ -54,12 +59,12 @@ class Directory(object):
         try:
             directoryFile = FileFactory.getInstance().getInstance(directory)
             if not (java_predicate(directoryFile, "isDirectory")):
-                PreLogUtil.put("Creating Directories: " + directory, self, "create")
+                PreLogUtil.put("Creating Directories: " + (directory if directory is not None else "null"), self, "create")
                 if not (directoryFile.mkdirs()):
                     return False
             return True
         except Exception as e:
-            PreLogUtil.putOE("Error Creating Directories: " + directory, self, "create", e)
+            PreLogUtil.putOE("Error Creating Directories: " + (directory if directory is not None else "null"), self, "create", e)
             return False
 
     def create(self, *args):
@@ -74,6 +79,7 @@ class Directory(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(existingDirectory="str")
     def remove_j1_2(self, existingDirectory):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
@@ -81,11 +87,11 @@ class Directory(object):
         existingDirectoryFile = FileFactory.getInstance().getInstance(existingDirectory)
         if java_predicate(existingDirectoryFile, "isDirectory"):
             if len(existingDirectoryFile.list_()) > 0:
-                raise Exception("Did not remove category: " + existingDirectory + " because files exist")
+                raise Exception("Did not remove category: " + (existingDirectory if existingDirectory is not None else "null") + " because files exist")
             elif existingDirectoryFile.delete():
-                PreLogUtil.put("Successfully Removed: " + existingDirectory, "Directory", "remove")
+                PreLogUtil.put("Successfully Removed: " + (existingDirectory if existingDirectory is not None else "null"), "Directory", "remove")
         else:
-            raise Exception("Category Directory Is Missing:" + existingDirectory)
+            raise Exception("Category Directory Is Missing:" + (existingDirectory if existingDirectory is not None else "null"))
 
     def remove(self, *args):
         if len(args) == 1 and True and (args[0] is None or any(base.__name__ == "AbPath" for base in type(args[0]).__mro__)):
@@ -98,6 +104,7 @@ class Directory(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(fileFilter="FileFilter", file="AbFile")
     def search_j2_1(self, fileFilter, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -105,6 +112,7 @@ class Directory(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(fileFilter="FileFilter", file="AbFile", isRecursiveSearch="bool")
     def search_j3_1(self, fileFilter, file, isRecursiveSearch):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
@@ -128,6 +136,7 @@ class Directory(object):
         return fileList
     
 
+    @java_hints(file="AbFile")
     def search_j1(self, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -135,6 +144,7 @@ class Directory(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(file="AbFile", isRecursiveSearch="bool")
     def search_j2_2(self, file, isRecursiveSearch):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
@@ -158,6 +168,7 @@ class Directory(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(searchValue="str", file="AbFile")
     def search_j2_3(self, searchValue, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -165,6 +176,7 @@ class Directory(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(searchValue="str", file="AbFile", isRecursiveSearch="bool")
     def search_j3_2(self, searchValue, file, isRecursiveSearch):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
@@ -180,7 +192,7 @@ class Directory(object):
             if files is None:
                 return fileList
             for index in range(0, len(files)):
-                if files[index].getPath().indexOf(searchValue) >= 0:
+                if files[index].getPath().find(searchValue) >= 0:
                     fileList.add(files[index])
                 if isRecursiveSearch:
                     recursiveFileList = self.search(searchValue, files[index], isRecursiveSearch)
@@ -189,6 +201,7 @@ class Directory(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(level="int", file="AbFile")
     def search_j2_4(self, level, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -196,6 +209,7 @@ class Directory(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(level="int", file="AbFile", isRecursiveSearch="bool")
     def search_j3_3(self, level, file, isRecursiveSearch):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
@@ -214,7 +228,7 @@ class Directory(object):
                 fileList.add(files[index])
                 if level <= 0:
                     return fileList
-                recursiveFileList = self.search(level - 1, files[index], isRecursiveSearch)
+                recursiveFileList = self.search((_jw if [_jw for _jw in (level - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), files[index], isRecursiveSearch)
                 fileList.addAllList(recursiveFileList)
         return fileList
 

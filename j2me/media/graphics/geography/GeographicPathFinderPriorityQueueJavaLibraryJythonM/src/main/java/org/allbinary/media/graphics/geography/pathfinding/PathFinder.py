@@ -15,10 +15,12 @@
 # package org.allbinary.media.graphics.geography.pathfinding
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_equals
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.media.graphics.geography.pathfinding.GeographicPathFinderBase import GeographicPathFinderBase
 
 
@@ -55,6 +57,7 @@ class PathFinder(GeographicPathFinderBase):
     
 
     # throws Exception
+    @java_hints(geographicMapInterface="BasicGeographicMap")
     def init(self, geographicMapInterface):
         from ab.org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCost import PathFindingNodeCost
         from ab.org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfo import PathFindingNodeCostInfo
@@ -79,6 +82,7 @@ class PathFinder(GeographicPathFinderBase):
                 self.costArray[column][row] = node
     
 
+    @java_hints(startPathFindingNodeList="BasicArrayList", endPathFindingNodeList="BasicArrayList", totalPaths="int")
     def searchTotalPath(self, startPathFindingNodeList, endPathFindingNodeList, totalPaths):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -91,10 +95,11 @@ class PathFinder(GeographicPathFinderBase):
     
 
     # throws Exception
+    @java_hints(startPathFindingNodeList="BasicArrayList", endPathFindingNodeList="BasicArrayList", totalPaths="int", multipassState="MultipassState")
     def searchTotalPathN(self, startPathFindingNodeList, endPathFindingNodeList, totalPaths, multipassState):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         if multipassState.step == 0:
-            multipassState.step += 1
+            multipassState.step = multipassState.step + 1 if multipassState.step != 2147483647 else -2147483648
         elif multipassState.step == 1:
             self.searchStart(startPathFindingNodeList.get(0), endPathFindingNodeList.get(0), multipassState)
         elif multipassState.step == 2:
@@ -103,6 +108,7 @@ class PathFinder(GeographicPathFinderBase):
     
 
     # throws Exception
+    @java_hints(startPathFindingNode="PathFindingNode", endPathFindingNode="PathFindingNode")
     def search(self, startPathFindingNode, endPathFindingNode):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -113,11 +119,13 @@ class PathFinder(GeographicPathFinderBase):
     
 
     # throws Exception
+    @java_hints(startPathFindingNode="PathFindingNode", endPathFindingNode="PathFindingNode", multipassState="MultipassState")
     def searchStart(self, startPathFindingNode, endPathFindingNode, multipassState):
         self.findPathStart(startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition, multipassState)
     
 
     # throws Exception
+    @java_hints(startPathFindingNode="PathFindingNode", endPathFindingNode="PathFindingNode", multipassState="MultipassState")
     def searchN(self, startPathFindingNode, endPathFindingNode, multipassState):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -132,6 +140,7 @@ class PathFinder(GeographicPathFinderBase):
     
 
     # throws Exception
+    @java_hints(start="GeographicMapCellPosition", target="GeographicMapCellPosition")
     def findPath(self, start, target):
         from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
@@ -148,7 +157,7 @@ class PathFinder(GeographicPathFinderBase):
         sizeY = len(self.costArray[0])
         for column in range(0, sizeX):
             for row in range(0, sizeY):
-                discoveryCalculation = int(self.mathUtil.abs(column - targetColumn)) + self.mathUtil.abs(row - targetRow)
+                discoveryCalculation = int(self.mathUtil.abs((_jw if [_jw for _jw in (column - targetColumn,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + self.mathUtil.abs((_jw if [_jw for _jw in (row - targetRow,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 node = self.costArray[column][row]
                 node.pathFindingNodeCostInfoP.totalCostP = 0
                 node.pathFindingNodeCostInfoP.costToEndP = discoveryCalculation
@@ -159,7 +168,9 @@ class PathFinder(GeographicPathFinderBase):
         allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
         targetNode = self.costArray[target.getColumn()][target.getRow()]
         current = None
-        while True:
+        _jdoN70169 = True
+        while _jdoN70169 or (not (java_predicate(self.openPriorityQueue, "isEmpty"))):
+            _jdoN70169 = False
             current = self.openPriorityQueue.poll()
             self.closedSet.add(current)
             if java_equals(current, targetNode):
@@ -167,26 +178,29 @@ class PathFinder(GeographicPathFinderBase):
             neighbor = None
             neighborInfo = None
             calculatedCost = 0
-            for column in range(current.geographicMapCellPosition.getColumn() - 1, current.geographicMapCellPosition.getColumn() + 2):
-                for row in range(current.geographicMapCellPosition.getRow() - 1, current.geographicMapCellPosition.getRow() + 2):
+            column = current.geographicMapCellPosition.getColumn() - 1
+            while column < current.geographicMapCellPosition.getColumn() + 2:
+                row = current.geographicMapCellPosition.getRow() - 1
+                while row < current.geographicMapCellPosition.getRow() + 2:
                     if column > 0 and row > 0 and column < allBinaryTiledLayer.getColumns() and row < allBinaryTiledLayer.getRows() and geographicMapInterface.isOnMap(basicGeographicMapCellPositionFactory.getAt(column, row)):
                         neighbor = self.costArray[column][row]
                         if self.closedSet.contains(neighbor):
-                            continue
+                            row += 1; continue
                         neighborInfo = neighbor.pathFindingNodeCostInfoP
-                        calculatedCost = neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP
+                        calculatedCost = (_jw if [_jw for _jw in (neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
                         if calculatedCost < neighborInfo.totalCostP or not (self.openPriorityQueue.contains(neighbor)):
                             neighborInfo.totalCostP = calculatedCost
                             neighbor.parent = current
                             if not (self.openPriorityQueue.contains(neighbor)):
                                 if geographicMapInterface.isOfFourDirections(current.geographicMapCellPosition, neighbor.geographicMapCellPosition):
                                     self.openPriorityQueue.add(neighbor)
-            if not (not (java_predicate(self.openPriorityQueue, "isEmpty"))):
-                break
+                    row += 1
+                column += 1
         raise RuntimeError()
     
 
     # throws Exception
+    @java_hints(start="GeographicMapCellPosition", target="GeographicMapCellPosition", multipassState="MultipassState")
     def findPathStart(self, start, target, multipassState):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         self.openPriorityQueue.clear()
@@ -199,16 +213,17 @@ class PathFinder(GeographicPathFinderBase):
         sizeY = len(self.costArray[0])
         for column in range(0, sizeX):
             for row in range(0, sizeY):
-                discoveryCalculation = int(self.mathUtil.abs(column - targetColumn)) + self.mathUtil.abs(row - targetRow)
+                discoveryCalculation = int(self.mathUtil.abs((_jw if [_jw for _jw in (column - targetColumn,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + self.mathUtil.abs((_jw if [_jw for _jw in (row - targetRow,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 node = self.costArray[column][row]
                 node.pathFindingNodeCostInfoP.totalCostP = 0
                 node.pathFindingNodeCostInfoP.costToEndP = discoveryCalculation
         startNode = self.costArray[start.getColumn()][start.getRow()]
         self.openPriorityQueue.add(startNode)
-        multipassState.step += 1
+        multipassState.step = multipassState.step + 1 if multipassState.step != 2147483647 else -2147483648
     
 
     # throws Exception
+    @java_hints(start="GeographicMapCellPosition", target="GeographicMapCellPosition", multipassState="MultipassState")
     def findPathEnd(self, start, target, multipassState):
         from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
@@ -221,7 +236,9 @@ class PathFinder(GeographicPathFinderBase):
         targetNode = self.costArray[target.getColumn()][target.getRow()]
         current = None
         total = 0
-        while True:
+        _jdoN72715 = True
+        while _jdoN72715 or (not (java_predicate(self.openPriorityQueue, "isEmpty"))):
+            _jdoN72715 = False
             current = self.openPriorityQueue.poll()
             self.closedSet.add(current)
             if java_equals(current, targetNode):
@@ -229,35 +246,38 @@ class PathFinder(GeographicPathFinderBase):
             neighbor = None
             neighborInfo = None
             calculatedCost = 0
-            for column in range(current.geographicMapCellPosition.getColumn() - 1, current.geographicMapCellPosition.getColumn() + 2):
-                for row in range(current.geographicMapCellPosition.getRow() - 1, current.geographicMapCellPosition.getRow() + 2):
+            column = current.geographicMapCellPosition.getColumn() - 1
+            while column < current.geographicMapCellPosition.getColumn() + 2:
+                row = current.geographicMapCellPosition.getRow() - 1
+                while row < current.geographicMapCellPosition.getRow() + 2:
                     if column > 0 and row > 0 and column < allBinaryTiledLayer.getColumns() and row < allBinaryTiledLayer.getRows() and geographicMapInterface.isOnMap(basicGeographicMapCellPositionFactory.getAt(column, row)):
                         neighbor = self.costArray[column][row]
                         if self.closedSet.contains(neighbor):
-                            continue
+                            row += 1; continue
                         neighborInfo = neighbor.pathFindingNodeCostInfoP
-                        calculatedCost = neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP
+                        calculatedCost = (_jw if [_jw for _jw in (neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
                         if calculatedCost < neighborInfo.totalCostP or not (self.openPriorityQueue.contains(neighbor)):
                             neighborInfo.totalCostP = calculatedCost
                             neighbor.parent = current
                             if not (self.openPriorityQueue.contains(neighbor)):
                                 if geographicMapInterface.isOfFourDirections(current.geographicMapCellPosition, neighbor.geographicMapCellPosition):
                                     self.openPriorityQueue.add(neighbor)
-            total += 1
+                    row += 1
+                column += 1
+            total = total + 1 if total != 2147483647 else -2147483648
             if total > 10:
                 return self.basicArrayListUtil.getImmutableInstance()
-            if not (not (java_predicate(self.openPriorityQueue, "isEmpty"))):
-                break
         raise RuntimeError()
     
 
+    @java_hints(start="GeographicMapCellPosition", current="PathFindingNodeCost")
     def extractPath(self, start, current):
         from ab.org.allbinary.logic.NullUtil import NullUtil
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
         path = BasicArrayListD()
-        while current.parent != NullUtil.getInstance().NULL_OBJECT:
+        while current.parent is not NullUtil.getInstance().NULL_OBJECT:
             path.add(current.geographicMapCellPosition)
             current = current.parent
         path.add(start)

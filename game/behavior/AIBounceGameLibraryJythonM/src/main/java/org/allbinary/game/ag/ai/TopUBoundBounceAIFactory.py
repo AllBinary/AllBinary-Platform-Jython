@@ -15,7 +15,9 @@
 # package org.allbinary.game.ag.ai
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterface import ArtificialIntelligenceInterfaceFactoryInterface
 
 
@@ -23,6 +25,7 @@ class TopUBoundBounceAIFactory(ArtificialIntelligenceInterfaceFactoryInterface):
     
 
     # throws Exception
+    @java_hints(hashtable="ABHashtable[object, object]", ownerLayerInterface="AllBinaryLayer", gameInput="GameInput")
     def getInstance(self, hashtable, ownerLayerInterface, gameInput):
         from ab.org.allbinary.game.ag.ai.BoundBounceAI import BoundBounceAI
         from ab.org.allbinary.game.ag.ai.ReverseVelocityBoundsVisitor import ReverseVelocityBoundsVisitor
@@ -42,7 +45,7 @@ class TopUBoundBounceAIFactory(ArtificialIntelligenceInterfaceFactoryInterface):
         maxDistancePerTick = (velocityInterface.getMaxForwardVelocity() >> velocityInterface.getVelocityXBasicDecimalP().getScaledFactor())
         halfWidth = ownerLayerInterface.getWidth() * 2 + maxDistancePerTick + 1
         halfHeight = ownerLayerInterface.getHeight() * 2 + maxDistancePerTick + 1
-        point = PointFactory.getInstance().createXY(halfWidth, halfHeight + 60)
+        point = PointFactory.getInstance().createXY(halfWidth, (_jw if [_jw for _jw in (halfHeight + 60,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         displayInfo = DisplayInfoSingleton.getInstance()
         rectangle = Rectangle(point, (displayInfo.getLastWidth() - halfWidth - point.getX()), (displayInfo.getLastHeight() - halfHeight - point.getY()))
         return BoundBounceAI(ownerLayerInterface, gameInput, TopULayerBounds(rectangle), ReverseVelocityBoundsVisitor(ownerLayerInterface))

@@ -15,7 +15,10 @@
 # package org.allbinary.game.configuration.feature
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -37,6 +40,7 @@ class GameFeatureFormUtil(object):
         return GameFeatureFormUtil.instance
     
 
+    @java_hints(hashtable="ABHashtable[object, object]", name="str", option="int")
     def getChoiceGroup(self, hashtable, name, option):
         from ab.org.allbinary.game.configuration.feature.Features import Features
         from ab.javax.microedition.lcdui.ChoiceGroup import ChoiceGroup
@@ -62,6 +66,7 @@ class GameFeatureFormUtil(object):
         return choiceGroup
     
 
+    @java_hints(form="CommandForm", hashtable="ABHashtable[object, object]", option="int")
     def addChoiceGroup(self, form, hashtable, option):
         from ab.org.allbinary.graphics.displayable.screen.CommandForm import CommandForm
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -81,6 +86,7 @@ class GameFeatureFormUtil(object):
     
 
     # throws Exception
+    @java_hints(form="CommandForm")
     def setDefault(self, form):
         from ab.org.allbinary.game.configuration.feature.GameFeatureUtil import GameFeatureUtil
         from ab.javax.microedition.lcdui.ChoiceGroup import ChoiceGroup

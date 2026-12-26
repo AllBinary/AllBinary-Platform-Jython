@@ -15,10 +15,13 @@
 # package org.allbinary.game.input.form
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.game.input.form.RTSFormInput import RTSFormInput
 
 
@@ -50,6 +53,7 @@ class WaypointRTSFormInput(RTSFormInput):
         self.stickyAssociatedRtsLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
     
 
+    @java_hints(groupInterface="list[Group]", isPrimaryWaypointCreator="bool")
     def __init__(self, groupInterface, isPrimaryWaypointCreator):
         WaypointRTSFormInput._java_defaults(self)
         from ab.org.allbinary.game.layer.RTSGameStrings import RTSGameStrings
@@ -72,6 +76,7 @@ class WaypointRTSFormInput(RTSFormInput):
     
 
     # throws Exception
+    @java_hints(allBinaryGameLayerManager="AllBinaryGameLayerManager")
     def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager):
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
@@ -88,6 +93,7 @@ class WaypointRTSFormInput(RTSFormInput):
     
 
     # throws Exception
+    @java_hints(associatedRtsLayer="CollidableDestroyableDamageableLayer", rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerManager="AllBinaryLayerManager", point="GPoint")
     def processAtPoint(self, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point):
         from ab.org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
         from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
@@ -99,8 +105,8 @@ class WaypointRTSFormInput(RTSFormInput):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
         java_super_call(super(WaypointRTSFormInput, self), "process", layerManager)
-        if java_predicate(self, "isStickyItemSelected") or associatedRtsLayer == CollidableDestroyableDamageableLayer.getNullInstance():
-            if java_predicate(self, "isStickyItemSelected") and associatedRtsLayer == CollidableDestroyableDamageableLayer.getNullInstance():
+        if java_predicate(self, "isStickyItemSelected") or associatedRtsLayer is CollidableDestroyableDamageableLayer.getNullInstance():
+            if java_predicate(self, "isStickyItemSelected") and associatedRtsLayer is CollidableDestroyableDamageableLayer.getNullInstance():
                 geographicMapCompositeInterface = layerManager
                 geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]
                 allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
@@ -117,6 +123,7 @@ class WaypointRTSFormInput(RTSFormInput):
     
 
     # throws Exception
+    @java_hints(rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerManager="AllBinaryLayerManager", geographicMapCellPosition="GeographicMapCellPosition")
     def processCellPosition(self, rtsPlayerLayerInterface, layerManager, geographicMapCellPosition):
         from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
         from ab.org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
@@ -127,8 +134,8 @@ class WaypointRTSFormInput(RTSFormInput):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
         itemIndex = self.getSelectedStickyItemIndex()
-        if self.newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer.getNullInstance():
-            self.newUnconstructedRTSLayerInterfaceArray[itemIndex] = self.getInstance(layerManager, self.getSelectedStickyItem(), geographicMapCellPosition)
+        if self.newUnconstructedRTSLayerInterfaceArray[itemIndex] is CollidableDestroyableDamageableLayer.getNullInstance():
+            self.newUnconstructedRTSLayerInterfaceArray.__setitem__(itemIndex, self.getInstance(layerManager, self.getSelectedStickyItem(), geographicMapCellPosition))
         else:
             cellPoint = geographicMapCellPosition.getPoint()
             rtsLayer = self.newUnconstructedRTSLayerInterfaceArray[itemIndex]
@@ -140,6 +147,7 @@ class WaypointRTSFormInput(RTSFormInput):
     
 
     # throws Exception
+    @java_hints(associatedRtsLayer="CollidableDestroyableDamageableLayer", rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerManager="AllBinaryLayerManager", item="ABCustomItem", index="int")
     def processStickyGameSpecific(self, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index):
         from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
         from ab.org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
@@ -147,7 +155,7 @@ class WaypointRTSFormInput(RTSFormInput):
         from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         from ab.org.allbinary.layer.Layer import Layer
-        self.logUtil.putF("Set Sticking Item: " + unicode(item), self, "processSticky")
+        self.logUtil.putF("Set Sticking Item: " + java_str(item), self, "processSticky")
         self.setSelectedStickyItem(item)
         self.setSelectedStickyItemIndex(index)
         self.setStickyItemSelected(True)
@@ -156,6 +164,7 @@ class WaypointRTSFormInput(RTSFormInput):
     
 
     # throws Exception
+    @java_hints(rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerManager="AllBinaryLayerManager", layerInterface="RTSLayer", itemIndex="int")
     def attemptBuild(self, rtsPlayerLayerInterface, layerManager, layerInterface, itemIndex):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.game.input.RTSPlayerGameInput import RTSPlayerGameInput
@@ -178,7 +187,7 @@ class WaypointRTSFormInput(RTSFormInput):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
         from ab.org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
         from ab.org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory import RaceTrackGeographicMapCellTypeFactory
-        self.logUtil.putF("Layer: " + unicode(layerInterface), self, "attemptBuild")
+        self.logUtil.putF("Layer: " + java_str(layerInterface), self, "attemptBuild")
         if layerInterface is None:
             self.logUtil.put("Layer was null", self, "attemptBuild", Exception())
             return False
@@ -194,9 +203,7 @@ class WaypointRTSFormInput(RTSFormInput):
         raceTrackGeographicMapCellTypeFactory = geographicMapInterface.getGeographicMapCellTypeFactory()
         geographicMapCellType = None
         index = list_.size()
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             geographicMapCellType = geographicMapInterface.getCellTypeAt(list_.get(index))
             if raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType):
                 rtsPlayerLayerInterface.add(ErrorSound.getInstance())
@@ -215,7 +222,7 @@ class WaypointRTSFormInput(RTSFormInput):
         self.logUtil.putF(unicode(stringBuffer), self, "attemptBuild")
         if cost <= capital.getTotalMoney():
             layerInterface.construct(rtsPlayerLayerInterface)
-            self.newUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer.getNullInstance()
+            self.newUnconstructedRTSLayerInterfaceArray.__setitem__(itemIndex, CollidableDestroyableDamageableLayer.getNullInstance())
             capital.removeMoney(cost)
             WaypointCellPositionHistory.getInstance().addList(list_, layerInterface)
             geographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(layerInterface.getXP(), layerInterface.getYP())
@@ -239,6 +246,7 @@ class WaypointRTSFormInput(RTSFormInput):
     
 
     # throws Exception
+    @java_hints(layerInterface="WaypointLayer")
     def addWayPoint(self, layerInterface):
         from ab.org.allbinary.game.input.form.PrimaryWaypointHelper import PrimaryWaypointHelper
         from ab.org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer

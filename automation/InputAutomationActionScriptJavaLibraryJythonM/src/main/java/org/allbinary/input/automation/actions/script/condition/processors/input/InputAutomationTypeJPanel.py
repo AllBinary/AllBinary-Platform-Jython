@@ -15,8 +15,10 @@
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 # from javax.swing.JPanel import JPanel
 
 
@@ -42,6 +44,7 @@ class InputAutomationTypeJPanel(JPanel):
         return self.inputAutomationTypeJComboBox
     
 
+    @java_hints(inputAutomationTypeJComboBox="JComboBox")
     def setInputAutomationTypeJComboBox(self, inputAutomationTypeJComboBox):
         self.inputAutomationTypeJComboBox = inputAutomationTypeJComboBox
     
@@ -53,7 +56,7 @@ class InputAutomationTypeJPanel(JPanel):
         self.jLabel1.setText("Input Type:")
         layout = GroupLayout(self)
         self.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.jLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.inputAutomationTypeJComboBox, 0, 98, Short.MAX_VALUE)))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.jLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.inputAutomationTypeJComboBox, 0, 98, 32767)))
         layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel1).addComponent(self.inputAutomationTypeJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)))
 # from javax.swing.DefaultComboBoxModel import DefaultComboBoxModel
 # from javax.swing.GroupLayout import GroupLayout

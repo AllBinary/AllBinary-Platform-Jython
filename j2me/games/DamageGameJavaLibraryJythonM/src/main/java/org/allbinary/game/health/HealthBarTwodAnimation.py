@@ -15,8 +15,10 @@
 # package org.allbinary.game.health
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.health.HealthBarAnimation import HealthBarAnimation
 
 
@@ -24,11 +26,13 @@ from ab.org.allbinary.game.health.HealthBarAnimation import HealthBarAnimation
 class HealthBarTwodAnimation(HealthBarAnimation):
     
 
+    @java_hints(layerInterface="AllBinaryLayer", location="int")
     def __init__(self, layerInterface, location):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         super(HealthBarTwodAnimation, self).__init__(layerInterface, location)
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         ax = self.allbinaryLayer.getViewPosition().getX()

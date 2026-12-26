@@ -15,9 +15,11 @@
 # package org.allbinary.animation.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.image.ImageArrayRotationAnimation import ImageArrayRotationAnimation
 
 
@@ -35,6 +37,7 @@ class AdjustedImageArrayRotationAnimation(ImageArrayRotationAnimation):
 
     # throws Exception
     @staticmethod
+    @java_hints(anyType="object", animationBehavior="AnimationBehavior")
     def createAdjustedImageArrayRotationAnimationInfo(anyType, animationBehavior):
         from ab.org.allbinary.animation.AnimationBehavior import AnimationBehavior
         imageRotationAnimationInfo = anyType
@@ -43,6 +46,7 @@ class AdjustedImageArrayRotationAnimation(ImageArrayRotationAnimation):
 
     # throws Exception
     @staticmethod
+    @java_hints(imageArray="list[Image]", angleInfo="AngleInfo", totalAngle="int", animationBehavior="AnimationBehavior")
     def createAnimation(imageArray, angleInfo, totalAngle, animationBehavior):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.allbinary.animation.AnimationBehavior import AnimationBehavior
@@ -50,6 +54,7 @@ class AdjustedImageArrayRotationAnimation(ImageArrayRotationAnimation):
         return AdjustedImageArrayRotationAnimation(imageArray, angleInfo, totalAngle, -imageArray[0].getWidth() >> 2, -imageArray[0].getHeight() >> 2, animationBehavior)
     
 
+    @java_hints(imageArray="list[Image]", angleInfo="AngleInfo", totalAngle="int", dx="int", dy="int", animationBehavior="AnimationBehavior")
     def __init__(self, imageArray, angleInfo, totalAngle, dx, dy, animationBehavior):
         AdjustedImageArrayRotationAnimation._java_defaults(self)
         from ab.javax.microedition.lcdui.Image import Image
@@ -61,16 +66,19 @@ class AdjustedImageArrayRotationAnimation(ImageArrayRotationAnimation):
     
 
     # throws Exception
+    @java_hints(dx="int", dy="int")
     def init(self, dx, dy):
         self.setDx(dx)
         self.setDy(dy)
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
-        java_super_call(super(AdjustedImageArrayRotationAnimation, self), "paintXY", graphics, x + self.dx, y + self.dy)
+        java_super_call(super(AdjustedImageArrayRotationAnimation, self), "paintXY", graphics, (_jw if [_jw for _jw in (x + self.dx,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + self.dy,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
+    @java_hints(dx="int")
     def setDx(self, dx):
         self.dx = dx
     
@@ -79,6 +87,7 @@ class AdjustedImageArrayRotationAnimation(ImageArrayRotationAnimation):
         return self.dx
     
 
+    @java_hints(dy="int")
     def setDy(self, dy):
         self.dy = dy
     

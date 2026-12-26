@@ -15,9 +15,11 @@
 # package org.allbinary.graphics.form
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.graphics.form.ItemPaintable import ItemPaintable
 
 
@@ -34,6 +36,7 @@ class LockablePaintable(ItemPaintable):
         if "lockedIndex" not in vars(self): self.lockedIndex = 0
     
 
+    @java_hints(lockedIndex="int")
     def __init__(self, lockedIndex):
         LockablePaintable._java_defaults(self)
         super(LockablePaintable, self).__init__()
@@ -41,6 +44,7 @@ class LockablePaintable(ItemPaintable):
         self.lockedIndex = lockedIndex
     
 
+    @java_hints(graphics="Graphics", currentIndex="int", x="int", y="int")
     def paint(self, graphics, currentIndex, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.logic.system.security.licensing.LockedUtil import LockedUtil

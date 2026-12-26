@@ -15,8 +15,11 @@
 # package org.allbinary.logic.visual.dhtml.html.table
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.visual.dhtml.html.HtmlTag import HtmlTag
 
 
@@ -79,6 +82,7 @@ class HtmlTable(HtmlTag):
         if "htmlRowsVector" not in vars(self): self.htmlRowsVector = None
     
 
+    @java_hints(before="str", cellpadding="str", cellspacing="str", after="str")
     def __init__(self, before, cellpadding, cellspacing, after):
         HtmlTable._java_defaults(self)
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -96,6 +100,7 @@ class HtmlTable(HtmlTag):
         self.addAttribute(self.STYLE, self.BORDERCOLLAPSE)
     
 
+    @java_hints(htmlRow="HtmlRow")
     def addRow(self, htmlRow):
         if self.numberOfColumns < htmlRow.getNumberOfColumns():
             self.numberOfColumns = htmlRow.getNumberOfColumns()
@@ -108,23 +113,23 @@ class HtmlTable(HtmlTag):
         result = stringUtil.EMPTY_STRING
         attributeKeys = self.otherAttributes.keySet().toArray()
         result = self.before
-        result += unicode(self.START)
-        result += " "
+        result = result if result is not None else "null"; result += java_str(self.START)
+        result = result if result is not None else "null"; result += " "
         for i in range(0, len(attributeKeys)):
             key = attributeKeys[i]
             value = self.otherAttributes.get(key)
-            if value is not None and ((value > stringUtil.EMPTY_STRING) - (value < stringUtil.EMPTY_STRING)) != 0:
-                result += unicode(key)
-                result += "=\""
-                result += unicode(value)
-                result += "\" "
-        result += unicode(self.END)
+            if value is not None and java_compare_to(value, stringUtil.EMPTY_STRING) != 0:
+                result = result if result is not None else "null"; result += java_str(key)
+                result = result if result is not None else "null"; result += "=\""
+                result = result if result is not None else "null"; result += java_str(value)
+                result = result if result is not None else "null"; result += "\" "
+        result = result if result is not None else "null"; result += java_str(self.END)
         size = self.htmlRowsVector.size()
         for i in range(0, size):
-            result += unicode(unicode(self.htmlRowsVector.get(i)))
-            result += " "
-        result += unicode(self.ENDTAG)
-        result += unicode(self.after)
+            result = result if result is not None else "null"; result += java_str(unicode(self.htmlRowsVector.get(i)))
+            result = result if result is not None else "null"; result += " "
+        result = result if result is not None else "null"; result += java_str(self.ENDTAG)
+        result = result if result is not None else "null"; result += java_str(self.after)
         return result
 
     def __str__(self):

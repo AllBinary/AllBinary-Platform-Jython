@@ -15,8 +15,11 @@
 # package org.allbinary.logic.visual.transform.template.customizer.includes.style.css
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 from ab.org.allbinary.logic.control.validate.Validation import Validation
@@ -51,6 +54,7 @@ class GenericCssStyleValidation(object):
         GenericCssStyleValidation._init_fields(self)
     
 
+    @java_hints(document="Document")
     def _constructor1_1(self, document):
         GenericCssStyleValidation._java_defaults(self)
         from ab.org.allbinary.logic.visual.dhtml.style.StylesData import StylesData
@@ -61,6 +65,7 @@ class GenericCssStyleValidation(object):
         nodeList = document.getElementsByTagName(StylesData.getInstance().NAME)
     
 
+    @java_hints(hashMap="HashMap")
     def _constructor1_2(self, hashMap):
         GenericCssStyleValidation._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -70,6 +75,7 @@ class GenericCssStyleValidation(object):
     
 
     # throws Exception
+    @java_hints(hashMap="HashMap")
     def getFormData(self, hashMap):
         from ab.java.util.HashMap import HashMap
         pass
@@ -83,7 +89,7 @@ class GenericCssStyleValidation(object):
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                 self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.IS_VALID)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("End: " + unicode(isValid), self, self.commonStrings.IS_VALID)
+                self.logUtil.putF("End: " + java_str(isValid), self, self.commonStrings.IS_VALID)
             return isValid
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
@@ -109,6 +115,7 @@ class GenericCssStyleValidation(object):
         return None
     
 
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
@@ -116,6 +123,7 @@ class GenericCssStyleValidation(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
         from ab.org.allbinary.logic.string.StringUtil import StringUtil

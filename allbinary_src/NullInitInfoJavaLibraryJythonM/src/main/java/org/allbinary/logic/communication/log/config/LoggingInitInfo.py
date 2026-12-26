@@ -15,8 +15,10 @@
 # package org.allbinary.logic.communication.log.config
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 
 
@@ -59,11 +61,13 @@ class LoggingInitInfo(object):
     
 
     @staticmethod
+    @java_hints(value="bool")
     def setHasRead(value):
         with LoggingInitInfo._lock:
             return LoggingInitInfo._setHasRead_unlocked(value)
 
     @staticmethod
+    @java_hints(value="bool")
     def _setHasRead_unlocked(value):
         LoggingInitInfo.hasRead = value
     
@@ -91,11 +95,13 @@ class LoggingInitInfo(object):
     
 
     @staticmethod
+    @java_hints(logConfigInfoList="BasicArrayList")
     def set(logConfigInfoList):
         with LoggingInitInfo._lock:
             return LoggingInitInfo._set_unlocked(logConfigInfoList)
 
     @staticmethod
+    @java_hints(logConfigInfoList="BasicArrayList")
     def _set_unlocked(logConfigInfoList):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         LoggingInitInfo.logConfigInfoList = logConfigInfoList

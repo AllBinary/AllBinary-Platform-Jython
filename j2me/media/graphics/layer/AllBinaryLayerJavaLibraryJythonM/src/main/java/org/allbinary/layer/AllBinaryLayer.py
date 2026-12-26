@@ -15,11 +15,14 @@
 # package org.allbinary.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.layer.Layer import Layer
@@ -48,6 +51,7 @@ class AllBinaryLayer(object):
         self.viewPosition = ViewPositionBase.NULL_VIEW_POSITION
     
 
+    @java_hints(name="str", rectangle="Rectangle", viewPosition="ViewPositionBase")
     def __init__(self, name, rectangle, viewPosition):
         AllBinaryLayer._java_defaults(self)
         from ab.org.allbinary.graphics.GPoint import GPoint
@@ -59,7 +63,7 @@ class AllBinaryLayer(object):
         super(AllBinaryLayer, self).__init__(rectangle.getWidth(), rectangle.getHeight())
         AllBinaryLayer._init_fields(self)
         localName = None
-        localName = unicode(StringMaker().append(name).append(CommonSeps.getInstance().COLON).append(format(TsUtil.getInstance().hashCode(self), "x")))
+        localName = unicode(StringMaker().append(name).append(CommonSeps.getInstance().COLON).append(format((TsUtil.getInstance().hashCode(self)) & 0xFFFFFFFF, "x")))
         self.name = localName
         point = rectangle.getPoint()
         self.setPosition(point.getX(), point.getY(), point.getZ())
@@ -69,10 +73,12 @@ class AllBinaryLayer(object):
         self.viewPosition.setAllbinaryLayer(self)
     
 
+    @java_hints(x="int", y="int", z="int")
     def setPosition(self, x, y, z):
         java_super_call(super(AllBinaryLayer, self), "setPosition", x, y, z)
     
 
+    @java_hints(dx="int", dy="int", dz="int")
     def moveDXYZ(self, dx, dy, dz):
         java_super_call(super(AllBinaryLayer, self), "moveDXYZ", dx, dy, dz)
     
@@ -97,6 +103,7 @@ class AllBinaryLayer(object):
         return java_super_call(super(AllBinaryLayer, self), "getHeight")
     
 
+    @java_hints(visible="bool")
     def setVisible(self, visible):
         java_super_call(super(AllBinaryLayer, self), "setVisible", visible)
     
@@ -105,28 +112,36 @@ class AllBinaryLayer(object):
         return java_super_call(super(AllBinaryLayer, self), "isVisible")
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         java_super_call(super(AllBinaryLayer, self), "paint", graphics)
     
 
     # throws Exception
+    @java_hints(layerManagerEvent="ViewPositionEvent")
     def onChangeEvent(self, layerManagerEvent):
         from ab.org.allbinary.view.event.ViewPositionEvent import ViewPositionEvent
         pass
     
 
+    @java_hints(graphics="Graphics")
     def paintThreed(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass
     
 
+    # throws Exception
+    def release(self):
+        pass
+    
+
     def getX2(self):
-        return self.getXP() + self.getWidth()
+        return (_jw if [_jw for _jw in (self.getXP() + self.getWidth(),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
     def getY2(self):
-        return self.getYP() + self.getHeight()
+        return (_jw if [_jw for _jw in (self.getYP() + self.getHeight(),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
     def getZ2(self):
@@ -137,6 +152,7 @@ class AllBinaryLayer(object):
         return self.name
     
 
+    @java_hints(halfWidth="int")
     def setHalfWidth(self, halfWidth):
         self.halfWidth = halfWidth
     
@@ -145,6 +161,7 @@ class AllBinaryLayer(object):
         return self.halfWidth
     
 
+    @java_hints(halfHeight="int")
     def setHalfHeight(self, halfHeight):
         self.halfHeight = halfHeight
     
@@ -154,7 +171,7 @@ class AllBinaryLayer(object):
     
 
     def getHalfDepth(self):
-        return int(int(self.getDepth()) / 2)
+        return java_idiv(int(self.getDepth()), 2)
     
 
     def getViewPosition(self):
@@ -162,6 +179,7 @@ class AllBinaryLayer(object):
         return self.viewPosition
     
 
+    @java_hints(viewPosition="ViewPositionBase")
     def setViewPosition(self, viewPosition):
         from ab.org.allbinary.view.ViewPositionBase import ViewPositionBase
         self.viewPosition = viewPosition
@@ -202,6 +220,7 @@ class AllBinaryLayer(object):
         return -1
     
 
+    @java_hints(stringBuffer="StringMaker")
     def toStringAppend(self, stringBuffer):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.math.PositionStrings import PositionStrings

@@ -15,7 +15,10 @@
 # package org.allbinary.logic.control.search
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class SearchParams(object):
@@ -29,6 +32,7 @@ class SearchParams(object):
         if "endPage" not in vars(self): self.endPage = None
     
 
+    @java_hints(request="HttpServletRequest")
     def __init__(self, request):
         from ab.org.allbinary.logic.control.search.SearchData import SearchData
         from ab.org.allbinary.logic.control.search.SearchData import SearchData
@@ -48,35 +52,41 @@ class SearchParams(object):
         self.setEndPage(page)
         self.setSortBy(request.getParameter(SearchData.SORTBY))
         index = 0
-        columnName = request.getParameter(unicode(SearchData.COLUMNNAME) + "[0]")
-        columnValue = request.getParameter(unicode(SearchData.COLUMNVALUE) + "[0]")
+        columnName = request.getParameter((SearchData.COLUMNNAME if SearchData.COLUMNNAME is not None else "null") + "[0]")
+        columnValue = request.getParameter((SearchData.COLUMNVALUE if SearchData.COLUMNVALUE is not None else "null") + "[0]")
         while columnName is not None:
             self.add(columnName, columnValue)
-            index += 1
-            columnName = request.getParameter(unicode(SearchData.COLUMNNAME) + "[" + unicode(index) + "]")
-            columnValue = request.getParameter(unicode(SearchData.COLUMNVALUE) + "[" + unicode(index) + "]")
+            index = index + 1 if index != 2147483647 else -2147483648
+            columnName = request.getParameter((SearchData.COLUMNNAME if SearchData.COLUMNNAME is not None else "null") + "[" + unicode(index) + "]")
+            columnValue = request.getParameter((SearchData.COLUMNVALUE if SearchData.COLUMNVALUE is not None else "null") + "[" + unicode(index) + "]")
     
 
+    @java_hints(column="str", value="str")
     def add(self, column, value):
         self.columnsAndSearchValues.put(column, value)
     
 
+    @java_hints(value="str")
     def setOrder(self, value):
         self.order = value
     
 
+    @java_hints(value="str")
     def setSortBy(self, value):
         self.sortBy = value
     
 
+    @java_hints(value="str")
     def setLength(self, value):
         self.listLength = value
     
 
+    @java_hints(value="str")
     def setStartPage(self, value):
         self.startPage = value
     
 
+    @java_hints(value="str")
     def setEndPage(self, value):
         self.endPage = value
     
@@ -128,6 +138,7 @@ class SearchParams(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def getParamsNode(self, document):
         from ab.org.allbinary.logic.control.search.SearchData import SearchData
         from ab.org.allbinary.logic.control.search.SearchData import SearchData
@@ -143,6 +154,7 @@ class SearchParams(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def getFieldsNode(self, document):
         from ab.org.allbinary.logic.control.search.SearchData import SearchData
         from ab.org.allbinary.logic.control.search.SearchData import SearchData
@@ -163,6 +175,7 @@ class SearchParams(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def getOrderNode(self, document):
         from ab.org.allbinary.logic.control.search.SearchData import SearchData
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
@@ -173,6 +186,7 @@ class SearchParams(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def getSortByNode(self, document):
         from ab.org.allbinary.logic.control.search.SearchData import SearchData
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
@@ -183,6 +197,7 @@ class SearchParams(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def getLengthNode(self, document):
         from ab.org.allbinary.logic.control.search.SearchData import SearchData
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper

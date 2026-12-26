@@ -15,7 +15,9 @@
 # package org.allbinary.business.user
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -25,6 +27,7 @@ class UserDomNode(DomNodeInterface):
         if "dataMappingInterface" not in vars(self): self.dataMappingInterface = None
     
 
+    @java_hints(dataMappingInterface="TableMappingInterface")
     def __init__(self, dataMappingInterface):
         from ab.org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
         UserDomNode._init_fields(self)
@@ -32,6 +35,7 @@ class UserDomNode(DomNodeInterface):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.business.user.UserData import UserData
         from ab.org.allbinary.business.user.UserData import UserData

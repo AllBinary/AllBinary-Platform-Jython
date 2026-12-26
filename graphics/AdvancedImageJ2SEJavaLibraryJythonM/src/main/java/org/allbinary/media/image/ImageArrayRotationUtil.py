@@ -15,7 +15,9 @@
 # package org.allbinary.media.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -39,19 +41,20 @@ class ImageArrayRotationUtil(object):
     
 
     # throws IOException
+    @java_hints(imageProcessorInput="ImageProcessorInput", input="str", visitor="ImageProcessedVisitor")
     def process(self, imageProcessorInput, input, visitor):
         from ab.org.allbinary.media.image.ImageJ2SERotationUtil import ImageJ2SERotationUtil
         totalAngle = None
         if input == self.commonStrings.UP:
-            totalAngle = unicode(-90)
+            totalAngle = (-90)
         elif input == self.commonStrings.DOWN:
-            totalAngle = unicode(90)
+            totalAngle = (90)
         else:
-            totalAngle = unicode(input)
+            totalAngle = int(input)
         generatedBufferedImage = None
         bufferedImageArray = imageProcessorInput.getBufferedImageArray()
         for index in range(0, len(bufferedImageArray)):
-            self.logUtil.putF(self.TOTAL_ANGLE + unicode(totalAngle), self, self.commonStrings.RUN)
+            self.logUtil.putF((self.TOTAL_ANGLE if self.TOTAL_ANGLE is not None else "null") + java_str(totalAngle), self, self.commonStrings.RUN)
             generatedBufferedImage = ImageJ2SERotationUtil.getInstance().getRotatedImage(bufferedImageArray[index], int(totalAngle))
             visitor.visit(generatedBufferedImage, input, index)
 # from java.awt.image.BufferedImage import BufferedImage

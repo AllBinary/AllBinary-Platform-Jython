@@ -15,7 +15,10 @@
 # package org.allbinary.graphics
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -40,6 +43,7 @@ class CellPositionFactory(object):
         CellPositionFactory._init_fields(self)
     
 
+    @java_hints(columns="int", rows="int")
     def init(self, columns, rows):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonStrings import CommonStrings
@@ -58,6 +62,7 @@ class CellPositionFactory(object):
                 self.createInstance(column, row)
     
 
+    @java_hints(i_column="int", i_row="int")
     def getInstanceColRow(self, i_column, i_row):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonStrings import CommonStrings
@@ -69,6 +74,7 @@ class CellPositionFactory(object):
             return self.NONE
     
 
+    @java_hints(i_column="int", i_row="int")
     def createInstance(self, i_column, i_row):
         from ab.org.allbinary.graphics.CellPosition import CellPosition
         cellPositionCanBeNull = self.cellPositionArray[i_column][i_row]

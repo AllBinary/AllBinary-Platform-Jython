@@ -15,8 +15,10 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.javax.microedition.lcdui.ItemStateListener import ItemStateListener
 from ab.org.allbinary.game.state.GameStateCompositeInterface import GameStateCompositeInterface
@@ -55,6 +57,7 @@ class GameCanvasRunnableInterface(object):
     
 
     # throws Exception
+    @java_hints(highScoreSubmitted="bool")
     def setHighScoreSubmitted(self, highScoreSubmitted):
         raise NotImplementedError()
     
@@ -68,6 +71,7 @@ class GameCanvasRunnableInterface(object):
         raise NotImplementedError()
     
 
+    @java_hints(cmdListener="CommandListener")
     def initCommands(self, cmdListener):
         from ab.javax.microedition.lcdui.CommandListener import CommandListener
         raise NotImplementedError()
@@ -86,6 +90,7 @@ class GameCanvasRunnableInterface(object):
     
 
     # throws Exception
+    @java_hints(hashtable="ABHashtable[object, object]")
     def setLoadStateHashtable(self, hashtable):
         from ab.org.allbinary.util.ABHashtable import ABHashtable
         raise NotImplementedError()

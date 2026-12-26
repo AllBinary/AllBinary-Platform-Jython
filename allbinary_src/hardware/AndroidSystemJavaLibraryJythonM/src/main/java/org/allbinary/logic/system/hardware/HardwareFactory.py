@@ -15,7 +15,9 @@
 # package org.allbinary.logic.system.hardware
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -39,6 +41,7 @@ class HardwareFactory(object):
     
 
     # throws Exception
+    @java_hints(os="GenericOperatingSystem")
     def getInstance_j1(self, os):
         from ab.org.allbinary.logic.system.hardware.NoHardware import NoHardware
         from ab.org.allbinary.logic.system.hardware.android.AndroidHardware import AndroidHardware
@@ -51,7 +54,7 @@ class HardwareFactory(object):
                 return AndroidHardware()
             elif ((os.getName() > operatingSystems.HARMONY) - (os.getName() < operatingSystems.HARMONY)) == 0:
                 return AndroidHardware()
-            raise Exception("No Hardware Imp for: " + os.getName())
+            raise Exception("No Hardware Imp for: " + (_js if [_js for _js in (os.getName(),)][0] is not None else "null"))
         except Exception as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put("Ignoring Exception Returning NoHardware", self, commonStrings.GET_INSTANCE, e)

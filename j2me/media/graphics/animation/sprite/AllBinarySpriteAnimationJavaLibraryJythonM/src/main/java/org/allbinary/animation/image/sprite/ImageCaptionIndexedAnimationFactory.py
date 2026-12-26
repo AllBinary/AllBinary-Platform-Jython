@@ -15,7 +15,9 @@
 # package org.allbinary.animation.image.sprite
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
 
 
@@ -41,13 +43,14 @@ class ImageCaptionIndexedAnimationFactory(AnimationInterfaceFactoryInterface):
         if "animationBehaviorFactory" not in vars(self): self.animationBehaviorFactory = None
     
 
+    @java_hints(captionImage="Image", spriteMovieImage="Image", soundInterface="Sound", frameWidth="int", frameHeight="int", captionDx="int", captionDy="int", dx="int", dy="int", time="int", animationBehaviorFactory="AnimationBehaviorFactory")
     def __init__(self, captionImage, spriteMovieImage, soundInterface, frameWidth, frameHeight, captionDx, captionDy, dx, dy, time, animationBehaviorFactory):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.media.audio.Sound import Sound
         ImageCaptionIndexedAnimationFactory._init_fields(self)
-        if animationBehaviorFactory == AnimationBehaviorFactory.getInstance():
+        if animationBehaviorFactory is AnimationBehaviorFactory.getInstance():
             ForcedLogUtil.log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", self)
         self.captionImage = captionImage
         self.spriteMovieImage = spriteMovieImage
@@ -63,6 +66,7 @@ class ImageCaptionIndexedAnimationFactory(AnimationInterfaceFactoryInterface):
     
 
     # throws Exception
+    @java_hints(instanceId="int")
     def getInstance(self, instanceId):
         from ab.org.allbinary.animation.image.sprite.SpriteIndexedAnimation import SpriteIndexedAnimation
         from ab.javax.microedition.lcdui.Image import Image
@@ -83,6 +87,7 @@ class ImageCaptionIndexedAnimationFactory(AnimationInterfaceFactoryInterface):
         return CaptionIndexedAnimation(animationInterface, movieIndexedAnimationInterface, player, self.captionDx, self.captionDy, self.dx, self.dy, self.time, self.animationBehaviorFactory.getOrCreateInstance())
     
 
+    @java_hints(scaleProperties="ScaleProperties")
     def setInitialScale(self, scaleProperties):
         from ab.org.allbinary.media.ScaleProperties import ScaleProperties
         self.scaleProperties = scaleProperties

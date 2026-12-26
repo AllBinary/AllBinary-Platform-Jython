@@ -15,7 +15,9 @@
 # package org.allbinary.logic.visual.transform.info
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class TransformInfoHttpFactory(object):
@@ -27,6 +29,7 @@ class TransformInfoHttpFactory(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(propertiesHashMap="HashMap", pageContext="PageContext")
     def getInstance(propertiesHashMap, pageContext):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoHttpContext import TransformInfoHttpContext
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoHttpStore import TransformInfoHttpStore
@@ -47,7 +50,7 @@ class TransformInfoHttpFactory(object):
                 if storeFrontInterface is not None:
                     return TransformInfoHttpStore(storeFrontInterface, propertiesHashMap, pageContext)
                 else:
-                    raise Exception("No StoreFront with: " + unicode(weblisketSession.getStoreName()))
+                    raise Exception("No StoreFront with: " + (_js if [_js for _js in (weblisketSession.getStoreName(),)][0] is not None else "null"))
             else:
                 return TransformInfoHttpContext(propertiesHashMap, pageContext)
         except Exception as e:

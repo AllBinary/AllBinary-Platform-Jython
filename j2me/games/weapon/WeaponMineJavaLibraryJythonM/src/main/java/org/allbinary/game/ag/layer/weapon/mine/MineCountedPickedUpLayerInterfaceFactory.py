@@ -15,8 +15,10 @@
 # package org.allbinary.game.ag.layer.weapon.mine
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory import CountedPickedUpLayerInterfaceFactory
 
@@ -65,6 +67,7 @@ class MineCountedPickedUpLayerInterfaceFactory(CountedPickedUpLayerInterfaceFact
     
 
     # throws Exception
+    @java_hints(hashtable="ABHashtable[object, object]", x="int", y="int", z="int")
     def getNextInstance(self, hashtable, x, y, z):
         from ab.org.allbinary.game.score.ScoreableInterface import ScoreableInterface
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
@@ -72,7 +75,7 @@ class MineCountedPickedUpLayerInterfaceFactory(CountedPickedUpLayerInterfaceFact
         sourceLayerInterface = hashtable.get(self.smallIntegerSingletonFactory.getAt(0))
         angle = hashtable.get(self.smallIntegerSingletonFactory.getAt(1))
         scoreableInterface = sourceLayerInterface
-        return self.weaponLayerCircularStaticPool.getInstanceWeaponLayer(sourceLayerInterface, x, y, z, int(int(angle)), 0, self.weaponProperties, scoreableInterface)
+        return self.weaponLayerCircularStaticPool.getInstanceWeaponLayer(sourceLayerInterface, x, y, z, int(angle), 0, self.weaponProperties, scoreableInterface)
 # from org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory import FeaturedAnimationInterfaceFactoryInterfaceFactory
 # from org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
 # from org.allbinary.game.layer.pickup.IconLayerFactory import IconLayerFactory

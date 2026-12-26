@@ -15,8 +15,11 @@
 # package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 # from javax.swing.tree.DefaultMutableTreeNode import DefaultMutableTreeNode
 from ab.org.allbinary.input.automation.actions.script.ProfileActionScriptNodeInterface import ProfileActionScriptNodeInterface
@@ -47,6 +50,7 @@ class GenericProfileActionScript(object):
             GenericProfileActionScript._constructor1(self, *args)
     
 
+    @java_hints(genericProfileActionJPanel="GenericProfileActionJPanel", node="Node")
     def _constructor2(self, genericProfileActionJPanel, node):
         GenericProfileActionScript._java_defaults(self)
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -63,14 +67,17 @@ class GenericProfileActionScript(object):
         actionScriptNode = DomSearchHelper.getNode(GenericProfileActionData.SCRIPT, node.getChildNodes())
         if actionScriptNode is not None:
             nodeList = actionScriptNode.getChildNodes()
-            for index in range(0, nodeList.getLength()):
+            index = 0
+            while index < nodeList.getLength():
                 actionConditionNode = nodeList.item(index)
                 if actionConditionNode.getNodeType() == Node.ELEMENT_NODE:
                     self.addCondition(ProfileActionScriptConditionFactory.getInstance(actionConditionNode))
+                index += 1
         else:
             raise Exception("Profile Action Script Node Null")
     
 
+    @java_hints(genericProfileActionJPanel="GenericProfileActionJPanel")
     def _constructor1(self, genericProfileActionJPanel):
         GenericProfileActionScript._java_defaults(self)
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -81,12 +88,14 @@ class GenericProfileActionScript(object):
         self.setProfileActionConditionInterfaceVector(BasicArrayListD())
     
 
+    @java_hints(profileActionScriptNodeInterface="ProfileActionScriptNodeInterface")
     def addCondition(self, profileActionScriptNodeInterface):
         self.logUtil.putF(self.commonStrings.START, self, "addCondition")
         self.getProfileActionConditionInterfaceVector().add(profileActionScriptNodeInterface)
         self.add(profileActionScriptNodeInterface)
     
 
+    @java_hints(profileActionScriptNodeInterface="ProfileActionScriptNodeInterface")
     def removeCondition(self, profileActionScriptNodeInterface):
         self.logUtil.putF(self.commonStrings.START, self, "removeCondition")
         self.getProfileActionConditionInterfaceVector().remove(profileActionScriptNodeInterface)
@@ -97,7 +106,7 @@ class GenericProfileActionScript(object):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.StdUtil import StdUtil
         hashMap = StdUtil.getInstance().createHashMap()
-        self.logUtil.putF("HashMap: " + unicode(hashMap), self, "toHashMap()")
+        self.logUtil.putF("HashMap: " + (_js if [_js for _js in (unicode(hashMap),)][0] is not None else "null"), self, "toHashMap()")
         return hashMap
     
 
@@ -106,12 +115,14 @@ class GenericProfileActionScript(object):
         return self.profileActionConditionInterfaceVector
     
 
+    @java_hints(profileActionConditionInterfaceVector="BasicArrayList")
     def setProfileActionConditionInterfaceVector(self, profileActionConditionInterfaceVector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         self.profileActionConditionInterfaceVector = profileActionConditionInterfaceVector
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface import ProfileActionScriptConditionInterface

@@ -15,9 +15,11 @@
 # package org.allbinary.graphics.displayable
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.javax.microedition.lcdui.Canvas import Canvas
@@ -61,6 +63,7 @@ class MyCanvas(object):
         self.touchME = TouchJ2ME()
     
 
+    @java_hints(name="str", childNameList="BasicArrayList")
     def __init__(self, name, childNameList):
         MyCanvas._java_defaults(self)
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -82,11 +85,13 @@ class MyCanvas(object):
         return java_super_call(super(MyCanvas, self), "getHeight")
     
 
+    @java_hints(mode="bool")
     def setFullScreenMode(self, mode):
         java_super_call(super(MyCanvas, self), "setFullScreenMode", mode)
         self.displayInfo.update(self, self.canvasStrings.SET_FULL_SCREEN_MODE)
     
 
+    @java_hints(w="int", h="int")
     def sizeChanged(self, w, h):
         self.displayInfo.update(self, self.canvasStrings.SIZE_CHANGED)
     _declared_sizeChanged = sizeChanged
@@ -100,19 +105,23 @@ class MyCanvas(object):
         return self.commandStack
     
 
+    @java_hints(command="Command")
     def isCommand(self, command):
         with self._lock:
             return MyCanvas.__dict__["_isCommand_unlocked"].__get__(self, MyCanvas)(command)
 
+    @java_hints(command="Command")
     def _isCommand_unlocked(self, command):
         from ab.javax.microedition.lcdui.Command import Command
         return self.commandStack.contains(command)
     
 
+    @java_hints(command="Command")
     def addCommand(self, command):
         with self._lock:
             return MyCanvas.__dict__["_addCommand_unlocked"].__get__(self, MyCanvas)(command)
 
+    @java_hints(command="Command")
     def _addCommand_unlocked(self, command):
         from ab.javax.microedition.lcdui.Command import Command
         if not (self.commandStack.contains(command)):
@@ -120,10 +129,12 @@ class MyCanvas(object):
             java_super_call(super(MyCanvas, self), "addCommand", command)
     
 
+    @java_hints(command="Command")
     def removeCommand(self, command):
         with self._lock:
             return MyCanvas.__dict__["_removeCommand_unlocked"].__get__(self, MyCanvas)(command)
 
+    @java_hints(command="Command")
     def _removeCommand_unlocked(self, command):
         from ab.javax.microedition.lcdui.Command import Command
         self.commandStack.removeElement(command)
@@ -141,6 +152,7 @@ class MyCanvas(object):
             java_super_call(super(MyCanvas, self), "removeCommand", self.commandStack.pop())
     
 
+    @java_hints(l="CommandListener")
     def setCommandListener(self, l):
         from ab.javax.microedition.lcdui.CommandListener import CommandListener
         java_super_call(super(MyCanvas, self), "setCommandListener", l)
@@ -194,16 +206,19 @@ class MyCanvas(object):
         self.displayInfo.process()
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass
     
 
+    @java_hints(graphics="Graphics")
     def draw(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass
     
 
+    @java_hints(displayable="MyCanvas")
     def hasChild(self, displayable):
         return self.childNameList.contains(displayable.name)
     
@@ -212,34 +227,42 @@ class MyCanvas(object):
         self.logUtil.putF("Destroyed MyCanvas", self, "destroy")
     
 
+    @java_hints(isPaused="bool")
     def setPaused(self, isPaused):
         self.paused = isPaused
     
 
+    @java_hints(keyCode="int", deviceId="int")
     def keyPressedByDevice(self, keyCode, deviceId):
         pass
     
 
+    @java_hints(keyCode="int", deviceId="int")
     def keyRepeatedByDevice(self, keyCode, deviceId):
         pass
     
 
+    @java_hints(keyCode="int", deviceId="int")
     def keyReleasedByDevice(self, keyCode, deviceId):
         pass
     
 
+    @java_hints(x="int", y="int")
     def pointerDragged(self, x, y):
         self.touchME.pointerDragged(x, y)
     
 
+    @java_hints(x="int", y="int")
     def pointerPressed(self, x, y):
         self.touchME.pointerPressed(x, y)
     
 
+    @java_hints(x="int", y="int")
     def pointerReleased(self, x, y):
         self.touchME.pointerReleased(x, y)
     
 
+    @java_hints(nextSongSound="Sound", leftVolume="int", rightVolume="int")
     def nextSong(self, nextSongSound, leftVolume, rightVolume):
         from ab.org.allbinary.media.audio.Sound import Sound
         pass

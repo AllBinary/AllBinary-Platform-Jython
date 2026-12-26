@@ -15,8 +15,11 @@
 # package org.allbinary.logic.visual.transform.info.objectConfig.generator
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGenerator import TransformInfoObjectConfigGenerator
 
 
@@ -39,6 +42,7 @@ class StoreFileGenerator(TransformInfoObjectConfigGenerator):
         if "file" not in vars(self): self.file = None
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def __init__(self, transformInfoInterface):
         StoreFileGenerator._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -73,7 +77,7 @@ class StoreFileGenerator(TransformInfoObjectConfigGenerator):
         stringValidationUtil = StringValidationUtil.getInstance()
         if stringValidationUtil.isEmpty(fileName):
             transformInfoHttpStoreInterface = transformInfoInterface
-            fileName = transformInfoInterface.getName().substring(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(transformInfoHttpStoreInterface.getStoreName()) + 1)
+            fileName = java_substring(transformInfoInterface.getName(), (_jw if [_jw for _jw in (len(transformInfoHttpStoreInterface.getStoreName()) + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             outputMappingHashMap = StdUtil.getInstance().createHashMap()
             outputMappingHashMap.put(TransformInfosData.getInstance().PREVIEW, "Preview")
             outputMappingHashMap.put(TransformInfosData.getInstance().SMALL_PREVIEW, "SmallPreview")
@@ -96,10 +100,11 @@ class StoreFileGenerator(TransformInfoObjectConfigGenerator):
         self.fileAbPath = abPath
         self.file = AbFile.createAbFileFromAbPath(self.fileAbPath)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("File: " + unicode(self.fileAbPath), self, self.commonStrings.CONSTRUCTOR)
+            self.logUtil.putF("File: " + (_js if [_js for _js in (unicode(self.fileAbPath),)][0] is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
     
 
     # throws Exception
+    @java_hints(input="str")
     def process(self, input):
         from ab.java.io.ByteArrayInputStream import ByteArrayInputStream
         from ab.java.io.InputStream import InputStream
@@ -112,10 +117,10 @@ class StoreFileGenerator(TransformInfoObjectConfigGenerator):
         if not (self.file.exists()):
             self.file.createNewFile()
         if self.file.exists():
-            inputStream = ByteArrayInputStream(list(input.encode()))
+            inputStream = ByteArrayInputStream(java_get_bytes(input))
             FileUtil.getInstance().write(inputStream, self.file)
         else:
-            raise Exception("Could Not Create: " + unicode(self.fileAbPath))
+            raise Exception("Could Not Create: " + (_js if [_js for _js in (unicode(self.fileAbPath),)][0] is not None else "null"))
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             self.logUtil.putF("Processed", self, self.commonStrings.PROCESS)
         return StringUtil.getInstance().EMPTY_STRING

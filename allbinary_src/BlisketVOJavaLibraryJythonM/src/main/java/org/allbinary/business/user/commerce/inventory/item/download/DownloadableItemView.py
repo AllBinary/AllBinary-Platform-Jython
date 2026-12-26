@@ -15,10 +15,11 @@
 # package org.allbinary.business.user.commerce.inventory.item.download
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import datetime
 from ab.java.util.Calendar import Calendar
-from ab.java.util.Date import Date
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -32,12 +33,14 @@ class DownloadableItemView(DomNodeInterface):
         if "downloadableItem" not in vars(self): self.downloadableItem = None
     
 
+    @java_hints(downloadableItem="DownloadableItem")
     def __init__(self, downloadableItem):
         DownloadableItemView._init_fields(self)
         self.downloadableItem = downloadableItem
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
         from ab.org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
@@ -72,12 +75,12 @@ class DownloadableItemView(DomNodeInterface):
         hourDelta = calendar.get(Calendar.HOUR)
         minuteDelta = calendar.get(Calendar.MINUTE)
         secondDelta = calendar.get(Calendar.SECOND)
-        hashMap.put(DownloadItemData.VALID_TIME_YEARS, unicode(yearDelta - year))
-        hashMap.put(DownloadItemData.VALID_TIME_MONTHS, unicode(monthDelta - month))
-        hashMap.put(DownloadItemData.VALID_TIME_DAYS, unicode(dayDelta - day))
-        hashMap.put(DownloadItemData.VALID_TIME_HOURS, unicode(hourDelta - hour))
-        hashMap.put(DownloadItemData.VALID_TIME_MINUTES, unicode(minuteDelta - minute))
-        hashMap.put(DownloadItemData.VALID_TIME_SECONDS, unicode(secondDelta - second))
+        hashMap.put(DownloadItemData.VALID_TIME_YEARS, ((_jw if [_jw for _jw in (yearDelta - year,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+        hashMap.put(DownloadItemData.VALID_TIME_MONTHS, ((_jw if [_jw for _jw in (monthDelta - month,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+        hashMap.put(DownloadItemData.VALID_TIME_DAYS, ((_jw if [_jw for _jw in (dayDelta - day,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+        hashMap.put(DownloadItemData.VALID_TIME_HOURS, ((_jw if [_jw for _jw in (hourDelta - hour,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+        hashMap.put(DownloadItemData.VALID_TIME_MINUTES, ((_jw if [_jw for _jw in (minuteDelta - minute,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+        hashMap.put(DownloadItemData.VALID_TIME_SECONDS, ((_jw if [_jw for _jw in (secondDelta - second,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
         keySet = hashMap.keySet()
         node = document.createElement(DownloadItemData.NAME)
         stringUtil = StringUtil.getInstance()

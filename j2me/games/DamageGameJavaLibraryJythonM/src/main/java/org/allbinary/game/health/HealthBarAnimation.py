@@ -15,8 +15,10 @@
 # package org.allbinary.game.health
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.Animation import Animation
 
 
@@ -38,6 +40,7 @@ class HealthBarAnimation(Animation):
         if "allbinaryLayer" not in vars(self): self.allbinaryLayer = None
     
 
+    @java_hints(layerInterface="AllBinaryLayer", location="int")
     def __init__(self, layerInterface, location):
         HealthBarAnimation._java_defaults(self)
         from ab.org.allbinary.game.graphics.hud.BasicHudFactory import BasicHudFactory
@@ -57,13 +60,14 @@ class HealthBarAnimation(Animation):
             self.thickness = 1
     
 
+    @java_hints(newX2="int")
     def onHealthChange(self, newX2):
         self.x2 = newX2
         quarter = (self.allbinaryLayer.getWidth() >> 2)
-        if self.x2 > quarter * 3:
+        if self.x2 > (_jw if [_jw for _jw in (quarter * 3,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             self.basicColor = self.basicColorFactory.GREEN
             self.colorP = int(self.basicColor)
-        elif self.x2 > quarter * 2:
+        elif self.x2 > (_jw if [_jw for _jw in (quarter * 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             self.basicColor = self.basicColorFactory.YELLOW
             self.colorP = int(self.basicColor)
         elif self.x2 > quarter:

@@ -15,9 +15,11 @@
 # package org.allbinary.animation.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.image.BaseImageAnimationFactory import BaseImageAnimationFactory
 
 
@@ -35,6 +37,7 @@ class AllBinaryArrayImageRotationAnimationFactory(BaseImageAnimationFactory):
 
     # throws Exception
     @staticmethod
+    @java_hints(image="Image", dx="int", dy="int")
     def createFactory(image, dx, dy):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
@@ -47,6 +50,7 @@ class AllBinaryArrayImageRotationAnimationFactory(BaseImageAnimationFactory):
 
     # throws Exception
     @staticmethod
+    @java_hints(image="Image", dx="int", dy="int", angleIncrement="int")
     def createFactoryA(image, dx, dy, angleIncrement):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
@@ -55,6 +59,7 @@ class AllBinaryArrayImageRotationAnimationFactory(BaseImageAnimationFactory):
         return arrayImageRotationAnimationFactory
     
 
+    @java_hints(image="Image", width="int", height="int", angleIncrement="int", animationBehaviorFactory="AnimationBehaviorFactory")
     def __init__(self, image, width, height, angleIncrement, animationBehaviorFactory):
         AllBinaryArrayImageRotationAnimationFactory._java_defaults(self)
         from ab.javax.microedition.lcdui.Image import Image
@@ -70,9 +75,10 @@ class AllBinaryArrayImageRotationAnimationFactory(BaseImageAnimationFactory):
     def init(self):
         from ab.org.allbinary.math.AngleFactory import AngleFactory
         from ab.org.allbinary.media.image.ImageToRotationImageArrayUtil import ImageToRotationImageArrayUtil
-        self.setImageArray(ImageToRotationImageArrayUtil.getInstance().generate(self.getImage(), self.getAngleIncrement(), int(AngleFactory.getInstance().TOTAL_ANGLE)))
+        self.setImageArray(ImageToRotationImageArrayUtil.getInstance().generate(self.getImage(), self.getAngleIncrement(), AngleFactory.getInstance().TOTAL_ANGLE))
     
 
+    @java_hints(dx="int", dy="int")
     def initDXY(self, dx, dy):
         self.animationFactoryInitializationVisitor.dx = dx
         self.animationFactoryInitializationVisitor.dy = dy
@@ -81,6 +87,7 @@ class AllBinaryArrayImageRotationAnimationFactory(BaseImageAnimationFactory):
     
 
     # throws Exception
+    @java_hints(instanceId="int")
     def getInstance(self, instanceId):
         from ab.org.allbinary.animation.image.ImageArrayRotationAnimation import ImageArrayRotationAnimation
         from ab.org.allbinary.animation.image.AdjustedImageArrayRotationAnimation import AdjustedImageArrayRotationAnimation
@@ -95,11 +102,12 @@ class AllBinaryArrayImageRotationAnimationFactory(BaseImageAnimationFactory):
             scaledImageArray[index] = self.animationFactoryImageScaleUtil.createImage(image, image.getWidth(), image.getHeight(), self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
         if self.animationFactoryInitializationVisitor.dx != 0 or self.animationFactoryInitializationVisitor.dy != 0:
             self.animationFactoryImageScaleUtil.processAdjust(self)
-            return AdjustedImageArrayRotationAnimation(scaledImageArray, AngleInfo.getInstance(((int(self.getAngleIncrement()) + 32768) % 65536 - 32768)), int(AngleFactory.getInstance().TOTAL_ANGLE), self.animationFactoryInitializationVisitor.dx, self.animationFactoryInitializationVisitor.dy, self.animationBehaviorFactory.getOrCreateInstance())
+            return AdjustedImageArrayRotationAnimation(scaledImageArray, AngleInfo.getInstance(((int(self.getAngleIncrement()) + 32768) % 65536 - 32768)), AngleFactory.getInstance().TOTAL_ANGLE, self.animationFactoryInitializationVisitor.dx, self.animationFactoryInitializationVisitor.dy, self.animationBehaviorFactory.getOrCreateInstance())
         else:
-            return ImageArrayRotationAnimation(scaledImageArray, AngleInfo.getInstance(((int(self.getAngleIncrement()) + 32768) % 65536 - 32768)), int(AngleFactory.getInstance().TOTAL_ANGLE), self.animationBehaviorFactory.getOrCreateInstance())
+            return ImageArrayRotationAnimation(scaledImageArray, AngleInfo.getInstance(((int(self.getAngleIncrement()) + 32768) % 65536 - 32768)), AngleFactory.getInstance().TOTAL_ANGLE, self.animationBehaviorFactory.getOrCreateInstance())
     
 
+    @java_hints(imageArray="list[Image]")
     def setImageArray(self, imageArray):
         from ab.javax.microedition.lcdui.Image import Image
         self.imageArray = imageArray

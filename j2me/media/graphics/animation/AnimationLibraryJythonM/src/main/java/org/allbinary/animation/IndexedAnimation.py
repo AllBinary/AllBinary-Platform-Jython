@@ -15,8 +15,10 @@
 # package org.allbinary.animation
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.animation.Animation import Animation
 from ab.org.allbinary.animation.IndexedAnimationInterface import IndexedAnimationInterface
@@ -38,6 +40,7 @@ class IndexedAnimation(object):
         if "animationBehaviorP" not in vars(self): self.animationBehaviorP = None
     
 
+    @java_hints(animationBehavior="AnimationBehavior")
     def __init__(self, animationBehavior):
         IndexedAnimation._java_defaults(self)
         super(IndexedAnimation, self).__init__()
@@ -54,6 +57,7 @@ class IndexedAnimation(object):
         self.setFrame(0)
     
 
+    @java_hints(index="int")
     def setFrame(self, index):
         pass
     
@@ -76,12 +80,13 @@ class IndexedAnimation(object):
     
 
     def isLastFrame(self):
-        if self.getFrame() == self.getSize() - 1:
+        if self.getFrame() == (_jw if [_jw for _jw in (self.getSize() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             return True
         else:
             return False
     
 
+    @java_hints(sequence="list[int]")
     def setSequence(self, sequence):
         pass
     
@@ -91,6 +96,7 @@ class IndexedAnimation(object):
         return PrimitiveIntUtil.getArrayInstance()
     
 
+    @java_hints(indexedAnimation="IndexedAnimation")
     def setState(self, indexedAnimation):
         self.setFrame(indexedAnimation.getFrame())
         self.setDx(indexedAnimation.getDx())

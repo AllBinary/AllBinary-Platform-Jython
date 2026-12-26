@@ -15,9 +15,11 @@
 # package tags.transform.info
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.tags.ModifyTag import ModifyTag
 
 
@@ -66,6 +68,7 @@ class TransformInfoTag(ModifyTag):
         TransformInfoTag._init_fields(self)
     
 
+    @java_hints(tagHelperFactoryInterface="TagHelperFactoryInterface")
     def _constructor1(self, tagHelperFactoryInterface):
         TransformInfoTag._java_defaults(self)
         from ab.admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
@@ -73,66 +76,77 @@ class TransformInfoTag(ModifyTag):
         TransformInfoTag._init_fields(self)
     
 
+    @java_hints(value="str")
     def setName(self, value):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
         self.name = value
         self.getPropertiesHashMap().put(TransformInfoData.getInstance().NAME, self.name)
     
 
+    @java_hints(value="str")
     def setStoreName(self, value):
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
         self.storeName = value
         self.getPropertiesHashMap().put(StoreFrontData.getInstance().NAME, self.storeName)
     
 
+    @java_hints(value="str")
     def setObjectFile(self, value):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
         self.objectFile = value
         self.getPropertiesHashMap().put(TransformInfoData.getInstance().OBJECTFILENAME, self.objectFile)
     
 
+    @java_hints(value="str")
     def setObject(self, value):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
         self.anyType = value
         self.getPropertiesHashMap().put(TransformInfoData.getInstance().OBJECT, self.anyType)
     
 
+    @java_hints(value="str")
     def setTemplateFile(self, value):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
         self.templateFile = value
         self.getPropertiesHashMap().put(TransformInfoData.getInstance().TEMPLATEFILENAME, self.templateFile)
     
 
+    @java_hints(value="str")
     def setTemplate(self, value):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
         self.template = value
         self.getPropertiesHashMap().put(TransformInfoData.getInstance().TEMPLATE, self.template)
     
 
+    @java_hints(value="str")
     def setDataFile(self, value):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
         self.dataFile = value
         self.getPropertiesHashMap().put(TransformInfoData.getInstance().DATAFILENAME, self.dataFile)
     
 
+    @java_hints(value="str")
     def setData(self, value):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
         self.data = value
         self.getPropertiesHashMap().put(TransformInfoData.getInstance().DATA, self.data)
     
 
+    @java_hints(value="str")
     def setObjectConfigFile(self, value):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
         self.objectConfigFile = value
         self.getPropertiesHashMap().put(TransformInfoData.getInstance().OBJECTCONFIGFILENAME, self.objectConfigFile)
     
 
+    @java_hints(value="str")
     def setObjectConfig(self, value):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
         self.objectConfig = value
         self.getPropertiesHashMap().put(TransformInfoData.getInstance().OBJECTCONFIG, self.objectConfig)
     
 
+    @java_hints(value="str")
     def setType(self, value):
         from ab.org.allbinary.logic.io.OutputTypeData import OutputTypeData
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -140,7 +154,7 @@ class TransformInfoTag(ModifyTag):
         self.type_ = value
         self.getPropertiesHashMap().put(OutputTypeData.getInstance().NAME, self.type_)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
-            self.logUtil.putF("TransformInfoTag type set: " + self.type_, self, "setType")
+            self.logUtil.putF("TransformInfoTag type set: " + (self.type_ if self.type_ is not None else "null"), self, "setType")
     
 
     def getName(self):

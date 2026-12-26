@@ -15,8 +15,10 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class EndGameInfo(object):
@@ -33,6 +35,7 @@ class EndGameInfo(object):
         EndGameInfo._init_fields(self)
     
 
+    @java_hints(gameInfo="GameInfo", myCanvas="MyCanvas")
     def update(self, gameInfo, myCanvas):
         from ab.org.allbinary.game.GameInfo import GameInfo
         from ab.org.allbinary.graphics.displayable.MyCanvas import MyCanvas
@@ -48,6 +51,7 @@ class EndGameInfo(object):
         return self.gameOverStr
     
 
+    @java_hints(gameOverStr="str")
     def setGameOverStr(self, gameOverStr):
         self.gameOverStr = gameOverStr
     
@@ -56,6 +60,7 @@ class EndGameInfo(object):
         return self.winStr
     
 
+    @java_hints(winStr="str")
     def setWinStr(self, winStr):
         self.winStr = winStr
 # from org.allbinary.game.GameInfo import GameInfo

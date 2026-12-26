@@ -15,10 +15,12 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.graphics.form.LockablePaintable import LockablePaintable
 
 
@@ -33,6 +35,7 @@ class PreGameLockablePaintable(LockablePaintable):
         if "paintableForm" not in vars(self): self.paintableForm = None
     
 
+    @java_hints(paintableForm="ScrollCurrentSelectionForm", lockedIndex="int")
     def __init__(self, paintableForm, lockedIndex):
         PreGameLockablePaintable._java_defaults(self)
         from ab.org.allbinary.image.GameFeatureImageCacheFactory import GameFeatureImageCacheFactory
@@ -44,6 +47,7 @@ class PreGameLockablePaintable(LockablePaintable):
         self.halfWidth = java_divide(GameFeatureImageCacheFactory.getInstance().getWithKey(LockedResources.getInstance().LOCKED_DEMO_GAME_FEATURE_RESOURCE).getWidth(), 2)
     
 
+    @java_hints(graphics="Graphics", currentIndex="int", x="int", y="int")
     def paint(self, graphics, currentIndex, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.logic.system.security.licensing.LockedUtil import LockedUtil

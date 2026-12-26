@@ -15,8 +15,10 @@
 # package admin.tags
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.tags.CustomTagSupport import CustomTagSupport
 
 
@@ -40,10 +42,12 @@ class CustomLoaderTag(CustomTagSupport):
         CustomLoaderTag._init_fields(self)
     
 
+    @java_hints(command="str")
     def setCommand(self, command):
         self.command = command
     
 
+    @java_hints(value="str")
     def setWebappPath(self, value):
         self.webappPath = value
     
@@ -75,7 +79,7 @@ class CustomLoaderTag(CustomTagSupport):
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
                 self.logUtil.putF(self.commonStrings.START, self, self.tagStrings.DO_START_TAG)
             if self.command is not None:
-                if ((self.command > GLOBALS2.SET) - (self.command < GLOBALS2.SET)) == 0:
+                if java_compare_to(self.command, GLOBALS2.SET) == 0:
                     self.setCustomLoaderWebappPath()
             return self.SKIP_BODY
         except LicensingException as e:

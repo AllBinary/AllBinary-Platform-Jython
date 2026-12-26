@@ -15,7 +15,10 @@
 # package org.allbinary.game.score
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.game.score.HighScoresInterface import HighScoresInterface
 
 
@@ -30,6 +33,7 @@ class HighScores(HighScoresInterface):
         if "columnTwoHeading" not in vars(self): self.columnTwoHeading = None
     
 
+    @java_hints(name="str", heading="str", columnTwoHeading="str")
     def __init__(self, name, heading, columnTwoHeading):
         HighScores._init_fields(self)
         self.name = name
@@ -37,6 +41,7 @@ class HighScores(HighScoresInterface):
         self.columnTwoHeading = columnTwoHeading
     
 
+    @java_hints(orderedHighScoresList="BasicArrayList")
     def setList(self, orderedHighScoresList):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         self.orderedHighScoresList = orderedHighScoresList
@@ -55,6 +60,7 @@ class HighScores(HighScoresInterface):
         return self.getList().size()
     
 
+    @java_hints(newHighScore="HighScore")
     def addHighScore(self, newHighScore):
         self.orderedHighScoresList.add(newHighScore)
     
@@ -72,6 +78,7 @@ class HighScores(HighScoresInterface):
     
 
     # throws Exception
+    @java_hints(newHighScore="HighScore")
     def isBestScore(self, newHighScore):
         return False
     

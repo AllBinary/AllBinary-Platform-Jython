@@ -15,8 +15,11 @@
 # package admin.taghelpers
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.admin.taghelpers.ModifyTable import ModifyTable
 
@@ -46,6 +49,7 @@ class CategoryRequestHelper(ModifyTable):
         if "transformInfoInterface" not in vars(self): self.transformInfoInterface = None
     
 
+    @java_hints(hashMap="HashMap", pageContext="PageContext")
     def __init__(self, hashMap, pageContext):
         CategoryRequestHelper._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -119,6 +123,7 @@ class CategoryRequestHelper(ModifyTable):
     
 
     # throws Exception
+    @java_hints(requestNode="Node")
     def setCategoryLoader(self, requestNode):
         from ab.org.allbinary.business.category.store.StoreCategoryFactory import StoreCategoryFactory
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
@@ -141,7 +146,7 @@ class CategoryRequestHelper(ModifyTable):
                 storeCategoryFactory = StoreCategoryFactory(self.transformInfoInterface)
                 self.categoryLoaderInterface = CategoryLoaderFactory.getInstance(storeCategoryFactory)
             else:
-                raise Exception("Store Name Error: " + storeName)
+                raise Exception("Store Name Error: " + (storeName if storeName is not None else "null"))
     
 
     def insert(self):
@@ -167,7 +172,7 @@ class CategoryRequestHelper(ModifyTable):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
-            success = "Successfully Removed " + unicode(CategoryData.getInstance().NAME) + "=" + unicode(self.childCategoryInterface.getPath())
+            success = "Successfully Removed " + (_js if [_js for _js in (CategoryData.getInstance().NAME,)][0] is not None else "null") + "=" + java_str(self.childCategoryInterface.getPath())
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
                 self.logUtil.putF("Deleting", self, "delete()")
             self.categoryLoaderInterface.delete(self.categoryInterface, self.childCategoryInterface)
@@ -176,7 +181,7 @@ class CategoryRequestHelper(ModifyTable):
             return success
         except Exception as e:
             try:
-                error = "Failed to remove category: " + unicode(self.childCategoryInterface.getPath())
+                error = "Failed to remove category: " + java_str(self.childCategoryInterface.getPath())
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                     self.logUtil.put(self.commonStrings.EXCEPTION, self, "delete()", e)
                 return error

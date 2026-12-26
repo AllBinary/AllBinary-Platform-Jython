@@ -15,8 +15,11 @@
 # package org.allbinary.logic.communication.log.config
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -47,7 +50,7 @@ class LoggingInitInfo(object):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.w3c.dom.Document import Document
-        path = URLGLOBALS.getWebappPath() + LoggingInitInfo.PACKAGE
+        path = (_js if [_js for _js in (URLGLOBALS.getWebappPath(),)][0] is not None else "null") + (LoggingInitInfo.PACKAGE if LoggingInitInfo.PACKAGE is not None else "null")
         FILEABPATH = AbPath(path, LoggingInitInfo.INITFILENAME)
         file = AbFile.createAbFileFromAbPath(FILEABPATH)
         document = DomDocumentHelper.create(AbFileLocalInputStream(file))
@@ -101,11 +104,13 @@ class LoggingInitInfo(object):
     
 
     @staticmethod
+    @java_hints(value="bool")
     def setHasRead(value):
         with LoggingInitInfo._lock:
             return LoggingInitInfo._setHasRead_unlocked(value)
 
     @staticmethod
+    @java_hints(value="bool")
     def _setHasRead_unlocked(value):
         LoggingInitInfo.hasRead = value
     
@@ -133,11 +138,13 @@ class LoggingInitInfo(object):
     
 
     @staticmethod
+    @java_hints(logConfigInfoVector="BasicArrayList")
     def set(logConfigInfoVector):
         with LoggingInitInfo._lock:
             return LoggingInitInfo._set_unlocked(logConfigInfoVector)
 
     @staticmethod
+    @java_hints(logConfigInfoVector="BasicArrayList")
     def _set_unlocked(logConfigInfoVector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         LoggingInitInfo.logConfigInfoList = logConfigInfoVector

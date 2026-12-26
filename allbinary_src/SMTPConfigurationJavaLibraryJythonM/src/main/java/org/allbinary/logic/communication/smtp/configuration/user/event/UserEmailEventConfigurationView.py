@@ -15,7 +15,9 @@
 # package org.allbinary.logic.communication.smtp.configuration.user.event
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -35,6 +37,7 @@ class UserEmailEventConfigurationView(DomNodeInterface):
             UserEmailEventConfigurationView._constructor1_2(self, *args)
     
 
+    @java_hints(node="Node")
     def _constructor1_1(self, node):
         from ab.org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationData import UserEmailEventConfigurationData
         from ab.org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationData import UserEmailEventConfigurationData
@@ -56,12 +59,14 @@ class UserEmailEventConfigurationView(DomNodeInterface):
         self.setUserEmailEventConfigurationInterface(UserEmailEventConfiguration(hashMap))
     
 
+    @java_hints(userEmailEventConfigurationInterface="UserEmailEventConfigurationInterface")
     def _constructor1_2(self, userEmailEventConfigurationInterface):
         UserEmailEventConfigurationView._init_fields(self)
         self.setUserEmailEventConfigurationInterface(userEmailEventConfigurationInterface)
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationMapping import UserEmailEventConfigurationMapping
         from ab.org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationData import UserEmailEventConfigurationData
@@ -79,6 +84,7 @@ class UserEmailEventConfigurationView(DomNodeInterface):
         return self.userEmailEventConfigurationInterface
     
 
+    @java_hints(userEmailEventConfigurationInterface="UserEmailEventConfigurationInterface")
     def setUserEmailEventConfigurationInterface(self, userEmailEventConfigurationInterface):
         self.userEmailEventConfigurationInterface = userEmailEventConfigurationInterface
 # from java.util.HashMap import HashMap

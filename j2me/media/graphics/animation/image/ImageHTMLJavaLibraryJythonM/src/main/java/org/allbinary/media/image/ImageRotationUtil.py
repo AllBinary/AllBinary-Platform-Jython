@@ -15,10 +15,12 @@
 # package org.allbinary.media.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import math
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -36,6 +38,7 @@ class ImageRotationUtil(object):
     
 
     # throws Exception
+    @java_hints(originalImage="Image", rotationInDegrees="int")
     def createRotatedImage(self, originalImage, rotationInDegrees):
         from ab.org.allbinary.media.image.ImageCreationUtil import ImageCreationUtil
         from ab.javax.microedition.lcdui.Image import Image
@@ -43,6 +46,7 @@ class ImageRotationUtil(object):
         from ab.org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
         from ab.playn.core.CanvasImage import CanvasImage
         from ab.playn.core.CanvasSurface import CanvasSurface
+        from ab.playn.core.CoreImage import CoreImage
         image = ImageCreationUtil.getInstance().getInstance(originalImage.getWidth(), originalImage.getHeight())
         if java_predicate(image, "isMutable"):
             originalPlayNImage = None
@@ -56,7 +60,7 @@ class ImageRotationUtil(object):
             canvasImage = htmlImage.getImage()
             canvasSurface = htmlImage.getCanvasSurface(canvasImage)
             canvasSurface.translate(java_divide(originalPlayNImage.width(), 2), java_divide(originalPlayNImage.height(), 2))
-            canvasSurface.rotate(float(math.radians(rotationInDegrees)))
+            canvasSurface.rotate(math.radians(rotationInDegrees))
             canvasSurface.drawImage(originalPlayNImage, java_divide(-originalPlayNImage.width(), 2), java_divide(-originalPlayNImage.height(), 2))
             return image
         else:
@@ -66,6 +70,7 @@ class ImageRotationUtil(object):
 # from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
 # from playn.core.CanvasImage import CanvasImage
 # from playn.core.CanvasSurface import CanvasSurface
+# from playn.core.CoreImage import CoreImage
 
 
 def _ImageRotationUtil_instance():

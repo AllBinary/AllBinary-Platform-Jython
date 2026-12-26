@@ -15,9 +15,11 @@
 # package org.allbinary.animation.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.image.ImageBaseRotationAnimation import ImageBaseRotationAnimation
 
 
@@ -52,6 +54,7 @@ class AllBinaryNoFlickerAndroidImageRotationAnimation(ImageBaseRotationAnimation
         if "bufferedImageIndex" not in vars(self): self.bufferedImageIndex = 0
     
 
+    @java_hints(originalImage="Image", image="Image", angleInfo="AngleInfo", totalAngle="int", animationBehavior="AnimationBehavior")
     def __init__(self, originalImage, image, angleInfo, totalAngle, animationBehavior):
         AllBinaryNoFlickerAndroidImageRotationAnimation._java_defaults(self)
         from ab.javax.microedition.lcdui.Image import Image
@@ -66,9 +69,10 @@ class AllBinaryNoFlickerAndroidImageRotationAnimation(ImageBaseRotationAnimation
         self.increment = ((int((self.angleInfo.getAngleIncrementInfo().getAngleIncrement())) + 32768) % 65536 - 32768)
         self.imageToShow = image
         self.twoImages[0] = image
-        self.twoImages[1] = ImageCopyUtil.getInstance().createImage(image)
+        self.twoImages.__setitem__(1, ImageCopyUtil.getInstance().createImage(image))
     
 
+    @java_hints(basicColor="BasicColor")
     def setBasicColorP(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         changed = False
@@ -81,11 +85,13 @@ class AllBinaryNoFlickerAndroidImageRotationAnimation(ImageBaseRotationAnimation
             self.updateImage()
     
 
+    @java_hints(basicColor="BasicColor")
     def changeBasicColor(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         self.setBasicColorP(basicColor)
     
 
+    @java_hints(alpha="int")
     def setAlpha(self, alpha):
         changed = False
         if self.alphaP != alpha:
@@ -114,12 +120,13 @@ class AllBinaryNoFlickerAndroidImageRotationAnimation(ImageBaseRotationAnimation
         self.swap()
     
 
+    @java_hints(index="int")
     def setFrame(self, index):
         currentFrame = self.circularIndexUtil.getIndex()
         self.circularIndexUtil.setIndex(index)
         newFrame = self.circularIndexUtil.getIndex()
         self.angleInfo.adjustAngle(newFrame)
-        self.matrix.setRotate(float((newFrame - currentFrame)) * float(self.increment), float(self.halfWidth), float(self.halfHeight))
+        self.matrix.setRotate(float(((_jw if [_jw for _jw in (newFrame - currentFrame,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) * float(self.increment), float(self.halfWidth), float(self.halfHeight))
         self.updateImage()
     
 
@@ -131,6 +138,7 @@ class AllBinaryNoFlickerAndroidImageRotationAnimation(ImageBaseRotationAnimation
             self.bufferedImageIndex = 0
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         graphics.drawImage(self.imageToShow, x, y, self.anchor)

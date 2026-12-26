@@ -15,9 +15,11 @@
 # package org.allbinary.animation.text
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.animation.text.TextAnimation import TextAnimation
 from ab.org.allbinary.animation.text.TextInterface import TextInterface
@@ -45,6 +47,7 @@ class CustomTextAnimation(object):
         if "textWidth" not in vars(self): self.textWidth = 0
     
 
+    @java_hints(text="str", fontSize="int", animationBehavior="AnimationBehavior")
     def __init__(self, text, fontSize, animationBehavior):
         CustomTextAnimation._java_defaults(self)
         from ab.javax.microedition.lcdui.Font import Font
@@ -55,6 +58,7 @@ class CustomTextAnimation(object):
         self.font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, fontSize)
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -65,18 +69,21 @@ class CustomTextAnimation(object):
         self.fontDebugFactory.setFont(existingFont, graphics)
     
 
+    @java_hints(scaleX="float", scaleY="float")
     def setScale(self, scaleX, scaleY):
         from ab.javax.microedition.lcdui.Font import Font
         if scaleX != scaleY:
             raise RuntimeError()
         self.hasChanged = True
-        self.font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, int((float(self.fontSize) * scaleX)))
+        self.font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, java_d2i((float(self.fontSize) * scaleX)))
     
 
+    @java_hints(text="str", textChangeListener="TextChangeListener")
     def setTextWithOnMeasure(self, text, textChangeListener):
         java_super_call(super(CustomTextAnimation, self), "setTextWithOnMeasure", text, textChangeListener)
     
 
+    @java_hints(text="str")
     def setText(self, text):
         if self.lastText != text:
             self.hasChanged = True

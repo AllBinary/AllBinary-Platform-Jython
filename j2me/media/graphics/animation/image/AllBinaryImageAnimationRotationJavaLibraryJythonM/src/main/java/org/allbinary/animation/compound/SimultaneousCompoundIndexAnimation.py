@@ -15,8 +15,10 @@
 # package org.allbinary.animation.compound
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.IndexedAnimation import IndexedAnimation
 
 
@@ -29,6 +31,7 @@ class SimultaneousCompoundIndexAnimation(IndexedAnimation):
         if "animationInterfaceArray" not in vars(self): self.animationInterfaceArray = None
     
 
+    @java_hints(animationInterfaceArray="list[IndexedAnimation]", animationBehavior="AnimationBehavior")
     def __init__(self, animationInterfaceArray, animationBehavior):
         SimultaneousCompoundIndexAnimation._java_defaults(self)
         from ab.org.allbinary.animation.AnimationBehavior import AnimationBehavior
@@ -37,11 +40,10 @@ class SimultaneousCompoundIndexAnimation(IndexedAnimation):
         self.animationInterfaceArray = animationInterfaceArray
     
 
+    @java_hints(frameIndex="int")
     def setFrame(self, frameIndex):
         index = len(self.animationInterfaceArray)
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             self.animationInterfaceArray[index].setFrame(frameIndex)
     
 
@@ -60,21 +62,18 @@ class SimultaneousCompoundIndexAnimation(IndexedAnimation):
 
     def previousFrame(self):
         index = len(self.animationInterfaceArray)
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             self.animationInterfaceArray[index].previousFrame()
     
 
     # throws Exception
     def nextFrame(self):
         index = len(self.animationInterfaceArray)
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             self.animationInterfaceArray[index].nextFrame()
     
 
+    @java_hints(sequence="list[int]")
     def setSequence(self, sequence):
         pass
     
@@ -84,31 +83,28 @@ class SimultaneousCompoundIndexAnimation(IndexedAnimation):
         return PrimitiveIntUtil.getArrayInstance()
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         index = len(self.animationInterfaceArray)
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             self.animationInterfaceArray[index].paintXY(graphics, x, y)
     
 
+    @java_hints(graphics="Graphics", x="int", y="int", z="int")
     def paintThreedXYZ(self, graphics, x, y, z):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         index = len(self.animationInterfaceArray)
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             self.animationInterfaceArray[index].paintThreedXYZ(graphics, x, y, z)
     
 
     # throws Exception
+    @java_hints(gl="GL")
     def set(self, gl):
         from ab.javax.microedition.khronos.opengles.GL import GL
         index = len(self.animationInterfaceArray)
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             self.animationInterfaceArray[index].set(gl)
     
 
@@ -116,6 +112,7 @@ class SimultaneousCompoundIndexAnimation(IndexedAnimation):
         return self.animationInterfaceArray
     
 
+    @java_hints(animationInterfaceArray="list[IndexedAnimation]")
     def setAnimationInterfaceArray(self, animationInterfaceArray):
         self.animationInterfaceArray = animationInterfaceArray
 # from javax.microedition.khronos.opengles.GL import GL

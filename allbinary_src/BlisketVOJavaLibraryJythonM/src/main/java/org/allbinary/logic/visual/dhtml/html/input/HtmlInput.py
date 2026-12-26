@@ -15,8 +15,10 @@
 # package org.allbinary.logic.visual.dhtml.html.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.logic.visual.dhtml.html.HtmlTag import HtmlTag
 
 
@@ -45,6 +47,7 @@ class HtmlInput(HtmlTag):
         if "after" not in vars(self): self.after = None
     
 
+    @java_hints(before="str", type_="str", name="str", after="str")
     def __init__(self, before, type_, name, after):
         HtmlInput._java_defaults(self)
         super(HtmlInput, self).__init__()
@@ -62,24 +65,24 @@ class HtmlInput(HtmlTag):
         attributeKeys = self.otherAttributes.keySet().toArray()
         attributeSize = len(attributeKeys)
         result = self.before
-        result += unicode(self.STARTINPUT)
-        result += unicode(self.TYPE)
-        result += unicode(self.type_)
-        result += "\" "
-        result += unicode(self.NAME)
-        result += unicode(self.name)
-        result += "\" "
+        result = result if result is not None else "null"; result += java_str(self.STARTINPUT)
+        result = result if result is not None else "null"; result += java_str(self.TYPE)
+        result = result if result is not None else "null"; result += java_str(self.type_)
+        result = result if result is not None else "null"; result += "\" "
+        result = result if result is not None else "null"; result += java_str(self.NAME)
+        result = result if result is not None else "null"; result += java_str(self.name)
+        result = result if result is not None else "null"; result += "\" "
         for i in range(0, attributeSize):
             key = attributeKeys[i]
             value = self.otherAttributes.get(key)
-            if value is not None and ((value > stringUtil.EMPTY_STRING) - (value < stringUtil.EMPTY_STRING)) != 0:
-                result += unicode(key)
-                result += "=\""
-                result += unicode(value)
-                result += "\" "
-        result += unicode(self.END)
-        result += unicode(self.ENDINPUT)
-        result += unicode(self.after)
+            if value is not None and java_compare_to(value, stringUtil.EMPTY_STRING) != 0:
+                result = result if result is not None else "null"; result += java_str(key)
+                result = result if result is not None else "null"; result += "=\""
+                result = result if result is not None else "null"; result += java_str(value)
+                result = result if result is not None else "null"; result += "\" "
+        result = result if result is not None else "null"; result += java_str(self.END)
+        result = result if result is not None else "null"; result += java_str(self.ENDINPUT)
+        result = result if result is not None else "null"; result += java_str(self.after)
         return result
 
     def __str__(self):

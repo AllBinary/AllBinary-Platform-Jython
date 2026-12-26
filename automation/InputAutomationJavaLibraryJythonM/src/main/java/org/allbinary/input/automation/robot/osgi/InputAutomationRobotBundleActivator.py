@@ -15,7 +15,9 @@
 # package org.allbinary.input.automation.robot.osgi
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.osgi.framework.BundleActivator import BundleActivator
 
 
@@ -41,6 +43,7 @@ class InputAutomationRobotBundleActivator(BundleActivator):
     
 
     # throws Exception
+    @java_hints(bundleContext="BundleContext")
     def registerAsService(self, bundleContext):
         from ab.org.osgi.framework.BundleContext import BundleContext
         from ab.bundle.input.automation.robot.InputAutomationRobotServiceInterface import InputAutomationRobotServiceInterface
@@ -49,6 +52,7 @@ class InputAutomationRobotBundleActivator(BundleActivator):
     
 
     # throws Exception
+    @java_hints(context="BundleContext")
     def getInputAutomationRobotChangeListener(self, context):
         from ab.org.osgi.framework.BundleContext import BundleContext
         from ab.org.osgi.framework.ServiceReference import ServiceReference
@@ -60,10 +64,11 @@ class InputAutomationRobotBundleActivator(BundleActivator):
                 raise Exception("No Service For ServiceReference")
             return inputAutomationRobotChangeListener
         else:
-            self.logUtil.putF("No ServiceReference: " + __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(InputAutomationRobotChangeListener), self, "getInputAutomationRobotChangeListener")
+            self.logUtil.putF("No ServiceReference: " + (_js if [_js for _js in (__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(InputAutomationRobotChangeListener),)][0] is not None else "null"), self, "getInputAutomationRobotChangeListener")
             return None
     
 
+    @java_hints(context="BundleContext")
     def addRobots(self, context):
         from ab.org.allbinary.input.automation.robot.osgi.InputAutomationRobotUtil import InputAutomationRobotUtil
         from ab.org.osgi.framework.BundleContext import BundleContext
@@ -79,6 +84,7 @@ class InputAutomationRobotBundleActivator(BundleActivator):
             self.logUtil.putF(self.commonStrings.EXCEPTION, self, "addModules")
     
 
+    @java_hints(context="BundleContext")
     def removeRobots(self, context):
         from ab.org.allbinary.input.automation.robot.osgi.InputAutomationRobotUtil import InputAutomationRobotUtil
         from ab.org.osgi.framework.BundleContext import BundleContext
@@ -95,6 +101,7 @@ class InputAutomationRobotBundleActivator(BundleActivator):
     
 
     # throws Exception
+    @java_hints(context="BundleContext")
     def start(self, context):
         from ab.org.osgi.framework.BundleContext import BundleContext
         self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.START)
@@ -103,6 +110,7 @@ class InputAutomationRobotBundleActivator(BundleActivator):
     
 
     # throws Exception
+    @java_hints(context="BundleContext")
     def stop(self, context):
         from ab.org.osgi.framework.BundleContext import BundleContext
         self.logUtil.putF("Stop", self, self.commonStrings.START)
@@ -113,6 +121,7 @@ class InputAutomationRobotBundleActivator(BundleActivator):
         return self.serviceFactory
     
 
+    @java_hints(serviceObject="ServiceFactory")
     def setServiceFactory(self, serviceObject):
         from ab.org.osgi.framework.ServiceFactory import ServiceFactory
         self.serviceFactory = serviceObject
@@ -123,6 +132,7 @@ class InputAutomationRobotBundleActivator(BundleActivator):
         return self.inputRobotInterface
     
 
+    @java_hints(inputRobotInterface="list[InputRobotInterface]")
     def setInputRobotInterface(self, inputRobotInterface):
         from ab.org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
         self.inputRobotInterface = inputRobotInterface

@@ -15,9 +15,12 @@
 # package org.allbinary.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import time
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.image.ImageCacheBase import ImageCacheBase
@@ -50,13 +53,14 @@ class ImageCache(ImageCacheBase):
     
 
     # throws Exception
+    @java_hints(caller="str", width="int", height="int")
     def get_j3(self, caller, width, height):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.javax.microedition.lcdui.NullImage import NullImage
         foundIndex = self.getIndexWH(width, height)
         image = self.getFromAvailable(foundIndex, width, height)
-        if image == NullImage.NULL_IMAGE:
-            self.volume += width * height
+        if image is NullImage.NULL_IMAGE:
+            self.volume = (_jw if [_jw for _jw in (self.volume + width * height,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if self.volume > 32000:
                 self.tsUtil.gc()
                 self.volume = 0
@@ -65,12 +69,13 @@ class ImageCache(ImageCacheBase):
                 foundIndex = self.nextIndex
                 self.widths[self.nextIndex] = width
                 self.heights[self.nextIndex] = height
-                self.nextIndex += 1
+                self.nextIndex = self.nextIndex + 1 if self.nextIndex != 2147483647 else -2147483648
             self.listOfList[foundIndex].add(image)
         return image
     
 
     # throws Exception
+    @java_hints(key="object")
     def get_j1(self, key):
         from ab.java.io.InputStream import InputStream
         from ab.javax.microedition.lcdui.Image import Image
@@ -81,7 +86,7 @@ class ImageCache(ImageCacheBase):
         resourceUtil = ResourceUtil.getInstance()
         resourceId = resourceUtil.getResourceId(key)
         image = self.getImage(resourceId)
-        if image == NullImage.NULL_IMAGE:
+        if image is NullImage.NULL_IMAGE:
             inputStream = None
             try:
                 self.logUtil.putF(Memory.getInfo(), self, self.commonStrings.GET)
@@ -103,6 +108,7 @@ class ImageCache(ImageCacheBase):
         return super(ImageCache, self).get(*args)
     
 
+    @java_hints(key="object")
     def getIndex(self, key):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.game.gd.resource.GDResources import GDResources
@@ -118,6 +124,7 @@ class ImageCache(ImageCacheBase):
     
 
     # throws Exception
+    @java_hints(key="object", inputStream="InputStream")
     def createImage(self, key, inputStream):
         from ab.java.io.InputStream import InputStream
         from ab.javax.microedition.lcdui.Image import Image

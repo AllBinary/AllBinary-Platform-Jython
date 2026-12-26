@@ -3,8 +3,10 @@
 # package org.allbinary.game.score
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.score.HighScoresBase import HighScoresBase
 
 
@@ -30,6 +32,7 @@ class BasicHighScoresFactory(HighScoresBase):
         self.FETCH = "fetchHighScores"
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", softwareInformation="SoftwareInformation")
     def __init__(self, abeClientInformation, softwareInformation):
         BasicHighScoresFactory._java_defaults(self)
         from ab.org.allbinary.logic.system.SoftwareInformation import SoftwareInformation
@@ -39,18 +42,20 @@ class BasicHighScoresFactory(HighScoresBase):
         self.abeClientInformation = abeClientInformation
     
 
+    @java_hints(gameInfo="GameInfo", highScoresResultsListener="HighScoresResultsListener")
     def fetchHighScores(self, gameInfo, highScoresResultsListener):
         from ab.org.allbinary.game.GameInfo import GameInfo
         self.logUtil.putF("Getting Local HighScores", self, self.FETCH)
         self.fetchHighScoresPreload(gameInfo, highScoresResultsListener, True)
     
 
+    @java_hints(gameInfo="GameInfo", highScoresResultsListener="HighScoresResultsListener", preload="bool")
     def fetchHighScoresPreload(self, gameInfo, highScoresResultsListener, preload):
         from ab.org.allbinary.game.score.RecordStoreHighScores import RecordStoreHighScores
         from ab.org.allbinary.game.score.ScoreComparator import ScoreComparator
         from ab.org.allbinary.game.GameInfo import GameInfo
         try:
-            self.highScoresArray[0] = RecordStoreHighScores.getInstance(self.abeClientInformation, gameInfo, self.TOP, self.PERSONAL_HIGH_SCORES, self.SCORES, ScoreComparator(True))
+            self.highScoresArray.__setitem__(0, RecordStoreHighScores.getInstance(self.abeClientInformation, gameInfo, self.TOP, self.PERSONAL_HIGH_SCORES, self.SCORES, ScoreComparator(True)))
             highScoresResultsListener.setHighScoresArray(self.highScoresArray)
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.FETCH, e)
@@ -62,6 +67,7 @@ class BasicHighScoresFactory(HighScoresBase):
     
 
     @staticmethod
+    @java_hints(index2="int")
     def loaded(index2):
         if index2 >= 0:
             return True

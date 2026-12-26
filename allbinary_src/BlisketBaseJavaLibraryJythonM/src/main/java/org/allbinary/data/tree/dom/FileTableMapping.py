@@ -15,8 +15,11 @@
 # package org.allbinary.data.tree.dom
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
 
 
@@ -26,6 +29,7 @@ class FileTableMapping(TableMappingInterface):
         if "file" not in vars(self): self.file = None
     
 
+    @java_hints(file="AbFile")
     def __init__(self, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         FileTableMapping._init_fields(self)
@@ -63,10 +67,10 @@ class FileTableMapping(TableMappingInterface):
         rootFileName = pathData.getNameFromPath(pathUtil.getWithoutExtension(self.file.getPath()))
         fileData = FileData.getInstance()
         filePropertyHashMap.put(fileData.ROOT_NAME, rootFileName)
-        filePropertyHashMap.put(fileData.ISFILE, unicode(unicode(java_predicate(self.file, "isFile"))))
-        filePropertyHashMap.put(fileData.ISDIRECTORY, unicode(unicode(java_predicate(self.file, "isDirectory"))))
-        filePropertyHashMap.put(fileData.ISHIDDEN, unicode(unicode(java_predicate(self.file, "isHidden"))))
-        filePropertyHashMap.put(fileData.ISABSOLUTE, unicode(unicode(java_predicate(self.file, "isAbsolute"))))
+        filePropertyHashMap.put(fileData.ISFILE, unicode(bool(java_predicate(self.file, "isFile"))))
+        filePropertyHashMap.put(fileData.ISDIRECTORY, unicode(bool(java_predicate(self.file, "isDirectory"))))
+        filePropertyHashMap.put(fileData.ISHIDDEN, unicode(bool(java_predicate(self.file, "isHidden"))))
+        filePropertyHashMap.put(fileData.ISABSOLUTE, unicode(bool(java_predicate(self.file, "isAbsolute"))))
         filePropertyHashMap.put(fileData.ABSOLUTE_PATH, self.file.getAbsolutePath())
         filePropertyHashMap.put(fileData.CANONICAL_PATH, self.file.getCanonicalPath())
         filePropertyHashMap.put(fileData.NAME, self.file.getName())

@@ -15,9 +15,12 @@
 # package org.allbinary.game.layer.waypoint
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.layer.resources.BasicGameResources import BasicGameResources
 
@@ -51,27 +54,28 @@ class FlagGameResources(BasicGameResources):
     
 
     # throws Exception
+    @java_hints(ROOT="str", sizeString="str")
     def append(self, ROOT, sizeString):
         from ab.org.allbinary.game.layer.resources.GameGraphicsResourceUtil import GameGraphicsResourceUtil
         java_super_call(super(FlagGameResources, self), "append", ROOT, sizeString)
         string = GameGraphicsResourceUtil.getInstance().getName()
-        BasicGameResources.stringBuffer.delete(0, __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(BasicGameResources.stringBuffer))
+        BasicGameResources.stringBuffer.delete(0, BasicGameResources.stringBuffer.length())
         BasicGameResources.stringBuffer.append(ROOT)
         BasicGameResources.stringBuffer.append(FlagGameResources.DESTROY)
         BasicGameResources.stringBuffer.append(string)
         BasicGameResources.stringBuffer.append(sizeString)
         self.RESOURCE_DESTROY = unicode(BasicGameResources.stringBuffer)
-        BasicGameResources.stringBuffer.delete(0, __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(BasicGameResources.stringBuffer))
+        BasicGameResources.stringBuffer.delete(0, BasicGameResources.stringBuffer.length())
         BasicGameResources.stringBuffer.append(FlagGameResources.ICON)
         BasicGameResources.stringBuffer.append(ROOT)
         self.RESOURCE_ICON_ANIMATION = unicode(BasicGameResources.stringBuffer)
-        BasicGameResources.stringBuffer.delete(0, __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(BasicGameResources.stringBuffer))
+        BasicGameResources.stringBuffer.delete(0, BasicGameResources.stringBuffer.length())
         BasicGameResources.stringBuffer.append(ROOT)
         BasicGameResources.stringBuffer.append(FlagGameResources.ICON)
         BasicGameResources.stringBuffer.append(string)
         BasicGameResources.stringBuffer.append(self.ICON_SIZE)
         self.RESOURCE_ICON = unicode(BasicGameResources.stringBuffer)
-        BasicGameResources.stringBuffer.delete(0, __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(BasicGameResources.stringBuffer))
+        BasicGameResources.stringBuffer.delete(0, BasicGameResources.stringBuffer.length())
         BasicGameResources.stringBuffer.append(ROOT)
         BasicGameResources.stringBuffer.append(FlagGameResources.ICON_BUILD)
         BasicGameResources.stringBuffer.append(string)
@@ -82,7 +86,7 @@ class FlagGameResources(BasicGameResources):
 
 
 def _FlagGameResources_ICON_BUILD():
-    return "_icon" + unicode(FlagGameResources.BUILD)
+    return "_icon" + (FlagGameResources.BUILD if FlagGameResources.BUILD is not None else "null")
 
 lazy_static(FlagGameResources, "ICON_BUILD", _FlagGameResources_ICON_BUILD)
 

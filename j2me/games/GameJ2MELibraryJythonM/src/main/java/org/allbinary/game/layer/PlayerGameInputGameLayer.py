@@ -15,8 +15,10 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.input.PlayerGameInputCompositeInterface import PlayerGameInputCompositeInterface
 from ab.org.allbinary.game.layer.AllBinaryGameLayer import AllBinaryGameLayer
@@ -32,6 +34,7 @@ class PlayerGameInputGameLayer(object):
         if "playerGameInput" not in vars(self): self.playerGameInput = None
     
 
+    @java_hints(playerInputId="int")
     def __init__(self, playerInputId):
         PlayerGameInputGameLayer._java_defaults(self)
         from ab.org.allbinary.game.input.PlayerGameInput import PlayerGameInput
@@ -58,11 +61,13 @@ class PlayerGameInputGameLayer(object):
     
 
     # throws Exception
+    @java_hints(myManager="AllBinaryLayerManager")
     def processInput(self, myManager):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         pass
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass

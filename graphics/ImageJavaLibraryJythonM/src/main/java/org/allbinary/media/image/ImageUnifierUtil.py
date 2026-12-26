@@ -15,7 +15,9 @@
 # package org.allbinary.media.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -43,23 +45,23 @@ class ImageUnifierUtil(object):
         return gd.getDefaultConfiguration()
     
 
+    @java_hints(bufferedImageArray="list[BufferedImage]", imageUnifierProperties="ImageUnifierProperties")
     def getImage(self, bufferedImageArray, imageUnifierProperties):
         from ab.org.allbinary.string.CommonLabels import CommonLabels
         newBufferedImage = self.imageUtil.create(imageUnifierProperties.getWidth(), imageUnifierProperties.getHeight())
         commonLabels = CommonLabels.getInstance()
-        self.logUtil.putF("Setting Image - " + unicode(commonLabels.WIDTH_LABEL) + unicode(newBufferedImage.getWidth()) + unicode(commonLabels.HEIGHT_LABEL) + unicode(newBufferedImage.getHeight()), self, "getImage")
+        self.logUtil.putF("Setting Image - " + (commonLabels.WIDTH_LABEL if commonLabels.WIDTH_LABEL is not None else "null") + java_str(newBufferedImage.getWidth()) + (commonLabels.HEIGHT_LABEL if commonLabels.HEIGHT_LABEL is not None else "null") + java_str(newBufferedImage.getHeight()), self, "getImage")
         g = newBufferedImage.createGraphics()
         columnIndex = 0
         rowIndex = 0
         for index in range(0, len(bufferedImageArray)):
-            columnIndex = columnIndex + 1
-            x = int(imageUnifierProperties.getImageUnifierCell().getWidth()) * (columnIndex - 1)
-            y = int(imageUnifierProperties.getImageUnifierCell().getHeight()) * rowIndex
+            x = (_jw if [_jw for _jw in (int(imageUnifierProperties.getImageUnifierCell().getWidth()) * ([columnIndex for columnIndex in (columnIndex + 1,)][0] - 1 if columnIndex < 1073741823 else ([columnIndex for columnIndex in (columnIndex + 1,)][0] - 1 if columnIndex != 2147483647 else [columnIndex for columnIndex in (-2147483648,)][0] + 4294967295)),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            y = (_jw if [_jw for _jw in (int(imageUnifierProperties.getImageUnifierCell().getHeight()) * rowIndex,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             self.logUtil.putF("Adding Image: " + unicode(index) + " x: " + unicode(x) + " y: " + unicode(y), self, "getImage")
             g.drawImage(bufferedImageArray[index], x, y, int(imageUnifierProperties.getImageUnifierCell().getWidth()), int(imageUnifierProperties.getImageUnifierCell().getHeight()), None)
-            totalColumnsMinusOne = (int(imageUnifierProperties.getColumns()) - 1)
+            totalColumnsMinusOne = ((_jw if [_jw for _jw in (int(imageUnifierProperties.getColumns()) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             if columnIndex > totalColumnsMinusOne:
-                rowIndex += 1
+                rowIndex = rowIndex + 1 if rowIndex != 2147483647 else -2147483648
                 columnIndex = 0
         g.dispose()
         return newBufferedImage

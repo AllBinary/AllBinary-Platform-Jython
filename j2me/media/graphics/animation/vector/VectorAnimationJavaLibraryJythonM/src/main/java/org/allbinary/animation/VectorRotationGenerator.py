@@ -15,8 +15,10 @@
 # package org.allbinary.animation
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -40,6 +42,7 @@ class VectorRotationGenerator(object):
         VectorRotationGenerator._init_fields(self)
     
 
+    @java_hints(vectorRotationInfo="VectorInfo")
     def getInstance_j1(self, vectorRotationInfo):
         from ab.org.allbinary.vector.VectorInfo import VectorInfo
         return self.getInstanceFrames(vectorRotationInfo.getWidth(), vectorRotationInfo.getHeight(), vectorRotationInfo.getPoints(), vectorRotationInfo.getTotalFrames())
@@ -51,6 +54,7 @@ class VectorRotationGenerator(object):
         return super(VectorRotationGenerator, self).getInstance(*args)
     
 
+    @java_hints(width="int", height="int", points="list[list[int]]", frames="int")
     def getInstanceFrames(self, width, height, points, frames):
         from ab.org.allbinary.graphics.PointFactory import PointFactory
         from ab.org.allbinary.logic.NullUtil import NullUtil
@@ -59,8 +63,8 @@ class VectorRotationGenerator(object):
         from ab.org.allbinary.util.BasicArrayListS import BasicArrayListS
         try:
             totalAngle = self.angleFactory.TOTAL_ANGLE
-            angleIncrement = int(totalAngle / frames)
-            pointsBasicArrayList = BasicArrayListS(int(totalAngle / angleIncrement))
+            angleIncrement = java_idiv(totalAngle, frames)
+            pointsBasicArrayList = BasicArrayListS(java_idiv(totalAngle, angleIncrement))
             pointBasicArrayList = BasicArrayListS(len(points))
             pointFactory = PointFactory.getInstance()
             size = len(points)
@@ -69,7 +73,7 @@ class VectorRotationGenerator(object):
             index = 0
             while index < totalAngle:
                 pointsBasicArrayList.add(self.getListAtAngle(width, height, pointBasicArrayList, self.angleFactory.getAt(index)))
-                index += angleIncrement
+                index = (_jw if [_jw for _jw in (index + angleIncrement,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             newPoints = self.vectorAnimationUtil.toAnimationArrayFromListOfPointListWithPointsPerFrame(pointsBasicArrayList, pointBasicArrayList.size())
             return newPoints
         except Exception as e:
@@ -79,13 +83,14 @@ class VectorRotationGenerator(object):
     
 
     # throws Exception
+    @java_hints(width="int", height="int", pointBasicArrayList="BasicArrayList", angle="Angle")
     def getListAtAngle(self, width, height, pointBasicArrayList, angle):
         from ab.org.allbinary.graphics.pipeline.BasicGraphicsPipeline import BasicGraphicsPipeline
         from ab.org.allbinary.math.Angle import Angle
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         graphicsPipe = BasicGraphicsPipeline(pointBasicArrayList)
         graphicsPipe.createMatrix()
-        graphicsPipe.translate(-int(width) >> (int(1) & 31), -int(height) >> (int(1) & 31))
+        graphicsPipe.translate((_jw if [_jw for _jw in (-int(width) >> (int(1) & 31),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (-int(height) >> (int(1) & 31),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         graphicsPipe.rotateToAngle(angle)
         graphicsPipe.translate((int(width) >> (int(1) & 31)), (int(height) >> (int(1) & 31)))
         return graphicsPipe.getMatrix()

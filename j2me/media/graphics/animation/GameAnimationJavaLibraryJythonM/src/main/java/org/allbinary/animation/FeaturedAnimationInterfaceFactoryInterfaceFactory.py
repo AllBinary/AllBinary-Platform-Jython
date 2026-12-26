@@ -15,9 +15,12 @@
 # package org.allbinary.animation
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.resource.FeaturedResourceFactory import FeaturedResourceFactory
 
@@ -37,12 +40,14 @@ class FeaturedAnimationInterfaceFactoryInterfaceFactory(FeaturedResourceFactory)
     
 
     # throws Exception
+    @java_hints(resource="str")
     def getRectangle(self, resource):
         from ab.org.allbinary.graphics.Rectangle import Rectangle
         return self.getRectangleXY(resource, 0, 0)
     
 
     # throws Exception
+    @java_hints(resource="str", x="int", y="int")
     def getRectangleXY(self, resource, x, y):
         from ab.org.allbinary.animation.resource.FeatureResourceAnimationInterfaceFactoryInterface import FeatureResourceAnimationInterfaceFactoryInterface
         from ab.org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
@@ -59,22 +64,25 @@ class FeaturedAnimationInterfaceFactoryInterfaceFactory(FeaturedResourceFactory)
             featureInterface = list_.objectArray[index]
             if java_predicate(featureInterface, "isFeature"):
                 rectangle = featureInterface.getRectangle(resource)
-                if rectangle != RectangleFactory.SINGLETON:
+                if rectangle is not RectangleFactory.SINGLETON:
                     return Rectangle(pointFactory.createXY(x, y), ((rectangle.getWidth() * scale) >> 1), ((rectangle.getHeight() * scale) >> 1))
         raise Exception(unicode(StringMaker().append("No rectangle available for current feature selection or Resource: ").append(resource)))
     
 
     # throws Exception
+    @java_hints(resource="str")
     def getProcedural(self, resource):
         return self.getBasicAnimationInterfaceFactoryInstance(resource)
     
 
     # throws Exception
+    @java_hints(resource="str")
     def get(self, resource):
         return self.getBasicAnimationInterfaceFactoryInstance(resource)
     
 
     # throws Exception
+    @java_hints(resource="str")
     def getBasicAnimationInterfaceFactoryInstance(self, resource):
         from ab.org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
         from ab.org.allbinary.animation.resource.FeatureResourceAnimationInterfaceFactoryInterface import FeatureResourceAnimationInterfaceFactoryInterface
@@ -93,7 +101,7 @@ class FeaturedAnimationInterfaceFactoryInterfaceFactory(FeaturedResourceFactory)
             if java_predicate(featureInterface, "isFeature"):
                 resourceTypeAvailableList.add(featureInterface)
                 animationInterfaceFactoryInterface = featureInterface.getBasicAnimationInterfaceFactoryInstance(resource)
-                if animationInterfaceFactoryInterface != NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY:
+                if animationInterfaceFactoryInterface is not NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY:
                     return animationInterfaceFactoryInterface
         if resourceTypeAvailableList.size() > 0:
             NO_ANIMATION_AVAILABLE_FROM = "No animation available from: "

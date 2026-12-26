@@ -15,8 +15,10 @@
 # package org.allbinary.logic.communication.log
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.System import System
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -40,13 +42,15 @@ class GuiLog(object):
         GuiLog._init_fields(self)
     
 
+    @java_hints(msg="str")
     def showDialog(self, msg):
         with self._lock:
             return GuiLog.__dict__["_showDialog_unlocked"].__get__(self, GuiLog)(msg)
 
+    @java_hints(msg="str")
     def _showDialog_unlocked(self, msg):
         error = JDialog()
-        size = len(msg) * 9
+        size = (_jw if [_jw for _jw in (len(msg) * 9,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         x = size
         if x > 550:
             x = 550
@@ -63,25 +67,29 @@ class GuiLog(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(specialMessage="str", anyType="object", functionName="str")
     def put_j3_1(self, specialMessage, anyType, functionName):
         with self._lock:
             return GuiLog.__dict__["_put_j3_1_unlocked"].__get__(self, GuiLog)(specialMessage, anyType, functionName)
 
+    @java_hints(specialMessage="str", anyType="object", functionName="str")
     def _put_j3_1_unlocked(self, specialMessage, anyType, functionName):
         return self.put(specialMessage, anyType, functionName, None)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(specialMessage="str", anyType="object", functionName="str", exception="Exception")
     def put_j4_1(self, specialMessage, anyType, functionName, exception):
         with self._lock:
             return GuiLog.__dict__["_put_j4_1_unlocked"].__get__(self, GuiLog)(specialMessage, anyType, functionName, exception)
 
+    @java_hints(specialMessage="str", anyType="object", functionName="str", exception="Exception")
     def _put_j4_1_unlocked(self, specialMessage, anyType, functionName, exception):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         try:
             data = self.logFormatUtil.get(specialMessage, __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType)), functionName, exception)
             self.showDialog(data)
-            print(data)
+            print((data if data is not None else "null"))
             return data
         except Exception as e:
             PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "put", e)
@@ -89,25 +97,29 @@ class GuiLog(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(specialMessage="str", className="str", functionName="str")
     def put_j3_2(self, specialMessage, className, functionName):
         with self._lock:
             return GuiLog.__dict__["_put_j3_2_unlocked"].__get__(self, GuiLog)(specialMessage, className, functionName)
 
+    @java_hints(specialMessage="str", className="str", functionName="str")
     def _put_j3_2_unlocked(self, specialMessage, className, functionName):
         return self.put(specialMessage, className, functionName, None)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(specialMessage="str", className="str", functionName="str", exception="Exception")
     def put_j4_2(self, specialMessage, className, functionName, exception):
         with self._lock:
             return GuiLog.__dict__["_put_j4_2_unlocked"].__get__(self, GuiLog)(specialMessage, className, functionName, exception)
 
+    @java_hints(specialMessage="str", className="str", functionName="str", exception="Exception")
     def _put_j4_2_unlocked(self, specialMessage, className, functionName, exception):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         try:
             data = self.logFormatUtil.get(specialMessage, className, functionName, exception)
             self.showDialog(data)
-            print(data)
+            print((data if data is not None else "null"))
             return data
         except Exception as e:
             PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "put", e)

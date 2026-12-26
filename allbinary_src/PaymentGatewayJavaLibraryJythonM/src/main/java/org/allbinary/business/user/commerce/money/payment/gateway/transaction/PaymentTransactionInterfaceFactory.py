@@ -15,7 +15,9 @@
 # package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -37,6 +39,7 @@ class PaymentTransactionInterfaceFactory(object):
     
 
     # throws Exception
+    @java_hints(orderReview="OrderHistory")
     def getInstance_j1(self, orderReview):
         from ab.org.allbinary.business.user.commerce.inventory.order.OrderHistory import OrderHistory
         from ab.org.allbinary.business.user.commerce.money.payment.types.PaymentType import PaymentType
@@ -51,7 +54,7 @@ class PaymentTransactionInterfaceFactory(object):
                 paymentTransactionInterfaceFactoryInterface = paymentType.getPaymentTransactionInterfaceFactoryInterface()
                 paymentTransactionInterface = paymentTransactionInterfaceFactoryInterface.getInstance(orderReview)
                 return paymentTransactionInterface
-            raise Exception("Failed to create PaymentTransactionInterface: " + "GatewayName is: " + gatewayName)
+            raise Exception("Failed to create PaymentTransactionInterface: " + "GatewayName is: " + (gatewayName if gatewayName is not None else "null"))
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENTERROR):
                 commonStrings = CommonStrings.getInstance()

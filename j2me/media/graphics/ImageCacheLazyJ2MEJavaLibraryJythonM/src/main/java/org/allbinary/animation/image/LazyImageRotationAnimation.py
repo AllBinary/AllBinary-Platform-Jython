@@ -15,10 +15,14 @@
 # package org.allbinary.animation.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_new_inner
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.animation.RotationAnimation import RotationAnimation
 
 
@@ -46,6 +50,7 @@ class LazyImageRotationAnimation(RotationAnimation):
         self.scaleProperties = ScaleProperties.instance
     
 
+    @java_hints(layoutIndex="int", instanceId="int", scaleProperties="ScaleProperties", animationInterfaceFactoryInterface="BaseImageAnimationFactory", animationBehavior="AnimationBehavior")
     def __init__(self, layoutIndex, instanceId, scaleProperties, animationInterfaceFactoryInterface, animationBehavior):
         LazyImageRotationAnimation._java_defaults(self)
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -79,16 +84,18 @@ class LazyImageRotationAnimation(RotationAnimation):
                 if "index" not in vars(self): self.index = 0
             
 
+            @java_hints(lazyImageRotationAnimation="LazyImageRotationAnimation")
             def __init__(self, lazyImageRotationAnimation):
                 ActualRotationAnimation._java_defaults(self)
                 from ab.org.allbinary.math.AngleFactory import AngleFactory
                 from ab.org.allbinary.math.AngleInfo import AngleInfo
                 from ab.org.allbinary.util.CircularIndexUtil import CircularIndexUtil
-                super(ActualRotationAnimation, self).__init__(AngleInfo.getInstance(AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), self.animationBehavior)
+                super(ActualRotationAnimation, self).__init__(AngleInfo.getInstance(AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), animationBehavior)
                 ActualRotationAnimation._init_fields(self)
                 self.lazyImageRotationAnimation = lazyImageRotationAnimation
             
 
+            @java_hints(index="int")
             def setFrame(self, index):
                 self.index = index
             
@@ -97,6 +104,7 @@ class LazyImageRotationAnimation(RotationAnimation):
                 return self.index
             
 
+            @java_hints(graphics="Graphics", x="int", y="int")
             def paintXY(self, graphics, x, y):
                 from ab.javax.microedition.lcdui.Graphics import Graphics
                 from ab.org.allbinary.image.ImageCacheFactory import ImageCacheFactory
@@ -109,6 +117,7 @@ class LazyImageRotationAnimation(RotationAnimation):
                     logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
             
 
+            @java_hints(graphics="Graphics", x="int", y="int", z="int")
             def paintThreedXYZ(self, graphics, x, y, z):
                 from ab.javax.microedition.lcdui.Graphics import Graphics
                 from ab.org.allbinary.image.ImageCacheFactory import ImageCacheFactory
@@ -133,6 +142,7 @@ class LazyImageRotationAnimation(RotationAnimation):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, LazyImageRotationAnimation.SET_REAL_ANIMATION, e)
     
 
+    @java_hints(scaleX="float", scaleY="float")
     def setScale(self, scaleX, scaleY):
         self.animation.setScale(scaleX, scaleY)
     
@@ -143,23 +153,28 @@ class LazyImageRotationAnimation(RotationAnimation):
     
 
     # throws Exception
+    @java_hints(gl="GL")
     def set(self, gl):
         from ab.javax.microedition.khronos.opengles.GL import GL
         self.animation.set(gl)
     
 
+    @java_hints(alpha="int")
     def setAlpha(self, alpha):
         self.animation.setAlpha(alpha)
     
 
+    @java_hints(dx="int")
     def setDx(self, dx):
         self.animation.setDx(dx)
     
 
+    @java_hints(dy="int")
     def setDy(self, dy):
         self.animation.setDy(dy)
     
 
+    @java_hints(maxScaleX="float", maxScaleY="float")
     def setMaxScale(self, maxScaleX, maxScaleY):
         self.animation.setMaxScale(maxScaleX, maxScaleY)
     
@@ -194,6 +209,7 @@ class LazyImageRotationAnimation(RotationAnimation):
         rotationAnimation.previousRotationZ()
     
 
+    @java_hints(basicColor="BasicColor")
     def changeBasicColor(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         self.animation.changeBasicColor(basicColor)
@@ -238,6 +254,7 @@ class LazyImageRotationAnimation(RotationAnimation):
         self.animation.reset()
     
 
+    @java_hints(index="int")
     def setFrame(self, index):
         self.animation.setFrame(index)
     
@@ -263,6 +280,7 @@ class LazyImageRotationAnimation(RotationAnimation):
         return java_predicate(self.animation, "isLastFrame")
     
 
+    @java_hints(sequence="list[int]")
     def setSequence(self, sequence):
         self.animation.setSequence(sequence)
     
@@ -275,6 +293,7 @@ class LazyImageRotationAnimation(RotationAnimation):
         return self.animation.getWidth()
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         try:
@@ -283,6 +302,7 @@ class LazyImageRotationAnimation(RotationAnimation):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
     
 
+    @java_hints(graphics="Graphics", x="int", y="int", z="int")
     def paintThreedXYZ(self, graphics, x, y, z):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         try:

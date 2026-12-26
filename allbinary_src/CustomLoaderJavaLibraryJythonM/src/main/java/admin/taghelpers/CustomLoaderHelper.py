@@ -15,7 +15,9 @@
 # package admin.taghelpers
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class CustomLoaderHelper(object):
@@ -33,6 +35,7 @@ class CustomLoaderHelper(object):
             CustomLoaderHelper._constructor0(self, *args)
     
 
+    @java_hints(hashMap="HashMap", pageContext="PageContext")
     def _constructor2(self, hashMap, pageContext):
         from ab.java.util.HashMap import HashMap
         CustomLoaderHelper._init_fields(self)
@@ -52,6 +55,7 @@ class CustomLoaderHelper(object):
     
 
     # throws Exception
+    @java_hints(path="str")
     def setWebappPath(self, path):
         from ab.org.allbinary.globals.AppUrlGlobals import AppUrlGlobals
         from ab.org.allbinary.globals.URLGLOBALS import URLGLOBALS

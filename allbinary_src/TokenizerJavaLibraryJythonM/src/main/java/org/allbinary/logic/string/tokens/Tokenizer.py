@@ -15,7 +15,10 @@
 # package org.allbinary.logic.string.tokens
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class Tokenizer(object):
@@ -26,23 +29,27 @@ class Tokenizer(object):
         self.endSep = StringUtil.getInstance().EMPTY_STRING
     
 
+    @java_hints(sep="str")
     def __init__(self, sep):
         from ab.org.allbinary.TsUtil import TsUtil
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         Tokenizer._init_fields(self)
-        if TsUtil.getInstance().compareTo(sep, StringUtil.getInstance().EMPTY_STRING) == 0:
+        if ((sep > StringUtil.getInstance().EMPTY_STRING) - (sep < StringUtil.getInstance().EMPTY_STRING)) == 0:
             raise Exception("Sep provided is not valid")
         self.sep = sep
     
 
+    @java_hints(sep="str")
     def setSep(self, sep):
         self.sep = sep
     
 
+    @java_hints(endSep="str")
     def setEndSep(self, endSep):
         self.endSep = endSep
     
 
+    @java_hints(string="str")
     def getInsideSep(self, string):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -52,10 +59,10 @@ class Tokenizer(object):
         while index < size:
             index = string.find(self.sep, index)
             if index != -1:
-                end = string.find(self.endSep, index + len(self.sep))
+                end = string.find(self.endSep, (_jw if [_jw for _jw in (index + len(self.sep),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 if end != -1:
-                    tokenList.add(string[index + len(self.sep):end - (len(self.endSep) - 1)])
-                    index = end + len(self.endSep)
+                    tokenList.add(java_substring(string, (_jw if [_jw for _jw in (index + len(self.sep),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (end - (len(self.endSep) - 1),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+                    index = (_jw if [_jw for _jw in (end + len(self.endSep),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 else:
                     pass
             else:
@@ -63,6 +70,7 @@ class Tokenizer(object):
         return tokenList
     
 
+    @java_hints(string="str", tokenVector="BasicArrayList")
     def getTokensFromString(self, string, tokenVector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         index = 0
@@ -70,14 +78,15 @@ class Tokenizer(object):
         while index < len(string):
             end = string.find(self.sep, index)
             if end != -1:
-                tokenVector.add(string[index:end])
-                index = end + len(self.sep)
+                tokenVector.add(java_substring(string, index, end))
+                index = (_jw if [_jw for _jw in (end + len(self.sep),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             else:
-                tokenVector.add(string[index:len(string)])
+                tokenVector.add(java_substring(string, index, len(string)))
                 break
         return tokenVector
     
 
+    @java_hints(stringVector="BasicArrayList")
     def getTokens(self, stringVector):
         from ab.org.allbinary.logic.StdUtil import StdUtil
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
@@ -91,7 +100,7 @@ class Tokenizer(object):
             string = stringVector.objectArray[index]
             end = string.find(self.sep)
             if end >= 0:
-                tokenHashtable.put(string[0:end], string[end + 1:len(string)])
+                tokenHashtable.put(java_substring(string, 0, end), java_substring(string, (_jw if [_jw for _jw in (end + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), len(string)))
         return tokenHashtable
 # from org.allbinary.TsUtil import TsUtil
 # from org.allbinary.logic.StdUtil import StdUtil

@@ -15,7 +15,9 @@
 # package org.allbinary.business.user.modules.admin.configuration
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.org.allbinary.business.user.modules.admin.configuration.AdminConfigurationInterface import AdminConfigurationInterface
 
@@ -51,6 +53,7 @@ class AdminConfiguration(AdminConfigurationInterface):
         self.contextConfigurationInterface = ContextConfigurationInterfaceFactory.getInstance().getInstance(AdminConfigurationData.CONTEXTNAME)
     
 
+    @java_hints(request="HttpServletRequest")
     def _constructor1_1(self, request):
         from ab.org.allbinary.logic.communication.http.request.RequestParams import RequestParams
         AdminConfiguration._init_fields(self)
@@ -58,6 +61,7 @@ class AdminConfiguration(AdminConfigurationInterface):
         self.getFormData(RequestParams(request).toHashMap())
     
 
+    @java_hints(storeHashMap="HashMap")
     def _constructor1_2(self, storeHashMap):
         from ab.java.util.HashMap import HashMap
         AdminConfiguration._init_fields(self)
@@ -66,6 +70,7 @@ class AdminConfiguration(AdminConfigurationInterface):
     
 
     # throws Exception
+    @java_hints(storeHashMap="HashMap")
     def getFormData(self, storeHashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.context.configuration.ContextConfiguration import ContextConfiguration
@@ -95,6 +100,7 @@ class AdminConfiguration(AdminConfigurationInterface):
         return self.contextConfigurationInterface
     
 
+    @java_hints(contextConfigurationInterface="ContextConfigurationInterface")
     def setContextConfigurationInterface(self, contextConfigurationInterface):
         from ab.org.allbinary.business.context.configuration.ContextConfigurationInterface import ContextConfigurationInterface
         self.contextConfigurationInterface = contextConfigurationInterface

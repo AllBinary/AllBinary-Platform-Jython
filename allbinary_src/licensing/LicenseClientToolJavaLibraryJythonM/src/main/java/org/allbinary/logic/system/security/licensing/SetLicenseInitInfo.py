@@ -15,8 +15,10 @@
 # package org.allbinary.logic.system.security.licensing
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.System import System
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import traceback
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -28,12 +30,13 @@ class SetLicenseInitInfo(object):
         self.vector = BasicArrayListD()
     
 
+    @java_hints(options="list[str]")
     def __init__(self, options):
         from ab.org.allbinary.logic.system.security.licensing.PrintLicenseInitInfo import PrintLicenseInitInfo
         from ab.org.allbinary.business.init.LicenseInitInfoUtil import LicenseInitInfoUtil
         from ab.org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
         SetLicenseInitInfo._init_fields(self)
-        LicenseInitInfoUtil.getInstance().setFilePath(PrintLicenseInitInfo.PATH + PATH_GLOBALS.getInstance().INIT_PATH)
+        LicenseInitInfoUtil.getInstance().setFilePath((PrintLicenseInitInfo.PATH if PrintLicenseInitInfo.PATH is not None else "null") + (_js if [_js for _js in (PATH_GLOBALS.getInstance().INIT_PATH,)][0] is not None else "null"))
         for index in range(1, len(options)):
             self.vector.add(options[index])
     
@@ -50,6 +53,7 @@ class SetLicenseInitInfo(object):
             return LicenseInitInfo()
     
 
+    @java_hints(licenceServerVector="BasicArrayList")
     def createNewLicenseInitInfo(self, licenceServerVector):
         from ab.org.allbinary.logic.system.security.licensing.PrintLicenseInitInfo import PrintLicenseInitInfo
         from ab.org.allbinary.business.init.LicenseInitInfo import LicenseInitInfo
@@ -62,7 +66,7 @@ class SetLicenseInitInfo(object):
             licenseInitInfo = self.getLicenseInitInfo()
             print("License Serv Example: http://www.dartstatistics.com/LicServ/serverssl.php")
             licenseInitInfo.clearServers()
-            file = File(unicode(PrintLicenseInitInfo.PATH) + "licenseservers.txt")
+            file = File((PrintLicenseInitInfo.PATH if PrintLicenseInitInfo.PATH is not None else "null") + "licenseservers.txt")
             reader = FileReader(file)
             lineNumberReader = LineNumberReader(reader)
             while lineNumberReader.ready():
@@ -70,12 +74,13 @@ class SetLicenseInitInfo(object):
             LicenseInitInfoUtil.getInstance().write(licenseInitInfo)
             LicenseInitInfoUtil.getInstance().read()
         except Exception as e:
-            print("Error: " + unicode(e), end="")
+            print("Error: " + java_str(e), end="")
             traceback.print_exception(e)
     
 
     # throws Exception
     @staticmethod
+    @java_hints(args="list[str]")
     def main(args):
         initInfo = SetLicenseInitInfo(args)
         initInfo.createNewLicenseInitInfo(BasicArrayListD())

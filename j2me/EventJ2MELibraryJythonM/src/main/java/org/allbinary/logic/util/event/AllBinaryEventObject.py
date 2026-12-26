@@ -15,7 +15,9 @@
 # package org.allbinary.logic.util.event
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -26,6 +28,7 @@ class AllBinaryEventObject(object):
         if "source" not in vars(self): self.source = None
     
 
+    @java_hints(anyType="object")
     def __init__(self, anyType):
         from ab.jsinterop.annotations.JsConstructor import JsConstructor
         AllBinaryEventObject._init_fields(self)
@@ -37,6 +40,7 @@ class AllBinaryEventObject(object):
         return self.source
     
 
+    @java_hints(source="object")
     def setSource(self, source):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         self.source = source

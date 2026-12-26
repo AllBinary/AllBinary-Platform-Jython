@@ -3,8 +3,10 @@
 # package javax.microedition.lcdui
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.javax.microedition.lcdui.Canvas import Canvas
 
@@ -18,10 +20,12 @@ class NullCanvas(Canvas):
         super(NullCanvas, self).__init__()
     
 
+    @java_hints(mode="bool")
     def setFullScreenMode(self, mode):
         pass
     
 
+    @java_hints(w="int", h="int")
     def sizeChanged(self, w, h):
         pass
     _declared_sizeChanged = sizeChanged
@@ -35,14 +39,17 @@ class NullCanvas(Canvas):
         raise RuntimeError()
     
 
+    @java_hints(command="Command")
     def isCommand(self, command):
         raise RuntimeError()
     
 
+    @java_hints(command="Command")
     def addCommand(self, command):
         pass
     
 
+    @java_hints(command="Command")
     def removeCommand(self, command):
         pass
     
@@ -51,6 +58,7 @@ class NullCanvas(Canvas):
         pass
     
 
+    @java_hints(l="CommandListener")
     def setCommandListener(self, l):
         pass
     
@@ -80,6 +88,7 @@ class NullCanvas(Canvas):
         pass
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         pass
     
@@ -88,18 +97,22 @@ class NullCanvas(Canvas):
         pass
     
 
+    @java_hints(isPaused="bool")
     def setPaused(self, isPaused):
         raise RuntimeError()
     
 
+    @java_hints(x="int", y="int")
     def pointerDragged(self, x, y):
         pass
     
 
+    @java_hints(x="int", y="int")
     def pointerPressed(self, x, y):
         pass
     
 
+    @java_hints(x="int", y="int")
     def pointerReleased(self, x, y):
         pass
 # from java.util.Stack import Stack

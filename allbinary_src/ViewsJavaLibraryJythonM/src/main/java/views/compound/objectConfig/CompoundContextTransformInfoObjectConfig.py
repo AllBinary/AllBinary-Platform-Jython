@@ -15,8 +15,11 @@
 # package views.compound.objectConfig
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.visual.transform.info.objectConfig.GenericStoreTransformInfoObjectConfig import GenericStoreTransformInfoObjectConfig
 
 
@@ -38,6 +41,7 @@ class CompoundContextTransformInfoObjectConfig(GenericStoreTransformInfoObjectCo
             CompoundContextTransformInfoObjectConfig._constructor4(self, *args)
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoInterface="TransformInfoInterface")
     def _constructor2(self, abeClientInformation, transformInfoInterface):
         CompoundContextTransformInfoObjectConfig._java_defaults(self)
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
@@ -46,6 +50,7 @@ class CompoundContextTransformInfoObjectConfig(GenericStoreTransformInfoObjectCo
         CompoundContextTransformInfoObjectConfig._init_fields(self)
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoInterface="TransformInfoInterface", document="Document")
     def _constructor3(self, abeClientInformation, transformInfoInterface, document):
         CompoundContextTransformInfoObjectConfig._java_defaults(self)
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
@@ -56,6 +61,7 @@ class CompoundContextTransformInfoObjectConfig(GenericStoreTransformInfoObjectCo
         self.setDocument(self.generate(self.toXmlDoc()))
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoInterface="TransformInfoInterface", name="str", type_="str")
     def _constructor4(self, abeClientInformation, transformInfoInterface, name, type_):
         CompoundContextTransformInfoObjectConfig._java_defaults(self)
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
@@ -118,7 +124,7 @@ class CompoundContextTransformInfoObjectConfig(GenericStoreTransformInfoObjectCo
             replace = Replace(templateKey, templateValue)
             rootView = replace.all(rootView)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("End: Result of a compound view: " + rootView, self, "get()")
+            self.logUtil.putF("End: Result of a compound view: " + (rootView if rootView is not None else "null"), self, "get()")
         return rootView
     
 
@@ -128,10 +134,10 @@ class CompoundContextTransformInfoObjectConfig(GenericStoreTransformInfoObjectCo
         from ab.java.io.InputStream import InputStream
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        completeTemplateViewBytes = self.get().getBytes()
+        completeTemplateViewBytes = java_get_bytes(self.get())
         bais = ByteArrayInputStream(completeTemplateViewBytes)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Template: " + bytes(completeTemplateViewBytes).decode(), self, "createInputStream()")
+            self.logUtil.putF("Template: " + (_js if [_js for _js in (java_new_string(completeTemplateViewBytes),)][0] is not None else "null"), self, "createInputStream()")
         return bais
 # from java.io.ByteArrayInputStream import ByteArrayInputStream
 # from java.io.InputStream import InputStream

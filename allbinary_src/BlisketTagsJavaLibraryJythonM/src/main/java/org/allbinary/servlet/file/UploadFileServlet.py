@@ -15,9 +15,12 @@
 # package org.allbinary.servlet.file
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 # from javax.servlet.http.HttpServlet import HttpServlet
 
 
@@ -44,6 +47,7 @@ class UploadFileServlet(HttpServlet):
     
 
     # throws ServletException, IOException
+    @java_hints(request="HttpServletRequest", response="HttpServletResponse")
     def processRequest(self, request, response):
         from ab.java.io.InputStream import InputStream
         from ab.java.util.HashMap import HashMap
@@ -73,7 +77,7 @@ class UploadFileServlet(HttpServlet):
                 if AuthenticationHelperUtil.getInstance().isAuthorized(authenticationHelper, filePath):
                     self.saveFile(filePath)
                     response.setContentType("text/plain")
-                    response.getOutputStream().write(list("OK!".encode()))
+                    response.getOutputStream().write(java_get_bytes("OK!"))
                 else:
                     isError = True
                     response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "You are not Authorized")
@@ -93,6 +97,7 @@ class UploadFileServlet(HttpServlet):
     
 
     # throws Exception
+    @java_hints(filePath="str")
     def saveFile(self, filePath):
         from ab.org.allbinary.globals.URLGLOBALS import URLGLOBALS
         from ab.org.allbinary.logic.communication.http.file.upload.FileUploadData import FileUploadData
@@ -110,8 +115,8 @@ class UploadFileServlet(HttpServlet):
             if fileItem is not None and fileItem.getSize() > 1:
                 self.fileName = HttpRequestUtil.getInstance().generateFileName(fileItem.getName())
                 if filePath.endswith("/") or filePath.endswith("\\"):
-                    filePath = filePath + self.fileName
-                file = AbFile.createAbFile(unicode(URLGLOBALS.getWebappPath()) + filePath)
+                    filePath = (filePath if filePath is not None else "null") + (self.fileName if self.fileName is not None else "null")
+                file = AbFile.createAbFile((_js if [_js for _js in (URLGLOBALS.getWebappPath(),)][0] is not None else "null") + (filePath if filePath is not None else "null"))
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
                     stringBuffer = StringMaker()
                     stringBuffer.append("Uploaded File: ")
@@ -132,11 +137,13 @@ class UploadFileServlet(HttpServlet):
     
 
     # throws ServletException, IOException
+    @java_hints(request="HttpServletRequest", response="HttpServletResponse")
     def doGet(self, request, response):
         self.processRequest(request, response)
     
 
     # throws ServletException, IOException
+    @java_hints(request="HttpServletRequest", response="HttpServletResponse")
     def doPost(self, request, response):
         self.processRequest(request, response)
     

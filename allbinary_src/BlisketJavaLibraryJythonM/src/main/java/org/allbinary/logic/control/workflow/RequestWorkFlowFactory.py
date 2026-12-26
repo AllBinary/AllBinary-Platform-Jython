@@ -15,7 +15,10 @@
 # package org.allbinary.logic.control.workflow
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class RequestWorkFlowFactory(object):
@@ -27,6 +30,7 @@ class RequestWorkFlowFactory(object):
 
     # throws Exception, LicensingException
     @staticmethod
+    @java_hints(request="ServletRequest", response="ServletResponse", servletConfig="ServletConfig", servletContext="ServletContext")
     def getInstance_j4(request, response, servletConfig, servletContext):
         from ab.org.allbinary.data.tables.workflow.WorkFlowEntityFactory import WorkFlowEntityFactory
         from ab.org.allbinary.logic.io.path.AbPathData import AbPathData
@@ -34,13 +38,14 @@ class RequestWorkFlowFactory(object):
         httpRequest = request
         requestCommand = httpRequest.getPathInfo()
         index = requestCommand.find(AbPathData.getInstance().SEPARATOR)
-        storeName = requestCommand[0:index]
-        requestName = requestCommand[index:len(requestCommand)]
+        storeName = java_substring(requestCommand, 0, index)
+        requestName = java_substring(requestCommand, index, len(requestCommand))
         return WorkFlowEntityFactory.getInstance().create2().get(requestName, storeName)
     
 
     # throws Exception, LicensingException
     @staticmethod
+    @java_hints(hashMap="HashMap", pageContext="PageContext")
     def getInstance_j2(hashMap, pageContext):
         from ab.org.allbinary.logic.control.workflow.WorkFlowData import WorkFlowData
         from ab.java.util.HashMap import HashMap

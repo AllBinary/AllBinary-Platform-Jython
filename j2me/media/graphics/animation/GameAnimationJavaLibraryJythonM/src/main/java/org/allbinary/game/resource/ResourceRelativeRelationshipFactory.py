@@ -15,7 +15,9 @@
 # package org.allbinary.game.resource
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.resource.ResourceRelativeRelationshipFactoryInterface import ResourceRelativeRelationshipFactoryInterface
 
 
@@ -33,11 +35,13 @@ class ResourceRelativeRelationshipFactory(ResourceRelativeRelationshipFactoryInt
     
 
     # throws Exception
+    @java_hints(level="int")
     def init(self, level):
         self.setInitialized(True)
     
 
     # throws Exception
+    @java_hints(resource="str")
     def getResourceRelativeRelationshipList(self, resource):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         listCanBeNull = self.hashtable.get(resource)
@@ -47,17 +51,19 @@ class ResourceRelativeRelationshipFactory(ResourceRelativeRelationshipFactoryInt
     
 
     # throws Exception
+    @java_hints(resource="str", hardPoint="RelativeRelationship")
     def addResourceRelativeRelationship(self, resource, hardPoint):
         from ab.org.allbinary.graphics.RelativeRelationship import RelativeRelationship
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
         list_ = self.getResourceRelativeRelationshipList(resource)
-        if list_ == self.basicArrayListUtil.getImmutableInstance():
+        if list_ is self.basicArrayListUtil.getImmutableInstance():
             list_ = BasicArrayListD()
         list_.add(hardPoint)
         self.hashtable.put(resource, list_)
     
 
+    @java_hints(level="int")
     def isLoadingLevel(self, level):
         return False
     
@@ -66,6 +72,7 @@ class ResourceRelativeRelationshipFactory(ResourceRelativeRelationshipFactoryInt
         return False
     
 
+    @java_hints(initialized="bool")
     def setInitialized(self, initialized):
         self.initialized = initialized
     

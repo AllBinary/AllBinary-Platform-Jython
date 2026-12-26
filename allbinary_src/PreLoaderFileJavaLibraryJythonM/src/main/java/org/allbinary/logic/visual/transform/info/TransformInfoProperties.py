@@ -15,7 +15,9 @@
 # package org.allbinary.logic.visual.transform.info
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class TransformInfoProperties(object):
@@ -29,6 +31,7 @@ class TransformInfoProperties(object):
         if "templateFileName" not in vars(self): self.templateFileName = None
     
 
+    @java_hints(name="str", label="str", description="str", objectFileName="str", objectConfigFileName="str", templateFileName="str")
     def __init__(self, name, label, description, objectFileName, objectConfigFileName, templateFileName):
         TransformInfoProperties._init_fields(self)
         self.name = name
@@ -39,22 +42,27 @@ class TransformInfoProperties(object):
         self.objectConfigFileName = objectConfigFileName
     
 
+    @java_hints(value="str")
     def setName(self, value):
         self.name = value
     
 
+    @java_hints(value="str")
     def setDescription(self, value):
         self.description = value
     
 
+    @java_hints(value="str")
     def setViewFile(self, value):
         self.objectFileName = value
     
 
+    @java_hints(value="str")
     def setTemplateFile(self, value):
         self.templateFileName = value
     
 
+    @java_hints(value="str")
     def setObjectConfigFile(self, value):
         self.objectConfigFileName = value
     

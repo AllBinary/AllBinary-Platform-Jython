@@ -15,9 +15,11 @@
 # package org.allbinary.animation.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.image.BaseImageAnimationFactory import BaseImageAnimationFactory
 
 
@@ -33,6 +35,7 @@ class VectorToImageArrayRotationAnimationFactory(BaseImageAnimationFactory):
         if "angleIncrement" not in vars(self): self.angleIncrement = 0
     
 
+    @java_hints(vectorInfo="VectorInfo", basicColor="BasicColor", animationBehaviorFactory="AnimationBehaviorFactory")
     def __init__(self, vectorInfo, basicColor, animationBehaviorFactory):
         VectorToImageArrayRotationAnimationFactory._java_defaults(self)
         from ab.org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
@@ -53,10 +56,11 @@ class VectorToImageArrayRotationAnimationFactory(BaseImageAnimationFactory):
         from ab.org.allbinary.media.image.ImageToRotationImageArrayUtil import ImageToRotationImageArrayUtil
         angleFactory = AngleFactory.getInstance()
         self.angleIncrement = java_divide(angleFactory.TOTAL_ANGLE, GameConfigurationCentral.getInstance().getGameControlFidelity())
-        self.imageArray = ImageToRotationImageArrayUtil.getInstance().generate(self.getImage(), self.getAngleIncrement(), int(angleFactory.TOTAL_ANGLE))
+        self.imageArray = ImageToRotationImageArrayUtil.getInstance().generate(self.getImage(), self.getAngleIncrement(), angleFactory.TOTAL_ANGLE)
     
 
     # throws Exception
+    @java_hints(instanceId="int")
     def getInstance(self, instanceId):
         from ab.org.allbinary.animation.image.AdjustedImageArrayRotationAnimation import AdjustedImageArrayRotationAnimation
         from ab.org.allbinary.animation.image.AdjustedImageArrayRotationAnimation import AdjustedImageArrayRotationAnimation
@@ -64,15 +68,16 @@ class VectorToImageArrayRotationAnimationFactory(BaseImageAnimationFactory):
         from ab.org.allbinary.math.AngleFactory import AngleFactory
         from ab.org.allbinary.math.AngleInfo import AngleInfo
         if self.animationFactoryInitializationVisitor.dx != 0 or self.animationFactoryInitializationVisitor.dy != 0:
-            return AdjustedImageArrayRotationAnimation(self.imageArray, AngleInfo.getInstance(((int(self.getAngleIncrement()) + 32768) % 65536 - 32768)), int(AngleFactory.getInstance().TOTAL_ANGLE), self.animationFactoryInitializationVisitor.dx, self.animationFactoryInitializationVisitor.dy, self.animationBehaviorFactory.getOrCreateInstance())
+            return AdjustedImageArrayRotationAnimation(self.imageArray, AngleInfo.getInstance(((int(self.getAngleIncrement()) + 32768) % 65536 - 32768)), AngleFactory.getInstance().TOTAL_ANGLE, self.animationFactoryInitializationVisitor.dx, self.animationFactoryInitializationVisitor.dy, self.animationBehaviorFactory.getOrCreateInstance())
         else:
-            return AdjustedImageArrayRotationAnimation.createAnimation(self.imageArray, AngleInfo.getInstance(((int(self.angleIncrement) + 32768) % 65536 - 32768)), int(AngleFactory.getInstance().TOTAL_ANGLE), self.animationBehaviorFactory.getOrCreateInstance())
+            return AdjustedImageArrayRotationAnimation.createAnimation(self.imageArray, AngleInfo.getInstance(((int(self.angleIncrement) + 32768) % 65536 - 32768)), AngleFactory.getInstance().TOTAL_ANGLE, self.animationBehaviorFactory.getOrCreateInstance())
     
 
     def getAngleIncrement(self):
         return self.angleIncrement
     
 
+    @java_hints(scaleProperties="ScaleProperties")
     def setInitialScale(self, scaleProperties):
         from ab.org.allbinary.media.ScaleProperties import ScaleProperties
         pass

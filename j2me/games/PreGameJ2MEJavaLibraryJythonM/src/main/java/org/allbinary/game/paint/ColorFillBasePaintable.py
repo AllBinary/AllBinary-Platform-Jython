@@ -15,8 +15,10 @@
 # package org.allbinary.game.paint
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.graphics.color.ColorCompositeInterface import ColorCompositeInterface
 from ab.org.allbinary.graphics.paint.Paintable import Paintable
@@ -35,6 +37,7 @@ class ColorFillBasePaintable(object):
         if "colorP" not in vars(self): self.colorP = 0
     
 
+    @java_hints(basicColor="BasicColor")
     def __init__(self, basicColor):
         ColorFillBasePaintable._java_defaults(self)
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
@@ -43,6 +46,7 @@ class ColorFillBasePaintable(object):
         self.setBasicColorP(basicColor)
     
 
+    @java_hints(basicColor="BasicColor")
     def setBasicColorP(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         self.basicColor = basicColor
@@ -58,10 +62,12 @@ class ColorFillBasePaintable(object):
         return self.colorP
     
 
+    @java_hints(color="int")
     def setColor(self, color):
         self.colorP = color
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass

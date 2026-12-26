@@ -15,10 +15,12 @@
 # package admin.tags
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.admin.tags.TableTag import TableTag
 
 
@@ -45,6 +47,7 @@ class PaymentTag(TableTag):
         self.setTagRequestHelperFactory(PaymentHelperFactory())
     
 
+    @java_hints(value="str")
     def setStoreName(self, value):
         self.storeName = value
     
@@ -84,10 +87,10 @@ class PaymentTag(TableTag):
                 self.propertiesHashMap = StdUtil.getInstance().createHashMap()
                 self.propertiesHashMap.put(StoreFrontData.getInstance().NAME, self.storeName)
                 if self.getCommand() is not None:
-                    if self.getCommand().compareTo(PaymentData.SELECT) == 0:
+                    if java_compare_to(self.getCommand(), PaymentData.SELECT) == 0:
                         output = self.select()
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                            self.pageContext.getOut().print_(output + "<br />")
+                            self.pageContext.getOut().print_((output if output is not None else "null") + "<br />")
                         return self.EVAL_BODY_INCLUDE
                     else:
                         return java_super_call(super(PaymentTag, self), "doStartTag")

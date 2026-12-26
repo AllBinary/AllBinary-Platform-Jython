@@ -15,10 +15,13 @@
 # package org.allbinary.input.motion.button
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory import BaseResourceAnimationInterfaceFactoryInterfaceFactory
 
 
@@ -31,18 +34,21 @@ class TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(BaseResourceA
         return TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory("TouchButton Animations")
     
 
+    @java_hints(name="str")
     def __init__(self, name):
         from ab.org.allbinary.logic.StdUtil import StdUtil
         super(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, self).__init__(name, StdUtil.getInstance().createHashtable(), StdUtil.getInstance().createHashtable(), StdUtil.getInstance().createHashtable())
     
 
     # throws Exception
+    @java_hints(level="int")
     def init(self, level):
         from ab.org.allbinary.image.ImageCacheFactory import ImageCacheFactory
         self.initImageCache(ImageCacheFactory.getInstance(), level)
     
 
     # throws Exception
+    @java_hints(imageCache="ImageCache", level="int")
     def initImageCache(self, imageCache, level):
         from ab.org.allbinary.input.motion.button.TouchButtonBlankResource import TouchButtonBlankResource
         from ab.org.allbinary.input.motion.button.TouchButtonGenericActionResource import TouchButtonGenericActionResource
@@ -71,8 +77,7 @@ class TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(BaseResourceA
         loadingString = unicode(StringMaker().append(unicode(self)).append(" Loading: "))
         index = 0
         progressCanvas = ProgressCanvasFactory.getInstance()
-        index = index + 1
-        progressCanvas.addPortion(portion, loadingString, (index - 1))
+        progressCanvas.addPortion(portion, loadingString, ([index for index in (index + 1,)][0] - 1 if index < 1073741823 else ([index for index in (index + 1,)][0] - 1 if index != 2147483647 else [index for index in (-2147483648,)][0] + 4294967295)))
         touchButtonBlankResource = TouchButtonBlankResource.getInstance()
         touchButtonGenericActionResource = TouchButtonGenericActionResource.getInstance()
         touchButtonStartResource = TouchButtonStartResource.getInstance()
@@ -94,50 +99,40 @@ class TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(BaseResourceA
         nullAnimationFactory = NullAnimationFactory.getFactoryInstance()
         if java_predicate(OperatingSystemFactory.getInstance().getOperatingSystemInstance(), "isOverScan"):
             imageCache.getWithKey(TouchButtonStartResource.getInstance().HINT)
-        index = index + 1
-        progressCanvas.addPortion(portion, loadingString, (index - 1))
+        progressCanvas.addPortion(portion, loadingString, ([index for index in (index + 1,)][0] - 1 if index < 1073741823 else ([index for index in (index + 1,)][0] - 1 if index != 2147483647 else [index for index in (-2147483648,)][0] + 4294967295)))
         imageCompleteUtil = ImageCompleteUtil.getInstance()
-        index = index + 1
-        progressCanvas.addPortion(portion, loadingString, (index - 1))
+        progressCanvas.addPortion(portion, loadingString, ([index for index in (index + 1,)][0] - 1 if index < 1073741823 else ([index for index in (index + 1,)][0] - 1 if index != 2147483647 else [index for index in (-2147483648,)][0] + 4294967295)))
         imageCompleteUtil.waitForImage(touchButtonBlankResourceImage, touchButtonBlankResource.RESOURCE)
         self.add(touchButtonBlankResource.RESOURCE, OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonBlankResourceImage, AnimationBehaviorFactory.getInstance()))
         self.add(touchButtonBlankResource.HINT, nullAnimationFactory)
-        index = index + 1
-        progressCanvas.addPortion(portion, loadingString, (index - 1))
+        progressCanvas.addPortion(portion, loadingString, ([index for index in (index + 1,)][0] - 1 if index < 1073741823 else ([index for index in (index + 1,)][0] - 1 if index != 2147483647 else [index for index in (-2147483648,)][0] + 4294967295)))
         imageCompleteUtil.waitForImage(touchButtonGenericActionResourceImage, touchButtonGenericActionResource.RESOURCE)
         self.add(touchButtonGenericActionResource.RESOURCE, OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonGenericActionResourceImage, AnimationBehaviorFactory.getInstance()))
         self.add(touchButtonGenericActionResource.HINT, nullAnimationFactory)
-        index = index + 1
-        progressCanvas.addPortion(portion, loadingString, (index - 1))
+        progressCanvas.addPortion(portion, loadingString, ([index for index in (index + 1,)][0] - 1 if index < 1073741823 else ([index for index in (index + 1,)][0] - 1 if index != 2147483647 else [index for index in (-2147483648,)][0] + 4294967295)))
         imageCompleteUtil.waitForImage(touchButtonStartResourceImage, touchButtonStartResource.RESOURCE)
         self.add(touchButtonStartResource.RESOURCE, OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonStartResourceImage, AnimationBehaviorFactory.getInstance()))
-        index = index + 1
-        progressCanvas.addPortion(portion, loadingString, (index - 1))
+        progressCanvas.addPortion(portion, loadingString, ([index for index in (index + 1,)][0] - 1 if index < 1073741823 else ([index for index in (index + 1,)][0] - 1 if index != 2147483647 else [index for index in (-2147483648,)][0] + 4294967295)))
         imageCompleteUtil.waitForImage(touchButtonUpResourceImage, touchButtonUpResource.RESOURCE)
         self.add(touchButtonUpResource.RESOURCE, OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonUpResourceImage, AnimationBehaviorFactory.getInstance()))
         self.add(touchButtonUpResource.HINT, nullAnimationFactory)
-        index = index + 1
-        progressCanvas.addPortion(portion, loadingString, (index - 1))
+        progressCanvas.addPortion(portion, loadingString, ([index for index in (index + 1,)][0] - 1 if index < 1073741823 else ([index for index in (index + 1,)][0] - 1 if index != 2147483647 else [index for index in (-2147483648,)][0] + 4294967295)))
         imageCompleteUtil.waitForImage(touchButtonDownResourceImage, touchButtonDownResource.RESOURCE)
         self.add(touchButtonDownResource.RESOURCE, OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonDownResourceImage, AnimationBehaviorFactory.getInstance()))
         self.add(touchButtonDownResource.HINT, nullAnimationFactory)
-        index = index + 1
-        progressCanvas.addPortion(portion, loadingString, (index - 1))
+        progressCanvas.addPortion(portion, loadingString, ([index for index in (index + 1,)][0] - 1 if index < 1073741823 else ([index for index in (index + 1,)][0] - 1 if index != 2147483647 else [index for index in (-2147483648,)][0] + 4294967295)))
         imageCompleteUtil.waitForImage(touchButtonTurnLeftResourceImage, touchButtonTurnLeftResource.RESOURCE)
         self.add(touchButtonTurnLeftResource.RESOURCE, OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonTurnLeftResourceImage, AnimationBehaviorFactory.getInstance()))
         self.add(touchButtonTurnLeftResource.HINT, nullAnimationFactory)
-        index = index + 1
-        progressCanvas.addPortion(portion, loadingString, (index - 1))
+        progressCanvas.addPortion(portion, loadingString, ([index for index in (index + 1,)][0] - 1 if index < 1073741823 else ([index for index in (index + 1,)][0] - 1 if index != 2147483647 else [index for index in (-2147483648,)][0] + 4294967295)))
         imageCompleteUtil.waitForImage(touchButtonTurnRightResourceImage, touchButtonTurnRightResource.RESOURCE)
         self.add(touchButtonTurnRightResource.RESOURCE, OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonTurnRightResourceImage, AnimationBehaviorFactory.getInstance()))
         self.add(touchButtonTurnRightResource.HINT, nullAnimationFactory)
-        index = index + 1
-        progressCanvas.addPortion(portion, loadingString, (index - 1))
+        progressCanvas.addPortion(portion, loadingString, ([index for index in (index + 1,)][0] - 1 if index < 1073741823 else ([index for index in (index + 1,)][0] - 1 if index != 2147483647 else [index for index in (-2147483648,)][0] + 4294967295)))
         imageCompleteUtil.waitForImage(touchButtonStrafeLeftResourceImage, touchButtonStrafeLeftResource.RESOURCE)
         self.add(touchButtonStrafeLeftResource.RESOURCE, OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonStrafeLeftResourceImage, AnimationBehaviorFactory.getInstance()))
         self.add(touchButtonStrafeLeftResource.HINT, nullAnimationFactory)
-        index = index + 1
-        progressCanvas.addPortion(portion, loadingString, (index - 1))
+        progressCanvas.addPortion(portion, loadingString, ([index for index in (index + 1,)][0] - 1 if index < 1073741823 else ([index for index in (index + 1,)][0] - 1 if index != 2147483647 else [index for index in (-2147483648,)][0] + 4294967295)))
         imageCompleteUtil.waitForImage(touchButtonStrafeRightResourceImage, touchButtonStrafeRightResource.RESOURCE)
         self.add(touchButtonStrafeRightResource.RESOURCE, OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonStrafeRightResourceImage, AnimationBehaviorFactory.getInstance()))
         self.add(touchButtonStrafeRightResource.HINT, nullAnimationFactory)
@@ -149,6 +144,7 @@ class TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(BaseResourceA
         java_super_call(super(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, self), "init", level)
     
 
+    @java_hints(level="int")
     def isLoadingLevel(self, level):
         from ab.org.allbinary.game.resource.ResourceLoadingLevelFactory import ResourceLoadingLevelFactory
         resourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()

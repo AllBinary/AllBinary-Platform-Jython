@@ -15,8 +15,10 @@
 # package org.allbinary.view
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.graphics.GPoint import GPoint
 
@@ -26,6 +28,7 @@ class ViewPositionBase(GPoint):
     NULL_VIEW_POSITION = None
     
 
+    @java_hints(x="int", y="int", z="int")
     def __init__(self, x, y, z):
         super(ViewPositionBase, self).__init__(x, y, z)
     
@@ -42,6 +45,7 @@ class ViewPositionBase(GPoint):
         return self.getZ()
     
 
+    @java_hints(allbinaryLayer="object")
     def setAllbinaryLayer(self, allbinaryLayer):
         pass
 

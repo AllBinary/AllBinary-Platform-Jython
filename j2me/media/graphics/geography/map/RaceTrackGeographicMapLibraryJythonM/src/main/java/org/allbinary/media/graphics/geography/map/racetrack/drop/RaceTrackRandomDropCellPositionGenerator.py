@@ -15,10 +15,12 @@
 # package org.allbinary.media.graphics.geography.map.racetrack.drop
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackDropCellPositionGenerator import RaceTrackDropCellPositionGenerator
 
@@ -39,7 +41,7 @@ class RaceTrackRandomDropCellPositionGenerator(RaceTrackDropCellPositionGenerato
         from ab.org.allbinary.game.rand.MyRandomFactory import MyRandomFactory
         self.myRandomFactory = MyRandomFactory.getInstance()
         self.cellsPerRowOrColumn = 3
-        self.totalCells = self.cellsPerRowOrColumn * self.cellsPerRowOrColumn
+        self.totalCells = ((((self.cellsPerRowOrColumn * self.cellsPerRowOrColumn) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         self.rowArray = [0, 1, 2, 0, 1, 2, 0, 1, 2]
         self.columnArray = [0, 0, 0, 1, 1, 1, 2, 2, 2]
         if "cellWidth" not in vars(self): self.cellWidth = 0
@@ -58,6 +60,7 @@ class RaceTrackRandomDropCellPositionGenerator(RaceTrackDropCellPositionGenerato
     
 
     # throws Exception
+    @java_hints(allBinaryGameLayerManager="AllBinaryGameLayerManager", geographicMapInterface="BasicGeographicMap")
     def update(self, allBinaryGameLayerManager, geographicMapInterface):
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
         from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
@@ -69,6 +72,7 @@ class RaceTrackRandomDropCellPositionGenerator(RaceTrackDropCellPositionGenerato
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager", index="int")
     def drop(self, allBinaryLayerManager, index):
         from ab.org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface import PickedUpLayerInterfaceFactoryInterface
         from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
@@ -83,8 +87,8 @@ class RaceTrackRandomDropCellPositionGenerator(RaceTrackDropCellPositionGenerato
         randomCell = self.myRandomFactory.getAbsoluteNextInt(self.totalCells)
         row = self.rowArray[randomCell]
         column = self.columnArray[randomCell]
-        x = point.getX() + (row * self.cellWidth)
-        y = point.getY() + (column * self.cellHeight)
+        x = point.getX() + ((_jw if [_jw for _jw in (row * self.cellWidth,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        y = point.getY() + ((_jw if [_jw for _jw in (column * self.cellHeight,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         pickedUpLayerInterfaceFactory = DropLayerFactory.getInstance().getRandomInstance()
         tiledLayer = self.raceTrackGeographicMap.getAllBinaryTiledLayer()
         pickupLayer = PickupLayerCircularStaticPool.getInstance().getInstanceXYZ(pickedUpLayerInterfaceFactory, x, y, tiledLayer.getZP() + 3)

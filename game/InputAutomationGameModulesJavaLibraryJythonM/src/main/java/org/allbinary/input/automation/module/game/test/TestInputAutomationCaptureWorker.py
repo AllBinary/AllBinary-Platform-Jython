@@ -15,8 +15,10 @@
 # package org.allbinary.input.automation.module.game.test
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.input.automation.module.AbstractInputAutomationWorker import AbstractInputAutomationWorker
 
 
@@ -40,6 +42,7 @@ class TestInputAutomationCaptureWorker(AbstractInputAutomationWorker):
         self.IMAGE_NOT_AVAILABLE = "Image Not Available"
     
 
+    @java_hints(inputAutomationActionInterface="InputAutomationActionInterface", genericProfileActions="GenericProfileActions", imageComparatorConstraintsInterface="ImageComparatorConstraintsInterface", motionRectangleConstraintsInterface="MotionRectangleConstraintsInterface")
     def __init__(self, inputAutomationActionInterface, genericProfileActions, imageComparatorConstraintsInterface, motionRectangleConstraintsInterface):
         TestInputAutomationCaptureWorker._java_defaults(self)
         from ab.org.allbinary.input.automation.module.InputAutomationActionInterface import InputAutomationActionInterface
@@ -91,6 +94,7 @@ class TestInputAutomationCaptureWorker(AbstractInputAutomationWorker):
         return self.genericProfileActions
     
 
+    @java_hints(genericProfileActions="GenericProfileActions")
     def setGenericProfileActions(self, genericProfileActions):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions import GenericProfileActions
         self.genericProfileActions = genericProfileActions

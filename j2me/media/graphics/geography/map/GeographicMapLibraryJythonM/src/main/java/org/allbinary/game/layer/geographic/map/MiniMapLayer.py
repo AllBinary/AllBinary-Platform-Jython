@@ -15,8 +15,10 @@
 # package org.allbinary.game.layer.geographic.map
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
@@ -44,6 +46,7 @@ class MiniMapLayer(object):
         if "animationInterface" not in vars(self): self.animationInterface = None
     
 
+    @java_hints(geographicMapInterface="BasicGeographicMap", viewPosition="ViewPositionBase")
     def __init__(self, geographicMapInterface, viewPosition):
         MiniMapLayer._java_defaults(self)
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
@@ -72,6 +75,7 @@ class MiniMapLayer(object):
         self.allBinaryTiledLayer.setPosition(self.x, self.y, self.z)
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -80,10 +84,12 @@ class MiniMapLayer(object):
     
 
     # throws Exception
+    @java_hints(geographicMapCellPositionEvent="GeographicMapCellPositionEvent")
     def onRemoveGeographicMapCellPositionEvent(self, geographicMapCellPositionEvent):
         with self._lock:
             return MiniMapLayer.__dict__["_onRemoveGeographicMapCellPositionEvent_unlocked"].__get__(self, MiniMapLayer)(geographicMapCellPositionEvent)
 
+    @java_hints(geographicMapCellPositionEvent="GeographicMapCellPositionEvent")
     def _onRemoveGeographicMapCellPositionEvent_unlocked(self, geographicMapCellPositionEvent):
         from ab.org.allbinary.graphics.color.ColorCompositeInterface import ColorCompositeInterface
         from ab.org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEvent import GeographicMapCellPositionEvent
@@ -96,10 +102,12 @@ class MiniMapLayer(object):
     
 
     # throws Exception
+    @java_hints(geographicMapCellPositionEvent="GeographicMapCellPositionEvent")
     def onGeographicMapCellPositionEvent(self, geographicMapCellPositionEvent):
         with self._lock:
             return MiniMapLayer.__dict__["_onGeographicMapCellPositionEvent_unlocked"].__get__(self, MiniMapLayer)(geographicMapCellPositionEvent)
 
+    @java_hints(geographicMapCellPositionEvent="GeographicMapCellPositionEvent")
     def _onGeographicMapCellPositionEvent_unlocked(self, geographicMapCellPositionEvent):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
@@ -112,7 +120,7 @@ class MiniMapLayer(object):
         nextColorCompositeInterface = None
         for index in range(0, size):
             nextColorCompositeInterface = self.list_.get(index)
-            if nextColorCompositeInterface == colorCompositeInterface:
+            if nextColorCompositeInterface is colorCompositeInterface:
                 layerIndex = index
                 break
         geographicMapCellPosition = self.geographicMapCellPositionFactory.getInstance(geographicMapCellPositionEvent.getGeographicMapCellPosition())
@@ -122,11 +130,12 @@ class MiniMapLayer(object):
             basicColor = colorCompositeInterface.getBasicColorP()
             self.basicColorList.add(basicColor)
             self.positionList.add(point)
-            layerIndex = self.basicColorList.size() - 1
+            layerIndex = (_jw if [_jw for _jw in (self.basicColorList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         else:
             self.positionList.set(layerIndex, point)
     
 
+    @java_hints(graphics="Graphics")
     def paintDots(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -138,9 +147,7 @@ class MiniMapLayer(object):
         point = None
         basicColor = None
         index = length
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             point = localPositionList.get(index)
             basicColor = localBasicColorList.get(index)
             graphics.setColor(int(basicColor))
@@ -148,6 +155,7 @@ class MiniMapLayer(object):
             self.animationInterface.paintXY(graphics, point.getX() + self.x, point.getY() + self.y)
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.allBinaryTiledLayer.paint(graphics)

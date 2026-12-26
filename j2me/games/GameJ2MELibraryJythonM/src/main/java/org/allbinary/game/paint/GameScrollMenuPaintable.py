@@ -15,8 +15,10 @@
 # package org.allbinary.game.paint
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.graphics.color.ColorChangeListener import ColorChangeListener
 from ab.org.allbinary.game.paint.BasicGameDemoPaintable import BasicGameDemoPaintable
@@ -27,6 +29,7 @@ class GameScrollMenuPaintable(object):
     __metaclass__ = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_with_bases"]).java_class_with_bases(java_bases(BasicGameDemoPaintable, ColorChangeListener))
     
 
+    @java_hints(mainDemoStatePaintable="Paintable", ownershipPaintable="Paintable", helpPaintableInterface="Paintable", basicColor="BasicColor")
     def __init__(self, mainDemoStatePaintable, ownershipPaintable, helpPaintableInterface, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         from ab.org.allbinary.graphics.color.ColorChangeEventHandler import ColorChangeEventHandler
@@ -36,15 +39,18 @@ class GameScrollMenuPaintable(object):
         ColorChangeEventHandler.getInstance().addListenerInterface(self)
     
 
+    @java_hints(state="int")
     def setState(self, state):
         self.setCurrentStatePaintable(self.getMainDemoStatePaintable())
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         pass
     
 
+    @java_hints(basicColor="BasicColor")
     def setColor(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         from ab.org.allbinary.graphics.form.FormPaintable import FormPaintable
@@ -58,7 +64,7 @@ class GameScrollMenuPaintable(object):
         scrollSelectionForm.setButtonBasicColor(basicColor)
         item = None
         stringComponent = None
-        for index in range(scrollSelectionForm.size() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (scrollSelectionForm.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             item = scrollSelectionForm.get(index)
             stringComponent = item.getLabelStringComponent()
             if stringComponent is not None:

@@ -15,7 +15,10 @@
 # package admin.taghelpers
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class HelperFactory(object):
@@ -32,6 +35,7 @@ class HelperFactory(object):
     # throws LicensingException
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(abeClientInformation="AbeClientInformationInterface", factoryName="str", className="str", hashMap="HashMap", httpServletRequest="HttpServletRequest")
     def getInstance_j5_1(abeClientInformation, factoryName, className, hashMap, httpServletRequest):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
@@ -52,20 +56,21 @@ class HelperFactory(object):
             anyType = abeFactory.getInstance(abeClientInformation, className, classes, params)
             return anyType
         except LicensingException as e:
-            error = "Failed To Get Instance Args: HashMap=" + unicode(hashMap) + " HttpServletRequest=" + unicode(httpServletRequest)
+            error = "Failed To Get Instance Args: HashMap=" + (_js if [_js for _js in (unicode(hashMap),)][0] is not None else "null") + " HttpServletRequest=" + java_str(httpServletRequest)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                logUtil.put(error, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil.put(error, (factoryName if factoryName is not None else "null") + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             raise e
         except Exception as e:
             error = "Failed To Get Instance"
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                logUtil.put(error, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil.put(error, (factoryName if factoryName is not None else "null") + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             return None
     
 
     # throws LicensingException
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(abeClientInformation="AbeClientInformationInterface", factoryName="str", className="str", hashMap="HashMap", pageContext="PageContext")
     def getInstance_j5_2(abeClientInformation, factoryName, className, hashMap, pageContext):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
@@ -88,18 +93,19 @@ class HelperFactory(object):
             return anyType
         except LicensingException as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                error = "Failed To Get Instance Args: HashMap=" + unicode(hashMap) + " PageContext=" + unicode(pageContext)
-                logUtil.put(error, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                error = "Failed To Get Instance Args: HashMap=" + (_js if [_js for _js in (unicode(hashMap),)][0] is not None else "null") + " PageContext=" + java_str(pageContext)
+                logUtil.put(error, (factoryName if factoryName is not None else "null") + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             raise e
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
                 commonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil.put(commonStrings.EXCEPTION, (factoryName if factoryName is not None else "null") + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             return None
     
 
     # throws LicensingException
     @staticmethod
+    @java_hints(abeClientInformation="AbeClientInformationInterface", factoryName="str", className="str", hashMap="HashMap", specialhashMap="HashMap", pageContext="PageContext")
     def getInstance_j6(abeClientInformation, factoryName, className, hashMap, specialhashMap, pageContext):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
@@ -124,18 +130,19 @@ class HelperFactory(object):
             return anyType
         except LicensingException as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                error = "Failed To Get Instance Args: HashMap=" + unicode(hashMap) + " PageContext=" + unicode(pageContext)
-                logUtil.put(error, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                error = "Failed To Get Instance Args: HashMap=" + (_js if [_js for _js in (unicode(hashMap),)][0] is not None else "null") + " PageContext=" + java_str(pageContext)
+                logUtil.put(error, (factoryName if factoryName is not None else "null") + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             raise e
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
                 commonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil.put(commonStrings.EXCEPTION, (factoryName if factoryName is not None else "null") + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             return None
     
 
     # throws LicensingException
     @staticmethod
+    @java_hints(abeClientInformation="AbeClientInformationInterface", factoryName="str", className="str")
     def getInstance_j3(abeClientInformation, factoryName, className):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.logic.system.loader.AbeFactory import AbeFactory
@@ -151,12 +158,12 @@ class HelperFactory(object):
         except LicensingException as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
                 commonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil.put(commonStrings.EXCEPTION, (factoryName if factoryName is not None else "null") + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             raise e
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
                 commonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil.put(commonStrings.EXCEPTION, (factoryName if factoryName is not None else "null") + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             return None
 
     @staticmethod

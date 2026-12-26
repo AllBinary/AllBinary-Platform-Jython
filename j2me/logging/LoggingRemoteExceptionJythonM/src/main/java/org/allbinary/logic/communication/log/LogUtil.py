@@ -15,9 +15,12 @@
 # package org.allbinary.logic.communication.log
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.System import System
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import traceback
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -45,6 +48,7 @@ class LogUtil(object):
         LogUtil._init_fields(self)
     
 
+    @java_hints(log="Log")
     def putL(self, log):
         if log is None:
             return
@@ -55,14 +59,17 @@ class LogUtil(object):
         self.put(specialMessage, anyType, functionName, exception)
     
 
+    @java_hints(specialMessage="str", anyType="object", functionName="str")
     def putF(self, specialMessage, anyType, functionName):
         pass
     
 
+    @java_hints(specialMessage="str", className="str", functionName="str")
     def putFS(self, specialMessage, className, functionName):
         pass
     
 
+    @java_hints(specialMessage="str", anyType="object", functionName="str", exception="object")
     def put(self, specialMessage, anyType, functionName, exception):
         from ab.org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
         from ab.org.allbinary.logic.communication.log.XmlRpcRemoteLogClient import XmlRpcRemoteLogClient
@@ -72,15 +79,15 @@ class LogUtil(object):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         from ab.org.allbinary.util.ABHashtable import ABHashtable
         if exception is not None:
-            if __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(exception)).compareTo(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(XmlRpcException)) == 0:
+            if java_compare_to(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(exception)), __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(XmlRpcException)) == 0:
                 return
-            if __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(exception)).compareTo(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(IOException)) == 0:
+            if java_compare_to(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(exception)), __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(IOException)) == 0:
                 return
             if self.isFirstException or java_predicate(self.timeDelayHelper, "isTimeTNT"):
                 className = CommonStrings.getInstance().EMPTY
                 self.isFirstException = False
                 if anyType is not None and __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType)) is not None:
-                    className = unicode(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType)))
+                    className = java_new_string(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType)))
                 message = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
                 try:
                     print("Eeeek")

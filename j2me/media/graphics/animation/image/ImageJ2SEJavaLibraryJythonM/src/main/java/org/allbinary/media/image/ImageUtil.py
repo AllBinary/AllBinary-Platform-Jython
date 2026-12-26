@@ -15,9 +15,12 @@
 # package org.allbinary.media.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -48,12 +51,14 @@ class ImageUtil(object):
         return gd.getDefaultConfiguration()
     
 
+    @java_hints(width="int", height="int")
     def create(self, width, height):
         graphicsConfiguration = self.getDefaultConfiguration()
         return graphicsConfiguration.createCompatibleImage(width, height, Transparency.TRANSLUCENT)
     
 
     # throws Exception
+    @java_hints(bufferedImageArray="list[BufferedImage]", percent="int", scale="bool")
     def createBufferedImageForResize(self, bufferedImageArray, percent, scale):
         size = len(bufferedImageArray)
         scaledBufferedImageArray = [None] * (size)
@@ -67,6 +72,7 @@ class ImageUtil(object):
     
 
     # throws Exception
+    @java_hints(bufferedImageArray="list[BufferedImage]", percent="float", scale="bool")
     def createBufferedImage2(self, bufferedImageArray, percent, scale):
         size = len(bufferedImageArray)
         scaledBufferedImageArray = [None] * (size)
@@ -80,6 +86,7 @@ class ImageUtil(object):
     
 
     # throws Exception
+    @java_hints(bufferedImageArray="list[BufferedImage]", width="int", height="int", scale="bool")
     def createBufferedImage3(self, bufferedImageArray, width, height, scale):
         size = len(bufferedImageArray)
         scaledBufferedImageArray = [None] * (size)
@@ -89,23 +96,26 @@ class ImageUtil(object):
     
 
     # throws Exception
+    @java_hints(bufferedImage="BufferedImage", newWidth="int", newHeight="int")
     def createBufferedImageForSave(self, bufferedImage, newWidth, newHeight):
         return self.createBufferedImage(bufferedImage, newWidth, newHeight, True)
     
 
     # throws Exception
+    @java_hints(bufferedImage="BufferedImage", newWidth="int", newHeight="int", scale="bool")
     def createBufferedImage(self, bufferedImage, newWidth, newHeight, scale):
         return self.createBufferedImageAllowTranslate(bufferedImage, newWidth, newHeight, scale, False)
     
 
     # throws Exception
+    @java_hints(bufferedImage="BufferedImage", newWidth="int", newHeight="int", scale="bool", allowTranslate="bool")
     def createBufferedImageAllowTranslate(self, bufferedImage, newWidth, newHeight, scale, allowTranslate):
         width = bufferedImage.getWidth()
         height = bufferedImage.getHeight()
         d_newWidth = float(newWidth)
         d_newHeight = float(newHeight)
-        widthRatio = d_newWidth / width
-        heightRatio = d_newHeight / height
+        widthRatio = (d_newWidth / width if width else java_fdiv(d_newWidth, width))
+        heightRatio = (d_newHeight / height if height else java_fdiv(d_newHeight, height))
         ratioX = 1.0
         ratioY = 1.0
         if scale:
@@ -123,25 +133,27 @@ class ImageUtil(object):
     
 
     # throws Exception
+    @java_hints(bufferedImage="BufferedImage", newWidth="int", newHeight="int")
     def createBufferedImageWithLargerCanvas(self, bufferedImage, newWidth, newHeight):
         width = bufferedImage.getWidth()
         height = bufferedImage.getHeight()
         d_newWidth = float(newWidth)
         d_newHeight = float(newHeight)
-        widthRatio = d_newWidth / width
-        heightRatio = d_newHeight / height
-        dx2 = int((float(newWidth) - width))
-        dy2 = int((float(newHeight) - height))
-        dx = int(dx2 / 2)
-        dy = int(dy2 / 2)
-        dx4 = int(dx2 / 4)
-        dy4 = int(dy2 / 4)
+        widthRatio = (d_newWidth / width if width else java_fdiv(d_newWidth, width))
+        heightRatio = (d_newHeight / height if height else java_fdiv(d_newHeight, height))
+        dx2 = java_d2i((float(newWidth) - width))
+        dy2 = java_d2i((float(newHeight) - height))
+        dx = java_idiv(dx2, 2)
+        dy = java_idiv(dy2, 2)
+        dx4 = java_idiv(dx2, 4)
+        dy4 = java_idiv(dy2, 4)
         newBufferedImage = BufferedImage(newWidth, newHeight, BufferedImage.TYPE_INT_ARGB_PRE)
         graphics = newBufferedImage.createGraphics()
         graphics.drawImage(bufferedImage, dx4, dy4, None)
         return newBufferedImage
     
 
+    @java_hints(toolkitImage="Image")
     def convertToBufferedImage(self, toolkitImage):
         from ab.javax.microedition.lcdui.Image import Image
         if toolkitImage is None:
@@ -153,6 +165,7 @@ class ImageUtil(object):
         return bufferedImage
     
 
+    @java_hints(image="Image")
     def getBufferedImage(self, image):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.microemu.device.j2se.J2SEImmutableImage import J2SEImmutableImage
@@ -167,6 +180,7 @@ class ImageUtil(object):
         return bufferedImage
     
 
+    @java_hints(bufferedImage="BufferedImage")
     def toString(self, bufferedImage):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonLabels import CommonLabels

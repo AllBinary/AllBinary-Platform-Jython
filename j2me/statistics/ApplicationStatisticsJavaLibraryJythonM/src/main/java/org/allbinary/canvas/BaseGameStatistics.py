@@ -15,8 +15,11 @@
 # package org.allbinary.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class BaseGameStatistics(object):
@@ -53,6 +56,7 @@ class BaseGameStatistics(object):
         self.totalFrames = 0
     
 
+    @java_hints(string="str")
     def add(self, string):
         pass
     
@@ -62,17 +66,17 @@ class BaseGameStatistics(object):
     
 
     def nextFrame(self):
-        self.totalFrames += 1
+        self.totalFrames = self.totalFrames + 1 if self.totalFrames != 9223372036854775807 else -9223372036854775808
     
 
     def nextRefresh(self):
-        self.totalRefreshes += 1
+        self.totalRefreshes = self.totalRefreshes + 1 if self.totalRefreshes != 9223372036854775807 else -9223372036854775808
     
 
     def getRefreshRate(self):
         elapsed = self.timeDelayHelper.getElapsed(self.gameTickTimeDelayHelper.startTime)
         if elapsed > 1:
-            time = ((int((int(self.totalRefreshes / (int(elapsed) >> (int(self.DEFAULT_SCALE_FACTOR) & 63))))) + 32768) % 65536 - 32768)
+            time = ((int((java_ldiv(self.totalRefreshes, (int(elapsed) >> (int(self.DEFAULT_SCALE_FACTOR) & 63))))) + 32768) % 65536 - 32768)
             return time
         else:
             return 0
@@ -87,26 +91,26 @@ class BaseGameStatistics(object):
         totalTime = self.timeDelayHelper.getElapsed(self.gameTickTimeDelayHelper.startTime)
         totalTime = (int(totalTime) >> (int(self.DEFAULT_SCALE_FACTOR) & 63))
         if totalTime > 0 and self.updateDelayHelper.isTime(self.gameTickTimeDelayHelper.startTime):
-            framesPerSec = (int(self.totalFrames / totalTime))
+            framesPerSec = (_jw if [_jw for _jw in ((java_ldiv(self.totalFrames, totalTime)),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if framesPerSec < 10:
                 self.CHAR_ARRAY[1][0] = self.SPACE_CHAR
                 self.CHAR_ARRAY[1][1] = self.primitiveLongSingleton.NUMBER_CHAR_ARRAY[framesPerSec]
             elif framesPerSec < 100:
-                tens = int(framesPerSec / 10)
-                removeTens = tens * 10
+                tens = java_idiv(framesPerSec, 10)
+                removeTens = (_jw if [_jw for _jw in (tens * 10,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 self.CHAR_ARRAY[1][0] = self.primitiveLongSingleton.NUMBER_CHAR_ARRAY[tens]
                 self.CHAR_ARRAY[1][1] = self.primitiveLongSingleton.NUMBER_CHAR_ARRAY[framesPerSec - removeTens]
             else:
                 self.CHAR_ARRAY[1][0] = self.PLUS_CHAR
                 self.CHAR_ARRAY[1][1] = self.PLUS_CHAR
-            refreshesPerSec = (int(self.totalRefreshes / totalTime))
+            refreshesPerSec = (_jw if [_jw for _jw in ((java_ldiv(self.totalRefreshes, totalTime)),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if refreshesPerSec < 10:
                 self.CHAR_ARRAY[3][0] = self.X_CHAR
                 self.CHAR_ARRAY[3][1] = self.primitiveLongSingleton.NUMBER_CHAR_ARRAY[refreshesPerSec]
             elif refreshesPerSec < 100:
-                tens = int(refreshesPerSec / 10)
-                removeTens = tens * 10
-                self.CHAR_ARRAY[3][0] = self.primitiveLongSingleton.NUMBER_CHAR_ARRAY[int(refreshesPerSec / 10)]
+                tens = java_idiv(refreshesPerSec, 10)
+                removeTens = (_jw if [_jw for _jw in (tens * 10,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                self.CHAR_ARRAY[3][0] = self.primitiveLongSingleton.NUMBER_CHAR_ARRAY[java_idiv(refreshesPerSec, 10)]
                 self.CHAR_ARRAY[3][1] = self.primitiveLongSingleton.NUMBER_CHAR_ARRAY[refreshesPerSec - removeTens]
             else:
                 self.CHAR_ARRAY[3][0] = self.PLUS_CHAR
@@ -116,13 +120,13 @@ class BaseGameStatistics(object):
 
     def toStringArray(self):
         totalTime = self.timeDelayHelper.getElapsed(self.gameTickTimeDelayHelper.startTime)
-        totalTime = (int(totalTime / 10000))
+        totalTime = (java_ldiv(totalTime, 10000))
         if totalTime > 0:
-            self.STRING_ARRAY[1] = unicode(totalTime)
-            self.STRING_ARRAY[3] = unicode(self.totalFrames)
-            self.STRING_ARRAY[5] = unicode(int(self.totalFrames / totalTime))
-            self.STRING_ARRAY[7] = unicode(self.totalRefreshes)
-            self.STRING_ARRAY[9] = unicode(int(self.totalRefreshes / totalTime))
+            self.STRING_ARRAY.__setitem__(1, unicode(totalTime))
+            self.STRING_ARRAY.__setitem__(3, unicode(self.totalFrames))
+            self.STRING_ARRAY.__setitem__(5, unicode(java_ldiv(self.totalFrames, totalTime)))
+            self.STRING_ARRAY.__setitem__(7, unicode(self.totalRefreshes))
+            self.STRING_ARRAY.__setitem__(9, unicode(java_ldiv(self.totalRefreshes, totalTime)))
         else:
             string = self.EMPTY_STRING
             self.STRING_ARRAY[1] = string
@@ -133,6 +137,7 @@ class BaseGameStatistics(object):
         return self.STRING_ARRAY
     
 
+    @java_hints(totalTime="long")
     def toStringAt(self, totalTime):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonSeps import CommonSeps
@@ -142,19 +147,19 @@ class BaseGameStatistics(object):
         stringBuffer.append(self.STRING_ARRAY[2])
         stringBuffer.appendlong(self.totalFrames)
         stringBuffer.append(self.STRING_ARRAY[4])
-        stringBuffer.appendlong(int(self.totalFrames / totalTime))
+        stringBuffer.appendlong(java_ldiv(self.totalFrames, totalTime))
         if self.totalRefreshes > 0:
             stringBuffer.append(self.STRING_ARRAY[6])
             stringBuffer.appendlong(self.totalRefreshes)
             stringBuffer.append(self.STRING_ARRAY[8])
-            stringBuffer.appendlong(int(self.totalRefreshes / totalTime))
+            stringBuffer.appendlong(java_ldiv(self.totalRefreshes, totalTime))
             stringBuffer.append(CommonSeps.getInstance().NEW_LINE)
         return unicode(stringBuffer)
     
 
     def toString(self):
         totalTime = self.timeDelayHelper.getElapsed(self.gameTickTimeDelayHelper.startTime)
-        totalTime = (int(totalTime / 1000))
+        totalTime = (java_ldiv(totalTime, 1000))
         if totalTime > 0:
             return self.toStringAt(totalTime)
         else:

@@ -15,7 +15,9 @@
 # package org.allbinary.animation.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
 
 
@@ -28,6 +30,7 @@ class AllBinaryFlickerAndroidImageRotationAnimationFactory(AnimationInterfaceFac
         if "animationBehaviorFactory" not in vars(self): self.animationBehaviorFactory = None
     
 
+    @java_hints(image="Image", width="int", height="int", angleIncrement="int", animationBehaviorFactory="AnimationBehaviorFactory")
     def __init__(self, image, width, height, angleIncrement, animationBehaviorFactory):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
@@ -38,6 +41,7 @@ class AllBinaryFlickerAndroidImageRotationAnimationFactory(AnimationInterfaceFac
     
 
     # throws Exception
+    @java_hints(instanceId="int")
     def getInstance(self, instanceId):
         from ab.org.allbinary.animation.image.AllBinaryFlickerAndroidImageRotationAnimation import AllBinaryFlickerAndroidImageRotationAnimation
         from ab.javax.microedition.lcdui.Image import Image
@@ -53,6 +57,7 @@ class AllBinaryFlickerAndroidImageRotationAnimationFactory(AnimationInterfaceFac
         return self.angleIncrement
     
 
+    @java_hints(image="Image")
     def setImage(self, image):
         from ab.javax.microedition.lcdui.Image import Image
         self.image = image
@@ -63,6 +68,7 @@ class AllBinaryFlickerAndroidImageRotationAnimationFactory(AnimationInterfaceFac
         return self.image
     
 
+    @java_hints(scaleProperties="ScaleProperties")
     def setInitialScale(self, scaleProperties):
         from ab.org.allbinary.media.ScaleProperties import ScaleProperties
         pass

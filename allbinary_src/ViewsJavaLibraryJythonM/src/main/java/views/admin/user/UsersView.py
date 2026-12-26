@@ -15,9 +15,11 @@
 # package views.admin.user
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 from ab.views.business.context.HttpContextView import HttpContextView
@@ -36,6 +38,7 @@ class UsersView(object):
         if "userVector" not in vars(self): self.userVector = None
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def __init__(self, transformInfoInterface):
         UsersView._java_defaults(self)
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
@@ -43,6 +46,7 @@ class UsersView(object):
         UsersView._init_fields(self)
     
 
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.business.user.UserDomNode import UserDomNode
         from ab.org.allbinary.business.user.UsersData import UsersData

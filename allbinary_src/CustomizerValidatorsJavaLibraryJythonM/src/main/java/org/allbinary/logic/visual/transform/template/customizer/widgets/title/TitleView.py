@@ -15,7 +15,10 @@
 # package org.allbinary.logic.visual.transform.template.customizer.widgets.title
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -47,6 +50,7 @@ class TitleView(DomNodeInterface):
         self.title = TitleView.NAME
     
 
+    @java_hints(node="Node")
     def _constructor1_1(self, node):
         from ab.org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData import TitleData
         from ab.org.allbinary.data.tree.dom.DomData import DomData
@@ -63,16 +67,17 @@ class TitleView(DomNodeInterface):
         if StringValidationUtil.getInstance().isEmpty(self.title):
             self.title = TitleView.NAME
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Title: " + unicode(self.getTitle()), self, "Consructor()")
+            self.logUtil.putF("Title: " + (_js if [_js for _js in (self.getTitle(),)][0] is not None else "null"), self, "Consructor()")
     
 
+    @java_hints(hashMap="HashMap")
     def _constructor1_2(self, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         TitleView._init_fields(self)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("HashMap: " + unicode(hashMap), self, self.commonStrings.CONSTRUCTOR)
+            self.logUtil.putF("HashMap: " + (_js if [_js for _js in (unicode(hashMap),)][0] is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
         self.getFormData(hashMap)
     
 
@@ -80,6 +85,7 @@ class TitleView(DomNodeInterface):
         return self.title
     
 
+    @java_hints(hashMap="HashMap")
     def getFormData(self, hashMap):
         from ab.org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData import TitleData
         from ab.java.util.HashMap import HashMap
@@ -99,6 +105,7 @@ class TitleView(DomNodeInterface):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData import TitleData
         from ab.java.util.HashMap import HashMap
@@ -109,7 +116,7 @@ class TitleView(DomNodeInterface):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         hashMap = self.toHashMap()
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("TitleView HashMap: " + unicode(hashMap), self, "toXmlNode()")
+            self.logUtil.putF("TitleView HashMap: " + (_js if [_js for _js in (unicode(hashMap),)][0] is not None else "null"), self, "toXmlNode()")
         return ModDomHelper.createNameValueNodes(document, TitleData.getInstance().NAME, hashMap)
 # from java.util.HashMap import HashMap
 # from org.allbinary.data.tree.dom.DomData import DomData

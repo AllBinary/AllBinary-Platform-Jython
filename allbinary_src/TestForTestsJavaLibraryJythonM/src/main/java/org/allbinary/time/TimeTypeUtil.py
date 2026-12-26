@@ -3,11 +3,13 @@
 # package org.allbinary.time
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import datetime
 from ab.java.util.Calendar import Calendar
-from ab.java.util.Date import Date
+from ab.java.util.TimeZone import TimeZone
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -41,6 +43,7 @@ class TimeTypeUtil(object):
         return (self.NIGHT if java_predicate(self, "isNight") else self.DAY)
     
 
+    @java_hints(timeInMillis="long")
     def getHourOfDay_j1(self, timeInMillis):
         calendar = Calendar.getInstance()
         calendar.setTimeInMillis(timeInMillis)
@@ -52,6 +55,7 @@ class TimeTypeUtil(object):
         return super(TimeTypeUtil, self).getHourOfDay(*args)
     
 
+    @java_hints(timeInMillis="long")
     def isNight_j1(self, timeInMillis):
         hoursOfDay = self.getHourOfDay(timeInMillis)
         return hoursOfDay < 6 or hoursOfDay > 18
@@ -62,6 +66,7 @@ class TimeTypeUtil(object):
         return super(TimeTypeUtil, self).isNight(*args)
     
 
+    @java_hints(timeInMillis="long")
     def getNightOrDay_j1(self, timeInMillis):
         return (self.NIGHT if self.isNight(timeInMillis) else self.DAY)
 

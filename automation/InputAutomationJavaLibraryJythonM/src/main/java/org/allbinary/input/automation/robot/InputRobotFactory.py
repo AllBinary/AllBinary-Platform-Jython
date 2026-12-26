@@ -15,8 +15,10 @@
 # package org.allbinary.input.automation.robot
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -48,21 +50,23 @@ class InputRobotFactory(object):
             inputRobotInterface = None
             for i in range(0, len(screens)):
                 inputRobotInterface = InputRobot(screens[i])
-                self.logUtil.putF("Adding Robot: " + inputRobotInterface.getName(), self, "getRobots")
+                self.logUtil.putF("Adding Robot: " + (_js if [_js for _js in (inputRobotInterface.getName(),)][0] is not None else "null"), self, "getRobots")
                 self.get().put(inputRobotInterface.getName(), inputRobotInterface)
             self.logUtil.putF("Number Of Robots: " + unicode(self.hashtable.size()), self, "getRobots")
         except Exception as e:
             self.logUtil.putF(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR)
     
 
+    @java_hints(helpSetListenerInterface="HelpSetListener")
     def addListener(self, helpSetListenerInterface):
         self.helpSetListenerInterface = helpSetListenerInterface
     
 
     # throws Exception
+    @java_hints(inputRobotInterface="InputRobotInterface")
     def add(self, inputRobotInterface):
         from ab.org.allbinary.logic.java.help.JavaHelpSetNotifier import JavaHelpSetNotifier
-        self.logUtil.putF("Adding InputRobotInterface: " + inputRobotInterface.getName(), self, "add")
+        self.logUtil.putF("Adding InputRobotInterface: " + (_js if [_js for _js in (inputRobotInterface.getName(),)][0] is not None else "null"), self, "add")
         self.get().put(inputRobotInterface.getName(), inputRobotInterface)
         helpSet = inputRobotInterface.getHelpSet()
         if self.helpSetListenerInterface is not None:
@@ -71,7 +75,7 @@ class InputRobotFactory(object):
                     helpSetEvent = HelpSetEvent(self, helpSet, HelpSetEvent.HELPSET_ADDED)
                     self.helpSetListenerInterface.helpSetAdded(helpSetEvent)
             else:
-                self.logUtil.putF("Null HelpSet For: " + inputRobotInterface.getName(), self, "add")
+                self.logUtil.putF("Null HelpSet For: " + (_js if [_js for _js in (inputRobotInterface.getName(),)][0] is not None else "null"), self, "add")
         else:
             self.logUtil.putF("No HelpSet Listener", self, "add")
     
@@ -90,6 +94,7 @@ class InputRobotFactory(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(collection="Collection")
     def loadLibraries_j1(collection):
         from ab.java.util.Collection import Collection
         from ab.java.util.Iterator import Iterator
@@ -108,13 +113,14 @@ class InputRobotFactory(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(inputRobotInterface="InputRobotInterface")
     def loadLibrary(inputRobotInterface):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.logic.java.anyType.InterfaceUtil import InterfaceUtil
         from ab.org.allbinary.logic.system.loader.SecuredNativeLibraryInterface import SecuredNativeLibraryInterface
         logUtil = LogUtil.getInstance()
         if InterfaceUtil.isImplemented(SecuredNativeLibraryInterface, inputRobotInterface):
-            logUtil.putF("Loading Library: " + inputRobotInterface.getName(), "InputRobotFactory", "loadLibraries")
+            logUtil.putF("Loading Library: " + (_js if [_js for _js in (inputRobotInterface.getName(),)][0] is not None else "null"), "InputRobotFactory", "loadLibraries")
             securedNativeLibraryInterface = inputRobotInterface
             securedNativeLibraryInterface.load()
     
@@ -132,7 +138,7 @@ class InputRobotFactory(object):
         for index in range(0, size):
             inputRobotInterface = self.get(inputRobotArray[index])
             if InterfaceUtil.isImplemented(SecuredNativeLibraryInterface, inputRobotInterface):
-                self.logUtil.putF("Unloading Library: " + inputRobotInterface.getName(), self, "unloadLibraries")
+                self.logUtil.putF("Unloading Library: " + (_js if [_js for _js in (inputRobotInterface.getName(),)][0] is not None else "null"), self, "unloadLibraries")
                 securedNativeLibraryInterface = inputRobotInterface
                 securedNativeLibraryInterface.unload()
     
@@ -143,8 +149,9 @@ class InputRobotFactory(object):
         return self.hashtable
     
 
+    @java_hints(name="str")
     def get_j1(self, name):
-        self.logUtil.putF("Getting Robot: " + name, self, "getRobots")
+        self.logUtil.putF("Getting Robot: " + (name if name is not None else "null"), self, "getRobots")
         return self.hashtable.get(name)
 
     def get(self, *args):

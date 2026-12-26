@@ -15,7 +15,10 @@
 # package org.allbinary.logic.visual.transform.info
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class TransformInfoDomNode(object):
@@ -45,6 +48,7 @@ class TransformInfoDomNode(object):
             TransformInfoDomNode._constructor2_2(self, *args)
     
 
+    @java_hints(node="Node")
     def _constructor1_1(self, node):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
         from ab.org.allbinary.logic.visual.transform.info.TransformInfo import TransformInfo
@@ -60,7 +64,7 @@ class TransformInfoDomNode(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         TransformInfoDomNode._init_fields(self)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Constructing TransformInfo From TransformInfoDomNode: " + unicode(node.getNodeName()), self, "TransformInfoDomNode(Node node)")
+            self.logUtil.putF("Constructing TransformInfo From TransformInfoDomNode: " + (_js if [_js for _js in (node.getNodeName(),)][0] is not None else "null"), self, "TransformInfoDomNode(Node node)")
         transformInfoData = TransformInfoData.getInstance()
         attributes = node.getAttributes()
         attrNode = attributes.getNamedItem(transformInfoData.NAME)
@@ -101,18 +105,21 @@ class TransformInfoDomNode(object):
             self.mappedName = self.getTransformInfoInterface().getName()
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def _constructor1_2(self, transformInfoInterface):
         TransformInfoDomNode._init_fields(self)
         self.transformInfoInterface = transformInfoInterface
         self.mappedName = transformInfoInterface.getName()
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", mappedName="str")
     def _constructor2_1(self, transformInfoInterface, mappedName):
         TransformInfoDomNode._init_fields(self)
         self.transformInfoInterface = transformInfoInterface
         self.mappedName = mappedName
     
 
+    @java_hints(name="str", mappedName="str")
     def _constructor2_2(self, name, mappedName):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfo import TransformInfo
         TransformInfoDomNode._init_fields(self)
@@ -138,7 +145,7 @@ class TransformInfoDomNode(object):
         stringBuffer.append("\"/>")
         key = unicode(stringBuffer)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Component Key: " + key, self, "getReplaceKey()")
+            self.logUtil.putF("Component Key: " + (key if key is not None else "null"), self, "getReplaceKey()")
         return key
 # from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
 # from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper

@@ -15,9 +15,11 @@
 # package org.allbinary.game.graphics.hud
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
 
 
@@ -52,6 +54,7 @@ class BasicHud(UpdateMyFontInterface):
         if "offsetY" not in vars(self): self.offsetY = 0
     
 
+    @java_hints(location="int", direction="int", bufferZone="int", basicColor="BasicColor")
     def __init__(self, location, direction, bufferZone, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         from ab.org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
@@ -64,6 +67,7 @@ class BasicHud(UpdateMyFontInterface):
         self.color = int(basicColor)
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
@@ -87,6 +91,7 @@ class BasicHud(UpdateMyFontInterface):
     
 
     # throws Exception
+    @java_hints(width="int", height="int", maxWidth="int", maxHeight="int")
     def getHudGraphicsPositionWH(self, width, height, maxWidth, maxHeight):
         from ab.org.allbinary.game.graphics.hud.BasicHudFactory import BasicHudFactory
         from ab.org.allbinary.game.graphics.hud.HudGraphicsPosition import HudGraphicsPosition
@@ -97,28 +102,28 @@ class BasicHud(UpdateMyFontInterface):
         anchor = 0
         basicHudFactory = BasicHudFactory.getInstance()
         if basicHudFactory.BOTTOMLEFT == self.getLocation():
-            x = self.bufferZone + 2
-            y = height - maxHeight - self.bufferZone
+            x = (_jw if [_jw for _jw in (self.bufferZone + 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            y = (_jw if [_jw for _jw in (height - maxHeight - self.bufferZone,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             anchor = Graphics.BOTTOM & Graphics.LEFT
         elif basicHudFactory.BOTTOMRIGHT == self.getLocation():
-            x = width - maxWidth
-            y = height - maxHeight - self.bufferZone
+            x = (_jw if [_jw for _jw in (width - maxWidth,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            y = (_jw if [_jw for _jw in (height - maxHeight - self.bufferZone,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             anchor = Graphics.BOTTOM & Graphics.RIGHT
         elif basicHudFactory.TOPLEFT == self.getLocation():
-            x = self.bufferZone + 2
+            x = (_jw if [_jw for _jw in (self.bufferZone + 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             y = self.bufferZoneY
             anchor = Anchor.TOP_LEFT
         elif basicHudFactory.TOPRIGHT == self.getLocation():
-            x = width - maxWidth
+            x = (_jw if [_jw for _jw in (width - maxWidth,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             y = self.bufferZoneY
             anchor = Graphics.TOP & Graphics.RIGHT
         elif basicHudFactory.TOPCENTER == self.getLocation():
-            x = (int((width - maxWidth) / 2))
+            x = (java_idiv(((_jw if [_jw for _jw in (width - maxWidth,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), 2))
             y = self.bufferZoneY
             anchor = Graphics.TOP & Graphics.HCENTER
         elif basicHudFactory.BOTTOMCENTER == self.getLocation():
-            x = (int((width - maxWidth) / 2))
-            y = height - maxHeight - self.bufferZone
+            x = (java_idiv(((_jw if [_jw for _jw in (width - maxWidth,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), 2))
+            y = (_jw if [_jw for _jw in (height - maxHeight - self.bufferZone,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             anchor = Graphics.BOTTOM & Graphics.HCENTER
         elif basicHudFactory.ABSOLUTE == self.getLocation():
             x = maxHeight
@@ -127,6 +132,7 @@ class BasicHud(UpdateMyFontInterface):
         return HudGraphicsPosition(self.getPoint(x, y), anchor)
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -134,11 +140,13 @@ class BasicHud(UpdateMyFontInterface):
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     
 
+    @java_hints(displayChangeEvent="DisplayChangeEvent")
     def onDisplayChangeEvent(self, displayChangeEvent):
         from ab.org.allbinary.graphics.displayable.event.DisplayChangeEvent import DisplayChangeEvent
         self.myFontProcessor = self.updateMyFontProcessor
     
 
+    @java_hints(x="int", y="int")
     def getPoint(self, x, y):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.graphics.PointFactory import PointFactory
@@ -149,19 +157,22 @@ class BasicHud(UpdateMyFontInterface):
         return self.bufferZone
     
 
+    @java_hints(bufferZone="int")
     def setBufferZone(self, bufferZone):
         from ab.org.allbinary.J2MEUtil import J2MEUtil
         self.bufferZone = bufferZone
         if java_predicate(J2MEUtil, "isHTML"):
             self.bufferZoneY = self.bufferZone
         else:
-            self.bufferZoneY = self.bufferZone + 5
+            self.bufferZoneY = (_jw if [_jw for _jw in (self.bufferZone + 5,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
+    @java_hints(location="int")
     def setLocation(self, location):
         self.location = location
     
 
+    @java_hints(direction="int")
     def setDirection(self, direction):
         self.direction = direction
     
@@ -178,10 +189,12 @@ class BasicHud(UpdateMyFontInterface):
         return self.x
     
 
+    @java_hints(x="int")
     def setX(self, x):
         self.x = x
     
 
+    @java_hints(basicColor="BasicColor")
     def setBasicColorP(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         self.basicColor = basicColor
@@ -192,6 +205,7 @@ class BasicHud(UpdateMyFontInterface):
         return self.basicColor
     
 
+    @java_hints(y="int")
     def setY(self, y):
         self.y = y
     
@@ -200,40 +214,45 @@ class BasicHud(UpdateMyFontInterface):
         return self.y
     
 
+    @java_hints(graphics="Graphics", string="str", string2="str", offset="int")
     def paintSSO(self, graphics, string, string2, offset):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.myFontProcessor.process(graphics)
         self.basicSetColorUtil.setBasicColorP(graphics, self.getBasicColorP())
         graphics.drawString(string, self.x, self.getY(), self.hudGraphicsPosition.getAnchor())
-        graphics.drawString(string2, self.x + offset, self.getY(), self.hudGraphicsPosition.getAnchor())
+        graphics.drawString(string2, (_jw if [_jw for _jw in (self.x + offset,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.getY(), self.hudGraphicsPosition.getAnchor())
     
 
+    @java_hints(graphics="Graphics", string="str", string2="str", offset="int", offset2="int")
     def paintSSOO(self, graphics, string, string2, offset, offset2):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.myFontProcessor.process(graphics)
         graphics.setColor(self.getColor())
-        graphics.drawString(string, self.x + offset, self.getY(), self.hudGraphicsPosition.getAnchor())
-        graphics.drawString(string2, self.x + offset2, self.getY(), self.hudGraphicsPosition.getAnchor())
+        graphics.drawString(string, (_jw if [_jw for _jw in (self.x + offset,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.getY(), self.hudGraphicsPosition.getAnchor())
+        graphics.drawString(string2, (_jw if [_jw for _jw in (self.x + offset2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.getY(), self.hudGraphicsPosition.getAnchor())
     
 
+    @java_hints(graphics="Graphics", charArray="list[str]", offset="int", len_="int", charArray2="list[str]", offset2="int", len2="int", xOffset="int", xOffset2="int")
     def paintDXY(self, graphics, charArray, offset, len_, charArray2, offset2, len2, xOffset, xOffset2):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.myFontProcessor.process(graphics)
         self.basicSetColorUtil.setBasicColorP(graphics, self.getBasicColorP())
         y = self.getY()
-        graphics.drawChars(charArray, offset, len_, self.x + xOffset, y, self.hudGraphicsPosition.getAnchor())
-        graphics.drawChars(charArray2, offset2, len2, self.x + xOffset2, y, self.hudGraphicsPosition.getAnchor())
+        graphics.drawChars(charArray, offset, len_, (_jw if [_jw for _jw in (self.x + xOffset,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, self.hudGraphicsPosition.getAnchor())
+        graphics.drawChars(charArray2, offset2, len2, (_jw if [_jw for _jw in (self.x + xOffset2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, self.hudGraphicsPosition.getAnchor())
     
 
+    @java_hints(graphics="Graphics", charArray="list[str]", offset="int", len_="int", charArray2="list[str]", offset2="int", len2="int", xOffset="int")
     def paintDX(self, graphics, charArray, offset, len_, charArray2, offset2, len2, xOffset):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.myFontProcessor.process(graphics)
         self.basicSetColorUtil.setBasicColorP(graphics, self.getBasicColorP())
         y = self.getY()
         graphics.drawChars(charArray, offset, len_, self.x, y, self.hudGraphicsPosition.getAnchor())
-        graphics.drawChars(charArray2, offset2, len2, self.x + xOffset, y, self.hudGraphicsPosition.getAnchor())
+        graphics.drawChars(charArray2, offset2, len2, (_jw if [_jw for _jw in (self.x + xOffset,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, self.hudGraphicsPosition.getAnchor())
     
 
+    @java_hints(graphics="Graphics", charArray="list[str]", offset="int", len_="int")
     def paintOffsetAndLength(self, graphics, charArray, offset, len_):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.myFontProcessor.process(graphics)
@@ -242,11 +261,12 @@ class BasicHud(UpdateMyFontInterface):
         graphics.drawChars(charArray, offset, len_, self.x, y, self.hudGraphicsPosition.getAnchor())
     
 
+    @java_hints(graphics="Graphics", string="str")
     def paintString(self, graphics, string):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.myFontProcessor.process(graphics)
         self.basicSetColorUtil.setBasicColorP(graphics, self.getBasicColorP())
-        y = self.getY() + self.offsetY
+        y = (_jw if [_jw for _jw in (self.getY() + self.offsetY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         graphics.drawString(string, self.x, y, self.hudGraphicsPosition.getAnchor())
 # from javax.microedition.lcdui.Graphics import Graphics
 # from org.allbinary.J2MEUtil import J2MEUtil

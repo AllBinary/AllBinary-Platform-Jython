@@ -15,9 +15,12 @@
 # package org.allbinary.data.tables.user.commerce.inventory.item.downloads
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 from ab.org.allbinary.data.tables.user.commerce.inventory.item.downloads.DownloadItemsEntityInterface import DownloadItemsEntityInterface
@@ -47,6 +50,7 @@ class DownloadItemsEntity(object):
         self.setTableName(self.tableName)
     
 
+    @java_hints(values="BasicArrayList")
     def insert(self, values):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -60,6 +64,7 @@ class DownloadItemsEntity(object):
                 self.logUtil.put(self.commonStrings.FAILURE, self, self.INSERT, e)
     
 
+    @java_hints(value="str")
     def delete(self, value):
         from ab.org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -73,12 +78,14 @@ class DownloadItemsEntity(object):
                 self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
     
 
+    @java_hints(updatedValues="HashMap")
     def update(self, updatedValues):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
         java_super_call(super(DownloadItemsEntity, self), "updateWhere", DownloadItemData.ID, updatedValues.get(DownloadItemData.ID), updatedValues)
     
 
+    @java_hints(id="str")
     def getForItem_j1(self, id):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -100,6 +107,7 @@ class DownloadItemsEntity(object):
         return returnVector
     
 
+    @java_hints(id="str", downloadItemId="str")
     def getForItem_j2(self, id, downloadItemId):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList

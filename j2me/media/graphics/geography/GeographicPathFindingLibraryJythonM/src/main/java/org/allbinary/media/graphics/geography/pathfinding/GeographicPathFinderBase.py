@@ -15,7 +15,9 @@
 # package org.allbinary.media.graphics.geography.pathfinding
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -31,12 +33,14 @@ class GeographicPathFinderBase(object):
     
 
     # throws Exception
+    @java_hints(startPathFindingNodeList="BasicArrayList", endPathFindingNodeList="BasicArrayList", totalPaths="int")
     def searchTotalPath(self, startPathFindingNodeList, endPathFindingNodeList, totalPaths):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         raise RuntimeError()
     
 
     # throws Exception
+    @java_hints(startPathFindingNodeList="BasicArrayList", endPathFindingNodeList="BasicArrayList", totalPaths="int", multipassState="MultipassState")
     def searchTotalPathN(self, startPathFindingNodeList, endPathFindingNodeList, totalPaths, multipassState):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         raise RuntimeError()

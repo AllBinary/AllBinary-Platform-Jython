@@ -15,7 +15,9 @@
 # package taghelpers
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
 
 
@@ -32,6 +34,7 @@ class ViewHelper(TransformInterface):
         self.NO_TYPE = 0
     
 
+    @java_hints(hashMap="HashMap", pageContext="PageContext")
     def __init__(self, hashMap, pageContext):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.visual.transform.TransformFactory import TransformFactory
@@ -52,9 +55,9 @@ class ViewHelper(TransformInterface):
         except Exception as e:
             error = "Failed to View: "
             if self.componentInterface is not None:
-                error += unicode(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(self.componentInterface)))
+                error = error if error is not None else "null"; error += java_str(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(self.componentInterface)))
             else:
-                error += "Unknown"
+                error = error if error is not None else "null"; error += "Unknown"
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
             raise e
@@ -66,13 +69,13 @@ class ViewHelper(TransformInterface):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
-            raise Exception("Hmm: " + unicode(self.componentInterface.getTransformDocumentInterface().getDoc()))
+            raise Exception("Hmm: " + java_str(self.componentInterface.getTransformDocumentInterface().getDoc()))
         except Exception as e:
             error = "Failed to View: "
             if self.componentInterface is not None:
-                error += unicode(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(self.componentInterface)))
+                error = error if error is not None else "null"; error += java_str(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(self.componentInterface)))
             else:
-                error += "Unknown"
+                error = error if error is not None else "null"; error += "Unknown"
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
             raise e
@@ -93,6 +96,7 @@ class ViewHelper(TransformInterface):
         return None
     
 
+    @java_hints(viewDocumentInterface="TransformDocumentInterface")
     def setTransformDocumentInterface(self, viewDocumentInterface):
         from ab.org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
         return

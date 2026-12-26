@@ -15,8 +15,11 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.game.input.InputProcessor import InputProcessor
 
 
@@ -50,6 +53,7 @@ class FormInputProcessor(InputProcessor):
         if "allBinaryGameCanvas" not in vars(self): self.allBinaryGameCanvas = None
     
 
+    @java_hints(allBinaryGameCanvas="AllBinaryGameCanvas")
     def __init__(self, allBinaryGameCanvas):
         FormInputProcessor._java_defaults(self)
         super(FormInputProcessor, self).__init__()
@@ -57,6 +61,7 @@ class FormInputProcessor(InputProcessor):
         self.allBinaryGameCanvas = allBinaryGameCanvas
     
 
+    @java_hints(keyCode="int", deviceId="int")
     def keyPressedByDevice(self, keyCode, deviceId):
         from ab.org.allbinary.game.input.Input import Input
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
@@ -72,6 +77,7 @@ class FormInputProcessor(InputProcessor):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.ADD_KEY_EVENT, e)
     
 
+    @java_hints(canvas="Canvas", keyCode="int", deviceId="int")
     def keyReleasedByDevice(self, canvas, keyCode, deviceId):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         from ab.org.allbinary.game.input.GameKey import GameKey

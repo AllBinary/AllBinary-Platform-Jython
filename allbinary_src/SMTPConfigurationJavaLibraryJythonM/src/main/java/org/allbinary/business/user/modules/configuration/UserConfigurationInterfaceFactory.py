@@ -15,7 +15,10 @@
 # package org.allbinary.business.user.modules.configuration
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class UserConfigurationInterfaceFactory(object):
@@ -29,6 +32,7 @@ class UserConfigurationInterfaceFactory(object):
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(document="Document")
     def getInstance_j1_1(document):
         from ab.org.allbinary.business.user.modules.configuration.UserConfigurationData import UserConfigurationData
         from ab.org.allbinary.business.user.modules.configuration.UserConfigurationView import UserConfigurationView
@@ -42,6 +46,7 @@ class UserConfigurationInterfaceFactory(object):
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(userRole="UserRole")
     def getInstance_j1_2(userRole):
         from ab.org.allbinary.business.user.modules.configuration.UserConfigurationData import UserConfigurationData
         from ab.org.allbinary.business.user.modules.configuration.UserConfigurationData import UserConfigurationData
@@ -54,7 +59,7 @@ class UserConfigurationInterfaceFactory(object):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.allbinary.logic.io.path.AbPathData import AbPathData
         from ab.org.w3c.dom.Document import Document
-        abPath = AbPath(URLGLOBALS.getMainPath() + FREEBLISKET_PATH_GLOBALS.getInstance().USERCONFIGURATIONPATH, unicode(UserConfigurationInterfaceFactory.configurationName) + unicode(userRole) + unicode(AbPathData.getInstance().EXTENSION_SEP) + unicode(UserConfigurationData.UNCRYPTED_EXTENSION))
+        abPath = AbPath((_js if [_js for _js in (URLGLOBALS.getMainPath(),)][0] is not None else "null") + (_js if [_js for _js in (FREEBLISKET_PATH_GLOBALS.getInstance().USERCONFIGURATIONPATH,)][0] is not None else "null"), (UserConfigurationInterfaceFactory.configurationName if UserConfigurationInterfaceFactory.configurationName is not None else "null") + (_js if [_js for _js in (unicode(userRole),)][0] is not None else "null") + (_js if [_js for _js in (AbPathData.getInstance().EXTENSION_SEP,)][0] is not None else "null") + (UserConfigurationData.UNCRYPTED_EXTENSION if UserConfigurationData.UNCRYPTED_EXTENSION is not None else "null"))
         documentString = CryptFileReader(UserConfigurationData.UNCRYPTED_EXTENSION, UserConfigurationData.ENCRYPTED_EXTENSION).get(abPath)
         document = DomDocumentHelper.create(documentString)
         return UserConfigurationInterfaceFactory.getInstance(document)

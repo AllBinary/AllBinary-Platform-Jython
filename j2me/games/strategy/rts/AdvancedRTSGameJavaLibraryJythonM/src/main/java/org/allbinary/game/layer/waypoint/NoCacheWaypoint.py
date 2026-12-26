@@ -15,10 +15,12 @@
 # package org.allbinary.game.layer.waypoint
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.layer.building.event.BuildingEventListenerInterface import BuildingEventListenerInterface
 from ab.org.allbinary.game.layer.waypoint.WaypointBase import WaypointBase
@@ -34,6 +36,7 @@ class NoCacheWaypoint(object):
         if "ownerLayer" not in vars(self): self.ownerLayer = None
     
 
+    @java_hints(ownerLayer="PathFindingLayerInterface", sound="Sound")
     def __init__(self, ownerLayer, sound):
         NoCacheWaypoint._java_defaults(self)
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
@@ -44,6 +47,7 @@ class NoCacheWaypoint(object):
     
 
     # throws Exception
+    @java_hints(allBinaryGameLayerManager="AllBinaryGameLayerManager")
     def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager):
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
         java_super_call(super(NoCacheWaypoint, self), "setAllBinaryGameLayerManager", allBinaryGameLayerManager)
@@ -54,6 +58,7 @@ class NoCacheWaypoint(object):
     
 
     # throws Exception
+    @java_hints(geographicMapCellPosition="GeographicMapCellPosition")
     def getPathsListFromCacheOnly(self, geographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -62,6 +67,7 @@ class NoCacheWaypoint(object):
     
 
     # throws Exception
+    @java_hints(geographicMapCellPosition="GeographicMapCellPosition")
     def getPathsListRunnable(self, geographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -69,21 +75,23 @@ class NoCacheWaypoint(object):
     
 
     # throws Exception
+    @java_hints(startGeographicMapCellPosition="GeographicMapCellPosition")
     def getEndGeographicMapCellPosition(self, startGeographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
         endList = self.ownerLayer.getEndGeographicMapCellPositionList()
         endGeographicMapCellPosition = BasicArrayListUtil.getInstance().getRandom(endList)
-        if startGeographicMapCellPosition == endGeographicMapCellPosition:
-            for index in range(endList.size() - 1, 0 - 1, -1):
+        if startGeographicMapCellPosition is endGeographicMapCellPosition:
+            for index in range((_jw if [_jw for _jw in (endList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                 endGeographicMapCellPosition = endList.get(index)
-                if startGeographicMapCellPosition != endGeographicMapCellPosition:
+                if startGeographicMapCellPosition is not endGeographicMapCellPosition:
                     break
         return endGeographicMapCellPosition
     
 
     # throws Exception
+    @java_hints(startGeographicMapCellPosition="GeographicMapCellPosition")
     def createPaths(self, startGeographicMapCellPosition):
         from ab.org.allbinary.game.media.graphics.geography.map.racetrack.PathFindingInfoFactory import PathFindingInfoFactory
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
@@ -99,11 +107,11 @@ class NoCacheWaypoint(object):
         endGeographicMapCellPosition = self.getEndGeographicMapCellPosition(startGeographicMapCellPosition)
         if endGeographicMapCellPosition is None:
             return BasicArrayListUtil.getInstance().getImmutableInstance()
-        if startGeographicMapCellPosition == endGeographicMapCellPosition:
+        if startGeographicMapCellPosition is endGeographicMapCellPosition:
             if self.ownerLayer.shouldHandleStartSameAsEnd():
                 return BasicArrayListUtil.getInstance().getImmutableInstance()
             else:
-                raise Exception("Start should not be End: " + unicode(endGeographicMapCellPosition))
+                raise Exception("Start should not be End: " + java_str(endGeographicMapCellPosition))
         geographicMapCompositeInterface = self.allBinaryGameLayerManagerP
         geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]
         raceTrackGeographicMap = geographicMapInterface
@@ -111,8 +119,8 @@ class NoCacheWaypoint(object):
         customMapGenerator = raceTrackGeographicMap.getCustomMapGenerator()
         customMapGenerator.copyMapIntoCustomMap()
         customMapArray = customMapGenerator.getCustomMapArray()
-        customMapArray[startGeographicMapCellPosition.getRow()][startGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getStartType()
-        customMapArray[endGeographicMapCellPosition.getRow()][endGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getEndType()
+        customMapArray[startGeographicMapCellPosition.getRow()].__setitem__(startGeographicMapCellPosition.getColumn(), raceTrackGeographicMapCellTypeFactory.getStartType())
+        customMapArray[endGeographicMapCellPosition.getRow()].__setitem__(endGeographicMapCellPosition.getColumn(), raceTrackGeographicMapCellTypeFactory.getEndType())
         pathFindingInfo = PathFindingInfoFactory.getInstance().getInstancePathFindingInfo(raceTrackGeographicMap, customMapArray)
         list_ = PathGenerator.getInstance().getInstanceNoCache(geographicMapInterface, pathFindingInfo, 2)
         if list_.size() < 1:
@@ -120,6 +128,7 @@ class NoCacheWaypoint(object):
         return list_
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -128,6 +137,7 @@ class NoCacheWaypoint(object):
     
 
     # throws Exception
+    @java_hints(event="RTSLayerEvent")
     def onBuildingEvent(self, event):
         from ab.org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
         pass
@@ -138,6 +148,7 @@ class NoCacheWaypoint(object):
     
 
     # throws Exception
+    @java_hints(unitLayer="PathFindingLayerInterface")
     def visit(self, unitLayer):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer

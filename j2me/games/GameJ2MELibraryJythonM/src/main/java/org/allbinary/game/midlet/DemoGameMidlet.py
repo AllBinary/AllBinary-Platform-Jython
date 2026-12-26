@@ -15,8 +15,10 @@
 # package org.allbinary.game.midlet
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.org.allbinary.game.midlet.GameMidlet import GameMidlet
 
@@ -26,6 +28,7 @@ class DemoGameMidlet(GameMidlet):
     _lock = threading.RLock()
     
 
+    @java_hints(clientInformationFactory="ClientInformationFactory")
     def __init__(self, clientInformationFactory):
         from ab.org.allbinary.logic.system.security.licensing.ClientInformationFactory import ClientInformationFactory
         super(DemoGameMidlet, self).__init__(clientInformationFactory)
@@ -54,6 +57,7 @@ class DemoGameMidlet(GameMidlet):
     
 
     # throws Exception
+    @java_hints(allBinaryGameLayerManager="AllBinaryGameLayerManager")
     def createGameCanvasRunnable(self, allBinaryGameLayerManager):
         from ab.org.allbinary.game.displayable.canvas.GameCanvasRunnableInterface import GameCanvasRunnableInterface
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager

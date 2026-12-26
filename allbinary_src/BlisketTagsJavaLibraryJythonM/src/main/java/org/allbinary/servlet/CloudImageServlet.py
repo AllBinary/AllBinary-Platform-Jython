@@ -15,8 +15,10 @@
 # package org.allbinary.servlet
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 # from javax.servlet.http.HttpServlet import HttpServlet
 
 
@@ -39,6 +41,7 @@ class CloudImageServlet(HttpServlet):
     
 
     # throws ServletException, IOException
+    @java_hints(request="HttpServletRequest", response="HttpServletResponse")
     def processRequest(self, request, response):
         from ab.org.allbinary.servlet.BlisketServletUtil import BlisketServletUtil
         from ab.java.io.ByteArrayOutputStream import ByteArrayOutputStream
@@ -53,7 +56,7 @@ class CloudImageServlet(HttpServlet):
         try:
             BlisketServletUtil.getInstance().init(request)
             requestURI = request.getRequestURI()
-            file = AbFile.createAbFile(unicode(URLGLOBALS.getWebappPath()) + requestURI)
+            file = AbFile.createAbFile((_js if [_js for _js in (URLGLOBALS.getWebappPath(),)][0] is not None else "null") + (requestURI if requestURI is not None else "null"))
             inputStream = CloudStreamUtil.getInstance().getFile(file)
             outputStream = ByteArrayOutputStream(8000)
             byteArray = StreamUtil.getInstance().getByteArray(inputStream, outputStream, [0] * (16384))
@@ -69,11 +72,13 @@ class CloudImageServlet(HttpServlet):
     
 
     # throws ServletException, IOException
+    @java_hints(request="HttpServletRequest", response="HttpServletResponse")
     def doGet(self, request, response):
         self.processRequest(request, response)
     
 
     # throws ServletException, IOException
+    @java_hints(request="HttpServletRequest", response="HttpServletResponse")
     def doPost(self, request, response):
         self.processRequest(request, response)
     

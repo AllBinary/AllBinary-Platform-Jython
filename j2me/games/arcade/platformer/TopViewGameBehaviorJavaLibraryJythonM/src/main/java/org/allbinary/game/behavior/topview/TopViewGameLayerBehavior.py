@@ -15,8 +15,10 @@
 # package org.allbinary.game.behavior.topview
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.layer.behavior.GameLayerBehavior import GameLayerBehavior
 
 
@@ -37,6 +39,7 @@ class TopViewGameLayerBehavior(GameLayerBehavior):
         self.gravityActionIndex = 0
     
 
+    @java_hints(maxGravityActionIndex="int")
     def __init__(self, maxGravityActionIndex):
         TopViewGameLayerBehavior._java_defaults(self)
         super(TopViewGameLayerBehavior, self).__init__()
@@ -46,10 +49,11 @@ class TopViewGameLayerBehavior(GameLayerBehavior):
 
     def gravity(self):
         if self.gravityActionIndex == 0:
-            self.gravityActionIndex += 1
+            self.gravityActionIndex = self.gravityActionIndex + 1 if self.gravityActionIndex != 2147483647 else -2147483648
             self.isFallingWithoutJumpAttempt = True
     
 
+    @java_hints(velocityProperties="VelocityProperties")
     def land(self, velocityProperties):
         from ab.org.allbinary.game.physics.velocity.VelocityProperties import VelocityProperties
         velocityProperties.getVelocityYBasicDecimalP().setint(0)
@@ -63,6 +67,7 @@ class TopViewGameLayerBehavior(GameLayerBehavior):
         self.isJumpOver = False
     
 
+    @java_hints(velocityProperties="VelocityProperties", acceleration="BasicAccelerationProperties", jumpBehavior="InitialJumpBehavior", accelerationMultiplier="int")
     def up(self, velocityProperties, acceleration, jumpBehavior, accelerationMultiplier):
         from ab.org.allbinary.game.physics.acceleration.BasicAccelerationProperties import BasicAccelerationProperties
         from ab.org.allbinary.game.physics.velocity.VelocityProperties import VelocityProperties
@@ -71,7 +76,7 @@ class TopViewGameLayerBehavior(GameLayerBehavior):
                 acceleration2 = -acceleration.getForward() * accelerationMultiplier
                 velocityProperties.getVelocityYBasicDecimalP().addint(acceleration2)
                 velocityProperties.limitXYToForwardAndReverseMaxVelocity()
-                self.gravityActionIndex += 1
+                self.gravityActionIndex = self.gravityActionIndex + 1 if self.gravityActionIndex != 2147483647 else -2147483648
             else:
                 pass
         else:
@@ -81,6 +86,7 @@ class TopViewGameLayerBehavior(GameLayerBehavior):
             self.isJumpAction = False
     
 
+    @java_hints(velocityProperties="VelocityProperties")
     def inputFrames(self, velocityProperties):
         from ab.org.allbinary.game.physics.velocity.VelocityProperties import VelocityProperties
         if self.gravityActionIndex > 0 and velocityProperties.getVelocityYBasicDecimalP().getUnscaled() > 0:

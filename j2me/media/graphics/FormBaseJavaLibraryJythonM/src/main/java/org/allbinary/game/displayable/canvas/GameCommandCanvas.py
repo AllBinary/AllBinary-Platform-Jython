@@ -15,9 +15,12 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.graphics.displayable.MyCanvas import MyCanvas
 from ab.org.allbinary.graphics.displayable.event.DisplayChangeEventListener import DisplayChangeEventListener
@@ -84,6 +87,7 @@ class GameCommandCanvas(object):
         self.fontHeight = 0
     
 
+    @java_hints(cmdListener="CommandListener", name="str", backgroundBasicColor="BasicColor", foregroundBasicColor="BasicColor")
     def __init__(self, cmdListener, name, backgroundBasicColor, foregroundBasicColor):
         GameCommandCanvas._java_defaults(self)
         from ab.javax.microedition.lcdui.CommandListener import CommandListener
@@ -99,7 +103,7 @@ class GameCommandCanvas(object):
         self.foregroundColor = int(self.foregroundBasicColor)
         self.backgroundColor = int(self.backgroundBasicColor)
         self.initCommands(cmdListener)
-        if cmdListener != NullCommandListener.NULL_COMMAND_LISTENER:
+        if cmdListener is not NullCommandListener.NULL_COMMAND_LISTENER:
             try:
                 self.initMenu()
                 self.repaintProcessor.process()
@@ -107,6 +111,7 @@ class GameCommandCanvas(object):
                 raise RuntimeError()
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -126,6 +131,7 @@ class GameCommandCanvas(object):
         self.myFontProcessor = MyFontProcessor.getInstance()
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -133,6 +139,7 @@ class GameCommandCanvas(object):
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     
 
+    @java_hints(displayChangeEvent="DisplayChangeEvent")
     def onDisplayChangeEvent(self, displayChangeEvent):
         from ab.org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
         from ab.org.allbinary.graphics.displayable.event.DisplayChangeEvent import DisplayChangeEvent
@@ -141,6 +148,7 @@ class GameCommandCanvas(object):
         self.myFontProcessor = self.updateMyFontProcessor
     
 
+    @java_hints(cmdListener="CommandListener")
     def initCommands(self, cmdListener):
         from ab.javax.microedition.lcdui.CommandListener import CommandListener
         from ab.org.allbinary.game.commands.GameCommandsFactory import GameCommandsFactory
@@ -158,7 +166,7 @@ class GameCommandCanvas(object):
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
         form = self.createForm()
         self.menuForm = form
-        if form != ScrollSelectionFormNoneFactory.getInstance():
+        if form is not ScrollSelectionFormNoneFactory.getInstance():
             self.setMenuInputProcessor(ImmediateCommandFormInputProcessor(BasicArrayListD(), -1, self, form))
             self.menuPaintable = FormPaintable(form)
         self.repaintBehavior.onChangeRepaint(self)
@@ -179,10 +187,11 @@ class GameCommandCanvas(object):
         return CommandCurrentSelectionFormFactory.getInstance(StringUtil.getInstance().EMPTY_STRING, items, rectangle, FormTypeFactory.getInstance().VERTICAL_CENTER_FORM, 15, False, self.backgroundBasicColor, self.foregroundBasicColor)
     
 
+    @java_hints(size="int")
     def createRectangle(self, size):
         from ab.org.allbinary.graphics.PointFactory import PointFactory
         from ab.org.allbinary.graphics.Rectangle import Rectangle
-        height = size * self.fontHeight
+        height = (_jw if [_jw for _jw in (size * self.fontHeight,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         startY = (java_divide(self.displayInfo.getLastHeight() * 2, 3)) - height
         pointFactory = PointFactory.getInstance()
         rectangle = Rectangle(pointFactory.createXY(30, startY), self.displayInfo.getLastWidth() - 30, startY)
@@ -219,18 +228,22 @@ class GameCommandCanvas(object):
         return GameCommandCanvas.id
     
 
+    @java_hints(keyCode="int")
     def keyPressed(self, keyCode):
         self.keyPressedByDevice(keyCode, 0)
     
 
+    @java_hints(keyCode="int")
     def keyReleased(self, keyCode):
         self.keyReleasedByDevice(keyCode, 0)
     
 
+    @java_hints(keyCode="int")
     def keyRepeated(self, keyCode):
         self.keyRepeatedByDevice(keyCode, 0)
     
 
+    @java_hints(keyCode="int", deviceId="int")
     def keyPressedByDevice(self, keyCode, deviceId):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonSeps import CommonSeps
@@ -238,22 +251,25 @@ class GameCommandCanvas(object):
         self.addGameKeyEvent(keyCode, 0, False)
     
 
+    @java_hints(keyCode="int", deviceId="int")
     def keyReleasedByDevice(self, keyCode, deviceId):
         self.removeGameKeyEvent(keyCode, deviceId, False)
     
 
+    @java_hints(keyCode="int", deviceId="int")
     def keyRepeatedByDevice(self, keyCode, deviceId):
         if self.isSingleKeyRepeatableProcessing:
             self.addGameKeyEvent(keyCode, deviceId, True)
     
 
+    @java_hints(keyCode="int", deviceId="int", repeated="bool")
     def addGameKeyEvent(self, keyCode, deviceId, repeated):
         from ab.org.allbinary.game.input.GameKey import GameKey
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         try:
             gameKey = self.inputToGameKeyMapping.getInstanceForCanvas(self, keyCode)
-            if gameKey != self.gameKeyFactory.NONE:
+            if gameKey is not self.gameKeyFactory.NONE:
                 gameKeyEvent = self.gameKeyEventFactory.getInstanceForInput(self, gameKey)
                 self.downGameKeyEventHandler.fireEvent(gameKeyEvent)
                 self.downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
@@ -263,13 +279,14 @@ class GameCommandCanvas(object):
             self.logUtil.put("Key Event Error", self, self.gameInputStrings.ADD_KEY_EVENT, e)
     
 
+    @java_hints(keyCode="int", deviceId="int", repeated="bool")
     def removeGameKeyEvent(self, keyCode, deviceId, repeated):
         from ab.org.allbinary.game.input.GameKey import GameKey
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         try:
             gameKey = self.inputToGameKeyMapping.getInstanceForCanvas(self, keyCode)
-            if gameKey != self.gameKeyFactory.NONE:
+            if gameKey is not self.gameKeyFactory.NONE:
                 gameKeyEvent = self.gameKeyEventFactory.getInstanceForInput(self, gameKey)
                 self.upGameKeyEventHandler.fireEvent(gameKeyEvent)
                 self.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
@@ -279,6 +296,7 @@ class GameCommandCanvas(object):
             self.logUtil.put("Key Event Error", self, self.gameInputStrings.REMOVE_KEY_EVENT, e)
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.myFontProcessor.process(graphics)
@@ -286,6 +304,7 @@ class GameCommandCanvas(object):
         self.repaintBehavior.repaint(self)
     
 
+    @java_hints(menuInputProcessor="BasicMenuInputProcessor")
     def setMenuInputProcessor(self, menuInputProcessor):
         self.menuInputProcessor = menuInputProcessor
     

@@ -15,7 +15,9 @@
 # package org.allbinary.business.user.commerce.inventory.order.status
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class OrderStatusEmail(object):
@@ -31,6 +33,7 @@ class OrderStatusEmail(object):
         if "user" not in vars(self): self.user = None
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", orderHistory="OrderHistory")
     def __init__(self, abeClientInformation, orderHistory):
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
         from ab.org.allbinary.business.user.commerce.inventory.order.OrderHistory import OrderHistory
@@ -65,8 +68,8 @@ class OrderStatusEmail(object):
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
                 self.logUtil.putF("Order Email", self, "emailStoreAdmin")
-            adminEmailSubject = "Order " + unicode(self.orderHistory.getStatus()) + " Attempt"
-            adminEmailTextBody = "Order attempt: " + unicode(self.orderHistory.getId()) + " Preprocessing by: " + unicode(self.user.getUserName())
+            adminEmailSubject = "Order " + (_js if [_js for _js in (self.orderHistory.getStatus(),)][0] is not None else "null") + " Attempt"
+            adminEmailTextBody = "Order attempt: " + (_js if [_js for _js in (self.orderHistory.getId(),)][0] is not None else "null") + " Preprocessing by: " + (_js if [_js for _js in (self.user.getUserName(),)][0] is not None else "null")
             adminBasicEmailInfo = AdminEmailInfo(adminEmailSubject, adminEmailTextBody)
             storeAdminBasicEmailInfo = StoreEmailInfo(self.storeFrontInterface, adminEmailSubject, adminEmailTextBody)
             storeAdminEmailInfo = EmailInfo(storeAdminBasicEmailInfo)
@@ -94,8 +97,8 @@ class OrderStatusEmail(object):
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
                 self.logUtil.putF("Email User", self, "notifyUser()")
-            subject = "Order " + unicode(self.orderHistory.getStatus()) + " Attempt"
-            textBody = "Order attempt: " + unicode(self.orderHistory.getId()) + " Preprocessing by: " + unicode(self.user.getUserName())
+            subject = "Order " + (_js if [_js for _js in (self.orderHistory.getStatus(),)][0] is not None else "null") + " Attempt"
+            textBody = "Order attempt: " + (_js if [_js for _js in (self.orderHistory.getId(),)][0] is not None else "null") + " Preprocessing by: " + (_js if [_js for _js in (self.user.getUserName(),)][0] is not None else "null")
             basicEmailInfo = StoreEmailInfo(self.storeFrontInterface, subject, textBody)
             emailInfo = EmailInfo(basicEmailInfo)
             userEmailEventNameData = UserEmailEventNameData.getInstance(self.orderHistory.getStatus())

@@ -15,9 +15,11 @@
 # package org.allbinary.graphics.form.item
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.logic.util.visitor.Visitor import Visitor
 
 
@@ -40,13 +42,14 @@ class LimitCommandsVisitor(Visitor):
         self.isNotSmallDisplay = (java_predicate(displayInfo, "isPortrait") and displayInfo.getLastHeight() > ScreenInfo.getInstance().SMALL_WIDTH) or (not (java_predicate(displayInfo, "isPortrait")) and displayInfo.getLastHeight() > ScreenInfo.getInstance().SMALL_HEIGHT)
     
 
+    @java_hints(anyType="object")
     def visit(self, anyType):
         from ab.javax.microedition.lcdui.Command import Command
         from ab.org.allbinary.game.commands.GameCommandsFactory import GameCommandsFactory
         from ab.org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
         command = anyType
         booleanFactory = BooleanFactory.getInstance()
-        if self.isNotSmallDisplay or command.getPriority() == 1 or command == GameCommandsFactory.getInstance().EXIT_COMMAND or command == GameCommandsFactory.getInstance().EXIT_WITHOUT_PROGRESS_COMMAND:
+        if self.isNotSmallDisplay or command.getPriority() == 1 or command is GameCommandsFactory.getInstance().EXIT_COMMAND or command is GameCommandsFactory.getInstance().EXIT_WITHOUT_PROGRESS_COMMAND:
             return booleanFactory.TRUE
         else:
             return booleanFactory.FALSE

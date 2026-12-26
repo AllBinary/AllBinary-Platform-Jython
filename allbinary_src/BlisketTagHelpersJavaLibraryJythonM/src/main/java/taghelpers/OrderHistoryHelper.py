@@ -15,8 +15,10 @@
 # package taghelpers
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.admin.taghelpers.TagHelper import TagHelper
 
 
@@ -50,6 +52,7 @@ class OrderHistoryHelper(TagHelper):
         if "newStatus" not in vars(self): self.newStatus = None
     
 
+    @java_hints(propertiesHashMap="HashMap", pageContext="PageContext")
     def __init__(self, propertiesHashMap, pageContext):
         OrderHistoryHelper._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -87,21 +90,21 @@ class OrderHistoryHelper(TagHelper):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
-            success = "Status successfully set to: " + self.status
+            success = "Status successfully set to: " + (self.status if self.status is not None else "null")
             orderReviewInterface = OrderHistoryFactory.getInstance(self.id)
             status = orderReviewInterface.getStatus()
-            if ((status > OrderHistoryData.CANCELLED) - (status < OrderHistoryData.CANCELLED)) == 0:
-                return "Order " + self.id + " Already Cancelled<br/>"
-            elif ((status > OrderHistoryData.SHIPPED) - (status < OrderHistoryData.SHIPPED)) == 0:
-                return "Order " + self.id + " Already Shipped. You can't cancel a shipped order.<br/>"
-            elif ((status > OrderHistoryData.PREPROCESSING) - (status < OrderHistoryData.PREPROCESSING)) == 0:
-                return "Order " + self.id + " has been cancelled.<br/>"
-            elif ((status > OrderHistoryData.PARTIALLYSHIPPED) - (status < OrderHistoryData.PARTIALLYSHIPPED)) == 0:
-                return "Order " + self.id + " Partially Shipped. You can cancel unshipped items, but not the whole order.<br/>"
-            elif ((status > OrderHistoryData.PROCESSING) - (status < OrderHistoryData.PROCESSING)) == 0:
+            if java_compare_to(status, OrderHistoryData.CANCELLED) == 0:
+                return "Order " + (self.id if self.id is not None else "null") + " Already Cancelled<br/>"
+            elif java_compare_to(status, OrderHistoryData.SHIPPED) == 0:
+                return "Order " + (self.id if self.id is not None else "null") + " Already Shipped. You can't cancel a shipped order.<br/>"
+            elif java_compare_to(status, OrderHistoryData.PREPROCESSING) == 0:
+                return "Order " + (self.id if self.id is not None else "null") + " has been cancelled.<br/>"
+            elif java_compare_to(status, OrderHistoryData.PARTIALLYSHIPPED) == 0:
+                return "Order " + (self.id if self.id is not None else "null") + " Partially Shipped. You can cancel unshipped items, but not the whole order.<br/>"
+            elif java_compare_to(status, OrderHistoryData.PROCESSING) == 0:
                 orderHistoryEntityInterface = OrderHistoryEntityFactory.getInstance()
                 orderHistoryEntityInterface.setStatus(self.id, self.newStatus)
-                return "Order " + self.id + " has been cancelled.<br/>"
+                return "Order " + (self.id if self.id is not None else "null") + " has been cancelled.<br/>"
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
                 self.logUtil.putF(success, self, "setOrderStatus()")
             return "Error Setting Order Status"
@@ -109,7 +112,7 @@ class OrderHistoryHelper(TagHelper):
             error = "Failed to set order status"
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, "setOrderStatus()", e)
-            return error + "<br/>" + "Exception: " + unicode(e) + "<br/>"
+            return (error if error is not None else "null") + "<br/>" + "Exception: " + java_str(e) + "<br/>"
 # from java.util.HashMap import HashMap
 # from javax.servlet.http.HttpServletRequest import HttpServletRequest
 # from javax.servlet.jsp.PageContext import PageContext

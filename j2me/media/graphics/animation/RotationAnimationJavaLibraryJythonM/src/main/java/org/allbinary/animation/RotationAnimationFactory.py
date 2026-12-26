@@ -15,8 +15,10 @@
 # package org.allbinary.animation
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
 from ab.org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface import ProceduralAnimationInterfaceFactoryInterface
@@ -38,6 +40,7 @@ class RotationAnimationFactory(object):
         return RotationAnimationFactory(totalAngle, ((int((java_divide(totalAngle, GameConfigurationCentral.getInstance().getGameControlFidelity()))) + 32768) % 65536 - 32768))
     
 
+    @java_hints(totalAngle="int", angleIncrement="int")
     def __init__(self, totalAngle, angleIncrement):
         RotationAnimationFactory._init_fields(self)
         self.totalAngle = totalAngle
@@ -45,6 +48,7 @@ class RotationAnimationFactory(object):
     
 
     # throws Exception
+    @java_hints(instanceId="int")
     def getInstance(self, instanceId):
         from ab.org.allbinary.animation.NullRotationAnimation import NullRotationAnimation
         from ab.org.allbinary.animation.AnimationBehavior import AnimationBehavior
@@ -53,6 +57,7 @@ class RotationAnimationFactory(object):
     
 
     # throws Exception
+    @java_hints(animationInterface="Animation")
     def getInstanceAnimation(self, animationInterface):
         from ab.org.allbinary.animation.NullRotationAnimation import NullRotationAnimation
         from ab.org.allbinary.animation.AnimationBehavior import AnimationBehavior
@@ -60,6 +65,7 @@ class RotationAnimationFactory(object):
         return NullRotationAnimation.createTotalAngle(AngleInfo.getInstance(self.angleIncrement), self.totalAngle, AnimationBehavior.getInstance())
     
 
+    @java_hints(scaleProperties="ScaleProperties")
     def setInitialScale(self, scaleProperties):
         from ab.org.allbinary.media.ScaleProperties import ScaleProperties
         pass

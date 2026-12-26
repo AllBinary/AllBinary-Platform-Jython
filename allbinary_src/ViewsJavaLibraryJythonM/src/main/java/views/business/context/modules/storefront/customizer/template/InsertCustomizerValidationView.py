@@ -15,9 +15,12 @@
 # package views.business.context.modules.storefront.customizer.template
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
 from ab.views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
@@ -37,6 +40,7 @@ class InsertCustomizerValidationView(object):
         if "viewName" not in vars(self): self.viewName = None
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def __init__(self, transformInfoInterface):
         InsertCustomizerValidationView._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -48,7 +52,7 @@ class InsertCustomizerValidationView(object):
         super(InsertCustomizerValidationView, self).__init__(transformInfoInterface)
         InsertCustomizerValidationView._init_fields(self)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, self.commonStrings.CONSTRUCTOR)
+            self.logUtil.putF("View Name: " + (_js if [_js for _js in (transformInfoInterface.getName(),)][0] is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
         requestHashMap = RequestParams(self.getPageContext()).toHashMap()
         self.viewName = requestHashMap.get(TransformInfoData.getInstance().NAME)
     
@@ -89,13 +93,13 @@ class InsertCustomizerValidationView(object):
                     transformInfo = componentVector.get(index)
                     transformInfoName = transformInfo.getName()
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("Setting Template Component with ViewName: " + transformInfoName, self, self.commonStrings.IS_VALID)
+                        self.logUtil.putF("Setting Template Component with ViewName: " + (transformInfoName if transformInfoName is not None else "null"), self, self.commonStrings.IS_VALID)
                     componentInterface = TransformFactory.getInstance().getInstance(self.abeClientInformation, transformInfoName, self.getTransformInfoInterface())
                     templateViewObjectConfig = InsertTemplateCustomizerTransformInfoObjectConfig(componentInterface.getTransformInfoInterface(), componentInterface.getTransformInfoInterface().getObjectConfigInterface().toXmlDoc())
                     storeName = self.getTransformInfoInterface().getStoreName()
                     endIndex = self.viewName.find(storeName) + len(storeName)
-                    storePrepend = self.viewName[0:endIndex]
-                    viewNamePostfix = self.viewName[endIndex:len(self.viewName)]
+                    storePrepend = java_substring(self.viewName, 0, endIndex)
+                    viewNamePostfix = java_substring(self.viewName, endIndex, len(self.viewName))
                     newViewNameStringBuffer = StringMaker()
                     newViewNameStringBuffer.append(storePrepend)
                     commonSeps = CommonSeps.getInstance()
@@ -156,6 +160,7 @@ class InsertCustomizerValidationView(object):
         return None
     
 
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node

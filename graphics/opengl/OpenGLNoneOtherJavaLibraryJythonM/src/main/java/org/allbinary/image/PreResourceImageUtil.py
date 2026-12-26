@@ -15,7 +15,9 @@
 # package org.allbinary.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -28,17 +30,20 @@ class PreResourceImageUtil(object):
         return PreResourceImageUtil.instance
     
 
+    @java_hints(image="Image")
     def encapsulate(self, image):
         from ab.javax.microedition.lcdui.Image import Image
         return image
     
 
+    @java_hints(gl="GL", image="Image")
     def updateGL(self, gl, image):
         from ab.javax.microedition.khronos.opengles.GL import GL
         from ab.javax.microedition.lcdui.Image import Image
         pass
     
 
+    @java_hints(graphics="Graphics", image="Image")
     def update(self, graphics, image):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.javax.microedition.lcdui.Image import Image

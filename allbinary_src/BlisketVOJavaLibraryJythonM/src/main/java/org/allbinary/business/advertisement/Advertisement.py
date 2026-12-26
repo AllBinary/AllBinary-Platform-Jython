@@ -15,7 +15,9 @@
 # package org.allbinary.business.advertisement
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.business.advertisement.AdvertisementInterface import AdvertisementInterface
 
 
@@ -46,6 +48,7 @@ class Advertisement(AdvertisementInterface):
         return self.artist
     
 
+    @java_hints(artist="str")
     def setArtist(self, artist):
         self.artist = artist
     
@@ -54,6 +57,7 @@ class Advertisement(AdvertisementInterface):
         return self.artistLink
     
 
+    @java_hints(artistLink="str")
     def setArtistLink(self, artistLink):
         self.artistLink = artistLink
     
@@ -62,6 +66,7 @@ class Advertisement(AdvertisementInterface):
         return self.title
     
 
+    @java_hints(title="str")
     def setTitle(self, title):
         self.title = title
     
@@ -70,6 +75,7 @@ class Advertisement(AdvertisementInterface):
         return self.dateAdded
     
 
+    @java_hints(dateAdded="str")
     def setDateAdded(self, dateAdded):
         self.dateAdded = dateAdded
     
@@ -78,6 +84,7 @@ class Advertisement(AdvertisementInterface):
         return self.directory
     
 
+    @java_hints(directory="str")
     def setDirectory(self, directory):
         self.directory = directory
     
@@ -86,6 +93,7 @@ class Advertisement(AdvertisementInterface):
         return self.framedLink
     
 
+    @java_hints(framedLink="str")
     def setFramedLink(self, framedLink):
         self.framedLink = framedLink
     
@@ -95,6 +103,7 @@ class Advertisement(AdvertisementInterface):
         return self.listPrice
     
 
+    @java_hints(listPrice="Money")
     def setListPrice(self, listPrice):
         from ab.org.allbinary.business.user.commerce.money.Money import Money
         self.listPrice = listPrice
@@ -105,6 +114,7 @@ class Advertisement(AdvertisementInterface):
         return self.ourPrice
     
 
+    @java_hints(ourPrice="Money")
     def setOurPrice(self, ourPrice):
         from ab.org.allbinary.business.user.commerce.money.Money import Money
         self.ourPrice = ourPrice
@@ -114,6 +124,7 @@ class Advertisement(AdvertisementInterface):
         return self.rank
     
 
+    @java_hints(rank="int")
     def setRank(self, rank):
         self.rank = rank
     
@@ -123,6 +134,7 @@ class Advertisement(AdvertisementInterface):
         return self.image
     
 
+    @java_hints(image="AdvertisementImageInterface")
     def setImage(self, image):
         from ab.org.allbinary.business.advertisement.image.AdvertisementImageInterface import AdvertisementImageInterface
         self.image = image
@@ -133,6 +145,7 @@ class Advertisement(AdvertisementInterface):
         return self.product
     
 
+    @java_hints(product="AdvertisementProductInterface")
     def setProduct(self, product):
         from ab.org.allbinary.business.advertisement.product.AdvertisementProductInterface import AdvertisementProductInterface
         self.product = product
@@ -143,6 +156,7 @@ class Advertisement(AdvertisementInterface):
         return self.thumbnail
     
 
+    @java_hints(thumbnail="AdvertisementThumbnailInterface")
     def setThumbnail(self, thumbnail):
         from ab.org.allbinary.business.advertisement.thumbnail.AdvertisementThumbnailInterface import AdvertisementThumbnailInterface
         self.thumbnail = thumbnail

@@ -15,8 +15,10 @@
 # package org.allbinary.game.layer.hud.event
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
 
 
@@ -37,6 +39,7 @@ class GameNotificationEvent(AllBinaryEventObject):
         if "removeable" not in vars(self): self.removeable = None
     
 
+    @java_hints(anyType="object", string="str", seconds="int", basicColor="BasicColor", permanent="bool")
     def __init__(self, anyType, string, seconds, basicColor, permanent):
         GameNotificationEvent._java_defaults(self)
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
@@ -65,10 +68,12 @@ class GameNotificationEvent(AllBinaryEventObject):
         return self.removeable
     
 
+    @java_hints(string="str")
     def setString(self, string):
         self.string = string
     
 
+    @java_hints(basicColor="BasicColor")
     def setBasicColorP(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         self.basicColor = basicColor

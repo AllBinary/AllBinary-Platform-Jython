@@ -15,8 +15,11 @@
 # package org.allbinary.image.gui
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.gui.dialog.FileJDialogListenerInterface import FileJDialogListenerInterface
 # from javax.swing.JFrame import JFrame
@@ -121,6 +124,8 @@ class ImageToolJFrame(object):
     
 
     def initComponents(self):
+        from ab.org.jdesktop.layout.GroupLayout import GroupLayout
+        from ab.org.jdesktop.layout.LayoutStyle import LayoutStyle
         self.analysisActionJDialog = JDialog()
         self.titleJLabel = JLabel()
         self.colorRangeJLabel = JLabel()
@@ -161,162 +166,176 @@ class ImageToolJFrame(object):
         self.blueJLabel.setText("Blue:")
         self.okJButton.setText("OK")
         _java_listener_owner = self
-        class _JavaListenerN68221(ActionListener):
+        class _JavaListenerN68271(ActionListener):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "okJButtonActionPerformed") else _java_listener_owner).okJButtonActionPerformed(evt)
-        self.okJButton.addActionListener(_JavaListenerN68221()
+        self.okJButton.addActionListener(_JavaListenerN68271()
             )
         analysisActionJDialogLayout = GroupLayout(self.analysisActionJDialog.getContentPane())
         self.analysisActionJDialog.getContentPane().setLayout(analysisActionJDialogLayout)
-        analysisActionJDialogLayout.setHorizontalGroup(analysisActionJDialogLayout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING).add(analysisActionJDialogLayout.createSequentialGroup().addContainerGap().add(analysisActionJDialogLayout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING).add(analysisActionJDialogLayout.createSequentialGroup().add(analysisActionJDialogLayout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING).add(self.blueJLabel).add(self.greenJLabel).add(self.redJLabel).add(self.colorRangeJLabel)).add(29, 29, 29).add(analysisActionJDialogLayout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING).add(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.TRAILING, self.minJLabel, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE).add(analysisActionJDialogLayout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.TRAILING, False).add(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING, self.minBlueJTextField).add(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING, self.minGreenJTextField).add(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING, self.minRedJTextField, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, 42, Short.MAX_VALUE).add(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING, self.okJButton))).addPreferredGap(__import__("ab.org.jdesktop.layout.LayoutStyle", fromlist=["LayoutStyle"]).LayoutStyle.RELATED).add(analysisActionJDialogLayout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.TRAILING).add(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING, analysisActionJDialogLayout.createSequentialGroup().add(analysisActionJDialogLayout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.TRAILING, False).add(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING, self.maxRedJTextField).add(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING, analysisActionJDialogLayout.createSequentialGroup().add(1, 1, 1).add(analysisActionJDialogLayout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING).add(self.maxBlueJTextField).add(self.maxGreenJTextField, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE, 43, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE)))).addPreferredGap(__import__("ab.org.jdesktop.layout.LayoutStyle", fromlist=["LayoutStyle"]).LayoutStyle.RELATED, 17, Short.MAX_VALUE)).add(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING, self.maxJLabel, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, 61, Short.MAX_VALUE)).addContainerGap()).add(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.TRAILING, analysisActionJDialogLayout.createSequentialGroup().add(self.titleJLabel).add(25, 25, 25)))))
-        analysisActionJDialogLayout.setVerticalGroup(analysisActionJDialogLayout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING).add(analysisActionJDialogLayout.createSequentialGroup().add(self.titleJLabel).addPreferredGap(__import__("ab.org.jdesktop.layout.LayoutStyle", fromlist=["LayoutStyle"]).LayoutStyle.RELATED).add(analysisActionJDialogLayout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.BASELINE).add(self.minJLabel).add(self.colorRangeJLabel).add(self.maxJLabel)).addPreferredGap(__import__("ab.org.jdesktop.layout.LayoutStyle", fromlist=["LayoutStyle"]).LayoutStyle.RELATED).add(analysisActionJDialogLayout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.TRAILING).add(self.redJLabel).add(analysisActionJDialogLayout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.BASELINE).add(self.minRedJTextField, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE).add(self.maxRedJTextField, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE))).addPreferredGap(__import__("ab.org.jdesktop.layout.LayoutStyle", fromlist=["LayoutStyle"]).LayoutStyle.RELATED).add(analysisActionJDialogLayout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.TRAILING).add(self.greenJLabel).add(analysisActionJDialogLayout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.BASELINE).add(self.minGreenJTextField, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE).add(self.maxGreenJTextField, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE))).addPreferredGap(__import__("ab.org.jdesktop.layout.LayoutStyle", fromlist=["LayoutStyle"]).LayoutStyle.RELATED).add(analysisActionJDialogLayout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.TRAILING).add(self.blueJLabel).add(analysisActionJDialogLayout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.BASELINE).add(self.minBlueJTextField, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE).add(self.maxBlueJTextField, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE))).add(16, 16, 16).add(self.okJButton).addContainerGap(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+        analysisActionJDialogLayout.setHorizontalGroup(analysisActionJDialogLayout.createParallelGroup(GroupLayout.LEADING).add(analysisActionJDialogLayout.createSequentialGroup().addContainerGap().add(analysisActionJDialogLayout.createParallelGroup(GroupLayout.LEADING).add(analysisActionJDialogLayout.createSequentialGroup().add(analysisActionJDialogLayout.createParallelGroup(GroupLayout.LEADING).add(self.blueJLabel).add(self.greenJLabel).add(self.redJLabel).add(self.colorRangeJLabel)).add(29, 29, 29).add(analysisActionJDialogLayout.createParallelGroup(GroupLayout.LEADING).add(GroupLayout.TRAILING, self.minJLabel, GroupLayout.DEFAULT_SIZE, 58, 32767).add(analysisActionJDialogLayout.createParallelGroup(GroupLayout.TRAILING, False).add(GroupLayout.LEADING, self.minBlueJTextField).add(GroupLayout.LEADING, self.minGreenJTextField).add(GroupLayout.LEADING, self.minRedJTextField, GroupLayout.DEFAULT_SIZE, 42, 32767).add(GroupLayout.LEADING, self.okJButton))).addPreferredGap(LayoutStyle.RELATED).add(analysisActionJDialogLayout.createParallelGroup(GroupLayout.TRAILING).add(GroupLayout.LEADING, analysisActionJDialogLayout.createSequentialGroup().add(analysisActionJDialogLayout.createParallelGroup(GroupLayout.TRAILING, False).add(GroupLayout.LEADING, self.maxRedJTextField).add(GroupLayout.LEADING, analysisActionJDialogLayout.createSequentialGroup().add(1, 1, 1).add(analysisActionJDialogLayout.createParallelGroup(GroupLayout.LEADING).add(self.maxBlueJTextField).add(self.maxGreenJTextField, GroupLayout.PREFERRED_SIZE, 43, GroupLayout.PREFERRED_SIZE)))).addPreferredGap(LayoutStyle.RELATED, 17, 32767)).add(GroupLayout.LEADING, self.maxJLabel, GroupLayout.DEFAULT_SIZE, 61, 32767)).addContainerGap()).add(GroupLayout.TRAILING, analysisActionJDialogLayout.createSequentialGroup().add(self.titleJLabel).add(25, 25, 25)))))
+        analysisActionJDialogLayout.setVerticalGroup(analysisActionJDialogLayout.createParallelGroup(GroupLayout.LEADING).add(analysisActionJDialogLayout.createSequentialGroup().add(self.titleJLabel).addPreferredGap(LayoutStyle.RELATED).add(analysisActionJDialogLayout.createParallelGroup(GroupLayout.BASELINE).add(self.minJLabel).add(self.colorRangeJLabel).add(self.maxJLabel)).addPreferredGap(LayoutStyle.RELATED).add(analysisActionJDialogLayout.createParallelGroup(GroupLayout.TRAILING).add(self.redJLabel).add(analysisActionJDialogLayout.createParallelGroup(GroupLayout.BASELINE).add(self.minRedJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).add(self.maxRedJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))).addPreferredGap(LayoutStyle.RELATED).add(analysisActionJDialogLayout.createParallelGroup(GroupLayout.TRAILING).add(self.greenJLabel).add(analysisActionJDialogLayout.createParallelGroup(GroupLayout.BASELINE).add(self.minGreenJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).add(self.maxGreenJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))).addPreferredGap(LayoutStyle.RELATED).add(analysisActionJDialogLayout.createParallelGroup(GroupLayout.TRAILING).add(self.blueJLabel).add(analysisActionJDialogLayout.createParallelGroup(GroupLayout.BASELINE).add(self.minBlueJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).add(self.maxBlueJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))).add(16, 16, 16).add(self.okJButton).addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)))
         self.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE)
         self.getContentPane().setLayout(GridLayout(1, 0))
         self.jPanel1.setLayout(GridLayout(1, 0))
         self.getContentPane().add(self.jPanel1)
         self.fileJMenu.setText("File")
         _java_listener_owner = self
-        class _JavaListenerN72402(ActionListener):
+        class _JavaListenerN71060(ActionListener):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "fileJMenuActionPerformed") else _java_listener_owner).fileJMenuActionPerformed(evt)
-        self.fileJMenu.addActionListener(_JavaListenerN72402()
+        self.fileJMenu.addActionListener(_JavaListenerN71060()
             )
         self.openImageJMenuItem.setText("Open")
         _java_listener_owner = self
-        class _JavaListenerN72541(ActionListener):
+        class _JavaListenerN71199(ActionListener):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "openImageJMenuItemActionPerformed") else _java_listener_owner).openImageJMenuItemActionPerformed(evt)
-        self.openImageJMenuItem.addActionListener(_JavaListenerN72541()
+        self.openImageJMenuItem.addActionListener(_JavaListenerN71199()
             )
         self.fileJMenu.add(self.openImageJMenuItem)
         self.mainJMenuBar.add(self.fileJMenu)
         self.processingJMenu.setText("Processing")
         _java_listener_owner = self
-        class _JavaListenerN72754(ActionListener):
+        class _JavaListenerN71412(ActionListener):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "processingJMenuActionPerformed") else _java_listener_owner).processingJMenuActionPerformed(evt)
-        self.processingJMenu.addActionListener(_JavaListenerN72754()
+        self.processingJMenu.addActionListener(_JavaListenerN71412()
             )
         self.analyzeJMenuItem.setText("Image Analyze")
         _java_listener_owner = self
-        class _JavaListenerN72893(ActionListener):
+        class _JavaListenerN71551(ActionListener):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "analyzeJMenuItemActionPerformed") else _java_listener_owner).analyzeJMenuItemActionPerformed(evt)
-        self.analyzeJMenuItem.addActionListener(_JavaListenerN72893()
+        self.analyzeJMenuItem.addActionListener(_JavaListenerN71551()
             )
         self.processingJMenu.add(self.analyzeJMenuItem)
         self.generateMirrorSpriteMenuItem.setText("Mirror Sprite Generator")
         _java_listener_owner = self
-        class _JavaListenerN73069(ActionListener):
+        class _JavaListenerN71727(ActionListener):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "generateMirrorSpriteMenuItemActionPerformed") else _java_listener_owner).generateMirrorSpriteMenuItemActionPerformed(evt)
-        self.generateMirrorSpriteMenuItem.addActionListener(_JavaListenerN73069()
+        self.generateMirrorSpriteMenuItem.addActionListener(_JavaListenerN71727()
             )
         self.processingJMenu.add(self.generateMirrorSpriteMenuItem)
         self.generateRotationSpriteJMenuItem.setText("Rotation Sprite Generator")
         _java_listener_owner = self
-        class _JavaListenerN73245(ActionListener):
+        class _JavaListenerN71903(ActionListener):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "generateRotationSpriteJMenuItemActionPerformed") else _java_listener_owner).generateRotationSpriteJMenuItemActionPerformed(evt)
-        self.generateRotationSpriteJMenuItem.addActionListener(_JavaListenerN73245()
+        self.generateRotationSpriteJMenuItem.addActionListener(_JavaListenerN71903()
             )
         self.processingJMenu.add(self.generateRotationSpriteJMenuItem)
         self.generateSpriteSplitterMenuItem.setText("Sprite Splitter Generator")
         _java_listener_owner = self
-        class _JavaListenerN73421(ActionListener):
+        class _JavaListenerN72079(ActionListener):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "generateSpriteSplitterMenuItemActionPerformed") else _java_listener_owner).generateSpriteSplitterMenuItemActionPerformed(evt)
-        self.generateSpriteSplitterMenuItem.addActionListener(_JavaListenerN73421()
+        self.generateSpriteSplitterMenuItem.addActionListener(_JavaListenerN72079()
             )
         self.processingJMenu.add(self.generateSpriteSplitterMenuItem)
         self.generateRotationMenuItem.setText("Rotate Image Generator")
         _java_listener_owner = self
-        class _JavaListenerN73597(ActionListener):
+        class _JavaListenerN72255(ActionListener):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "generateRotationMenuItemActionPerformed") else _java_listener_owner).generateRotationMenuItemActionPerformed(evt)
-        self.generateRotationMenuItem.addActionListener(_JavaListenerN73597()
+        self.generateRotationMenuItem.addActionListener(_JavaListenerN72255()
             )
         self.processingJMenu.add(self.generateRotationMenuItem)
         self.createStripImageJMenuItem.setText("Multi Image Unifier")
         _java_listener_owner = self
-        class _JavaListenerN73773(ActionListener):
+        class _JavaListenerN72431(ActionListener):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "createStripImageJMenuItemActionPerformed") else _java_listener_owner).createStripImageJMenuItemActionPerformed(evt)
-        self.createStripImageJMenuItem.addActionListener(_JavaListenerN73773()
+        self.createStripImageJMenuItem.addActionListener(_JavaListenerN72431()
             )
         self.processingJMenu.add(self.createStripImageJMenuItem)
         self.mirrorJMenuItem.setText("Mirror Image(s)")
         _java_listener_owner = self
-        class _JavaListenerN73949(ActionListener):
+        class _JavaListenerN72607(ActionListener):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "mirrorJMenuItemActionPerformed") else _java_listener_owner).mirrorJMenuItemActionPerformed(evt)
-        self.mirrorJMenuItem.addActionListener(_JavaListenerN73949()
+        self.mirrorJMenuItem.addActionListener(_JavaListenerN72607()
             )
         self.processingJMenu.add(self.mirrorJMenuItem)
         self.scaleImagesJMenuItem.setText("Scale Image(s)")
         _java_listener_owner = self
-        class _JavaListenerN74125(ActionListener):
+        class _JavaListenerN72783(ActionListener):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "scaleImagesJMenuItemActionPerformed") else _java_listener_owner).scaleImagesJMenuItemActionPerformed(evt)
-        self.scaleImagesJMenuItem.addActionListener(_JavaListenerN74125()
+        self.scaleImagesJMenuItem.addActionListener(_JavaListenerN72783()
             )
         self.processingJMenu.add(self.scaleImagesJMenuItem)
         self.canvasImagesJMenuItem.setText("Canvas Image(s)")
         _java_listener_owner = self
-        class _JavaListenerN74301(ActionListener):
+        class _JavaListenerN72959(ActionListener):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "canvasImagesJMenuItemActionPerformed") else _java_listener_owner).canvasImagesJMenuItemActionPerformed(evt)
-        self.canvasImagesJMenuItem.addActionListener(_JavaListenerN74301()
+        self.canvasImagesJMenuItem.addActionListener(_JavaListenerN72959()
             )
         self.processingJMenu.add(self.canvasImagesJMenuItem)
         self.createIconImagesJMenuItem.setText("Create Icon Image(s)")
         _java_listener_owner = self
-        class _JavaListenerN74477(ActionListener):
+        class _JavaListenerN73135(ActionListener):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "createIconsJMenuItemActionPerformed") else _java_listener_owner).createIconsJMenuItemActionPerformed(evt)
-        self.createIconImagesJMenuItem.addActionListener(_JavaListenerN74477()
+        self.createIconImagesJMenuItem.addActionListener(_JavaListenerN73135()
             )
         self.processingJMenu.add(self.createIconImagesJMenuItem)
         self.mainJMenuBar.add(self.processingJMenu)
@@ -324,6 +343,7 @@ class ImageToolJFrame(object):
         self.pack()
     
 
+    @java_hints(evt="ActionEvent")
     def createStripImageJMenuItemActionPerformed(self, evt):
         from ab.org.allbinary.image.gui.ImageUnifierJPanel import ImageUnifierJPanel
         try:
@@ -336,6 +356,7 @@ class ImageToolJFrame(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "createStripImageJMenuItemActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def okJButtonActionPerformed(self, evt):
         from ab.org.allbinary.image.gui.ImageAnalysisResultsJPanel import ImageAnalysisResultsJPanel
         from ab.org.allbinary.media.image.analysis.ImageAnalysis import ImageAnalysis
@@ -352,10 +373,12 @@ class ImageToolJFrame(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "okJButtonActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def processingJMenuActionPerformed(self, evt):
         pass
     
 
+    @java_hints(evt="ActionEvent")
     def openImageJMenuItemActionPerformed(self, evt):
         try:
             self.logUtil.putF("Starting", self, "openImageJMenuItemActionPerformed")
@@ -364,6 +387,7 @@ class ImageToolJFrame(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "openImageJMenuItemActionPerformed", e)
     
 
+    @java_hints(files="list[File]")
     def onFiles(self, files):
         from ab.java.io.File import File
         from ab.java.util.Comparator import Comparator
@@ -371,34 +395,36 @@ class ImageToolJFrame(object):
         try:
             self.logUtil.putF("Reading " + unicode(len(files)) + " files.", self, "onFiles")
             _java_listener_owner = self
-            class _JavaListenerN75892(Comparator):
+            class _JavaListenerN74550(Comparator):
             
                 
 
+                @java_hints(file1="File", file2="File")
                 def compare(self, file1, file2):
                     from ab.java.io.File import File
                     fileNameIndexValue1 = (self if hasattr(self, "extractIndexNumberIfAnyFromFileName") else _java_listener_owner).extractIndexNumberIfAnyFromFileName(file1.getName())
                     fileNameIndexValue2 = (self if hasattr(self, "extractIndexNumberIfAnyFromFileName") else _java_listener_owner).extractIndexNumberIfAnyFromFileName(file2.getName())
-                    return fileNameIndexValue1 - fileNameIndexValue2
+                    return (_jw if [_jw for _jw in (fileNameIndexValue1 - fileNameIndexValue2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 
 
+                @java_hints(name="str")
                 def extractIndexNumberIfAnyFromFileName(self, name):
                     i = 0
                     try:
                         start = name.rfind('_') + 1
                         end = name.rfind('.')
-                        number = name[start:end]
+                        number = java_substring(name, start, end)
                         i = int(number)
                     except Exception as e:
                         i = 0
                     return i
-            Arrays.sort(files, _JavaListenerN75892()
+            Arrays.sort(files, _JavaListenerN74550()
             )
             bufferedImageArray = [None] * (len(files))
             for index in range(0, len(files)):
                 bufferedImageArray[index] = ImageIO.read(files[index])
                 if bufferedImageArray[index] is None:
-                    raise Exception("Unable to read file: " + unicode(files[index].getPath()))
+                    raise Exception("Unable to read file: " + java_str(files[index].getPath()))
             self.imageProcessorInput = ImageProcessorInput(files, bufferedImageArray)
             self.fileJDialog.setVisible(False)
             if ImageToolJFrame.imageProcessorInputCompositeInterface is not None:
@@ -407,10 +433,12 @@ class ImageToolJFrame(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "onFiles", e)
     
 
+    @java_hints(evt="ActionEvent")
     def fileJMenuActionPerformed(self, evt):
         pass
     
 
+    @java_hints(evt="ActionEvent")
     def analyzeJMenuItemActionPerformed(self, evt):
         try:
             self.logUtil.putF("Starting", self, "analyzeJMenuItemActionPerformed")
@@ -419,6 +447,7 @@ class ImageToolJFrame(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "analyzeJMenuItemActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def generateRotationSpriteJMenuItemActionPerformed(self, evt):
         from ab.org.allbinary.image.gui.RotationSpriteImageJPanel import RotationSpriteImageJPanel
         try:
@@ -432,6 +461,7 @@ class ImageToolJFrame(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "generateRotationSpriteJMenuItemActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def generateSpriteSplitterMenuItemActionPerformed(self, evt):
         from ab.org.allbinary.image.gui.SpriteSplitterImageJPanel import SpriteSplitterImageJPanel
         try:
@@ -445,6 +475,7 @@ class ImageToolJFrame(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "generateRotationMenuItemActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def generateRotationMenuItemActionPerformed(self, evt):
         from ab.org.allbinary.image.gui.RotationImageJPanel import RotationImageJPanel
         try:
@@ -458,6 +489,7 @@ class ImageToolJFrame(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "generateRotationMenuItemActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def scaleImagesJMenuItemActionPerformed(self, evt):
         from ab.org.allbinary.image.gui.ResizeImageJPanel import ResizeImageJPanel
         try:
@@ -471,6 +503,7 @@ class ImageToolJFrame(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "scaleImagesJMenuItemActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def createIconsJMenuItemActionPerformed(self, evt):
         from ab.org.allbinary.image.gui.CreateIconImagesJPanel import CreateIconImagesJPanel
         try:
@@ -484,6 +517,7 @@ class ImageToolJFrame(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "scaleImagesJMenuItemActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def canvasImagesJMenuItemActionPerformed(self, evt):
         from ab.org.allbinary.image.gui.CanvasImageJPanel import CanvasImageJPanel
         try:
@@ -497,6 +531,7 @@ class ImageToolJFrame(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "scaleImagesJMenuItemActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def generateMirrorSpriteMenuItemActionPerformed(self, evt):
         from ab.org.allbinary.image.gui.MirrorSpriteImageJPanel import MirrorSpriteImageJPanel
         try:
@@ -510,6 +545,7 @@ class ImageToolJFrame(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "generateMirrorSpriteJMenuItemActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def mirrorJMenuItemActionPerformed(self, evt):
         from ab.org.allbinary.image.gui.MirrorImageJPanel import MirrorImageJPanel
         try:
@@ -540,6 +576,7 @@ class ImageToolJFrame(object):
         return self.maxBlueJTextField
     
 
+    @java_hints(maxBlueJTextField="JTextField")
     def setMaxBlueJTextField(self, maxBlueJTextField):
         self.maxBlueJTextField = self.maxBlueJTextField
     
@@ -548,6 +585,7 @@ class ImageToolJFrame(object):
         return self.maxGreenJTextField
     
 
+    @java_hints(maxGreenJTextField="JTextField")
     def setMaxGreenJTextField(self, maxGreenJTextField):
         self.maxGreenJTextField = self.maxGreenJTextField
     
@@ -556,6 +594,7 @@ class ImageToolJFrame(object):
         return self.maxRedJTextField
     
 
+    @java_hints(maxRedJTextField="JTextField")
     def setMaxRedJTextField(self, maxRedJTextField):
         self.maxRedJTextField = self.maxRedJTextField
     
@@ -564,6 +603,7 @@ class ImageToolJFrame(object):
         return self.minBlueJTextField
     
 
+    @java_hints(minBlueJTextField="JTextField")
     def setMinBlueJTextField(self, minBlueJTextField):
         self.minBlueJTextField = self.minBlueJTextField
     
@@ -572,6 +612,7 @@ class ImageToolJFrame(object):
         return self.minGreenJTextField
     
 
+    @java_hints(minGreenJTextField="JTextField")
     def setMinGreenJTextField(self, minGreenJTextField):
         self.minGreenJTextField = self.minGreenJTextField
     
@@ -580,6 +621,7 @@ class ImageToolJFrame(object):
         return self.minRedJTextField
     
 
+    @java_hints(minRedJTextField="JTextField")
     def setMinRedJTextField(self, minRedJTextField):
         self.minRedJTextField = self.minRedJTextField
 # from java.awt.image.BufferedImage import BufferedImage
@@ -610,5 +652,7 @@ class ImageToolJFrame(object):
 # from javax.swing.JPanel import JPanel
 # from javax.swing.JTextField import JTextField
 # from javax.swing.WindowConstants import WindowConstants
+# from org.jdesktop.layout.GroupLayout import GroupLayout
+# from org.jdesktop.layout.LayoutStyle import LayoutStyle
 
 

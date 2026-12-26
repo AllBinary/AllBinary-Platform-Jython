@@ -15,9 +15,11 @@
 # package org.allbinary.game.score
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.score.HighScoresHelperBase import HighScoresHelperBase
 
 
@@ -38,6 +40,7 @@ class HighScoresHelper2(HighScoresHelperBase):
         HighScoresHelper2._init_fields(self)
     
 
+    @java_hints(selectedHighScores="HighScores")
     def setSelectedHighScores(self, selectedHighScores):
         self.selectedHighScores = selectedHighScores
     
@@ -46,6 +49,7 @@ class HighScoresHelper2(HighScoresHelperBase):
         return self.selectedHighScores
     
 
+    @java_hints(highScoresArrayP="list[HighScores]")
     def setHighScoresArray(self, highScoresArrayP):
         java_super_call(super(HighScoresHelper2, self), "setHighScoresArray", highScoresArrayP)
         self.circularIndexUtil.setSize(len(self.highScoresArrayP))
@@ -62,7 +66,7 @@ class HighScoresHelper2(HighScoresHelperBase):
         index = 0
         while highScores.getTotal() < 1 and index < len(self.highScoresArrayP):
             highScores = self.highScoresArrayP[self.circularIndexUtil.next()]
-            index += 1
+            index = index + 1 if index != 2147483647 else -2147483648
         self.setSelectedHighScores(highScores)
 # from org.allbinary.util.CircularIndexUtil import CircularIndexUtil
 from ab.org.allbinary.game.score.NullHighScoresSingletonFactory import NullHighScoresSingletonFactory

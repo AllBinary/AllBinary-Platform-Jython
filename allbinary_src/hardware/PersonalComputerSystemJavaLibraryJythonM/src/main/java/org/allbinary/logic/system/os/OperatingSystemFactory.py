@@ -17,6 +17,8 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 
 from ab.java.lang.System import System
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -67,7 +69,7 @@ class OperatingSystemFactory(object):
             osArch = systemProperties.getArch()
             osVersion = systemProperties.getVersion()
             if not (self.hasDetected):
-                self.logUtil.putF("osName: " + osName, self, self.commonStrings.GET_INSTANCE)
+                self.logUtil.putF("osName: " + (osName if osName is not None else "null"), self, self.commonStrings.GET_INSTANCE)
                 self.hasDetected = True
                 if osName.find(operatingSystems.LINUX) >= 0:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
@@ -84,7 +86,7 @@ class OperatingSystemFactory(object):
                 else:
                     raise Exception(unicode(StringMaker().append("OS Not Supported: ").append(osName)))
                 log = LogFactory.getInstanceF(unicode(StringMaker().append("OperatingSystem Info: ").append(StringUtil.getInstance().toString(self.genericOperatingSystem))), self, self.commonStrings.GET_INSTANCE)
-                print(unicode(log))
+                print((_js if [_js for _js in (unicode(log),)][0] is not None else "null"))
                 self.logUtil.putL(log)
             return self.genericOperatingSystem
         except Exception as e:

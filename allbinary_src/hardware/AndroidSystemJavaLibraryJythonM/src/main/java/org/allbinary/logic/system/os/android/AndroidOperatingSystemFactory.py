@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -58,7 +59,7 @@ class AndroidOperatingSystemFactory(object):
                 if java_predicate(OperatingSystems.getInstance(), "isUnknownSpecificOSAllowed"):
                     GenericOperatingSystem = AndroidOS()
                 else:
-                    raise Exception("Specific Android OS Not Supported: " + osName)
+                    raise Exception("Specific Android OS Not Supported: " + (osName if osName is not None else "null"))
             return GenericOperatingSystem
         except Exception as e:
             commonStrings = CommonStrings.getInstance()

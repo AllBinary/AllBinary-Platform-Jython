@@ -15,9 +15,11 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.image.opengles.OpenGLSurfaceChangedInterface import OpenGLSurfaceChangedInterface
 from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
@@ -57,6 +59,7 @@ class AllBinaryGameLayer(object):
         return NullPaintable.getInstance()
     
 
+    @java_hints(name="str", layerInfo="Rectangle", viewPosition="ViewPositionBase")
     def __init__(self, name, layerInfo, viewPosition):
         AllBinaryGameLayer._java_defaults(self)
         from ab.org.allbinary.graphics.Rectangle import Rectangle
@@ -66,6 +69,7 @@ class AllBinaryGameLayer(object):
     
 
     # throws Exception
+    @java_hints(gl="GL")
     def set(self, gl):
         from ab.javax.microedition.khronos.opengles.GL import GL
         raise Exception(self.commonStrings.NOT_IMPLEMENTED)
@@ -81,17 +85,20 @@ class AllBinaryGameLayer(object):
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processInput(self, allBinaryLayerManager):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         raise Exception(self.commonStrings.NOT_IMPLEMENTED)
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processTick(self, allBinaryLayerManager):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         raise Exception(self.commonStrings.NOT_IMPLEMENTED)
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -105,6 +112,7 @@ class AllBinaryGameLayer(object):
     
 
     # throws Exception
+    @java_hints(layerManagerEvent="ViewPositionEvent")
     def onChangeEvent(self, layerManagerEvent):
         from ab.org.allbinary.game.layer.GameLayerUtil import GameLayerUtil
         from ab.org.allbinary.view.event.ViewPositionEvent import ViewPositionEvent
@@ -114,11 +122,13 @@ class AllBinaryGameLayer(object):
             self.setVisible(False)
     
 
+    @java_hints(graphics="Graphics")
     def paintFirst(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.paintable.paint(graphics)
     
 
+    @java_hints(graphics="Graphics")
     def paintDebug(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.view.ViewPositionBase import ViewPositionBase
@@ -129,11 +139,13 @@ class AllBinaryGameLayer(object):
         graphics.drawRect(viewX, viewY, self.getWidth(), self.getHeight())
     
 
+    @java_hints(width="int")
     def setWidth(self, width):
         java_super_call(super(AllBinaryGameLayer, self), "setLayerWidth", width)
         self.setHalfWidth(int(width) >> (int(1) & 31))
     
 
+    @java_hints(height="int")
     def setHeight(self, height):
         java_super_call(super(AllBinaryGameLayer, self), "setLayerHeight", height)
         self.setHalfHeight(int(height) >> (int(1) & 31))

@@ -15,7 +15,10 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -40,45 +43,54 @@ class DemoGameBehavior(object):
         pass
     
 
+    @java_hints(allBinaryGameCanvas="AllBinaryGameCanvas")
     def pause(self, allBinaryGameCanvas):
         pass
     
 
+    @java_hints(allBinaryGameCanvas="AllBinaryGameCanvas")
     def unPause(self, allBinaryGameCanvas):
         pass
     
 
     # throws Exception
+    @java_hints(allBinaryGameCanvas="AllBinaryGameCanvas")
     def updateTouch(self, allBinaryGameCanvas):
         pass
     
 
     # throws Exception
+    @java_hints(allBinaryGameCanvas="AllBinaryGameCanvas")
     def updateScreenButtonPaintable(self, allBinaryGameCanvas):
         from ab.org.allbinary.graphics.paint.NullPaintable import NullPaintable
         allBinaryGameCanvas.setTouchPaintableP(NullPaintable.getInstance())
     
 
     # throws Exception
+    @java_hints(allBinaryGameCanvas="AllBinaryGameCanvas")
     def setGameState(self, allBinaryGameCanvas):
         pass
     
 
+    @java_hints(allBinaryGameCanvas="AllBinaryGameCanvas")
     def removeAllGameKeyInputListeners(self, allBinaryGameCanvas):
         pass
     
 
     # throws Exception
+    @java_hints(allBinaryGameCanvas="AllBinaryGameCanvas")
     def updateEndGameProcessor(self, allBinaryGameCanvas):
         pass
     
 
     # throws Exception
+    @java_hints(allBinaryGameCanvas="AllBinaryGameCanvas")
     def buildGame(self, allBinaryGameCanvas):
         pass
     
 
     # throws Exception
+    @java_hints(allBinaryGameCanvas="AllBinaryGameCanvas")
     def run(self, allBinaryGameCanvas):
         from ab.org.allbinary.game.GameTypeFactory import GameTypeFactory
         from ab.org.allbinary.string.CommonStrings import CommonStrings
@@ -87,6 +99,7 @@ class DemoGameBehavior(object):
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface", allBinaryGameCanvas="AllBinaryGameCanvas", name="str", score="long", autoSubmit="bool", isLast="bool")
     def setHighScore(self, abeClientInformation, allBinaryGameCanvas, name, score, autoSubmit, isLast):
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         pass

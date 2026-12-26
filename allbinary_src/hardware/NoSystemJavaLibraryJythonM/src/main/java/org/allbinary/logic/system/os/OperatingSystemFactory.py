@@ -17,6 +17,8 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 
 from ab.java.lang.System import System
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -50,7 +52,7 @@ class OperatingSystemFactory(object):
         commonStrings = CommonStrings.getInstance()
         try:
             osString = unicode(StringMaker().append("OperatingSystem Info: ").append(unicode(self.genericOperatingSystem)))
-            print(osString)
+            print((osString if osString is not None else "null"))
             self.logUtil.putF(osString, self, commonStrings.GET_INSTANCE)
         except Exception as e:
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)

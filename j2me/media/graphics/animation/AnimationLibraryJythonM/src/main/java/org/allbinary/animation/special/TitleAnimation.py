@@ -15,10 +15,12 @@
 # package org.allbinary.animation.special
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import time
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.special.SpecialAnimation import SpecialAnimation
 
 
@@ -61,6 +63,7 @@ class TitleAnimation(SpecialAnimation):
     
 
     @staticmethod
+    @java_hints(animationInterfaceArray="list[IndexedAnimation]", basicColorArray="list[BasicColor]", dxArray="list[int]", dyArray="list[int]", y="int", width="int")
     def createAnimation(animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width):
         from ab.org.allbinary.animation.IndexedAnimation import IndexedAnimation
         from ab.org.allbinary.animation.IndexedAnimationBehavior import IndexedAnimationBehavior
@@ -68,6 +71,7 @@ class TitleAnimation(SpecialAnimation):
         return TitleAnimation(animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, IndexedAnimationBehavior(1, 250))
     
 
+    @java_hints(animationInterfaceArray="list[IndexedAnimation]", basicColorArray="list[BasicColor]", dxArray="list[int]", dyArray="list[int]", y="int", width="int", animationBehavior="AnimationBehavior")
     def __init__(self, animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, animationBehavior):
         TitleAnimation._java_defaults(self)
         from ab.org.allbinary.animation.AnimationBehavior import AnimationBehavior
@@ -89,13 +93,13 @@ class TitleAnimation(SpecialAnimation):
     def nextFrame(self):
         from ab.org.allbinary.animation.IndexedAnimationBehavior import IndexedAnimationBehavior
         currentTime = self.systemWrapper.currentTimeMillis()
-        totalTimeElapsed = currentTime - self.lastFrameStartTime
+        totalTimeElapsed = (_jw if [_jw for _jw in (currentTime - self.lastFrameStartTime,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
         indexedAnimationBehavior = self.getAnimationBehavior()
         if totalTimeElapsed > indexedAnimationBehavior.frameDelayTime:
             self.previousFrame()
             self.lastFrameStartTime = currentTime
         if self.animationInterfaceArray[0].getFrame() == 0:
-            indexedAnimationBehavior.loopIndex += 1
+            indexedAnimationBehavior.loopIndex = indexedAnimationBehavior.loopIndex + 1 if indexedAnimationBehavior.loopIndex != 2147483647 else -2147483648
     
 
     def isComplete(self):
@@ -107,6 +111,7 @@ class TitleAnimation(SpecialAnimation):
             return True
     
 
+    @java_hints(sequence="list[int]")
     def setSequence(self, sequence):
         pass
     
@@ -124,13 +129,14 @@ class TitleAnimation(SpecialAnimation):
         return self.animationInterfaceArray[0].getFrame()
     
 
+    @java_hints(frame="int")
     def setFrame(self, frame):
         for index in range(0, self.sizeP):
             self.animationInterfaceArray[index].setFrame(frame)
     
 
     def setLastFrame(self):
-        self.setFrame(self.getSize() - 1)
+        self.setFrame((_jw if [_jw for _jw in (self.getSize() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
     def reset(self):
@@ -145,12 +151,14 @@ class TitleAnimation(SpecialAnimation):
             self.animationInterfaceArray[index].previousFrame()
     
 
+    @java_hints(graphics="Graphics", frame="int", x="int", y="int")
     def paintFrameXY(self, graphics, frame, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.setFrame(frame)
         self.paintXY(graphics, x, y)
     
 
+    @java_hints(graphics="Graphics", ax="int", ay="int")
     def paintXY(self, graphics, ax, ay):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         x = 0
@@ -159,9 +167,9 @@ class TitleAnimation(SpecialAnimation):
         deltaX = 0
         deltaY = 0
         for index in range(0, self.sizeP):
-            deltaX = self.dxArray[index] + x
-            deltaY = self.dyArray[index] + self.y
-            if self.basicColorArray[index] != self.CLEAR_COLOR:
+            deltaX = (_jw if [_jw for _jw in (self.dxArray[index] + x,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            deltaY = (_jw if [_jw for _jw in (self.dyArray[index] + self.y,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            if self.basicColorArray[index] is not self.CLEAR_COLOR:
                 self.basicSetColorUtil.setBasicColorP(graphics, self.basicColorArray[index])
             self.animationInterfaceArray[index].paintXY(graphics, deltaX, deltaY)
 # from javax.microedition.lcdui.Graphics import Graphics

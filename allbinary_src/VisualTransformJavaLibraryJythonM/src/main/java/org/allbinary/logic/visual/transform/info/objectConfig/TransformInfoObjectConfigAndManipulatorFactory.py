@@ -15,8 +15,10 @@
 # package org.allbinary.logic.visual.transform.info.objectConfig
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase import TransformInfoObjectConfigAndManipulatorFactoryBase
 
@@ -45,6 +47,7 @@ class TransformInfoObjectConfigAndManipulatorFactory(TransformInfoObjectConfigAn
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoInterface="TransformInfoInterface", objectConfigFileAbPath="AbPath")
     def getInstance_j3_1(self, abeClientInformation, transformInfoInterface, objectConfigFileAbPath):
         from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData import TransformInfoObjectConfigData
         from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData import TransformInfoObjectConfigData
@@ -66,6 +69,7 @@ class TransformInfoObjectConfigAndManipulatorFactory(TransformInfoObjectConfigAn
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoInterface="TransformInfoInterface")
     def getInstance_j2(self, abeClientInformation, transformInfoInterface):
         from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig import TransformInfoObjectConfig
         from ab.org.allbinary.logic.visual.transform.info.objectConfig.GenericStoreTransformInfoObjectConfig import GenericStoreTransformInfoObjectConfig
@@ -83,7 +87,7 @@ class TransformInfoObjectConfigAndManipulatorFactory(TransformInfoObjectConfigAn
         except Exception as e:
             error = "Failed To Get Instance: "
             if transformInfoInterface is not None:
-                error = error + transformInfoInterface.getName()
+                error = (error if error is not None else "null") + (_js if [_js for _js in (transformInfoInterface.getName(),)][0] is not None else "null")
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
                 self.logUtil.put(self.commonStrings.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance_j0()
             , self.commonStrings.GET_INSTANCE, e)
@@ -92,6 +96,7 @@ class TransformInfoObjectConfigAndManipulatorFactory(TransformInfoObjectConfigAn
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoInterface="TransformInfoInterface", document="Document")
     def getInstance_j3_2(self, abeClientInformation, transformInfoInterface, document):
         from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig import TransformInfoObjectConfig
         from ab.org.allbinary.logic.visual.transform.info.objectConfig.GenericStoreTransformInfoObjectConfig import GenericStoreTransformInfoObjectConfig
@@ -110,7 +115,7 @@ class TransformInfoObjectConfigAndManipulatorFactory(TransformInfoObjectConfigAn
         except Exception as e:
             error = "Failed To Get Instance: "
             if transformInfoInterface is not None:
-                error = error + transformInfoInterface.getName()
+                error = (error if error is not None else "null") + (_js if [_js for _js in (transformInfoInterface.getName(),)][0] is not None else "null")
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
                 self.logUtil.put(self.commonStrings.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance_j0()
             , "getInstance(document)", e)

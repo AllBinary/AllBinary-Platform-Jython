@@ -15,7 +15,9 @@
 # package org.allbinary.business.user.commerce.inventory.item
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class ItemFactoryUnused(object):
@@ -28,6 +30,7 @@ class ItemFactoryUnused(object):
     # throws MoneyException
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(hashMap="HashMap")
     def getInstance_j1_1(hashMap):
         from ab.org.allbinary.business.user.commerce.inventory.item.Item import Item
         from ab.java.util.HashMap import HashMap
@@ -39,6 +42,7 @@ class ItemFactoryUnused(object):
     # throws Exception, MoneyException
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(request="HttpServletRequest")
     def getInstance_j1_2(request):
         from ab.org.allbinary.business.user.commerce.inventory.item.Item import Item
         from ab.org.allbinary.business.user.commerce.money.MoneyException import MoneyException

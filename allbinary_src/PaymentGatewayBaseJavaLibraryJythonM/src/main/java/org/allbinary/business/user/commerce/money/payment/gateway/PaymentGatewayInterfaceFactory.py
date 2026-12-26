@@ -15,7 +15,10 @@
 # package org.allbinary.business.user.commerce.money.payment.gateway
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterfaceFactoryInterface import PaymentGatewayInterfaceFactoryInterface
 
 
@@ -32,6 +35,7 @@ class PaymentGatewayInterfaceFactory(PaymentGatewayInterfaceFactoryInterface):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(httpServletRequest="HttpServletRequest")
     def getInstance_j1_1(self, httpServletRequest):
         from ab.org.allbinary.logic.communication.http.request.RequestParams import RequestParams
         from ab.org.allbinary.string.CommonStrings import CommonStrings
@@ -50,6 +54,7 @@ class PaymentGatewayInterfaceFactory(PaymentGatewayInterfaceFactoryInterface):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(paymentType="BasicPaymentType")
     def getInstance_j1_2(self, paymentType):
         from ab.org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
         from ab.java.util.HashMap import HashMap
@@ -62,6 +67,7 @@ class PaymentGatewayInterfaceFactory(PaymentGatewayInterfaceFactoryInterface):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(hashMap="HashMap")
     def getInstance_j1_3(self, hashMap):
         from ab.org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
         from ab.java.util.HashMap import HashMap
@@ -75,7 +81,7 @@ class PaymentGatewayInterfaceFactory(PaymentGatewayInterfaceFactoryInterface):
             gatewayName = hashMap.get(unicode(PaymentGatewayData.NAME))
             paymentType = BasicPaymentTypeUtil.getInstance().get(gatewayName)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT):
-                self.logUtil.putF("Getting PaymentGatewayInterface for PaymentType: " + paymentType.getName() + " with: " + unicode(hashMap), self, commonStrings.GET_INSTANCE)
+                self.logUtil.putF("Getting PaymentGatewayInterface for PaymentType: " + (_js if [_js for _js in (paymentType.getName(),)][0] is not None else "null") + " with: " + java_str(hashMap), self, commonStrings.GET_INSTANCE)
             paymentGatewayInterfaceFactoryInterface = paymentType.getPaymentGatewayInterfaceFactoryInterface()
             return paymentGatewayInterfaceFactoryInterface.getInstance(hashMap)
         except Exception as e:

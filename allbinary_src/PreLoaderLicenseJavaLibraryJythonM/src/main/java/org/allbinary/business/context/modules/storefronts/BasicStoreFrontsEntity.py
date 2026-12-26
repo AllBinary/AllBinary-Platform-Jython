@@ -15,9 +15,12 @@
 # package org.allbinary.business.context.modules.storefronts
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.business.init.InitSql import InitSql
 
 
@@ -42,6 +45,7 @@ class BasicStoreFrontsEntity(InitSql):
     
 
     # throws Exception
+    @java_hints(name="str")
     def getStoreFrontInterface(self, name):
         from ab.org.allbinary.business.context.modules.storefronts.BasicStoreFront import BasicStoreFront
         from ab.java.util.HashMap import HashMap
@@ -53,9 +57,9 @@ class BasicStoreFrontsEntity(InitSql):
         keysAndValues.put(StoreFrontData.getInstance().NAME, name)
         storeHashMap = java_super_call(super(BasicStoreFrontsEntity, self), "getRow", keysAndValues)
         if storeHashMap is None:
-            raise Exception("No Such Store: " + name)
+            raise Exception("No Such Store: " + (name if name is not None else "null"))
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
-            self.logUtil.putF("StoreFront: " + unicode(storeHashMap), self, "getStore()")
+            self.logUtil.putF("StoreFront: " + (_js if [_js for _js in (unicode(storeHashMap),)][0] is not None else "null"), self, "getStore()")
         return BasicStoreFront(storeHashMap)
 # from java.util.HashMap import HashMap
 # from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData

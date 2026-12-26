@@ -3,7 +3,9 @@
 # package org.platform.opengl
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -16,12 +18,14 @@ class OpenGLGLUUtils(object):
         return OpenGLGLUUtils.instance
     
 
+    @java_hints(bmp="OpenGLBitmap", flip="bool")
     def makeByteBuffer(self, bmp, flip):
         from ab.org.allbinary.graphics.OpenGLBitmap import OpenGLBitmap
         raise RuntimeError()
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(gl="GL10", glVersion="str", target="int", level="int", generateMipMap="bool", openGLESImage="OpenGLESImage", border="int", flip="bool")
     def texImage2D_j8_1(self, gl, glVersion, target, level, generateMipMap, openGLESImage, border, flip):
         from ab.javax.microedition.khronos.opengles.GL10 import GL10
         from ab.org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
@@ -29,6 +33,7 @@ class OpenGLGLUUtils(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(gl="GL10", glVersion="str", target="int", level="int", generateMipMap="bool", bitmap="OpenGLBitmap", border="int", flip="bool")
     def texImage2D_j8_2(self, gl, glVersion, target, level, generateMipMap, bitmap, border, flip):
         from ab.javax.microedition.khronos.opengles.GL10 import GL10
         from ab.org.allbinary.graphics.OpenGLBitmap import OpenGLBitmap

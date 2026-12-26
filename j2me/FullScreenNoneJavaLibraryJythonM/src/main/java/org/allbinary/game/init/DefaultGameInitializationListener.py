@@ -15,9 +15,11 @@
 # package org.allbinary.game.init
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import time
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.org.allbinary.game.configuration.event.GameInitializedListenerInterface import GameInitializedListenerInterface
 
@@ -40,6 +42,7 @@ class DefaultGameInitializationListener(GameInitializedListenerInterface):
         gameInitializedEventHandler.addListenerInterface(self)
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -47,6 +50,7 @@ class DefaultGameInitializationListener(GameInitializedListenerInterface):
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     
 
+    @java_hints(gameInitializedEvent="GameInitializedEvent")
     def onGameInitialized(self, gameInitializedEvent):
         from ab.org.allbinary.game.configuration.event.GameInitializedEvent import GameInitializedEvent
         from ab.org.allbinary.game.resource.FeatureResourceInitializationUtil import FeatureResourceInitializationUtil

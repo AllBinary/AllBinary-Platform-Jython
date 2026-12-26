@@ -15,7 +15,9 @@
 # package org.allbinary.animation
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
 
 
@@ -29,6 +31,7 @@ class VectorRotationAnimationInterfaceFactory(AnimationInterfaceFactoryInterface
         if "animationBehaviorFactory" not in vars(self): self.animationBehaviorFactory = None
     
 
+    @java_hints(currentPoints="list[list[list[int]]]", basicColor="BasicColor", animationBehaviorFactory="AnimationBehaviorFactory")
     def __init__(self, currentPoints, basicColor, animationBehaviorFactory):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         VectorRotationAnimationInterfaceFactory._init_fields(self)
@@ -38,11 +41,13 @@ class VectorRotationAnimationInterfaceFactory(AnimationInterfaceFactoryInterface
     
 
     # throws Exception
+    @java_hints(instanceId="int")
     def getInstance(self, instanceId):
         from ab.org.allbinary.animation.VectorRotationAnimation import VectorRotationAnimation
         return VectorRotationAnimation(self.currentPoints, self.getBasicColorP(), self.animationBehaviorFactory.getOrCreateInstance())
     
 
+    @java_hints(basicColor="BasicColor")
     def setBasicColorP(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         self.basicColor = basicColor
@@ -53,6 +58,7 @@ class VectorRotationAnimationInterfaceFactory(AnimationInterfaceFactoryInterface
         return self.basicColor
     
 
+    @java_hints(scaleProperties="ScaleProperties")
     def setInitialScale(self, scaleProperties):
         from ab.org.allbinary.media.ScaleProperties import ScaleProperties
         pass

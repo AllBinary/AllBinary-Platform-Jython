@@ -15,11 +15,13 @@
 # package org.allbinary.logic.communication.sql
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import datetime
 from ab.java.util.Calendar import Calendar
-from ab.java.util.Date import Date
 import threading
 from ab.java.lang.StringBuffer import StringBuilder
 from ab.java.lang.JavaRuntimeStatic import lazy_static
@@ -70,10 +72,12 @@ class AbSqlTableUtil(object):
         return AbSqlTableUtil.instance
     
 
+    @java_hints(backupPath="str", tableName="str")
     def getOutputStream(self, backupPath, tableName):
         with self._lock:
             return AbSqlTableUtil.__dict__["_getOutputStream_unlocked"].__get__(self, AbSqlTableUtil)(backupPath, tableName)
 
+    @java_hints(backupPath="str", tableName="str")
     def _getOutputStream_unlocked(self, backupPath, tableName):
         from ab.org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
@@ -82,9 +86,9 @@ class AbSqlTableUtil(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
-            fileName = tableName + self.EXTENSION
+            fileName = (tableName if tableName is not None else "null") + (self.EXTENSION if self.EXTENSION is not None else "null")
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.SAVING + tableName, self, self.METHOD_GET_OUTPUT_STREAM)
+                self.logUtil.putF((self.SAVING if self.SAVING is not None else "null") + (tableName if tableName is not None else "null"), self, self.METHOD_GET_OUTPUT_STREAM)
             backupFilePath = AbPath(backupPath, fileName)
             backupFile = AbFile.createAbFile(backupFilePath)
             if backupFile.exists():
@@ -99,10 +103,12 @@ class AbSqlTableUtil(object):
             return None
     
 
+    @java_hints(path="AbPath", backupPath="str", tableName="str")
     def backupFile(self, path, backupPath, tableName):
         with self._lock:
             return AbSqlTableUtil.__dict__["_backupFile_unlocked"].__get__(self, AbSqlTableUtil)(path, backupPath, tableName)
 
+    @java_hints(path="AbPath", backupPath="str", tableName="str")
     def _backupFile_unlocked(self, path, backupPath, tableName):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
@@ -117,7 +123,7 @@ class AbSqlTableUtil(object):
             timeLong = int(calendar.getTimeInMillis())
             time = unicode(timeLong)
             stringBuffer = StringMaker()
-            fileName = tableName + self.EXTENSION
+            fileName = (tableName if tableName is not None else "null") + (self.EXTENSION if self.EXTENSION is not None else "null")
             stringBuffer.append(backupPath)
             stringBuffer.append(AbPathData.getInstance().SEPARATOR)
             stringBuffer.append(time)
@@ -140,6 +146,7 @@ class AbSqlTableUtil(object):
             return False
     
 
+    @java_hints(value="str")
     def convertNewLines(self, value):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         stringBuffer = StringMaker()
@@ -148,21 +155,23 @@ class AbSqlTableUtil(object):
         while index < len(value):
             index = value.find(self.specialCharArray[0], lastIndex)
             if index != -1:
-                nextLine = value[lastIndex:index - 1]
+                nextLine = java_substring(value, lastIndex, (_jw if [_jw for _jw in (index - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 stringBuffer.append(nextLine)
                 stringBuffer.append(self.NEW_LINE)
-                lastIndex = index + 1
+                lastIndex = (_jw if [_jw for _jw in (index + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             else:
                 break
         if lastIndex < len(value):
-            stringBuffer.append(value[lastIndex:len(value)])
+            stringBuffer.append(java_substring(value, lastIndex, len(value)))
         return unicode(stringBuffer)
     
 
+    @java_hints(abSqlTable="AbSqlTable")
     def backupTable(self, abSqlTable):
         with self._lock:
             return AbSqlTableUtil.__dict__["_backupTable_unlocked"].__get__(self, AbSqlTableUtil)(abSqlTable)
 
+    @java_hints(abSqlTable="AbSqlTable")
     def _backupTable_unlocked(self, abSqlTable):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.logic.io.StreamUtil import StreamUtil
@@ -176,11 +185,11 @@ class AbSqlTableUtil(object):
         tableName = abSqlTable.getTableName()
         try:
             count = 0
-            sqlStatement = unicode(self.sqlStrings.SELECT_ALL_FROM) + tableName
-            path = URLGLOBALS.getMainPath() + PATH_GLOBALS.getInstance().BACKUP_PATH
+            sqlStatement = (self.sqlStrings.SELECT_ALL_FROM if self.sqlStrings.SELECT_ALL_FROM is not None else "null") + (tableName if tableName is not None else "null")
+            path = (_js if [_js for _js in (URLGLOBALS.getMainPath(),)][0] is not None else "null") + (_js if [_js for _js in (PATH_GLOBALS.getInstance().BACKUP_PATH,)][0] is not None else "null")
             if not (Directory.create(AbPath(path))):
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF(self.ERROR_CREATING + unicode(path), self, self.METHOD_BACKUP_TABLE)
+                    self.logUtil.putF((self.ERROR_CREATING if self.ERROR_CREATING is not None else "null") + (path if path is not None else "null"), self, self.METHOD_BACKUP_TABLE)
             rset = abSqlTable.executeSQLStatement(sqlStatement)
             rsmd = rset.getMetaData()
             colNum = rsmd.getColumnCount()
@@ -198,20 +207,22 @@ class AbSqlTableUtil(object):
                 stringBuffer.append(self.END)
                 sqlStatementLine = unicode(stringBuffer)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF(self.APPENDING + sqlStatementLine, self, self.METHOD_BACKUP_TABLE)
-                outputStream.write(list(sqlStatementLine.encode()))
+                    self.logUtil.putF((self.APPENDING if self.APPENDING is not None else "null") + (sqlStatementLine if sqlStatementLine is not None else "null"), self, self.METHOD_BACKUP_TABLE)
+                outputStream.write(java_get_bytes(sqlStatementLine))
             StreamUtil.getInstance().close(outputStream)
-            return self.TABLE_LABEL + tableName + self.BACKUP_SUCCESS
+            return (self.TABLE_LABEL if self.TABLE_LABEL is not None else "null") + (tableName if tableName is not None else "null") + (self.BACKUP_SUCCESS if self.BACKUP_SUCCESS is not None else "null")
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
                 self.logUtil.put("Backup Table Failed\nSQL Statement", self, self.METHOD_BACKUP_TABLE, e)
-            return self.TABLE_LABEL + tableName + " Backup Failed"
+            return (self.TABLE_LABEL if self.TABLE_LABEL is not None else "null") + (tableName if tableName is not None else "null") + " Backup Failed"
     
 
+    @java_hints(abSqlTable="AbSqlTable", portion="Portion")
     def restoreTable(self, abSqlTable, portion):
         with self._lock:
             return AbSqlTableUtil.__dict__["_restoreTable_unlocked"].__get__(self, AbSqlTableUtil)(abSqlTable, portion)
 
+    @java_hints(abSqlTable="AbSqlTable", portion="Portion")
     def _restoreTable_unlocked(self, abSqlTable, portion):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.business.installer.Portion import Portion
@@ -225,18 +236,18 @@ class AbSqlTableUtil(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         tableName = abSqlTable.getTableName()
         try:
-            path = URLGLOBALS.getMainPath() + PATH_GLOBALS.getInstance().BACKUP_PATH
+            path = (_js if [_js for _js in (URLGLOBALS.getMainPath(),)][0] is not None else "null") + (_js if [_js for _js in (PATH_GLOBALS.getInstance().BACKUP_PATH,)][0] is not None else "null")
             current = int(portion.getCurrent())
             if current == 0:
                 if Directory.create(AbPath(path)):
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                        self.logUtil.putF(self.ERROR_CREATING + unicode(path), self, self.METHOD_RESTORE_TABLE)
-            backupFile = AbFile.createAbFile(path, tableName + self.EXTENSION)
+                        self.logUtil.putF((self.ERROR_CREATING if self.ERROR_CREATING is not None else "null") + (path if path is not None else "null"), self, self.METHOD_RESTORE_TABLE)
+            backupFile = AbFile.createAbFile(path, (tableName if tableName is not None else "null") + (self.EXTENSION if self.EXTENSION is not None else "null"))
             bufferedLineReader = BufferedLineReader(backupFile)
             size = bufferedLineReader.getSize()
-            section = java_divide(size, int(portion.getTotal())) + 1
-            start = section * current
-            end = start + section
+            section = (_jw if [_jw for _jw in (java_ldiv(size, int(portion.getTotal())) + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
+            start = (_jw if [_jw for _jw in (section * current,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
+            end = (_jw if [_jw for _jw in (start + section,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
             if end > size:
                 end = size
             stringBuffer = StringMaker()

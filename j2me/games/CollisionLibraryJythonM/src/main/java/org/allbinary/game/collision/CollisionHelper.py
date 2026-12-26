@@ -15,7 +15,9 @@
 # package org.allbinary.game.collision
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class CollisionHelper(object):
@@ -24,12 +26,14 @@ class CollisionHelper(object):
         if "sourceLayerInterface" not in vars(self): self.sourceLayerInterface = None
     
 
+    @java_hints(sourceLayerInterface="AllBinaryLayer")
     def __init__(self, sourceLayerInterface):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         CollisionHelper._init_fields(self)
         self.sourceLayerInterface = sourceLayerInterface
     
 
+    @java_hints(layerInterface="CollidableCompositeLayer")
     def isCollidable(self, layerInterface):
         from ab.org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
         return True
@@ -40,6 +44,7 @@ class CollisionHelper(object):
         return self.sourceLayerInterface
     
 
+    @java_hints(sourceLayerInterface="AllBinaryLayer")
     def setOwnerLayerInterface(self, sourceLayerInterface):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         self.sourceLayerInterface = sourceLayerInterface

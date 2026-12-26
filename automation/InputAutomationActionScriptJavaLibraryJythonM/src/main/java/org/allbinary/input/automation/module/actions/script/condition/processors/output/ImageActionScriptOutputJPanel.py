@@ -15,9 +15,11 @@
 # package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 # from javax.swing.JPanel import JPanel
 
 
@@ -54,6 +56,7 @@ class ImageActionScriptOutputJPanel(JPanel):
         if "titleJLabel" not in vars(self): self.titleJLabel = None
     
 
+    @java_hints(capturedImageActionScriptOutputInterface="ImageActionScriptOutputInterface")
     def __init__(self, capturedImageActionScriptOutputInterface):
         ImageActionScriptOutputJPanel._java_defaults(self)
         super(ImageActionScriptOutputJPanel, self).__init__()
@@ -74,8 +77,7 @@ class ImageActionScriptOutputJPanel(JPanel):
         size = vector.size()
         for index in range(0, size):
             imageType = vector.get(index)
-            index = index + 1
-            selectedArray[(index - 1)] = imageType.getIndex()
+            selectedArray[([index for index in (index + 1,)][0] - 1 if index < 1073741823 else ([index for index in (index + 1,)][0] - 1 if index != 2147483647 else [index for index in (-2147483648,)][0] + 4294967295))] = imageType.getIndex()
         self.itemTypesJList.setSelectedIndices(selectedArray)
         if java_predicate(self.capturedImageActionScriptOutputInterface, "isSaved"):
             self.saveJCheckBox.setSelected(True)
@@ -116,6 +118,7 @@ class ImageActionScriptOutputJPanel(JPanel):
         return self.capturedImageActionJDialog
     
 
+    @java_hints(capturedImageActionJDialog="JDialog")
     def setCapturedImageActionJDialog(self, capturedImageActionJDialog):
         self.capturedImageActionJDialog = capturedImageActionJDialog
     
@@ -138,6 +141,7 @@ class ImageActionScriptOutputJPanel(JPanel):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "okJButtonActionPerformed") else _java_listener_owner).okJButtonActionPerformed(evt)
         self.okJButton.addActionListener(_JavaListenerN68305()
@@ -153,26 +157,33 @@ class ImageActionScriptOutputJPanel(JPanel):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "displayJCheckBoxActionPerformed") else _java_listener_owner).displayJCheckBoxActionPerformed(evt)
         self.displayJCheckBox.addActionListener(_JavaListenerN68710()
             )
-        self.itemTypesJList.setModel((AbstractListModel()  # Java anonymous class body:
-#             self.strings: list[str] = ["Item 1", "Item 2", "Item 3", "Item 4", "Item 5"]
-#             
-# 
-#             def getSize(self) -> int:
-#                 return len(self.strings)
-#             
-# 
-#             def getElementAt(self, i: int) -> object:
-#                 return self.strings[i]
-))
+        _java_listener_owner = self
+        class _JavaListenerN68819(AbstractListModel):
+            
+            def __init__(self, *_java_args):
+                super(_JavaListenerN68819, self).__init__(*_java_args)
+                self.strings = ["Item 1", "Item 2", "Item 3", "Item 4", "Item 5"]
+            
+
+            def getSize(self):
+                return len(self.strings)
+            
+
+            @java_hints(i="int")
+            def getElementAt(self, i):
+                return self.strings[i]
+        self.itemTypesJList.setModel(_JavaListenerN68819()
+            )
         self.jScrollPane1.setViewportView(self.itemTypesJList)
         capturedImageActionJDialogLayout = GroupLayout(self.capturedImageActionJDialog.getContentPane())
         self.capturedImageActionJDialog.getContentPane().setLayout(capturedImageActionJDialogLayout)
-        capturedImageActionJDialogLayout.setHorizontalGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addGap(61, 61, 61).addComponent(self.titleJLabel)).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.displayJCheckBox).addComponent(self.saveJCheckBox, GroupLayout.Alignment.TRAILING)).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addGap(84, 84, 84).addComponent(self.okJButton)))).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addContainerGap().addComponent(self.jScrollPane1, GroupLayout.DEFAULT_SIZE, 216, Short.MAX_VALUE))).addContainerGap()))
-        capturedImageActionJDialogLayout.setVerticalGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addComponent(self.titleJLabel).addGap(5, 5, 5).addComponent(self.jScrollPane1, GroupLayout.DEFAULT_SIZE, 105, Short.MAX_VALUE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.saveJCheckBox).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.displayJCheckBox).addGap(9, 9, 9).addComponent(self.okJButton).addContainerGap()))
+        capturedImageActionJDialogLayout.setHorizontalGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addGap(61, 61, 61).addComponent(self.titleJLabel)).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.displayJCheckBox).addComponent(self.saveJCheckBox, GroupLayout.Alignment.TRAILING)).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addGap(84, 84, 84).addComponent(self.okJButton)))).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addContainerGap().addComponent(self.jScrollPane1, GroupLayout.DEFAULT_SIZE, 216, 32767))).addContainerGap()))
+        capturedImageActionJDialogLayout.setVerticalGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addComponent(self.titleJLabel).addGap(5, 5, 5).addComponent(self.jScrollPane1, GroupLayout.DEFAULT_SIZE, 105, 32767).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.saveJCheckBox).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.displayJCheckBox).addGap(9, 9, 9).addComponent(self.okJButton).addContainerGap()))
         self.setMinimumSize(Dimension(100, 0))
         self.capturedImageActionJButton.setText("Edit")
         _java_listener_owner = self
@@ -180,6 +191,7 @@ class ImageActionScriptOutputJPanel(JPanel):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "capturedImageActionJButtonActionPerformed") else _java_listener_owner).capturedImageActionJButtonActionPerformed(evt)
         self.capturedImageActionJButton.addActionListener(_JavaListenerN70175()
@@ -187,19 +199,22 @@ class ImageActionScriptOutputJPanel(JPanel):
         self.jLabel1.setText("Capture Image:")
         layout = GroupLayout(self)
         self.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.jLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addComponent(self.capturedImageActionJButton)))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.jLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, 32767).addComponent(self.capturedImageActionJButton)))
         layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel1).addComponent(self.capturedImageActionJButton)))
     
 
+    @java_hints(evt="ActionEvent")
     def displayJCheckBoxActionPerformed(self, evt):
         pass
     
 
+    @java_hints(evt="ActionEvent")
     def okJButtonActionPerformed(self, evt):
         self.update()
         self.getCapturedImageActionJDialog().setVisible(False)
     
 
+    @java_hints(evt="ActionEvent")
     def capturedImageActionJButtonActionPerformed(self, evt):
         self.getCapturedImageActionJDialog().setVisible(True)
 # from org.allbinary.util.BasicArrayList import BasicArrayList

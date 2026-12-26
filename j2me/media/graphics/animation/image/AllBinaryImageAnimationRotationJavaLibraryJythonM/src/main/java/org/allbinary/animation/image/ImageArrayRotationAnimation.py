@@ -15,10 +15,12 @@
 # package org.allbinary.animation.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.image.ImageArrayBaseRotationAnimation import ImageArrayBaseRotationAnimation
 
 
@@ -33,12 +35,14 @@ class ImageArrayRotationAnimation(ImageArrayBaseRotationAnimation):
 
     # throws Exception
     @staticmethod
+    @java_hints(anyType="object", animationBehavior="AnimationBehavior")
     def createAnimation(anyType, animationBehavior):
         from ab.org.allbinary.animation.AnimationBehavior import AnimationBehavior
         imageRotationAnimationInfo = anyType
         return ImageArrayRotationAnimation(imageRotationAnimationInfo.getImageArray(), imageRotationAnimationInfo.getAngleInfoP(), imageRotationAnimationInfo.getTotalAngle(), animationBehavior)
     
 
+    @java_hints(imageArray="list[Image]", angleInfo="AngleInfo", totalAngle="int", animationBehavior="AnimationBehavior")
     def __init__(self, imageArray, angleInfo, totalAngle, animationBehavior):
         ImageArrayRotationAnimation._java_defaults(self)
         from ab.javax.microedition.lcdui.Image import Image
@@ -50,6 +54,7 @@ class ImageArrayRotationAnimation(ImageArrayBaseRotationAnimation):
     
 
     # throws Exception
+    @java_hints(imageArray="list[Image]", angleInfo="AngleInfo", totalAngle="int")
     def initImageArray(self, imageArray, angleInfo, totalAngle):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.allbinary.math.AngleInfo import AngleInfo
@@ -59,6 +64,7 @@ class ImageArrayRotationAnimation(ImageArrayBaseRotationAnimation):
             raise Exception("Wrong Number of Frames")
     
 
+    @java_hints(imageArray="list[Image]")
     def setImageArray(self, imageArray):
         from ab.javax.microedition.lcdui.Image import Image
         java_super_call(super(ImageArrayRotationAnimation, self), "setImageArray", imageArray)

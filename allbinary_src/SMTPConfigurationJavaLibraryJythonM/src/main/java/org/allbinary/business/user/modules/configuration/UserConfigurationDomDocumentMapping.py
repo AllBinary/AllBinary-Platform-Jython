@@ -15,7 +15,10 @@
 # package org.allbinary.business.user.modules.configuration
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.data.tree.dom.document.mapping.DomDocumentMappingInterface import DomDocumentMappingInterface
 
 
@@ -25,6 +28,7 @@ class UserConfigurationDomDocumentMapping(DomDocumentMappingInterface):
         if "userConfigurationInterface" not in vars(self): self.userConfigurationInterface = None
     
 
+    @java_hints(userConfigurationInterface="UserConfigurationInterface")
     def __init__(self, userConfigurationInterface):
         UserConfigurationDomDocumentMapping._init_fields(self)
         self.userConfigurationInterface = userConfigurationInterface

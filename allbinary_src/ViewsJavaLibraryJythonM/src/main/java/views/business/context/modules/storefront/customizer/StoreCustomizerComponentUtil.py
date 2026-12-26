@@ -15,7 +15,9 @@
 # package views.business.context.modules.storefront.customizer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -37,6 +39,7 @@ class StoreCustomizerComponentUtil(object):
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoInterface="TransformInfoInterface")
     def generate_j2(self, abeClientInformation, transformInfoInterface):
         from ab.views.business.context.modules.storefront.customizer.CustomizerUtil import CustomizerUtil
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -47,7 +50,7 @@ class StoreCustomizerComponentUtil(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Generating Modified Views For: " + transformInfoInterface.getName(), self, "generateModifiedViews()")
+            self.logUtil.putF("Generating Modified Views For: " + (_js if [_js for _js in (transformInfoInterface.getName(),)][0] is not None else "null"), self, "generateModifiedViews()")
         customizerUtil = CustomizerUtil.getInstance()
         allCustomizedViews = customizerUtil.getTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface)
         size = allCustomizedViews.size()
@@ -55,12 +58,13 @@ class StoreCustomizerComponentUtil(object):
             nextTransformInfoInterface = allCustomizedViews.get(index)
             allViewsToBeModified = customizerUtil.getTransformInfoObjectConfigComponentNodesToCustomize(transformInfoInterface, nextTransformInfoInterface)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("View or component that was modified by a Customizer: " + nextTransformInfoInterface.getName(), self, "generateModifiedViews()")
+                self.logUtil.putF("View or component that was modified by a Customizer: " + (_js if [_js for _js in (nextTransformInfoInterface.getName(),)][0] is not None else "null"), self, "generateModifiedViews()")
             self.generate(abeClientInformation, transformInfoInterface, allViewsToBeModified)
         return StringUtil.getInstance().EMPTY_STRING
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoInterface="TransformInfoInterface", allViewsToBeModifiedVector="BasicArrayList")
     def generate_j3(self, abeClientInformation, transformInfoInterface, allViewsToBeModifiedVector):
         from ab.views.business.context.modules.storefront.customizer.CustomizerUtil import CustomizerUtil
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -76,7 +80,7 @@ class StoreCustomizerComponentUtil(object):
             nextTransformInfoInterface = allViewsToBeModifiedVector.get(index)
             specifiedTransformInfoInterface = customizerUtil.getTransformInfoInterfaceToCustomize(transformInfoInterface, nextTransformInfoInterface)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Retrieved: " + specifiedTransformInfoInterface.getName(), self, "generateModifiedViews()")
+                self.logUtil.putF("Retrieved: " + (_js if [_js for _js in (specifiedTransformInfoInterface.getName(),)][0] is not None else "null"), self, "generateModifiedViews()")
             TransformGeneratorUtil.getInstance().generate(abeClientInformation, nextTransformInfoInterface, specifiedTransformInfoInterface)
 
     def generate(self, *args):

@@ -15,7 +15,9 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.tick.TickableInterface import TickableInterface
 
 
@@ -45,6 +47,7 @@ class WaypointBehaviorBase(TickableInterface):
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processTick(self, allBinaryLayerManager):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         pass
@@ -60,6 +63,7 @@ class WaypointBehaviorBase(TickableInterface):
         return self.waypoint
     
 
+    @java_hints(waypoint="WaypointBase")
     def setWaypoint(self, waypoint):
         from ab.org.allbinary.game.layer.waypoint.WaypointBase import WaypointBase
         self.waypoint = waypoint
@@ -78,6 +82,7 @@ class WaypointBehaviorBase(TickableInterface):
         raise RuntimeError()
     
 
+    @java_hints(layerInterface="CollidableDestroyableDamageableLayer", targetDistance="int")
     def isInSensorRange(self, layerInterface, targetDistance):
         from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
         raise RuntimeError()
@@ -119,6 +124,7 @@ class WaypointBehaviorBase(TickableInterface):
         raise RuntimeError()
     
 
+    @java_hints(waypointPathsList="BasicArrayList")
     def setWaypointPathsList(self, waypointPathsList):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         raise RuntimeError()
@@ -130,11 +136,13 @@ class WaypointBehaviorBase(TickableInterface):
     
 
     # throws Exception
+    @java_hints(layerInterface="PathFindingLayerInterface")
     def setTarget(self, layerInterface):
         raise RuntimeError()
     
 
     # throws Exception
+    @java_hints(layerInterface="PathFindingLayerInterface", anotherTargetDistance="int")
     def setTargetWithDistance(self, layerInterface, anotherTargetDistance):
         raise RuntimeError()
     
@@ -145,6 +153,7 @@ class WaypointBehaviorBase(TickableInterface):
     
 
     # throws Exception
+    @java_hints(reason="str")
     def updatePathOnTargetMove(self, reason):
         pass
 # from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer

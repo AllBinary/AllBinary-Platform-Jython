@@ -15,8 +15,10 @@
 # package org.allbinary.media.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -38,24 +40,25 @@ class ImageJ2MEScaleUtil(object):
     
 
     # throws Exception
+    @java_hints(images="list[Image]", width="int", height="int")
     def scaleArray(self, images, width, height):
         from ab.javax.microedition.lcdui.Image import Image
         scaledImages = [None] * (len(images))
         index = len(images)
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             scaledImages[index] = self.scale(images[index], width, height)
         return scaledImages
     
 
     # throws Exception
+    @java_hints(image="Image", width="int", height="int")
     def scale(self, image, width, height):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.microemu.device.playn.PlaynImmutableImage import PlaynImmutableImage
         from ab.org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
         from ab.playn.core.CanvasImage import CanvasImage
         from ab.playn.core.CanvasSurface import CanvasSurface
+        from ab.playn.core.CoreImage import CoreImage
         originalPlayNImage = None
         if java_predicate(image, "isMutable"):
             originalHTMLImage = image
@@ -75,6 +78,7 @@ class ImageJ2MEScaleUtil(object):
 # from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
 # from playn.core.CanvasImage import CanvasImage
 # from playn.core.CanvasSurface import CanvasSurface
+# from playn.core.CoreImage import CoreImage
 
 
 def _ImageJ2MEScaleUtil_instance():

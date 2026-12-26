@@ -15,8 +15,11 @@
 # package org.allbinary.logic.system.hardware.components.linux
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.system.hardware.components.interfaces.CpuInterface import CpuInterface
 from ab.org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
@@ -40,6 +43,7 @@ class Cpu(object):
             Cpu._constructor0(self, *args)
     
 
+    @java_hints(filePath="str")
     def _constructor1(self, filePath):
         Cpu._init_fields(self)
         self.init(filePath)
@@ -51,6 +55,7 @@ class Cpu(object):
     
 
     # throws Exception
+    @java_hints(filePath="str")
     def init_j1(self, filePath):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
@@ -65,6 +70,7 @@ class Cpu(object):
     
 
     # throws Exception
+    @java_hints(lineNumberReader="LineNumberReader", filePath="str")
     def init_j2(self, lineNumberReader, filePath):
         from ab.org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
         from ab.org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
@@ -106,9 +112,9 @@ class Cpu(object):
                 while nextLine is not None:
                     index = nextLine.find(':')
                     if index >= 0:
-                        key = nextLine[0:index]
-                        valueIndex = index + 1
-                        value = nextLine[valueIndex:len(nextLine)]
+                        key = java_substring(nextLine, 0, index)
+                        valueIndex = (_jw if [_jw for _jw in (index + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                        value = java_substring(nextLine, valueIndex, len(nextLine))
                         if key.find(unicode(CpuInfo.PROCESSOR)) >= 0:
                             self.cpuHashMap.put(CpuInfo.PROCESSOR, value)
                         if key.find(unicode(CpuInfo.VENDORID)) >= 0:
@@ -177,11 +183,13 @@ class Cpu(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(cpuInterface="CpuInterface")
     def compareTo_j1_1(self, cpuInterface):
         return True
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(componentInterface="HardwareComponentInterface")
     def compareTo_j1_2(self, componentInterface):
         return True
 

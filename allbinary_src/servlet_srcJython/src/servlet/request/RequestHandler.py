@@ -15,9 +15,11 @@
 # package servlet.request
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.servlet.request.HttpServlet import HttpServlet
 
 
@@ -37,6 +39,7 @@ class RequestHandler(HttpServlet):
     
 
     # throws ServletException
+    @java_hints(config="ServletConfig")
     def init(self, config):
         java_super_call(super(RequestHandler, self), "init", config)
     
@@ -46,12 +49,14 @@ class RequestHandler(HttpServlet):
     
 
     # throws ServletException, IOException
+    @java_hints(request="HttpServletRequest", response="HttpServletResponse")
     def processRequest(self, request, response):
         from ab.org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
         from ab.org.allbinary.logic.control.workflow.WorkFlowInterface import WorkFlowInterface
         from ab.org.allbinary.logic.control.workflow.RequestWorkFlowFactory import RequestWorkFlowFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        from ab.abcs.globals.URLGLOBALS import URLGLOBALS
         try:
             response.setContentType("text/html")
             out = response.getWriter()
@@ -63,19 +68,21 @@ class RequestHandler(HttpServlet):
         except LicensingException as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SERVLETERROR):
                 self.logUtil.put("Servlet LicensingException", self, "processRequest()", e)
-            response.sendRedirect(self.abcs.globals.URLGLOBALS.LICENSEERRORPAGE)
+            response.sendRedirect(URLGLOBALS.LICENSEERRORPAGE)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SERVLETERROR):
                 self.logUtil.put("Servlet Exception", self, "processRequest()", e)
-            response.sendRedirect(self.abcs.globals.URLGLOBALS.ERRORPAGE)
+            response.sendRedirect(URLGLOBALS.ERRORPAGE)
     
 
     # throws ServletException, IOException
+    @java_hints(request="HttpServletRequest", response="HttpServletResponse")
     def doGet(self, request, response):
         self.processRequest(request, response)
     
 
     # throws ServletException, IOException
+    @java_hints(request="HttpServletRequest", response="HttpServletResponse")
     def doPost(self, request, response):
         self.processRequest(request, response)
     
@@ -93,5 +100,6 @@ class RequestHandler(HttpServlet):
 # from org.allbinary.logic.control.workflow.RequestWorkFlowFactory import RequestWorkFlowFactory
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+# from abcs.globals.URLGLOBALS import URLGLOBALS
 
 

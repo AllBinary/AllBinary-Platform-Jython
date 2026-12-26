@@ -15,10 +15,13 @@
 # package org.allbinary.image.gui
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaThread import JavaThread
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.media.image.ImageProcessedVisitor import ImageProcessedVisitor
@@ -64,6 +67,7 @@ class RotationImageJPanel(object):
         if "writeOverOriginalJCheckBox" not in vars(self): self.writeOverOriginalJCheckBox = None
     
 
+    @java_hints(imageProcessorInput="ImageProcessorInput")
     def __init__(self, imageProcessorInput):
         RotationImageJPanel._java_defaults(self)
         from ab.org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
@@ -77,7 +81,7 @@ class RotationImageJPanel(object):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.media.image.ImageArrayRotationUtil import ImageArrayRotationUtil
         _java_listener_owner = self
-        class _JavaListenerN66464(Thread):
+        class _JavaListenerN66514(JavaThread):
             
             
 
@@ -90,20 +94,23 @@ class RotationImageJPanel(object):
                     ImageArrayRotationUtil.getInstance().process(_java_listener_owner.getImageProcessorInput(), angleAsString, _java_listener_owner)
                 except Exception as e:
                     logUtil.put(_java_listener_owner.commonStrings.EXCEPTION, self, _java_listener_owner.commonStrings.RUN, e)
-        _JavaListenerN66464()
+        _JavaListenerN66514()
             .start()
     
 
     def initComponents(self):
+        from ab.org.jdesktop.layout.GroupLayout import GroupLayout
+        from ab.org.jdesktop.layout.LayoutStyle import LayoutStyle
         _java_listener_owner = self
-        class _JavaListenerN66840(JPanel):
+        class _JavaListenerN66890(JPanel):
             
             
 
+            @java_hints(graphics="Graphics")
             def paint(self, graphics):
                 if _java_listener_owner.result is not None:
                     graphics.drawImage(_java_listener_owner.result, 0, 0, _java_listener_owner.result.getWidth(None), _java_listener_owner.result.getHeight(None), None)
-        self.jPanel1 = _JavaListenerN66840()
+        self.jPanel1 = _JavaListenerN66890()
             
         self.jPanel2 = JPanel()
         self.jLabel1 = JLabel()
@@ -115,49 +122,53 @@ class RotationImageJPanel(object):
         self.jLabel2 = JLabel()
         jPanel1Layout = GroupLayout(self.jPanel1)
         self.jPanel1.setLayout(jPanel1Layout)
-        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING).add(0, 436, Short.MAX_VALUE))
-        jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING).add(0, 227, Short.MAX_VALUE))
+        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout.LEADING).add(0, 436, 32767))
+        jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(GroupLayout.LEADING).add(0, 227, 32767))
         self.generateJButton.setText("Generate")
         _java_listener_owner = self
-        class _JavaListenerN67725(ActionListener):
+        class _JavaListenerN67679(ActionListener):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "generateJButtonActionPerformed") else _java_listener_owner).generateJButtonActionPerformed(evt)
-        self.generateJButton.addActionListener(_JavaListenerN67725()
+        self.generateJButton.addActionListener(_JavaListenerN67679()
             )
         self.totalAngleJComboBox.setModel(DefaultComboBoxModel([self.commonStrings.UP, self.commonStrings.DOWN, "-90", "90"]))
         _java_listener_owner = self
-        class _JavaListenerN67946(ActionListener):
+        class _JavaListenerN67900(ActionListener):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "totalAngleJComboBoxActionPerformed") else _java_listener_owner).totalAngleJComboBoxActionPerformed(evt)
-        self.totalAngleJComboBox.addActionListener(_JavaListenerN67946()
+        self.totalAngleJComboBox.addActionListener(_JavaListenerN67900()
             )
         self.jLabel3.setText("Total Angle:")
         self.writeOverOriginalJCheckBox.setText("Write Over Original")
         jPanel2Layout = GroupLayout(self.jPanel2)
         self.jPanel2.setLayout(jPanel2Layout)
-        jPanel2Layout.setHorizontalGroup(jPanel2Layout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING).add(jPanel2Layout.createSequentialGroup().add(8, 8, 8).add(self.jLabel1).addPreferredGap(__import__("ab.org.jdesktop.layout.LayoutStyle", fromlist=["LayoutStyle"]).LayoutStyle.RELATED).add(self.jLabel3).addPreferredGap(__import__("ab.org.jdesktop.layout.LayoutStyle", fromlist=["LayoutStyle"]).LayoutStyle.RELATED).add(self.totalAngleJComboBox, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE).addPreferredGap(__import__("ab.org.jdesktop.layout.LayoutStyle", fromlist=["LayoutStyle"]).LayoutStyle.RELATED).add(self.writeOverOriginalJCheckBox).addPreferredGap(__import__("ab.org.jdesktop.layout.LayoutStyle", fromlist=["LayoutStyle"]).LayoutStyle.RELATED).add(self.generateJButton).addContainerGap(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-        jPanel2Layout.setVerticalGroup(jPanel2Layout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING).add(jPanel2Layout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.BASELINE).add(self.jLabel1).add(self.generateJButton).add(self.totalAngleJComboBox, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE).add(self.jLabel3).add(self.writeOverOriginalJCheckBox)))
+        jPanel2Layout.setHorizontalGroup(jPanel2Layout.createParallelGroup(GroupLayout.LEADING).add(jPanel2Layout.createSequentialGroup().add(8, 8, 8).add(self.jLabel1).addPreferredGap(LayoutStyle.RELATED).add(self.jLabel3).addPreferredGap(LayoutStyle.RELATED).add(self.totalAngleJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.RELATED).add(self.writeOverOriginalJCheckBox).addPreferredGap(LayoutStyle.RELATED).add(self.generateJButton).addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)))
+        jPanel2Layout.setVerticalGroup(jPanel2Layout.createParallelGroup(GroupLayout.LEADING).add(jPanel2Layout.createParallelGroup(GroupLayout.BASELINE).add(self.jLabel1).add(self.generateJButton).add(self.totalAngleJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).add(self.jLabel3).add(self.writeOverOriginalJCheckBox)))
         self.jLabel2.setText("Results:")
         jPanel3Layout = GroupLayout(self.jPanel3)
         self.jPanel3.setLayout(jPanel3Layout)
-        jPanel3Layout.setHorizontalGroup(jPanel3Layout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING).add(jPanel3Layout.createSequentialGroup().add(self.jLabel2).addContainerGap(377, Short.MAX_VALUE)))
-        jPanel3Layout.setVerticalGroup(jPanel3Layout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING).add(self.jLabel2))
+        jPanel3Layout.setHorizontalGroup(jPanel3Layout.createParallelGroup(GroupLayout.LEADING).add(jPanel3Layout.createSequentialGroup().add(self.jLabel2).addContainerGap(377, 32767)))
+        jPanel3Layout.setVerticalGroup(jPanel3Layout.createParallelGroup(GroupLayout.LEADING).add(self.jLabel2))
         layout = GroupLayout(self)
         self.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING).add(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.TRAILING, self.jPanel2, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).add(layout.createSequentialGroup().addContainerGap().add(self.jPanel3, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addContainerGap()).add(self.jPanel1, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        layout.setVerticalGroup(layout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING).add(layout.createSequentialGroup().add(self.jPanel2, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE).addPreferredGap(__import__("ab.org.jdesktop.layout.LayoutStyle", fromlist=["LayoutStyle"]).LayoutStyle.UNRELATED).add(self.jPanel3, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE).addPreferredGap(__import__("ab.org.jdesktop.layout.LayoutStyle", fromlist=["LayoutStyle"]).LayoutStyle.RELATED).add(self.jPanel1, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.LEADING).add(GroupLayout.TRAILING, self.jPanel2, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767).add(layout.createSequentialGroup().addContainerGap().add(self.jPanel3, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767).addContainerGap()).add(self.jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.LEADING).add(layout.createSequentialGroup().add(self.jPanel2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.UNRELATED).add(self.jPanel3, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.RELATED).add(self.jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)))
     
 
+    @java_hints(evt="ActionEvent")
     def generateJButtonActionPerformed(self, evt):
         self.process()
     
 
+    @java_hints(evt="ActionEvent")
     def totalAngleJComboBoxActionPerformed(self, evt):
         pass
     
@@ -167,12 +178,14 @@ class RotationImageJPanel(object):
         return self.imageProcessorInput
     
 
+    @java_hints(imageProcessorInput="ImageProcessorInput")
     def setImageProcessorInput(self, imageProcessorInput):
         from ab.org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
         self.imageProcessorInput = imageProcessorInput
     
 
     # throws IOException
+    @java_hints(generatedBufferedImage="BufferedImage", name="str", index="int")
     def visit(self, generatedBufferedImage, name, index):
         from ab.java.io.File import File
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -183,10 +196,10 @@ class RotationImageJPanel(object):
         if not (java_predicate(self.writeOverOriginalJCheckBox, "isSelected")):
             filePath = file.getAbsolutePath()
             extensionIndex = filePath.find(self.imageStrings.PNG_EXTENSION)
-            filePath = unicode(StringMaker().append(filePath[0:extensionIndex]).append(CommonSeps.getInstance().UNDERSCORE).append(name).append(self.imageStrings.PNG_EXTENSION))
+            filePath = unicode(StringMaker().append(java_substring(filePath, 0, extensionIndex)).append(CommonSeps.getInstance().UNDERSCORE).append(name).append(self.imageStrings.PNG_EXTENSION))
             file = File(filePath)
         isWritten = ImageIO.write(self.result, self.imageStrings.PNG, file)
-        self.logUtil.putF("File: " + unicode(file) + " Wrote: " + unicode(isWritten), self, self.commonStrings.RUN)
+        self.logUtil.putF("File: " + java_str(file) + " Wrote: " + java_str(isWritten), self, self.commonStrings.RUN)
 # from java.awt.Graphics import Graphics
 # from java.awt.image.BufferedImage import BufferedImage
 # from java.awt.image.RenderedImage import RenderedImage
@@ -207,5 +220,7 @@ class RotationImageJPanel(object):
 # from javax.swing.JCheckBox import JCheckBox
 # from javax.swing.JComboBox import JComboBox
 # from javax.swing.JLabel import JLabel
+# from org.jdesktop.layout.GroupLayout import GroupLayout
+# from org.jdesktop.layout.LayoutStyle import LayoutStyle
 
 

@@ -15,7 +15,9 @@
 # package org.allbinary.game.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -40,6 +42,7 @@ class TextNotificationUtil(object):
     
 
     # throws Exception
+    @java_hints(message="str")
     def fireError(self, message):
         from ab.org.allbinary.media.audio.ErrorSound import ErrorSound
         from ab.org.allbinary.media.audio.PrimaryPlayerQueueFactory import PrimaryPlayerQueueFactory
@@ -48,6 +51,7 @@ class TextNotificationUtil(object):
     
 
     # throws Exception
+    @java_hints(message="str")
     def fireNew(self, message):
         from ab.org.allbinary.media.audio.PrimaryPlayerQueueFactory import PrimaryPlayerQueueFactory
         from ab.org.allbinary.media.audio.SelectSound import SelectSound
@@ -56,6 +60,7 @@ class TextNotificationUtil(object):
     
 
     # throws Exception
+    @java_hints(message="str")
     def fireSuccess(self, message):
         from ab.org.allbinary.media.audio.PrimaryPlayerQueueFactory import PrimaryPlayerQueueFactory
         from ab.org.allbinary.media.audio.SelectSound import SelectSound
@@ -64,6 +69,7 @@ class TextNotificationUtil(object):
     
 
     # throws Exception
+    @java_hints(message="str")
     def fire(self, message):
         from ab.org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
         from ab.org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory

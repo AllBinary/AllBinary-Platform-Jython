@@ -15,7 +15,9 @@
 # package org.allbinary.business.context.modules.storefront
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -27,6 +29,7 @@ class StoreFrontView(DomNodeInterface):
         if "storeFrontInterface" not in vars(self): self.storeFrontInterface = None
     
 
+    @java_hints(storeFrontInterface="StoreFrontInterface")
     def __init__(self, storeFrontInterface):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -34,11 +37,12 @@ class StoreFrontView(DomNodeInterface):
         StoreFrontView._init_fields(self)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             commonStrings = CommonStrings.getInstance()
-            self.logUtil.putF("Constructing: StoreFrontView for: " + storeFrontInterface.getName(), self, commonStrings.GET_INSTANCE)
+            self.logUtil.putF("Constructing: StoreFrontView for: " + (_js if [_js for _js in (storeFrontInterface.getName(),)][0] is not None else "null"), self, commonStrings.GET_INSTANCE)
         self.storeFrontInterface = storeFrontInterface
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
         from ab.java.util.HashMap import HashMap

@@ -3,9 +3,12 @@
 # package org.allbinary.time
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 
 
@@ -26,6 +29,7 @@ class StupidTimer(object):
         StupidTimer._init_fields(self)
     
 
+    @java_hints(visitorInterface="Visitor")
     def visitBool(self, visitorInterface):
         from ab.org.allbinary.logic.util.visitor.Visitor import Visitor
         result = visitorInterface.visit(self.nullUtil.NULL_OBJECT)
@@ -34,6 +38,7 @@ class StupidTimer(object):
     
 
     # throws Exception
+    @java_hints(visitorInterface="Visitor", timeDelayHelper="TimeDelayHelper")
     def visit(self, visitorInterface, timeDelayHelper):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -44,9 +49,9 @@ class StupidTimer(object):
         PreLogUtil.put(unicode(StringMaker().append(WAITING_FOR).append(StringUtil.getInstance().toString(visitorInterface))), self, self.commonStrings.VISIT)
         index = 0
         while self.visitBool(visitorInterface):
-            if index % 10 == 0:
+            if (index % 10 if index >= 0 else -(-index % 10)) == 0:
                 PreLogUtil.put(unicode(StringMaker().append(WAITING_FOR).appendint(index)), self, self.commonStrings.VISIT)
-            index += 1
+            index = index + 1 if index != 2147483647 else -2147483648
             with java_monitor(self):
                 self.threadObjectUtil.waitObjectFor(self, 1800)
             if java_predicate(timeDelayHelper, "isTimeTNT"):

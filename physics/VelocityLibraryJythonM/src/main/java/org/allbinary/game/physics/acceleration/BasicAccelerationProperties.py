@@ -15,7 +15,9 @@
 # package org.allbinary.game.physics.acceleration
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class BasicAccelerationProperties(object):
@@ -25,12 +27,14 @@ class BasicAccelerationProperties(object):
         if "reverse" not in vars(self): self.reverse = 0
     
 
+    @java_hints(forward="int", reverse="int")
     def __init__(self, forward, reverse):
         BasicAccelerationProperties._init_fields(self)
         self.setForward(forward)
         self.setReverse(reverse)
     
 
+    @java_hints(reverse="int")
     def setReverse(self, reverse):
         self.reverse = reverse
     
@@ -39,6 +43,7 @@ class BasicAccelerationProperties(object):
         return self.reverse
     
 
+    @java_hints(forward="int")
     def setForward(self, forward):
         self.forward = forward
     

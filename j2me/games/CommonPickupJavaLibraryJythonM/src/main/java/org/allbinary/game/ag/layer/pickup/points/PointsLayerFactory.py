@@ -15,7 +15,9 @@
 # package org.allbinary.game.ag.layer.pickup.points
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.layer.AllBinaryLayerFactoryInterface import AllBinaryLayerFactoryInterface
 
 
@@ -25,6 +27,7 @@ class PointsLayerFactory(AllBinaryLayerFactoryInterface):
         if "points" not in vars(self): self.points = 0
     
 
+    @java_hints(points="int")
     def __init__(self, points):
         PointsLayerFactory._init_fields(self)
         self.points = points

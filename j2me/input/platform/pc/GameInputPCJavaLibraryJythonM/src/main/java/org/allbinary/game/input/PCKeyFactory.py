@@ -15,7 +15,9 @@
 # package org.allbinary.game.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -117,50 +119,58 @@ class PCKeyFactory(object):
         return PCKeyFactory.SINGLETON
     
 
+    @java_hints(input="Input")
     def isSubmission(self, input):
-        if input == self.ENTER:
+        if input is self.ENTER:
             return True
         return False
     
 
+    @java_hints(input="Input")
     def isDelete(self, input):
-        if input == self.DEL:
+        if input is self.DEL:
             return True
         return False
     
 
+    @java_hints(input="Input")
     def isBackSpace(self, input):
-        if input == self.BACK_SPACE:
+        if input is self.BACK_SPACE:
             return True
         return False
     
 
+    @java_hints(input="Input")
     def isUp(self, input):
-        if input == self.DPAD_UP or input == self.DPAD_UP2:
+        if input is self.DPAD_UP or input is self.DPAD_UP2:
             return True
         return False
     
 
+    @java_hints(input="Input")
     def isDown(self, input):
-        if input == self.DPAD_DOWN or input == self.DPAD_DOWN2:
+        if input is self.DPAD_DOWN or input is self.DPAD_DOWN2:
             return True
         return False
     
 
+    @java_hints(input="Input")
     def isLeft(self, input):
-        if input == self.DPAD_LEFT or input == self.DPAD_LEFT2:
+        if input is self.DPAD_LEFT or input is self.DPAD_LEFT2:
             return True
         return False
     
 
+    @java_hints(input="Input")
     def isRight(self, input):
-        if input == self.DPAD_RIGHT or input == self.DPAD_RIGHT2:
+        if input is self.DPAD_RIGHT or input is self.DPAD_RIGHT2:
             return True
         return False
     
 
+    @java_hints(input="Input")
     def isEnter(self, input):
-        if input == self.ENTER:
+        if input is self.ENTER:
             return True
         return False
 # from org.allbinary.math.PositionStrings import PositionStrings

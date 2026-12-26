@@ -15,9 +15,11 @@
 # package org.allbinary.animation.vector
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.graphics.color.ColorCompositeInterface import ColorCompositeInterface
 from ab.org.allbinary.animation.vector.RectangleFilledAnimation import RectangleFilledAnimation
@@ -35,6 +37,7 @@ class RectangleFilledAdjustedAnimation(object):
         if "offsetY" not in vars(self): self.offsetY = 0
     
 
+    @java_hints(width="int", height="int", offsetX="int", offsetY="int", basicColor="BasicColor")
     def __init__(self, width, height, offsetX, offsetY, basicColor):
         RectangleFilledAdjustedAnimation._java_defaults(self)
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
@@ -49,16 +52,19 @@ class RectangleFilledAdjustedAnimation(object):
         pass
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
-        java_super_call(super(RectangleFilledAdjustedAnimation, self), "paintXY", graphics, x + self.offsetX, y + self.offsetY)
+        java_super_call(super(RectangleFilledAdjustedAnimation, self), "paintXY", graphics, (_jw if [_jw for _jw in (x + self.offsetX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + self.offsetY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
+    @java_hints(offsetX="int")
     def setOffsetX(self, offsetX):
         self.offsetX = offsetX
     
 
+    @java_hints(offsetY="int")
     def setOffsetY(self, offsetY):
         self.offsetY = offsetY
     
@@ -68,6 +74,7 @@ class RectangleFilledAdjustedAnimation(object):
         return java_super_call(super(RectangleFilledAdjustedAnimation, self), "getBasicColorP")
     
 
+    @java_hints(basicColor="BasicColor")
     def setBasicColorP(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         java_super_call(super(RectangleFilledAdjustedAnimation, self), "setBasicColorP", basicColor)

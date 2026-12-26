@@ -15,7 +15,9 @@
 # package org.allbinary.business.user.commerce.inventory.order
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 # from java.io.Serializable import Serializable
 from ab.org.allbinary.business.user.commerce.inventory.order.OrderInterface import OrderInterface
@@ -43,6 +45,7 @@ class Order(object):
             Order._constructor6(self, *args)
     
 
+    @java_hints(basket="BasketInterface")
     def _constructor1(self, basket):
         from ab.org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
@@ -52,6 +55,7 @@ class Order(object):
         self.shippingType = StringUtil.getInstance().EMPTY_STRING
     
 
+    @java_hints(storeName="str", basket="BasketInterface", id="str", shippingType="str", special="str", paymentMethod="str")
     def _constructor6(self, storeName, basket, id, shippingType, special, paymentMethod):
         from ab.org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
         Order._init_fields(self)
@@ -67,7 +71,7 @@ class Order(object):
         from ab.org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         from ab.org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        if self.getId() is None or self.getId().compareTo(StringUtil.getInstance().EMPTY_STRING) == 0 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.getId()) > OrderHistoryData.MAXIDLEN or not (StringValidationUtil.getInstance().isNumber(self.getId())):
+        if self.getId() is None or java_compare_to(self.getId(), StringUtil.getInstance().EMPTY_STRING) == 0 or len(self.getId()) > OrderHistoryData.MAXIDLEN or not (StringValidationUtil.getInstance().isNumber(self.getId())):
             return False
         return True
     
@@ -82,43 +86,52 @@ class Order(object):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         from ab.org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
         EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING
-        if self.getId() is None or self.getId().compareTo(EMPTY_STRING) == 0 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.getId()) > OrderHistoryData.MAXIDLEN or not (StringValidationUtil.getInstance().isNumber(self.getId())):
+        if self.getId() is None or java_compare_to(self.getId(), EMPTY_STRING) == 0 or len(self.getId()) > OrderHistoryData.MAXIDLEN or not (StringValidationUtil.getInstance().isNumber(self.getId())):
             return "Please enter a valid order Id < " + unicode(OrderHistoryData.MAXIDLEN) + " digits in length.<br>"
         return EMPTY_STRING
     
 
+    @java_hints(shippingType="str")
     def setShippingMethod(self, shippingType):
         self.shippingType = shippingType
     
 
+    @java_hints(value="str")
     def setPaymentMethod(self, value):
         self.paymentMethod = value
     
 
+    @java_hints(special="str")
     def setSpecial(self, special):
         self.special = special
     
 
+    @java_hints(value="str")
     def setId(self, value):
         self.id = value
     
 
+    @java_hints(value="str")
     def setStoreName(self, value):
         self.storeName = value
     
 
+    @java_hints(value="str")
     def setUserComments(self, value):
         self.userComment = value
     
 
+    @java_hints(value="str")
     def setUserCancelComments(self, value):
         self.userCancelComment = value
     
 
+    @java_hints(value="str")
     def setStoreComments(self, value):
         self.storeComment = value
     
 
+    @java_hints(value="str")
     def setStoreCancelComments(self, value):
         self.storeCancelComment = value
     
@@ -164,14 +177,17 @@ class Order(object):
         return self.storeCancelComment
     
 
+    @java_hints(paymentMethod="str")
     def reviewOrder(self, paymentMethod):
         return "Create your own Order.reviewOrder"
     
 
+    @java_hints(paymentMethod="str")
     def viewOrder(self, paymentMethod):
         return "Create your own Order.viewOrder"
     
 
+    @java_hints(userName="str", paymentMethod="str", storeFrontInterface="StoreFrontInterface")
     def emailOrder(self, userName, paymentMethod, storeFrontInterface):
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
         return "Create your own Order.emailOrder"
@@ -203,6 +219,7 @@ class Order(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
         from ab.java.util.HashMap import HashMap

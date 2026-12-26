@@ -15,7 +15,10 @@
 # package org.allbinary.logic.java.anyType
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class InterfaceUtil(object):
@@ -26,6 +29,7 @@ class InterfaceUtil(object):
     
 
     @staticmethod
+    @java_hints(myClass="type", lineBreak="str")
     def viewAll(myClass, lineBreak):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         stringBuffer = StringMaker()
@@ -35,36 +39,39 @@ class InterfaceUtil(object):
         stringBuffer.append(lineBreak)
         for index in range(0, len(interfaces)):
             stringBuffer.append("Interface: ")
-            stringBuffer.append(interfaces[index].getName())
+            stringBuffer.append(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(interfaces[index]))
             stringBuffer.append(lineBreak)
         return unicode(stringBuffer)
     
 
     @staticmethod
+    @java_hints(interfaceName="str", interfaces="list[type]")
     def getClass(interfaceName, interfaces):
         if interfaceName is not None and interfaces is not None and len(interfaces) > 0:
             for index in range(0, len(interfaces)):
-                if interfaces[index].getName().indexOf(interfaceName) >= 0:
+                if __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(interfaces[index]).find(interfaceName) >= 0:
                     return interfaces[index]
         return None
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(clazz="type", anyType="object")
     def isImplemented_j2_1(clazz, anyType):
         classes = type(anyType).getInterfaces()
         for index in range(0, len(classes)):
-            if __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(clazz).compareTo(classes[index].getName()) == 0:
+            if java_compare_to(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(clazz), __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(classes[index])) == 0:
                 return True
         return False
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(className="str", anyType="object")
     def isImplemented_j2_2(className, anyType):
         classes = type(anyType).getInterfaces()
         for index in range(0, len(classes)):
-            if classes[index].getName().indexOf(className) == 0:
+            if __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(classes[index]).find(className) == 0:
                 return True
         return False
 
@@ -78,6 +85,7 @@ class InterfaceUtil(object):
     
 
     @staticmethod
+    @java_hints(clazz="type", anyType="object")
     def isImplementedView(clazz, anyType):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonSeps import CommonSeps
@@ -87,8 +95,8 @@ class InterfaceUtil(object):
         for index in range(0, len(classes)):
             stringBuffer.append(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(clazz))
             stringBuffer.append(" should be = ")
-            stringBuffer.append(classes[index].getName())
-            stringBuffer.append(classes[index].getName())
+            stringBuffer.append(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(classes[index]))
+            stringBuffer.append(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(classes[index]))
             stringBuffer.append(CommonSeps.getInstance().NEW_LINE)
         return unicode(stringBuffer)
 # from org.allbinary.logic.string.StringMaker import StringMaker

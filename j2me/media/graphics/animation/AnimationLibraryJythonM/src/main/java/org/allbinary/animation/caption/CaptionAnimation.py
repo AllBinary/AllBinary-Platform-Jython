@@ -15,8 +15,10 @@
 # package org.allbinary.animation.caption
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.Animation import Animation
 
 
@@ -39,6 +41,7 @@ class CaptionAnimation(Animation):
         if "dy" not in vars(self): self.dy = 0
     
 
+    @java_hints(animationInterface="Animation", overlayAnimationInterface="Animation", captionDx="int", captionDy="int", dx="int", dy="int")
     def __init__(self, animationInterface, overlayAnimationInterface, captionDx, captionDy, dx, dy):
         CaptionAnimation._java_defaults(self)
         super(CaptionAnimation, self).__init__()
@@ -56,16 +59,18 @@ class CaptionAnimation(Animation):
         pass
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
-        self.animationInterface.paintXY(graphics, x + self.captionDx, y + self.captionDy)
-        self.overlayAnimationInterface.paintXY(graphics, x + self.captionDx + self.dx, y + self.captionDy + self.dy)
+        self.animationInterface.paintXY(graphics, (_jw if [_jw for _jw in (x + self.captionDx,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + self.captionDy,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        self.overlayAnimationInterface.paintXY(graphics, (_jw if [_jw for _jw in (x + self.captionDx + self.dx,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + self.captionDy + self.dy,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
+    @java_hints(graphics="Graphics", x="int", y="int", z="int")
     def paintThreedXYZ(self, graphics, x, y, z):
         from ab.javax.microedition.lcdui.Graphics import Graphics
-        self.animationInterface.paintThreedXYZ(graphics, x + self.captionDx, y + self.captionDy, z)
-        self.overlayAnimationInterface.paintThreedXYZ(graphics, x + self.captionDx + self.dx, y + self.captionDy + self.dy, z)
+        self.animationInterface.paintThreedXYZ(graphics, (_jw if [_jw for _jw in (x + self.captionDx,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + self.captionDy,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), z)
+        self.overlayAnimationInterface.paintThreedXYZ(graphics, (_jw if [_jw for _jw in (x + self.captionDx + self.dx,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + self.captionDy + self.dy,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), z)
 # from javax.microedition.lcdui.Graphics import Graphics
 
 

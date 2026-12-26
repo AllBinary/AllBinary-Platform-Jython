@@ -15,9 +15,12 @@
 # package org.allbinary.animation
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.animation.IndexedAnimation import IndexedAnimation
 from ab.org.allbinary.animation.RotationAnimationInterface import RotationAnimationInterface
@@ -41,6 +44,7 @@ class RotationAnimation(object):
         if "circularIndexUtil" not in vars(self): self.circularIndexUtil = None
     
 
+    @java_hints(angleInfo="AngleInfo", circularIndexUtil="CircularIndexUtil", animationBehavior="AnimationBehavior")
     def __init__(self, angleInfo, circularIndexUtil, animationBehavior):
         RotationAnimation._java_defaults(self)
         from ab.org.allbinary.math.AngleInfo import AngleInfo
@@ -75,12 +79,14 @@ class RotationAnimation(object):
         pass
     
 
+    @java_hints(index="int")
     def setFrame(self, index):
         self.circularIndexUtil.setIndex(index)
         newFrame = self.circularIndexUtil.getIndex()
         self.angleInfo.adjustAngle(newFrame)
     
 
+    @java_hints(direction="Direction")
     def setFrameByDirection(self, direction):
         from ab.org.allbinary.direction.Direction import Direction
         from ab.org.allbinary.math.Angle import Angle
@@ -88,16 +94,19 @@ class RotationAnimation(object):
         self.adjustFrameToAngle(angle)
     
 
+    @java_hints(angle="Angle")
     def setFrameToAngle(self, angle):
         from ab.org.allbinary.math.Angle import Angle
         self.adjustFrameToAngle(angle)
     
 
+    @java_hints(angle="Angle")
     def adjustFrameToAngle(self, angle):
         from ab.org.allbinary.math.Angle import Angle
         self.adjustFrame(angle.getValue())
     
 
+    @java_hints(angle="int")
     def adjustFrame(self, angle):
         self.setFrame(self.frameUtil.getFrameForAngle(angle, int(self.angleInfo.getAngleIncrementInfo().getAngleIncrement())))
     

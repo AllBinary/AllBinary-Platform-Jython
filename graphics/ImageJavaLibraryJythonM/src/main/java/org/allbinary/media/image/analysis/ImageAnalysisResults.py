@@ -15,7 +15,9 @@
 # package org.allbinary.media.image.analysis
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class ImageAnalysisResults(object):
@@ -38,6 +40,7 @@ class ImageAnalysisResults(object):
         return self.imageColorRangeResults
     
 
+    @java_hints(imageColorRangeResults="ImageColorRangeResults")
     def setImageColorRangeResults(self, imageColorRangeResults):
         self.imageColorRangeResults = imageColorRangeResults
     
@@ -46,6 +49,7 @@ class ImageAnalysisResults(object):
         return self.averageAmbientLevel
     
 
+    @java_hints(averageAmbientLevel="float")
     def setAverageAmbientLevel(self, averageAmbientLevel):
         self.averageAmbientLevel = averageAmbientLevel
     
@@ -54,6 +58,7 @@ class ImageAnalysisResults(object):
         return self.imageColorResults
     
 
+    @java_hints(imageColorResults="ImageColorResults")
     def setImageColorResults(self, imageColorResults):
         self.imageColorResults = imageColorResults
 

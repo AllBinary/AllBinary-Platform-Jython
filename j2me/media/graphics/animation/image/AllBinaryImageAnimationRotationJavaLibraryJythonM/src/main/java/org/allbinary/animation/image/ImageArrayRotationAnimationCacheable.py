@@ -15,8 +15,10 @@
 # package org.allbinary.animation.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.util.cache.CacheableInterface import CacheableInterface
 from ab.org.allbinary.animation.image.AdjustedImageArrayRotationAnimation import AdjustedImageArrayRotationAnimation
@@ -27,6 +29,7 @@ class ImageArrayRotationAnimationCacheable(object):
     __metaclass__ = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_with_bases"]).java_class_with_bases(java_bases(AdjustedImageArrayRotationAnimation, CacheableInterface))
     
 
+    @java_hints(anyType="object", animationBehavior="AnimationBehavior")
     def __init__(self, anyType, animationBehavior):
         from ab.org.allbinary.animation.AnimationBehavior import AnimationBehavior
         super(ImageArrayRotationAnimationCacheable, self).__init__((anyType).getImageArray(), (anyType).getAngleInfoP(), (anyType).getTotalAngle(), (anyType).getDx(), (anyType).getDy(), animationBehavior)

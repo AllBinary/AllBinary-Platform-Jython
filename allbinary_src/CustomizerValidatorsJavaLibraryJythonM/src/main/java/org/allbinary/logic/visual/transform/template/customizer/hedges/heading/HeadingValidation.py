@@ -15,9 +15,12 @@
 # package org.allbinary.logic.visual.transform.template.customizer.hedges.heading
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 from ab.org.allbinary.logic.control.validate.Validation import Validation
@@ -60,6 +63,7 @@ class HeadingValidation(object):
         self.logo = LogoValidation()
     
 
+    @java_hints(document="Document")
     def _constructor1_1(self, document):
         HeadingValidation._java_defaults(self)
         from ab.org.allbinary.logic.visual.transform.template.customizer.hedges.heading.HeadingData import HeadingData
@@ -80,6 +84,7 @@ class HeadingValidation(object):
         self.logo = LogoValidation(logoNode)
     
 
+    @java_hints(hashMap="HashMap")
     def _constructor1_2(self, hashMap):
         HeadingValidation._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -89,6 +94,7 @@ class HeadingValidation(object):
     
 
     # throws Exception
+    @java_hints(hashMap="HashMap")
     def getFormData(self, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoValidation import LogoValidation
@@ -115,7 +121,7 @@ class HeadingValidation(object):
             if not (titleValid) and not (logoValid):
                 valid = False
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("HeadingValidation: " + unicode(valid), self, self.commonStrings.IS_VALID)
+                self.logUtil.putF("HeadingValidation: " + java_str(valid), self, self.commonStrings.IS_VALID)
             return valid
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
@@ -152,6 +158,7 @@ class HeadingValidation(object):
         return None
     
 
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
@@ -159,6 +166,7 @@ class HeadingValidation(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.logic.visual.transform.template.customizer.hedges.heading.HeadingData import HeadingData
         from ab.org.w3c.dom.Document import Document

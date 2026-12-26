@@ -15,8 +15,10 @@
 # package admin.taghelpers
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.admin.taghelpers.BasicTable import BasicTable
 
 
@@ -37,6 +39,7 @@ class StoreFrontsHelper(BasicTable):
         self.commonPhoneStrings = CommonPhoneStrings.getInstance()
     
 
+    @java_hints(hashMap="HashMap", pageContext="PageContext")
     def __init__(self, hashMap, pageContext):
         StoreFrontsHelper._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -132,7 +135,7 @@ class StoreFrontsHelper(BasicTable):
             for index in range(0, size):
                 storeName = storeNamesVector.get(index)
                 storeSelect.addOption(storeName)
-            success += unicode(storeSelect)
+            success = success if success is not None else "null"; success += java_str(storeSelect)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
                 self.logUtil.putF(success, self, "generateSelect()")
             return success

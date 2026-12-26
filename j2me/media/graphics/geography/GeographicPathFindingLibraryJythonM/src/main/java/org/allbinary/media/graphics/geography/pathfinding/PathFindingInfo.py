@@ -15,7 +15,9 @@
 # package org.allbinary.media.graphics.geography.pathfinding
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.media.graphics.geography.pathfinding.PathFindingInfoInterface import PathFindingInfoInterface
 
@@ -30,6 +32,7 @@ class PathFindingInfo(PathFindingInfoInterface):
         if "pathFindingNodeCostInfoFactoryInterface" not in vars(self): self.pathFindingNodeCostInfoFactoryInterface = None
     
 
+    @java_hints(pathFindingNodeCostInfoFactoryInterface="PathFindingNodeCostInfoFactoryBase", startPathFindingNodeList="BasicArrayList", endPathFindingNodeList="BasicArrayList")
     def __init__(self, pathFindingNodeCostInfoFactoryInterface, startPathFindingNodeList, endPathFindingNodeList):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         PathFindingInfo._init_fields(self)
@@ -52,14 +55,17 @@ class PathFindingInfo(PathFindingInfoInterface):
         return self.pathFinder
     
 
+    @java_hints(startPathFindingNode="PathFindingNode")
     def addStartPathFindingNode(self, startPathFindingNode):
         self.startPathFindingNodeList.add(startPathFindingNode)
     
 
+    @java_hints(endPathFindingNode="PathFindingNode")
     def addEndPathFindingNode(self, endPathFindingNode):
         self.endPathFindingNodeList.add(endPathFindingNode)
     
 
+    @java_hints(pathFinder="GeographicPathFinderBase")
     def setPathFinder(self, pathFinder):
         self.pathFinder = pathFinder
     

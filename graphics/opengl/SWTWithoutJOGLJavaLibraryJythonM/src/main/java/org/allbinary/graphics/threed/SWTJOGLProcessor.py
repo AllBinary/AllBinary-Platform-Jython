@@ -15,7 +15,9 @@
 # package org.allbinary.graphics.threed
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -29,6 +31,7 @@ class SWTJOGLProcessor(object):
                 
 
 
+            @java_hints(renderer="object")
             def run(self, renderer):
                 pass
         self.glHolder = _JavaListenerN65771()
@@ -43,6 +46,7 @@ class SWTJOGLProcessor(object):
         return SWTJOGLProcessor.instance
     
 
+    @java_hints(display="object", comp="object")
     def init(self, display, comp):
         pass
     
@@ -51,6 +55,7 @@ class SWTJOGLProcessor(object):
         return self.glHolder.isCreated
     
 
+    @java_hints(renderer="object")
     def setRenderer(self, renderer):
         pass
     
@@ -67,6 +72,7 @@ class SWTJOGLProcessor(object):
         pass
     
 
+    @java_hints(event="object")
     def onSurfaceChangedForEvent(self, event):
         pass
     
@@ -75,6 +81,7 @@ class SWTJOGLProcessor(object):
         pass
     
 
+    @java_hints(width="int", height="int")
     def onSurfaceChangedWH(self, width, height):
         pass
     
@@ -83,6 +90,7 @@ class SWTJOGLProcessor(object):
         pass
     
 
+    @java_hints(midlet="MIDlet")
     def addListeners(self, midlet):
         from ab.javax.microedition.midlet.MIDlet import MIDlet
         pass
@@ -96,29 +104,35 @@ class SWTJOGLProcessor(object):
         pass
     
 
+    @java_hints(width="int", height="int", ratio="float")
     def setCustom(self, width, height, ratio):
         pass
     
 
+    @java_hints(ratioProcessor="RatioProcessor")
     def setRatioProcessor(self, ratioProcessor):
         pass
     
 
+    @java_hints(font="Font", ch="str")
     def charWidth(self, font, ch):
         from ab.javax.microedition.lcdui.Font import Font
         raise RuntimeError()
     
 
+    @java_hints(font="Font", ch="list[str]", offset="int", length="int")
     def charsWidth(self, font, ch, offset, length):
         from ab.javax.microedition.lcdui.Font import Font
         raise RuntimeError()
     
 
+    @java_hints(font="Font", str_="str")
     def stringWidth(self, font, str_):
         from ab.javax.microedition.lcdui.Font import Font
         raise RuntimeError()
     
 
+    @java_hints(font="Font", str_="str", offset="int", len_="int")
     def substringWidth(self, font, str_, offset, len_):
         from ab.javax.microedition.lcdui.Font import Font
         raise RuntimeError()

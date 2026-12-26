@@ -15,8 +15,10 @@
 # package org.allbinary.logic.io.file.filter
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 # from java.io.FileFilter import FileFilter
 
 
@@ -26,6 +28,7 @@ class VisitorFileFilter(FileFilter):
         if "booleanVisitorInterface" not in vars(self): self.booleanVisitorInterface = None
     
 
+    @java_hints(booleanVisitorInterface="VisitorInterface")
     def __init__(self, booleanVisitorInterface):
         from ab.org.allbinary.logic.util.visitor.VisitorInterface import VisitorInterface
         VisitorFileFilter._init_fields(self)
@@ -33,6 +36,7 @@ class VisitorFileFilter(FileFilter):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(file="File")
     def accept_j1_1(self, file):
         from ab.java.io.File import File
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
@@ -43,6 +47,7 @@ class VisitorFileFilter(FileFilter):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(file="AbFile")
     def accept_j1_2(self, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         isFileAcceptable = (self.booleanVisitorInterface.visit(file))

@@ -15,8 +15,11 @@
 # package org.allbinary.logic.visual.transform.template.customizer.widgets.logo
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 from ab.org.allbinary.logic.control.validate.Validation import Validation
@@ -62,6 +65,7 @@ class LogoValidation(object):
         self.logoFile = None
     
 
+    @java_hints(node="Node")
     def _constructor1_1(self, node):
         LogoValidation._java_defaults(self)
         from ab.org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoData import LogoData
@@ -77,6 +81,7 @@ class LogoValidation(object):
         self.logoFile = DomSearchHelper.getNode(LogoData.getInstance().IMAGEFILENAME, node.getChildNodes()).getNodeValue()
     
 
+    @java_hints(hashMap="HashMap")
     def _constructor1_2(self, hashMap):
         LogoValidation._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -87,6 +92,7 @@ class LogoValidation(object):
     
 
     # throws Exception
+    @java_hints(hashMap="HashMap")
     def getFormData(self, hashMap):
         from ab.org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoData import LogoData
         from ab.org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoData import LogoData
@@ -123,11 +129,11 @@ class LogoValidation(object):
                 self.logUtil.putF("LogoValidation", self, self.commonStrings.IS_VALID)
             if not (StringValidationUtil.getInstance().isValidRequired(unicode(self.logoAbPath), 0, 512)):
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("logoPath is invalid: " + unicode(self.logoAbPath), self, self.commonStrings.IS_VALID)
+                    self.logUtil.putF("logoPath is invalid: " + (_js if [_js for _js in (unicode(self.logoAbPath),)][0] is not None else "null"), self, self.commonStrings.IS_VALID)
                 return False
             if not (StringValidationUtil.getInstance().isValidRequired(self.logoFile, fileData.MINLEN, fileData.MAXLEN)):
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("logoFile is invalid: " + self.logoFile, self, self.commonStrings.IS_VALID)
+                    self.logUtil.putF("logoFile is invalid: " + (self.logoFile if self.logoFile is not None else "null"), self, self.commonStrings.IS_VALID)
                 return False
             if self.isFile:
                 if self.logoFileItem is None:
@@ -137,7 +143,7 @@ class LogoValidation(object):
                         self.logUtil.putF("Image File Is Not The Right Size. " + unicode(fileData.MINIMAGEFILESIZE) + "< > " + unicode(fileData.MAXIMAGEFILESIZE), self, self.commonStrings.IS_VALID)
                     return False
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Logo Validation: " + unicode(valid), self, self.commonStrings.IS_VALID)
+                self.logUtil.putF("Logo Validation: " + java_str(valid), self, self.commonStrings.IS_VALID)
             return valid
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
@@ -164,6 +170,7 @@ class LogoValidation(object):
         return None
     
 
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
@@ -192,6 +199,7 @@ class LogoValidation(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoData import LogoData
         from ab.java.util.HashMap import HashMap

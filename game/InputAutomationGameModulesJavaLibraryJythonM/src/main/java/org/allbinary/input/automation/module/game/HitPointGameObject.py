@@ -15,10 +15,13 @@
 # package org.allbinary.input.automation.module.game
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.input.automation.module.game.MeteredGameObject import MeteredGameObject
 from ab.org.allbinary.input.automation.module.game.HitPointGameObjectInterface import HitPointGameObjectInterface
@@ -42,6 +45,7 @@ class HitPointGameObject(object):
         self.IS_CLOSE_DEATH_LABEL = "isCloseDeath: "
     
 
+    @java_hints(bufferedImage="list[BufferedImage]", minX="int", maxX="int", y="int")
     def __init__(self, bufferedImage, minX, maxX, y):
         HitPointGameObject._java_defaults(self)
         super(HitPointGameObject, self).__init__(bufferedImage, minX, maxX, y)
@@ -56,6 +60,7 @@ class HitPointGameObject(object):
             self.closeDeath = True
     
 
+    @java_hints(aFloat="float")
     def isMoreThan(self, aFloat):
         if float(self.getRatios()[len(self.getRatios()) - 1]) > aFloat:
             return True
@@ -67,6 +72,7 @@ class HitPointGameObject(object):
         return self.closeDeath
     
 
+    @java_hints(closeDeath="bool")
     def setCloseDeath(self, closeDeath):
         self.closeDeath = closeDeath
     
@@ -75,6 +81,7 @@ class HitPointGameObject(object):
         return self.damaged
     
 
+    @java_hints(damaged="bool")
     def setDamaged(self, damaged):
         self.damaged = damaged
     

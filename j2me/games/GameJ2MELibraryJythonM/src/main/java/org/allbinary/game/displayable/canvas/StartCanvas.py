@@ -15,10 +15,13 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.canvas.RunnableCanvas import RunnableCanvas
@@ -127,6 +130,7 @@ class StartCanvas(object):
         self.baseGameStatistics = GameStatisticsFactory.getInstance()
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", commandListener="CommandListener", highScoresFactoryInterface="HighScoresFactoryInterface", paintable="Paintable", overlayPaintable="InitUpdatePaintable", gameInitializationInterfaceFactoryInterface="BasicBuildGameInitializerFactory", isContinue="bool")
     def __init__(self, abeClientInformation, commandListener, highScoresFactoryInterface, paintable, overlayPaintable, gameInitializationInterfaceFactoryInterface, isContinue):
         StartCanvas._java_defaults(self)
         from ab.org.allbinary.game.displayable.canvas.NullWaitGameRunnable import NullWaitGameRunnable
@@ -160,6 +164,7 @@ class StartCanvas(object):
         DisplayChangeEventHandler.getInstance().addListenerInterface(self)
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -167,6 +172,7 @@ class StartCanvas(object):
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     
 
+    @java_hints(displayChangeEvent="DisplayChangeEvent")
     def onDisplayChangeEvent(self, displayChangeEvent):
         from ab.org.allbinary.graphics.Rectangle import Rectangle
         from ab.org.allbinary.graphics.displayable.event.DisplayChangeEvent import DisplayChangeEvent
@@ -226,6 +232,7 @@ class StartCanvas(object):
             return commandArray
     
 
+    @java_hints(cmdListener="CommandListener")
     def initCommands(self, cmdListener):
         from ab.javax.microedition.lcdui.Command import Command
         from ab.javax.microedition.lcdui.CommandListener import CommandListener
@@ -251,6 +258,7 @@ class StartCanvas(object):
         AllBinaryMediaManager.init(EarlySoundsFactory.getInstance())
     
 
+    @java_hints(item="Item")
     def itemStateChanged(self, item):
         from ab.javax.microedition.lcdui.Item import Item
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
@@ -281,31 +289,38 @@ class StartCanvas(object):
         return StartCanvas.id
     
 
+    @java_hints(keyCode="int")
     def keyPressed(self, keyCode):
         self.keyPressedByDevice(keyCode, 0)
     
 
+    @java_hints(keyCode="int")
     def keyReleased(self, keyCode):
         self.keyReleasedByDevice(keyCode, 0)
     
 
+    @java_hints(keyCode="int")
     def keyRepeated(self, keyCode):
         self.keyRepeatedByDevice(keyCode, 0)
     
 
+    @java_hints(keyCode="int", deviceId="int")
     def keyPressedByDevice(self, keyCode, deviceId):
         self.addGameKeyEvent(keyCode, False)
     
 
+    @java_hints(keyCode="int", deviceId="int")
     def keyReleasedByDevice(self, keyCode, deviceId):
         self.removeGameKeyEvent(keyCode, False)
     
 
+    @java_hints(keyCode="int", deviceId="int")
     def keyRepeatedByDevice(self, keyCode, deviceId):
         if self.isSingleKeyRepeatableProcessing:
             self.addGameKeyEvent(keyCode, True)
     
 
+    @java_hints(keyCode="int", repeated="bool")
     def addGameKeyEvent(self, keyCode, repeated):
         from ab.org.allbinary.game.input.GameKey import GameKey
         from ab.org.allbinary.game.input.event.DownGameKeyEventHandler import DownGameKeyEventHandler
@@ -313,7 +328,7 @@ class StartCanvas(object):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         try:
             gameKey = self.inputToGameKeyMapping.getInstanceForCanvas(self, keyCode)
-            if gameKey != self.NONE:
+            if gameKey is not self.NONE:
                 gameKeyEvent = self.gameKeyEventFactory.getInstanceForInput(self, gameKey)
                 DownGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent)
             else:
@@ -322,6 +337,7 @@ class StartCanvas(object):
             self.logUtil.put("Key Event Error", self, self.gameInputStrings.ADD_KEY_EVENT, e)
     
 
+    @java_hints(keyCode="int", repeated="bool")
     def removeGameKeyEvent(self, keyCode, repeated):
         from ab.org.allbinary.game.input.GameKey import GameKey
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
@@ -329,7 +345,7 @@ class StartCanvas(object):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         try:
             gameKey = self.inputToGameKeyMapping.getInstanceForCanvas(self, keyCode)
-            if gameKey != self.NONE:
+            if gameKey is not self.NONE:
                 gameKeyEvent = self.gameKeyEventFactory.getInstanceForInput(self, gameKey)
                 UpGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent)
             else:
@@ -359,7 +375,7 @@ class StartCanvas(object):
     def isPausable(self):
         from ab.org.allbinary.game.displayable.canvas.NullWaitGameRunnable import NullWaitGameRunnable
         from ab.org.allbinary.graphics.opengles.CurrentDisplayableFactory import CurrentDisplayableFactory
-        if CurrentDisplayableFactory.getInstance().getUsedRunnable() == NullWaitGameRunnable.getInstance():
+        if CurrentDisplayableFactory.getInstance().getUsedRunnable() is NullWaitGameRunnable.getInstance():
             return True
         else:
             return False
@@ -372,6 +388,7 @@ class StartCanvas(object):
     
 
     # throws Exception
+    @java_hints(hashtable="ABHashtable[object, object]")
     def setLoadStateHashtable(self, hashtable):
         from ab.org.allbinary.util.ABHashtable import ABHashtable
         self.logUtil.putF("Trying to continue a demo lol - only continue a game canvas not the demo", self, "setLoadStateHashtable")
@@ -391,10 +408,12 @@ class StartCanvas(object):
         return self.stdUtil.NULL_TABLE
     
 
+    @java_hints(isNotUsed="bool")
     def setHighScoreSubmitted(self, isNotUsed):
         pass
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.paintableInterface.paint(graphics)
@@ -405,6 +424,7 @@ class StartCanvas(object):
         self.progressPaintable.paint(graphics)
     
 
+    @java_hints(graphics="Graphics")
     def paintThreed(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.paintableInterface.paintThreed(graphics)
@@ -422,7 +442,7 @@ class StartCanvas(object):
     def demoStateChange(self):
         from ab.org.allbinary.game.score.HighScores import HighScores
         from ab.org.allbinary.game.score.NullHighScoresSingletonFactory import NullHighScoresSingletonFactory
-        newState = self.state + 1
+        newState = (_jw if [_jw for _jw in (self.state + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if newState > 2:
             newState = 0
         elif newState == 2:
@@ -430,7 +450,7 @@ class StartCanvas(object):
                 newState = 0
             else:
                 highScores = self.highScoresHelper.getNextHighScores()
-                if highScores == NullHighScoresSingletonFactory.getInstance():
+                if highScores is NullHighScoresSingletonFactory.getInstance():
                     newState = 0
                 else:
                     self.getRealHighScoresPaintable().setHighScores(highScores)
@@ -464,12 +484,14 @@ class StartCanvas(object):
     
 
     # throws Exception
+    @java_hints(randomValue="int")
     def createGameLayerManager(self, randomValue):
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
         raise Exception(self.commonStrings.NOT_IMPLEMENTED)
     
 
     # throws Exception
+    @java_hints(randomLevel="int")
     def createRunnable(self, randomLevel):
         raise Exception(self.commonStrings.NOT_IMPLEMENTED)
     
@@ -550,6 +572,7 @@ class StartCanvas(object):
         self.logUtil.putF(self.commonStrings.END_RUNNABLE, self, self.commonStrings.RUN)
     
 
+    @java_hints(running="bool")
     def setRunning(self, running):
         from ab.org.allbinary.J2MEUtil import J2MEUtil
         from ab.org.allbinary.graphics.opengles.CurrentDisplayableFactory import CurrentDisplayableFactory
@@ -581,6 +604,7 @@ class StartCanvas(object):
         DisplayChangeEventHandler.getInstance().removeListener(self)
     
 
+    @java_hints(gameState="GameState")
     def setGameState(self, gameState):
         from ab.org.allbinary.game.state.GameState import GameState
         pass
@@ -595,6 +619,7 @@ class StartCanvas(object):
         return self.state
     
 
+    @java_hints(state="int")
     def setState(self, state):
         self.state = state
     
@@ -609,6 +634,7 @@ class StartCanvas(object):
         return self.realHighScoresPaintable
     
 
+    @java_hints(specialAnimationInterface="SpecialAnimation")
     def setSpecialAnimationInterface(self, specialAnimationInterface):
         from ab.org.allbinary.animation.special.SpecialAnimation import SpecialAnimation
         specialAnimationInterface.setFrame(0)
@@ -620,6 +646,7 @@ class StartCanvas(object):
         return self.specialAnimationInterface
     
 
+    @java_hints(paintableInterface="PaintableInterface")
     def setPaintableInterface(self, paintableInterface):
         from ab.org.allbinary.graphics.paint.PaintableInterface import PaintableInterface
         self.paintableInterface = paintableInterface
@@ -630,6 +657,7 @@ class StartCanvas(object):
         return self.paintableInterface
     
 
+    @java_hints(defaultPaintableInterface="Paintable")
     def setDefaultPaintableInterface(self, defaultPaintableInterface):
         from ab.org.allbinary.graphics.paint.Paintable import Paintable
         self.defaultPaintableInterface = defaultPaintableInterface
@@ -645,6 +673,7 @@ class StartCanvas(object):
         return self.highScoresFactoryInterface
     
 
+    @java_hints(menuInputProcessor="BasicMenuInputProcessor")
     def setMenuInputProcessor(self, menuInputProcessor):
         self.menuInputProcessor = menuInputProcessor
     
@@ -658,6 +687,7 @@ class StartCanvas(object):
         return self.menuForm
     
 
+    @java_hints(menuForm="ScrollSelectionForm")
     def setMenuForm(self, menuForm):
         from ab.org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
         self.menuForm = menuForm
@@ -672,6 +702,7 @@ class StartCanvas(object):
         return self.overlayPaintable
     
 
+    @java_hints(basicGameDemoPaintable="StatePaintable")
     def setBasicGameDemoPaintable(self, basicGameDemoPaintable):
         from ab.org.allbinary.graphics.paint.StatePaintable import StatePaintable
         self.basicGameDemoPaintable = basicGameDemoPaintable
@@ -682,6 +713,7 @@ class StartCanvas(object):
         return self.basicGameDemoPaintable
     
 
+    @java_hints(tempWait="int")
     def setTempWait(self, tempWait):
         self.tempWait = tempWait
     

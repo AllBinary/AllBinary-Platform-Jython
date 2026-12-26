@@ -15,8 +15,10 @@
 # package org.allbinary.data.tables.user.address.shipping
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.data.tables.user.address.StreetAddressesEntity import StreetAddressesEntity
 
 
@@ -29,6 +31,7 @@ class ShippingAddressesEntity(StreetAddressesEntity):
         self.TABLENAME = "shipping"
     
 
+    @java_hints(userName="str")
     def __init__(self, userName):
         ShippingAddressesEntity._java_defaults(self)
         super(ShippingAddressesEntity, self).__init__(userName)

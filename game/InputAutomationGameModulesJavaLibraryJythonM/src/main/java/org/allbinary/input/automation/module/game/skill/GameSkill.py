@@ -15,7 +15,10 @@
 # package org.allbinary.input.automation.module.game.skill
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -32,6 +35,7 @@ class GameSkill(object):
         self.TIME_LABEL = "Time: "
     
 
+    @java_hints(gameSkillType="GameSkillType", extra="str", time="int")
     def __init__(self, gameSkillType, extra, time):
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -48,6 +52,7 @@ class GameSkill(object):
         return self.gameSkillType
     
 
+    @java_hints(gameSkillType="GameSkillType")
     def setGameSkillType(self, gameSkillType):
         self.gameSkillType = gameSkillType
     
@@ -56,6 +61,7 @@ class GameSkill(object):
         return self.extra
     
 
+    @java_hints(extra="str")
     def setExtra(self, extra):
         self.extra = extra
     
@@ -64,10 +70,12 @@ class GameSkill(object):
         return self.time
     
 
+    @java_hints(time="int")
     def setTime(self, time):
         self.time = time
     
 
+    @java_hints(gameSkillPropertyInterface="GameSkillPropertyInterface")
     def addProperty(self, gameSkillPropertyInterface):
         self.vector.add(gameSkillPropertyInterface)
     
@@ -78,6 +86,7 @@ class GameSkill(object):
     
 
     @staticmethod
+    @java_hints(gameSkillType="GameSkillType", extra="str")
     def getInstance(gameSkillType, extra):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonSeps import CommonSeps

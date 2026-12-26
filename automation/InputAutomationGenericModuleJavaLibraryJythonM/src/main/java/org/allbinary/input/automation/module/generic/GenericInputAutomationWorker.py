@@ -15,8 +15,10 @@
 # package org.allbinary.input.automation.module.generic
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.input.automation.module.AbstractInputAutomationWorker import AbstractInputAutomationWorker
 
 
@@ -38,6 +40,7 @@ class GenericInputAutomationWorker(AbstractInputAutomationWorker):
         if "genericProfile" not in vars(self): self.genericProfile = None
     
 
+    @java_hints(inputAutomationActionInterface="InputAutomationActionInterface", genericProfile="GenericProfile", motionRectangleConstraintsInterface="MotionRectangleConstraintsInterface", imageComparatorConstraintsInterface="ImageComparatorConstraintsInterface")
     def __init__(self, inputAutomationActionInterface, genericProfile, motionRectangleConstraintsInterface, imageComparatorConstraintsInterface):
         GenericInputAutomationWorker._java_defaults(self)
         from ab.org.allbinary.input.automation.module.generic.GenericProfileCaptureWorkerFactory import GenericProfileCaptureWorkerFactory
@@ -61,10 +64,10 @@ class GenericInputAutomationWorker(AbstractInputAutomationWorker):
         size = vector.size()
         for index in range(0, size):
             genericProfileDataWorkerType = vector.get(index)
-            self.logUtil.putF("Adding Listener: " + unicode(genericProfileDataWorkerType), self, self.commonStrings.CONSTRUCTOR)
-            if genericProfileDataWorkerType == GenericProfileDataWorkerType.COMPARISON:
+            self.logUtil.putF("Adding Listener: " + java_str(genericProfileDataWorkerType), self, self.commonStrings.CONSTRUCTOR)
+            if genericProfileDataWorkerType is GenericProfileDataWorkerType.COMPARISON:
                 self.getCaptureWorker().addListenerInterface(self.getImageComparisonWorker())
-            elif genericProfileDataWorkerType == GenericProfileDataWorkerType.MOTION:
+            elif genericProfileDataWorkerType is GenericProfileDataWorkerType.MOTION:
                 self.getImageComparisonWorker().addListenerInterface(self.getMotionRectanglesWorker())
     
 
@@ -86,7 +89,7 @@ class GenericInputAutomationWorker(AbstractInputAutomationWorker):
             self.logUtil.putF("Image Available", self, self.PROCESS_DATA_WORKER_RESULTS)
             self.setFrame(keyArray[len(keyArray) - 1])
             if self.getFrame() > self.lastFrame:
-                self.logUtil.putF("Processing new frame: " + unicode(self.getFrame()), self, self.PROCESS_DATA_WORKER_RESULTS)
+                self.logUtil.putF("Processing new frame: " + java_str(self.getFrame()), self, self.PROCESS_DATA_WORKER_RESULTS)
                 hashMap = self.getGenericProfile().getGenericProfileActions().getHashMap()
                 set = hashMap.keySet()
                 self.logUtil.putF("Processing " + unicode(set.size()) + "Actions", self, self.PROCESS_DATA_WORKER_RESULTS)
@@ -94,7 +97,7 @@ class GenericInputAutomationWorker(AbstractInputAutomationWorker):
                 size = len(actionNameArray)
                 for index in range(0, size):
                     actionNameString = actionNameArray[index]
-                    self.logUtil.putF("Processing Action: " + actionNameString, self, self.PROCESS_DATA_WORKER_RESULTS)
+                    self.logUtil.putF("Processing Action: " + (actionNameString if actionNameString is not None else "null"), self, self.PROCESS_DATA_WORKER_RESULTS)
                     genericProfileAction = hashMap.get(actionNameString)
                     genericProfileActionScript = genericProfileAction.getGenericProfileActionScript()
                     vector = genericProfileActionScript.getProfileActionConditionInterfaceVector()
@@ -116,6 +119,7 @@ class GenericInputAutomationWorker(AbstractInputAutomationWorker):
         return self.genericProfile
     
 
+    @java_hints(genericProfile="GenericProfile")
     def setGenericProfile(self, genericProfile):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.GenericProfile import GenericProfile
         self.genericProfile = genericProfile
@@ -125,6 +129,7 @@ class GenericInputAutomationWorker(AbstractInputAutomationWorker):
         return self.frame
     
 
+    @java_hints(frame="int")
     def setFrame(self, frame):
         self.frame = frame
 # from java.util.HashMap import HashMap

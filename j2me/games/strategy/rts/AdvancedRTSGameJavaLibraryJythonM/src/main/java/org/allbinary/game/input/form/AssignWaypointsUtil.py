@@ -15,7 +15,9 @@
 # package org.allbinary.game.input.form
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -38,6 +40,7 @@ class AssignWaypointsUtil(object):
         return AssignWaypointsUtil.instance
     
 
+    @java_hints(unitLayer="UnitLayer", ownerAdvancedRTSGameLayer="AdvancedRTSGameLayer")
     def set(self, unitLayer, ownerAdvancedRTSGameLayer):
         from ab.org.allbinary.game.input.form.PrimaryWaypointHelper import PrimaryWaypointHelper
         from ab.org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
@@ -51,12 +54,12 @@ class AssignWaypointsUtil(object):
         try:
             list_ = ownerAdvancedRTSGameLayer.getWaypointBehavior().getOwnedWaypointList()
             unitWaypointBehavior = unitLayer.getWaypointBehavior()
-            for index in range(list_.size() - 1, 0 - 1, -1):
+            for index in range((_jw if [_jw for _jw in (list_.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                 ownedWaypointLayer = list_.get(index)
                 self.WAYPOINT_EVENT.setRtsLayer(ownedWaypointLayer)
                 unitWaypointBehavior.onWaypointEvent(self.WAYPOINT_EVENT)
             waypointLayer = PrimaryWaypointHelper.getInstance().getWaypointLayer()
-            if waypointLayer != NullPathFindingLayer.NULL_PATH_FINDING_LAYER:
+            if waypointLayer is not NullPathFindingLayer.NULL_PATH_FINDING_LAYER:
                 self.WAYPOINT_EVENT.setRtsLayer(waypointLayer)
                 unitWaypointBehavior.onWaypointEvent(self.WAYPOINT_EVENT)
         except Exception as e:

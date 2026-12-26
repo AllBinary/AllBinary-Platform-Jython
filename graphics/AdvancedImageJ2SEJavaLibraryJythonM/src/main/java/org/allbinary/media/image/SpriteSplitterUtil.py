@@ -15,8 +15,11 @@
 # package org.allbinary.media.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -47,6 +50,7 @@ class SpriteSplitterUtil(object):
     
 
     # throws Exception
+    @java_hints(imageProcessorInput="ImageProcessorInput", totalFrames="int", totalAnimations="int", widthReduction="int", heightReduction="int", increaseWidth="int", increaseHeight="int", spriteType="str", visitor="ImageProcessedVisitor")
     def process(self, imageProcessorInput, totalFrames, totalAnimations, widthReduction, heightReduction, increaseWidth, increaseHeight, spriteType, visitor):
         from ab.org.allbinary.media.image.ImageUtil import ImageUtil
         from ab.org.allbinary.media.image.ImageUnifierProperties import ImageUnifierProperties
@@ -76,22 +80,22 @@ class SpriteSplitterUtil(object):
                 x = 0
                 y = 0
                 for index2 in range(0, rows):
-                    y = cellHeight * index2
+                    y = (_jw if [_jw for _jw in (cellHeight * index2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     for index3 in range(0, columns):
-                        x = cellWidth * index3
-                        generatedBufferedImageArray[index2][index3] = bufferedImage.getSubimage(x + widthReduction, y + heightReduction, cellWidth - (widthReduction * 2), cellHeight - (heightReduction * 2))
+                        x = (_jw if [_jw for _jw in (cellWidth * index3,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                        generatedBufferedImageArray[index2].__setitem__(index3, bufferedImage.getSubimage((_jw if [_jw for _jw in (x + widthReduction,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + heightReduction,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (cellWidth - (widthReduction * 2),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (cellHeight - (heightReduction * 2),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
                         if increaseWidth != 0 or increaseHeight != 0:
-                            generatedBufferedImageArray[index2][index3] = imageUtil.createBufferedImageAllowTranslate(generatedBufferedImageArray[index2][index3], cellWidth + increaseWidth, cellHeight + increaseHeight, False, True)
+                            generatedBufferedImageArray[index2].__setitem__(index3, imageUtil.createBufferedImageAllowTranslate(generatedBufferedImageArray[index2][index3], (_jw if [_jw for _jw in (cellWidth + increaseWidth,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (cellHeight + increaseHeight,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), False, True))
                         nameEnding = unicode(StringMaker().appendint(index2).append(self.commonSeps.UNDERSCORE).appendint(index3))
                         visitor.visit(generatedBufferedImageArray[index2][index3], nameEnding, index)
                 self.logUtil.putF("Processing Rows from Cells", self, self.commonStrings.RUN)
                 imageUnifierProperties = ImageUnifierProperties()
-                imageUnifierProperties.setRows(unicode(1))
-                imageUnifierProperties.setColumns(unicode(columns))
-                imageUnifierCell = ImageUnifierCell(unicode(cellWidth - (2 * widthReduction)), unicode(cellHeight - (2 * heightReduction)))
+                imageUnifierProperties.setRows((1))
+                imageUnifierProperties.setColumns((columns))
+                imageUnifierCell = ImageUnifierCell(((_jw if [_jw for _jw in (cellWidth - (2 * widthReduction),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), ((_jw if [_jw for _jw in (cellHeight - (2 * heightReduction),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
                 imageUnifierProperties.setImageUnifierCell(imageUnifierCell)
                 for index2 in range(0, rows):
-                    y = cellHeight * index2
+                    y = (_jw if [_jw for _jw in (cellHeight * index2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     tempBufferedImageArray = [None] * (columns)
                     for index3 in range(0, columns):
                         tempBufferedImageArray[index3] = generatedBufferedImageArray[index2][index3]
@@ -112,22 +116,22 @@ class SpriteSplitterUtil(object):
                 x = 0
                 y = 0
                 for index2 in range(0, rows):
-                    y = cellHeight * index2
+                    y = (_jw if [_jw for _jw in (cellHeight * index2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     for index3 in range(0, columns):
-                        x = cellWidth * index3
-                        generatedBufferedImageArray[index2][index3] = bufferedImage.getSubimage(x + widthReduction, y + heightReduction, cellWidth - (widthReduction * 2), cellHeight - (heightReduction * 2))
+                        x = (_jw if [_jw for _jw in (cellWidth * index3,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                        generatedBufferedImageArray[index2].__setitem__(index3, bufferedImage.getSubimage((_jw if [_jw for _jw in (x + widthReduction,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + heightReduction,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (cellWidth - (widthReduction * 2),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (cellHeight - (heightReduction * 2),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
                         if increaseWidth != 0 or increaseHeight != 0:
-                            generatedBufferedImageArray[index2][index3] = ImageUtil.getInstance().createBufferedImageAllowTranslate(generatedBufferedImageArray[index2][index3], cellWidth + increaseWidth, cellHeight + increaseHeight, False, True)
+                            generatedBufferedImageArray[index2].__setitem__(index3, ImageUtil.getInstance().createBufferedImageAllowTranslate(generatedBufferedImageArray[index2][index3], (_jw if [_jw for _jw in (cellWidth + increaseWidth,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (cellHeight + increaseHeight,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), False, True))
                         nameEnding = unicode(StringMaker().append(self.commonStrings.DIRECTION_NAME[index2]).append(self.commonSeps.UNDERSCORE).appendint(index3))
                         visitor.visit(generatedBufferedImageArray[index2][index3], nameEnding, index)
                 imageUnifierProperties = ImageUnifierProperties()
-                imageUnifierProperties.setRows(unicode(1))
-                imageUnifierProperties.setColumns(unicode(columns))
-                imageUnifierCell = ImageUnifierCell(unicode(cellWidth - (2 * widthReduction)) + increaseWidth, unicode(cellHeight - (2 * heightReduction) + increaseHeight))
+                imageUnifierProperties.setRows((1))
+                imageUnifierProperties.setColumns((columns))
+                imageUnifierCell = ImageUnifierCell(((_jw if [_jw for _jw in (cellWidth - (2 * widthReduction),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + increaseWidth, ((_jw if [_jw for _jw in (cellHeight - (2 * heightReduction) + increaseHeight,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
                 imageUnifierProperties.setImageUnifierCell(imageUnifierCell)
                 self.logUtil.putF("Processing Rows from Cells for each Direction", self, self.commonStrings.RUN)
                 for index2 in range(0, rows):
-                    y = cellHeight * index2
+                    y = (_jw if [_jw for _jw in (cellHeight * index2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     tempBufferedImageArray = [None] * (columns)
                     for index3 in range(0, columns):
                         tempBufferedImageArray[index3] = generatedBufferedImageArray[index2][index3]

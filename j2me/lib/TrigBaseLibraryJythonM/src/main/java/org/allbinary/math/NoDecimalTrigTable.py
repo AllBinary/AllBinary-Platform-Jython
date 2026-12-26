@@ -15,8 +15,11 @@
 # package org.allbinary.math
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -42,11 +45,11 @@ class NoDecimalTrigTable(object):
         from ab.org.allbinary.math.AngleFactory import AngleFactory
         from ab.jsinterop.annotations.JsConstructor import JsConstructor
         NoDecimalTrigTable._init_fields(self)
-        TOTAL_ANGLE = int(AngleFactory.getInstance().TOTAL_ANGLE)
-        MAX_VALUE = (int(2147483647))
+        TOTAL_ANGLE = AngleFactory.getInstance().TOTAL_ANGLE
+        MAX_VALUE = (2147483647)
         self.noDecimalSin = [0] * (TOTAL_ANGLE)
         self.noDecimalCos = [0] * (TOTAL_ANGLE)
-        self.noDecimalTan = [0] * (TOTAL_ANGLE + 1)
+        self.noDecimalTan = [0] * (((((TOTAL_ANGLE + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         self.noDecimalSin[0] = 0
         self.noDecimalSin[1] = 174
         self.noDecimalSin[2] = 348
@@ -1130,34 +1133,38 @@ class NoDecimalTrigTable(object):
         self.noDecimalTan[0] = -174
     
 
+    @java_hints(angle="int")
     def sin(self, angle):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         return self.noDecimalSin[angle]
     
 
+    @java_hints(angle="int")
     def cos(self, angle):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         return self.noDecimalCos[angle]
     
 
+    @java_hints(angle="int")
     def tan(self, angle):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         return self.noDecimalTan[angle]
     
 
     # throws Exception
+    @java_hints(dx="int", dy="int")
     def antiTan(self, dx, dy):
         from ab.org.allbinary.math.PositionStrings import PositionStrings
         from ab.org.allbinary.math.PositionStrings import PositionStrings
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonSeps import CommonSeps
         from ab.jsinterop.annotations.JsMethod import JsMethod
-        MAX_VALUE = (int(2147483647))
-        MIN_VALUE = (int(-2147483648))
-        ratio = (MAX_VALUE - 1)
+        MAX_VALUE = (2147483647)
+        MIN_VALUE = (-2147483648)
+        ratio = ((_jw if [_jw for _jw in (MAX_VALUE - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000))
         if dy != 0:
             dxl = (dx)
-            ratio = int(self.SCALE * dxl / dy)
+            ratio = java_ldiv((_jw if [_jw for _jw in (self.SCALE * dxl,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000), dy)
             if dx <= 0 and dy < 0:
                 ratio = self.mathUtil.abslong(ratio)
         if (dx >= 0 and dy < 0):
@@ -1172,7 +1179,7 @@ class NoDecimalTrigTable(object):
                 if ratio < self.noDecimalTan[index] and ratio >= self.noDecimalTan[index - 1]:
                     return (((int(index) + 32768) % 65536 - 32768))
         elif (dx < 0 and dy > 0):
-            for index in range((len(self.noDecimalTan) - 1), 270, -1):
+            for index in range(((_jw if [_jw for _jw in (len(self.noDecimalTan) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), 270, -1):
                 if ratio < self.noDecimalTan[index]:
                     if ratio >= self.noDecimalTan[index - 1]:
                         return (((int(index) + 32768) % 65536 - 32768))
@@ -1195,6 +1202,7 @@ class NoDecimalTrigTable(object):
     
 
     # throws Exception
+    @java_hints(screenX="int", screenY="int", targetX="int", targetY="int")
     def antiTanDebug(self, screenX, screenY, targetX, targetY):
         from ab.org.allbinary.math.AngleFactory import AngleFactory
         from ab.org.allbinary.math.PositionStrings import PositionStrings
@@ -1208,20 +1216,20 @@ class NoDecimalTrigTable(object):
         TARGET_ANGLE = " Targeting angle: "
         stringMaker = StringMaker()
         PreLogUtil.put(unicode(stringMaker.append("screenX: ").appendint(screenX).append(" screenY: ").appendint(screenY).append(" targetX: ").appendint(targetX).append(" targetY: ").appendint(targetY)), self, METHOD_NAME)
-        targetX2 = -targetX
-        targetY2 = -targetY
-        screenX2 = -screenX
-        screenY2 = -screenY
+        targetX2 = (_jw if [_jw for _jw in (-targetX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        targetY2 = (_jw if [_jw for _jw in (-targetY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        screenX2 = (_jw if [_jw for _jw in (-screenX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        screenY2 = (_jw if [_jw for _jw in (-screenY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         dx = [0] * (4)
-        dx[0] = (screenX - targetX)
-        dx[1] = (screenX - targetX2)
-        dx[2] = (screenX2 - targetX)
-        dx[3] = (screenX2 - targetX2)
+        dx[0] = ((_jw if [_jw for _jw in (screenX - targetX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        dx[1] = ((_jw if [_jw for _jw in (screenX - targetX2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        dx[2] = ((_jw if [_jw for _jw in (screenX2 - targetX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        dx[3] = ((_jw if [_jw for _jw in (screenX2 - targetX2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         dy = [0] * (4)
-        dy[0] = (screenY - targetY)
-        dy[1] = (screenY - targetY2)
-        dy[2] = (screenY2 - targetY)
-        dy[3] = (screenY2 - targetY2)
+        dy[0] = ((_jw if [_jw for _jw in (screenY - targetY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        dy[1] = ((_jw if [_jw for _jw in (screenY - targetY2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        dy[2] = ((_jw if [_jw for _jw in (screenY2 - targetY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        dy[3] = ((_jw if [_jw for _jw in (screenY2 - targetY2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         angleOfTarget = 0
         angleFactory = AngleFactory.getInstance()
         angle = None

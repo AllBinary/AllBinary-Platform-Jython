@@ -15,10 +15,13 @@
 # package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.input.automation.module.actions.script.condition.processors.output.BasicProfileActionScriptOutput import BasicProfileActionScriptOutput
 from ab.org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputInterface import ImageActionScriptOutputInterface
@@ -50,6 +53,7 @@ class ImageActionScriptOutput(object):
             ImageActionScriptOutput._constructor0(self, *args)
     
 
+    @java_hints(node="Node")
     def _constructor1(self, node):
         ImageActionScriptOutput._java_defaults(self)
         from ab.org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData import ImageActionScriptOutputData
@@ -70,13 +74,13 @@ class ImageActionScriptOutput(object):
             nodeList = actionNode.getChildNodes()
             for index in range(0, nodeList.getLength()):
                 childNode = nodeList.item(index)
-                if childNode.getNodeName().compareTo(ImageActionScriptOutputData.SAVE) == 0:
+                if java_compare_to(childNode.getNodeName(), ImageActionScriptOutputData.SAVE) == 0:
                     booleanString = DomNodeHelper.getTextNodeValue(childNode)
                     self.setSaved(booleanString)
-                elif childNode.getNodeName().compareTo(ImageActionScriptOutputData.DISPLAY) == 0:
+                elif java_compare_to(childNode.getNodeName(), ImageActionScriptOutputData.DISPLAY) == 0:
                     booleanString = DomNodeHelper.getTextNodeValue(childNode)
                     self.setSaved(booleanString)
-                elif childNode.getNodeName().compareTo(ImageActionScriptOutputData.TYPES) == 0:
+                elif java_compare_to(childNode.getNodeName(), ImageActionScriptOutputData.TYPES) == 0:
                     self.setImageTypes(ImageTypes(childNode))
                 else:
                     raise Exception("Action Script Output Unknown Node")
@@ -107,13 +111,14 @@ class ImageActionScriptOutput(object):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.StdUtil import StdUtil
         hashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(ImageActionScriptOutputData.DISPLAY, unicode(java_predicate(self, "isDisplay")))
-        hashMap.put(ImageActionScriptOutputData.SAVE, unicode(java_predicate(self, "isSaved")))
-        self.logUtil.putF("HashMap: " + unicode(hashMap), self, "toHashMap()")
+        hashMap.put(ImageActionScriptOutputData.DISPLAY, java_str(java_predicate(self, "isDisplay")))
+        hashMap.put(ImageActionScriptOutputData.SAVE, java_str(java_predicate(self, "isSaved")))
+        self.logUtil.putF("HashMap: " + (_js if [_js for _js in (unicode(hashMap),)][0] is not None else "null"), self, "toHashMap()")
         return hashMap
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData import ImageActionScriptOutputData
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
@@ -127,6 +132,7 @@ class ImageActionScriptOutput(object):
     
 
     # throws Exception
+    @java_hints(frame="int")
     def process(self, frame):
         from ab.org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputProcessor import ImageActionScriptOutputProcessor
         ImageActionScriptOutputProcessor.process(self, frame)
@@ -140,6 +146,7 @@ class ImageActionScriptOutput(object):
         return self.saved
     
 
+    @java_hints(saved="bool")
     def setSaved(self, saved):
         self.saved = saved
     
@@ -148,6 +155,7 @@ class ImageActionScriptOutput(object):
         return self.display
     
 
+    @java_hints(display="bool")
     def setDisplay(self, display):
         self.display = display
     
@@ -172,6 +180,7 @@ class ImageActionScriptOutput(object):
         return self.imageTypes
     
 
+    @java_hints(imageTypes="ImageTypes")
     def setImageTypes(self, imageTypes):
         self.imageTypes = imageTypes
 # from java.util.HashMap import HashMap

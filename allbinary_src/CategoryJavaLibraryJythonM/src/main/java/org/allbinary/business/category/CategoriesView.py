@@ -15,7 +15,9 @@
 # package org.allbinary.business.category
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -25,12 +27,14 @@ class CategoriesView(DomNodeInterface):
         if "categoryInterface" not in vars(self): self.categoryInterface = None
     
 
+    @java_hints(categoryInterface="CategoryInterface")
     def __init__(self, categoryInterface):
         CategoriesView._init_fields(self)
         self.categoryInterface = categoryInterface
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.business.category.CategoryView import CategoryView
         from ab.org.w3c.dom.Document import Document

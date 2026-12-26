@@ -15,8 +15,10 @@
 # package org.allbinary.media.graphics.geography.map.racetrack.drop
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.media.graphics.geography.map.drop.BaseDropCellPositionGenerator import BaseDropCellPositionGenerator
 
 
@@ -56,18 +58,20 @@ class RaceTrackDropCellPositionGenerator(BaseDropCellPositionGenerator):
     
 
     # throws Exception
+    @java_hints(geographicMapCellPosition="GeographicMapCellPosition")
     def isDropAllowedAt(self, geographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         from ab.org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType import RaceTrackGeographicMapCellType
         from ab.org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory import RaceTrackGeographicMapCellTypeFactory
         raceTrackGeographicMapCellType = self.raceTrackGeographicMap.getCellTypeAt(geographicMapCellPosition)
         raceTrackGeographicMapCellTypeFactory = self.raceTrackGeographicMapCellTypeFactory
-        if raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE or raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory.VERTICAL_STRAIGHT_ROAD_CELL_TYPE:
+        if raceTrackGeographicMapCellType is raceTrackGeographicMapCellTypeFactory.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE or raceTrackGeographicMapCellType is raceTrackGeographicMapCellTypeFactory.VERTICAL_STRAIGHT_ROAD_CELL_TYPE:
             return True
         return False
     
 
     # throws Exception
+    @java_hints(allBinaryGameLayerManager="AllBinaryGameLayerManager", geographicMapInterface="BasicGeographicMap")
     def update(self, allBinaryGameLayerManager, geographicMapInterface):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
@@ -84,7 +88,7 @@ class RaceTrackDropCellPositionGenerator(BaseDropCellPositionGenerator):
         roadGeographicMapCellHistory = RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance()
         trackedList = roadGeographicMapCellHistory.getTracked()
         geographicMapCellPosition = None
-        lastIndex = trackedList.size() - 1
+        lastIndex = (_jw if [_jw for _jw in (trackedList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         total = 0
         ahead = 0
         for index in range(lastIndex, 0, -1):
@@ -92,19 +96,20 @@ class RaceTrackDropCellPositionGenerator(BaseDropCellPositionGenerator):
             total = 0
             ahead = index
             while self.isDropAllowedAt(trackedList.get(ahead)):
-                total += 1
+                total = total + 1 if total != 2147483647 else -2147483648
                 if total > self.STRAIGHTAWAY:
                     self.list_.add(geographicMapCellPosition)
                     break
-                ahead += 1
+                ahead = ahead + 1 if ahead != 2147483647 else -2147483648
                 if ahead > lastIndex:
                     break
         size = self.list_.size()
-        for index in range(size - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             self.drop(allBinaryGameLayerManager, index)
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processTick(self, allBinaryLayerManager):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         from ab.org.allbinary.time.GameTickTimeDelayHelperFactory import GameTickTimeDelayHelperFactory
@@ -114,6 +119,7 @@ class RaceTrackDropCellPositionGenerator(BaseDropCellPositionGenerator):
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager", index="int")
     def drop(self, allBinaryLayerManager, index):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager

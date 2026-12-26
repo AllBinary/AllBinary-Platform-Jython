@@ -15,9 +15,11 @@
 # package org.allbinary.animation.text
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.animation.IndexedAnimation import IndexedAnimation
 from ab.org.allbinary.game.input.event.RawKeyEventListener import RawKeyEventListener
@@ -42,6 +44,7 @@ class CustomTextBoxIndexedAnimation(object):
         self.textChangeListener = TextChangeListener.getInstance()
     
 
+    @java_hints(customTextBox="CustomTextBox")
     def __init__(self, customTextBox):
         CustomTextBoxIndexedAnimation._java_defaults(self)
         from ab.org.allbinary.animation.AnimationBehavior import AnimationBehavior
@@ -51,21 +54,25 @@ class CustomTextBoxIndexedAnimation(object):
         self.customTextBox = customTextBox
     
 
+    @java_hints(basicColor="BasicColor")
     def setBasicColorP(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         self.customTextBox.getTextFieldItem().setForegroundBasicColorP(basicColor)
     
 
+    @java_hints(basicColor="BasicColor")
     def setBackgroundBasicColorP(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         self.customTextBox.getTextFieldItem().setBackgroundBasicColorP(basicColor)
     
 
+    @java_hints(text="str", textChangeListener="TextChangeListener")
     def setTextWithOnMeasure(self, text, textChangeListener):
         self.setText(text)
         self.textChangeListener = textChangeListener
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.org.allbinary.animation.text.TextChangeListener import TextChangeListener
         from ab.javax.microedition.lcdui.Font import Font
@@ -75,6 +82,7 @@ class CustomTextBoxIndexedAnimation(object):
         self.textChangeListener = TextChangeListener.getInstance()
     
 
+    @java_hints(text="str")
     def setText(self, text):
         if self.lastText != text:
             self.hasChanged = True
@@ -86,6 +94,7 @@ class CustomTextBoxIndexedAnimation(object):
         return self.customTextBox.getTextFieldItem().getString()
     
 
+    @java_hints(keyCode="int", deviceId="int", repeated="bool")
     def onEventRaw(self, keyCode, deviceId, repeated):
         self.customTextBox.onEventRaw(keyCode, deviceId, repeated)
     
@@ -94,11 +103,13 @@ class CustomTextBoxIndexedAnimation(object):
         return self.customTextBox.getTextFieldItem().getFontHeight()
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.customTextBox.paintXY(graphics, x, y)
     
 
+    @java_hints(graphics="Graphics", x="int", y="int", z="int")
     def paintThreedXYZ(self, graphics, x, y, z):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass

@@ -15,9 +15,12 @@
 # package org.allbinary.data.tables.user.commerce.inventory.item
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 from ab.org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityInterface import InventoryEntityInterface
@@ -47,6 +50,7 @@ class InventoryEntity(object):
         self.setTableName(self.tableName)
     
 
+    @java_hints(values="BasicArrayList")
     def insert(self, values):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -60,6 +64,7 @@ class InventoryEntity(object):
                 self.logUtil.put(self.commonStrings.FAILURE, self, self.INSERT, e)
     
 
+    @java_hints(value="str")
     def delete(self, value):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
@@ -73,6 +78,7 @@ class InventoryEntity(object):
     
 
     # throws Exception
+    @java_hints(storeFrontInterface="StoreFrontInterface")
     def getItems(self, storeFrontInterface):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -84,7 +90,7 @@ class InventoryEntity(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-            self.logUtil.putF("Getting Items For: " + storeFrontInterface.getName(), self, "getItems")
+            self.logUtil.putF("Getting Items For: " + (_js if [_js for _js in (storeFrontInterface.getName(),)][0] is not None else "null"), self, "getItems")
         itemVector = BasicArrayListD()
         keysAndValues = StdUtil.getInstance().createHashMap()
         itemHashMapVector = java_super_call(super(InventoryEntity, self), "getRows", keysAndValues)
@@ -99,6 +105,7 @@ class InventoryEntity(object):
     
 
     # throws MoneyException
+    @java_hints(id="str")
     def getItem(self, id):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.user.commerce.inventory.item.BasicItem import BasicItem
@@ -114,6 +121,7 @@ class InventoryEntity(object):
             return None
     
 
+    @java_hints(id="str")
     def getWeight(self, id):
         return java_super_call(super(InventoryEntity, self), "getField", self.basicItemData.ID, id, self.basicItemData.WEIGHT)
     
@@ -193,6 +201,7 @@ class InventoryEntity(object):
         return java_super_call(super(InventoryEntity, self), "createTable", self.createTableStatement())
     
 
+    @java_hints(updatedValues="HashMap")
     def update(self, updatedValues):
         from ab.java.util.HashMap import HashMap
         java_super_call(super(InventoryEntity, self), "updateWhere", self.basicItemData.ID, updatedValues.get(self.basicItemData.ID), updatedValues)
@@ -202,6 +211,7 @@ class InventoryEntity(object):
         return java_super_call(super(InventoryEntity, self), "dropTable")
     
 
+    @java_hints(key="str", value="str")
     def deleteWhere(self, key, value):
         java_super_call(super(InventoryEntity, self), "deleteWhere", key, value)
 # from java.util.HashMap import HashMap

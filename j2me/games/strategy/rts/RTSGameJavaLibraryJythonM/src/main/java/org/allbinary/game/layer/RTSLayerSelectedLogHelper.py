@@ -15,8 +15,11 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.layer.RTSLayerLogHelper import RTSLayerLogHelper
 
@@ -50,6 +53,7 @@ class RTSLayerSelectedLogHelper(RTSLayerLogHelper):
         return RTSLayerSelectedLogHelper.instanceC
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface", pathsList="BasicArrayList")
     def setClosestGeographicMapCellHistory(self, associatedAdvancedRTSGameLayer, pathsList):
         from ab.org.allbinary.string.CommonLabels import CommonLabels
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -65,6 +69,7 @@ class RTSLayerSelectedLogHelper(RTSLayerLogHelper):
         self.logUtil.putF(unicode(stringBuffer), self, "selected: setClosestGeographicMapCellHistory")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface", nextUnvisitedPathGeographicMapCellPosition="GeographicMapCellPosition", dx="int", dy="int", reason="str")
     def trackTo(self, associatedAdvancedRTSGameLayer, nextUnvisitedPathGeographicMapCellPosition, dx, dy, reason):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
@@ -83,6 +88,7 @@ class RTSLayerSelectedLogHelper(RTSLayerLogHelper):
         self.logUtil.putF(unicode(stringBuffer), self, "selected: trackTo")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface", dx="int", dy="int", angleInfo="AngleInfo", angle="int", movementAngle="NamedAngle", evading="bool", targetAngle="int")
     def turnTo(self, associatedAdvancedRTSGameLayer, dx, dy, angleInfo, angle, movementAngle, evading, targetAngle):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.math.AngleInfo import AngleInfo
@@ -110,67 +116,80 @@ class RTSLayerSelectedLogHelper(RTSLayerLogHelper):
         self.logUtil.putF(unicode(stringBuffer), self, self.TRACKTO_TURNTO)
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface")
     def doneMoving(self, associatedAdvancedRTSGameLayer):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.logUtil.putF(unicode(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - done moving 0,0")), self, self.TRACKTO_TURNTO)
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface")
     def closeEnough(self, associatedAdvancedRTSGameLayer):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.logUtil.putF(unicode(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - close enough")), self, self.TRACKTO_TURNTO)
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface")
     def movingLeft(self, associatedAdvancedRTSGameLayer):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.logUtil.putF(unicode(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - allow movingLeft")), self, self.TRACKTO_TURNTO)
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface")
     def movingRight(self, associatedAdvancedRTSGameLayer):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.logUtil.putF(unicode(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - allow movingRight")), self, self.TRACKTO_TURNTO)
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface")
     def movingUp(self, associatedAdvancedRTSGameLayer):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.logUtil.putF(unicode(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - allow movingUp")), self, self.TRACKTO_TURNTO)
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface")
     def movingDown(self, associatedAdvancedRTSGameLayer):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.logUtil.putF(unicode(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - allow movingDown")), self, self.TRACKTO_TURNTO)
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface")
     def currentMoveEnded(self, associatedAdvancedRTSGameLayer):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.logUtil.putF(unicode(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - correct angle, but movement not needed for current deltas so reseting movement angle")), self, self.TRACKTO_TURNTO)
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface")
     def evade(self, associatedAdvancedRTSGameLayer):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.logUtil.putF(unicode(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - evade")), self, self.TRACKTO_TURNTO)
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface")
     def rotateLeft(self, associatedAdvancedRTSGameLayer):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.logUtil.putF(unicode(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - rotating left")), self, self.TRACKTO_TURNTO)
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface")
     def rotateRight(self, associatedAdvancedRTSGameLayer):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.logUtil.putF(unicode(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - rotating right")), self, self.TRACKTO_TURNTO)
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface", movementAngle="NamedAngle")
     def handle(self, associatedAdvancedRTSGameLayer, movementAngle):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.math.NamedAngle import NamedAngle
         self.logUtil.putF(unicode(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - movementAngle: ").append(movementAngle.name).append(self.commonSeps.FORWARD_SLASH).appendshort(((int(movementAngle.getValue()) + 32768) % 65536 - 32768))), self, self.TRACKTO_TURNTO)
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface")
     def noRotation(self, associatedAdvancedRTSGameLayer):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.logUtil.putF(unicode(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - Do not rotate")), self, self.TRACKTO_TURNTO)
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface", geographicMapCellHistory="GeographicMapCellHistory", currentGeographicMapCellPosition="GeographicMapCellPosition", pathList="BasicArrayList")
     def notOnPath(self, associatedAdvancedRTSGameLayer, geographicMapCellHistory, currentGeographicMapCellPosition, pathList):
         from ab.org.allbinary.string.CommonSeps import CommonSeps
         from ab.org.allbinary.logic.string.StringMaker import StringMaker

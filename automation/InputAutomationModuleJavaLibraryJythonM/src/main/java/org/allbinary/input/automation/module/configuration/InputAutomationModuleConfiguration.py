@@ -15,7 +15,9 @@
 # package org.allbinary.input.automation.module.configuration
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class InputAutomationModuleConfiguration(object):
@@ -44,6 +46,7 @@ class InputAutomationModuleConfiguration(object):
         InputAutomationModuleConfiguration._init_fields(self)
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", node="Node")
     def _constructor2(self, abeClientInformation, node):
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         from ab.org.w3c.dom.Node import Node
@@ -51,6 +54,7 @@ class InputAutomationModuleConfiguration(object):
         self.init(abeClientInformation, node)
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", name="str", className="str")
     def _constructor3(self, abeClientInformation, name, className):
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         InputAutomationModuleConfiguration._init_fields(self)
@@ -59,6 +63,7 @@ class InputAutomationModuleConfiguration(object):
         self.init(abeClientInformation)
     
 
+    @java_hints(inputAutomationModuleInterface="InputAutomationModuleFactoryInterface")
     def _constructor1(self, inputAutomationModuleInterface):
         from ab.org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
         InputAutomationModuleConfiguration._init_fields(self)
@@ -67,6 +72,7 @@ class InputAutomationModuleConfiguration(object):
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface", node="Node")
     def init_j2(self, abeClientInformation, node):
         from ab.org.allbinary.business.DynamicObjectData import DynamicObjectData
         from ab.org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
@@ -84,16 +90,17 @@ class InputAutomationModuleConfiguration(object):
             else:
                 self.logUtil.putF("Class Node Null", self, self.commonStrings.INIT)
         else:
-            self.logUtil.putF(unicode(InputAutomationData.NAME) + " Node Has No Children", self, "Contructor")
+            self.logUtil.putF((InputAutomationData.NAME if InputAutomationData.NAME is not None else "null") + " Node Has No Children", self, "Contructor")
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface")
     def init_j1(self, abeClientInformation):
         from ab.org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
         from ab.org.allbinary.logic.system.loader.AbeFactory import AbeFactory
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         try:
-            self.logUtil.putF("Name: " + self.getName(), self, self.commonStrings.INIT)
-            self.logUtil.putF("ClassName: " + self.className, self, self.commonStrings.INIT)
+            self.logUtil.putF("Name: " + (_js if [_js for _js in (self.getName(),)][0] is not None else "null"), self, self.commonStrings.INIT)
+            self.logUtil.putF("ClassName: " + (self.className if self.className is not None else "null"), self, self.commonStrings.INIT)
             self.setInputAutomationModuleInterface(AbeFactory.getInstance().getInstance().getInstance(abeClientInformation, self.getClassName()))
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
@@ -106,6 +113,7 @@ class InputAutomationModuleConfiguration(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toDomNode(self, document):
         from ab.org.allbinary.business.DynamicObjectData import DynamicObjectData
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
@@ -122,8 +130,9 @@ class InputAutomationModuleConfiguration(object):
         return self.name
     
 
+    @java_hints(name="str")
     def setName(self, name):
-        self.logUtil.putF("Name: " + name, self, "setName")
+        self.logUtil.putF("Name: " + (name if name is not None else "null"), self, "setName")
         self.name = name
     
 
@@ -131,8 +140,9 @@ class InputAutomationModuleConfiguration(object):
         return self.className
     
 
+    @java_hints(className="str")
     def setClassName(self, className):
-        self.logUtil.putF("ClassName : " + className, self, "setClassName")
+        self.logUtil.putF("ClassName : " + (className if className is not None else "null"), self, "setClassName")
         self.className = className
     
 
@@ -141,9 +151,10 @@ class InputAutomationModuleConfiguration(object):
         return self.inputAutomationModuleInterface
     
 
+    @java_hints(inputAutomationModuleInterface="InputAutomationModuleFactoryInterface")
     def setInputAutomationModuleInterface(self, inputAutomationModuleInterface):
         from ab.org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-        self.logUtil.putF("InputAutomationModuleFactoryInterface : " + unicode(inputAutomationModuleInterface), self, "setInputAutomationModuleInterface")
+        self.logUtil.putF("InputAutomationModuleFactoryInterface : " + java_str(inputAutomationModuleInterface), self, "setInputAutomationModuleInterface")
         self.inputAutomationModuleInterface = inputAutomationModuleInterface
         self.setName(self.inputAutomationModuleInterface.getName())
 # from javax.xml.bind.annotation.XmlAccessType import XmlAccessType

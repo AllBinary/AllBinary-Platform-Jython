@@ -15,8 +15,10 @@
 # package org.allbinary.android.activity
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.android.app.Activity import Activity
 from ab.org.allbinary.android.GenericMotionEventVerifyInterface import GenericMotionEventVerifyInterface
@@ -34,32 +36,38 @@ class MidletActivityBase(object):
         super(MidletActivityBase, self).__init__()
     
 
+    @java_hints(gameFeatureEvent="GameFeatureEvent")
     def onGameFeatureChange(self, gameFeatureEvent):
         from ab.org.allbinary.game.configuration.event.GameFeatureEvent import GameFeatureEvent
         pass
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         pass
     
 
+    @java_hints(gameInitializedEvent="GameInitializedEvent")
     def onGameInitialized(self, gameInitializedEvent):
         from ab.org.allbinary.game.configuration.event.GameInitializedEvent import GameInitializedEvent
         pass
     
 
     # throws Exception
+    @java_hints(value="int", text="str")
     def onSetProgress(self, value, text):
         pass
     
 
     # throws Exception
+    @java_hints(animationSequence="list[int]")
     def onDismissProgress(self, animationSequence):
         pass
     
 
     # throws Exception
+    @java_hints(indeterminate="bool", animationSequence="list[int]")
     def onShowProgress(self, indeterminate, animationSequence):
         pass
     
@@ -74,11 +82,13 @@ class MidletActivityBase(object):
         raise RuntimeError()
     
 
+    @java_hints(keyInputView="View")
     def setKeyInputView(self, keyInputView):
         from ab.android.view.View import View
         pass
     
 
+    @java_hints(event="MotionEvent")
     def onGenericMotionEvent(self, event):
         from ab.android.view.MotionEvent import MotionEvent
         raise RuntimeError()

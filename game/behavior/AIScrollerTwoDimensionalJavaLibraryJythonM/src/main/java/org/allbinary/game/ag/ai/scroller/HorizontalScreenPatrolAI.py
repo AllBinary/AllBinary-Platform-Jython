@@ -15,10 +15,12 @@
 # package org.allbinary.game.ag.ai.scroller
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.ai.BasicAI import BasicAI
 
@@ -51,6 +53,7 @@ class HorizontalScreenPatrolAI(BasicAI):
         if "sound" not in vars(self): self.sound = None
     
 
+    @java_hints(hashtable="ABHashtable[object, object]", ownerLayerInterface="AllBinaryLayer", gameInput="GameInput")
     def __init__(self, hashtable, ownerLayerInterface, gameInput):
         HorizontalScreenPatrolAI._java_defaults(self)
         from ab.org.allbinary.game.input.GameInput import GameInput
@@ -65,6 +68,7 @@ class HorizontalScreenPatrolAI(BasicAI):
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processAI(self, allBinaryLayerManager):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
@@ -90,7 +94,7 @@ class HorizontalScreenPatrolAI(BasicAI):
                 if self.firedIndex > FIRE:
                     self.firedIndex = 0
                     self.firingX = -2147483648
-                self.firedIndex += 1
+                self.firedIndex = self.firedIndex + 1 if self.firedIndex != 2147483647 else -2147483648
     
 
     def nextDirection(self):

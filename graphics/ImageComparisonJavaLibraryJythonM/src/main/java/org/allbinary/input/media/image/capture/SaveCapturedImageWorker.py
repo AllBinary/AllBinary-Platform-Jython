@@ -15,8 +15,10 @@
 # package org.allbinary.input.media.image.capture
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
@@ -57,19 +59,23 @@ class SaveCapturedImageWorker(object):
         return self.running
     
 
+    @java_hints(running="bool")
     def setRunning(self, running):
         with self._lock:
             return SaveCapturedImageWorker.__dict__["_setRunning_unlocked"].__get__(self, SaveCapturedImageWorker)(running)
 
+    @java_hints(running="bool")
     def _setRunning_unlocked(self, running):
         self.running = running
     
 
+    @java_hints(capturedImageEvent="CapturedImageWorkerResultsEvent")
     def onCaptureEvent(self, capturedImageEvent):
         self.capturedImageWorkerResultsEventVector.add(capturedImageEvent)
         self.run()
     
 
+    @java_hints(allBinaryEventObject="AllBinaryEventObject")
     def onEvent(self, allBinaryEventObject):
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         self.onCaptureEvent(allBinaryEventObject)
@@ -88,7 +94,7 @@ class SaveCapturedImageWorker(object):
             screenBufferedImage = capturedImageWorkerResultsEvent.getBufferedImage()
             CapturedImageInputOutput().save(screenBufferedImage, capturedImageWorkerResultsEvent.getFrame())
             self.capturedImageWorkerResultsEventVector.remove(capturedImageWorkerResultsEvent)
-            self.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, self.commonStrings.RUN)
+            self.logUtil.putF((_js if [_js for _js in (CommonLabels.getInstance().ELAPSED,)][0] is not None else "null") + java_str(timeHelper.getElapsedTNT()), self, self.commonStrings.RUN)
             self.setRunning(False)
             self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
         except Exception as e:

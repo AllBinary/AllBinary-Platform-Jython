@@ -7,7 +7,9 @@
 # package org.allbinary.logic.system.security.licensing
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -24,10 +26,12 @@ class InApplicationPurchaseFactory(object):
         pass
     
 
+    @java_hints(anyType="object", stateObject="object")
     def init(self, anyType, stateObject):
         pass
     
 
+    @java_hints(anyType="object", stateObject="object")
     def onCreate(self, anyType, stateObject):
         pass
     
@@ -36,10 +40,12 @@ class InApplicationPurchaseFactory(object):
         pass
     
 
+    @java_hints(requestCode="int", resultCode="int", data="object")
     def onResult(self, requestCode, resultCode, data):
         pass
     
 
+    @java_hints(anyType="object")
     def onSaveState(self, anyType):
         pass
     
@@ -52,14 +58,17 @@ class InApplicationPurchaseFactory(object):
         pass
     
 
+    @java_hints(lockableFeature="LockableFeature")
     def purchase(self, lockableFeature):
         pass
     
 
+    @java_hints(lockableFeature="LockableFeature")
     def isPurchased(self, lockableFeature):
         return False
     
 
+    @java_hints(lockableFeature="LockableFeature")
     def add(self, lockableFeature):
         pass
     

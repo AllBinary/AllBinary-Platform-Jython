@@ -15,7 +15,9 @@
 # package org.allbinary.input.motion.button
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -46,14 +48,16 @@ class TouchButtonFactory(object):
         self.toggle(False, self.LIST)
     
 
+    @java_hints(save="bool", list_="BasicArrayList")
     def toggle(self, save, list_):
         with self._lock:
             return TouchButtonFactory.__dict__["_toggle_unlocked"].__get__(self, TouchButtonFactory)(save, list_)
 
+    @java_hints(save="bool", list_="BasicArrayList")
     def _toggle_unlocked(self, save, list_):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        if list_ != BasicArrayListUtil.getInstance().getImmutableInstance():
+        if list_ is not BasicArrayListUtil.getInstance().getImmutableInstance():
             self.savedList = list_
             if not (self.saved):
                 self.list_ = self.savedList
@@ -71,6 +75,7 @@ class TouchButtonFactory(object):
     
 
     # throws Exception
+    @java_hints(list_="BasicArrayList")
     def setList(self, list_):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         if list_ is None:

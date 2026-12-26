@@ -15,8 +15,11 @@
 # package admin.taghelpers
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.admin.taghelpers.TagHelper import TagHelper
 
 
@@ -40,6 +43,7 @@ class OrderHelper(TagHelper):
         if "request" not in vars(self): self.request = None
     
 
+    @java_hints(propertiesHashMap="HashMap", pageContext="PageContext")
     def __init__(self, propertiesHashMap, pageContext):
         OrderHelper._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -123,7 +127,7 @@ class OrderHelper(TagHelper):
             order.setStoreName(self.storeFrontInterface.getName())
             result = OrderProcessorUtil.getInstance().process(self.weblisketSession.getUserName(), order)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF("Successfully Processed Order: " + result, self, "processOrder()")
+                self.logUtil.putF("Successfully Processed Order: " + (result if result is not None else "null"), self, "processOrder()")
             return result
         except Exception as e:
             stringBuffer = StringMaker()

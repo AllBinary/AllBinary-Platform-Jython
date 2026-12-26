@@ -15,7 +15,9 @@
 # package org.allbinary.logic.communication.smtp.event.handler
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 
 
@@ -35,10 +37,12 @@ class UserEmailEventHandler(object):
     
 
     # throws Exception
+    @java_hints(userEmailEventNameData="UserEmailEventNameData", emailInfo="EmailInfo")
     def receiveEmailInfo(self, userEmailEventNameData, emailInfo):
         with self._lock:
             return UserEmailEventHandler.__dict__["_receiveEmailInfo_unlocked"].__get__(self, UserEmailEventHandler)(userEmailEventNameData, emailInfo)
 
+    @java_hints(userEmailEventNameData="UserEmailEventNameData", emailInfo="EmailInfo")
     def _receiveEmailInfo_unlocked(self, userEmailEventNameData, emailInfo):
         from ab.org.allbinary.logic.communication.smtp.event.UserEmailEventNameData import UserEmailEventNameData
         from ab.org.allbinary.logic.communication.smtp.info.EmailInfo import EmailInfo
@@ -48,10 +52,12 @@ class UserEmailEventHandler(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(vector="BasicArrayList")
     def addListener_j1_1(self, vector):
         with self._lock:
             return UserEmailEventHandler.__dict__["_addListener_j1_1_unlocked"].__get__(self, UserEmailEventHandler)(vector)
 
+    @java_hints(vector="BasicArrayList")
     def _addListener_j1_1_unlocked(self, vector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface import UserEmailEventListenerInterface
@@ -62,10 +68,12 @@ class UserEmailEventHandler(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(emailEventListenerInterface="UserEmailEventListenerInterface")
     def addListener_j1_2(self, emailEventListenerInterface):
         with self._lock:
             return UserEmailEventHandler.__dict__["_addListener_j1_2_unlocked"].__get__(self, UserEmailEventHandler)(emailEventListenerInterface)
 
+    @java_hints(emailEventListenerInterface="UserEmailEventListenerInterface")
     def _addListener_j1_2_unlocked(self, emailEventListenerInterface):
         from ab.org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface import UserEmailEventListenerInterface
         self.emailVector.add(emailEventListenerInterface)
@@ -80,10 +88,12 @@ class UserEmailEventHandler(object):
         return super(UserEmailEventHandler, self).addListener(*args)
     
 
+    @java_hints(emailEventListenerInterface="UserEmailEventListenerInterface")
     def removeListener(self, emailEventListenerInterface):
         with self._lock:
             return UserEmailEventHandler.__dict__["_removeListener_unlocked"].__get__(self, UserEmailEventHandler)(emailEventListenerInterface)
 
+    @java_hints(emailEventListenerInterface="UserEmailEventListenerInterface")
     def _removeListener_unlocked(self, emailEventListenerInterface):
         from ab.org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface import UserEmailEventListenerInterface
         self.emailVector.remove(emailEventListenerInterface)

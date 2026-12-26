@@ -15,7 +15,9 @@
 # package org.allbinary.media.graphics.geography.pathfinding
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -42,11 +44,13 @@ class PathCacheFactory(object):
         return self.hashtable.size()
     
 
+    @java_hints(pathId="int", list_="BasicArrayList")
     def add(self, pathId, list_):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         self.hashtable.put(pathId, list_)
     
 
+    @java_hints(pathId="int")
     def remove(self, pathId):
         self.hashtable.remove(pathId)
     
@@ -59,6 +63,7 @@ class PathCacheFactory(object):
     
 
     # throws Exception
+    @java_hints(pathIdInteger="int")
     def getOrCreate(self, pathIdInteger):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         listCanBeNull = self.hashtable.get(pathIdInteger)

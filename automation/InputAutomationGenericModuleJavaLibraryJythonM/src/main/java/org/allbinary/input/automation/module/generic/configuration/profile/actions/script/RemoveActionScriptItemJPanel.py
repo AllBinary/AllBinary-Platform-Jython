@@ -15,8 +15,10 @@
 # package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 # from java.awt.Panel import Panel
 
 
@@ -36,6 +38,7 @@ class RemoveActionScriptItemJPanel(Panel):
         if "removeJButton" not in vars(self): self.removeJButton = None
     
 
+    @java_hints(genericProfileActionJPanel="GenericProfileActionJPanel", profileActionScriptConditionInterface="ProfileActionScriptConditionInterface")
     def __init__(self, genericProfileActionJPanel, profileActionScriptConditionInterface):
         RemoveActionScriptItemJPanel._java_defaults(self)
         from ab.org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface import ProfileActionScriptConditionInterface
@@ -56,6 +59,7 @@ class RemoveActionScriptItemJPanel(Panel):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "removeJButtonActionPerformed") else _java_listener_owner).removeJButtonActionPerformed(evt)
         self.removeJButton.addActionListener(_JavaListenerN66292()
@@ -63,6 +67,7 @@ class RemoveActionScriptItemJPanel(Panel):
         self.add(self.removeJButton)
     
 
+    @java_hints(evt="ActionEvent")
     def removeJButtonActionPerformed(self, evt):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction import GenericProfileAction
         genericProfileAction = self.genericProfileActionJPanel.getGenericProfileAction()

@@ -15,10 +15,12 @@
 # package org.allbinary.logic.control.workflow.request
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import datetime
 from ab.java.util.Calendar import Calendar
-from ab.java.util.Date import Date
 
 
 class BasicWorkFlow(object):
@@ -53,6 +55,7 @@ class BasicWorkFlow(object):
         self.workFlowDoc.appendChild(workFlowNode)
     
 
+    @java_hints(hashMap="HashMap", pageContext="PageContext")
     def _constructor2(self, hashMap, pageContext):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
@@ -67,6 +70,7 @@ class BasicWorkFlow(object):
         self.workFlowDoc = DomDocumentHelper.create(requestHashMap.get(WorkFlowData.getInstance().DATA))
     
 
+    @java_hints(hashMap="HashMap")
     def _constructor1(self, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
@@ -100,7 +104,7 @@ class BasicWorkFlow(object):
         values.add(self.storeName)
         values.add(XmlDocumentHelper.toString(self.workFlowDoc))
         calendar = Calendar.getInstance()
-        time = unicode(unicode(int(calendar.getTimeInMillis())))
+        time = java_new_string(unicode(int(calendar.getTimeInMillis())))
         values.add(time)
         values.add(time)
         return values
@@ -119,11 +123,12 @@ class BasicWorkFlow(object):
         hashMap.put(StoreFrontData.getInstance().NAME, self.storeName)
         hashMap.put(WorkFlowData.getInstance().DATA, XmlDocumentHelper.toString(self.workFlowDoc))
         calendar = Calendar.getInstance()
-        time = unicode(unicode(int(calendar.getTimeInMillis())))
+        time = java_new_string(unicode(int(calendar.getTimeInMillis())))
         hashMap.put(EntryData.getInstance().LASTMODIFIED, time)
         return hashMap
     
 
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.java.util.HashMap import HashMap
         from ab.java.util.Set import Set
@@ -196,6 +201,7 @@ class BasicWorkFlow(object):
         return None
     
 
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node

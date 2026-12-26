@@ -15,9 +15,11 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.layer.SelectionHudPaintable import SelectionHudPaintable
 
@@ -67,6 +69,7 @@ class UpgradableRTSLayerHudPaintable(SelectionHudPaintable):
         UpgradableRTSLayerHudPaintable._init_fields(self)
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -84,9 +87,9 @@ class UpgradableRTSLayerHudPaintable(SelectionHudPaintable):
         from ab.org.allbinary.input.motion.button.CommonButtons import CommonButtons
         java_super_call(super(UpgradableRTSLayerHudPaintable, self), "update")
         commonButtons = CommonButtons.getInstance()
-        self.costY = (self.y + commonButtons.STANDARD_BUTTON_SIZE)
-        self.costY1 = (self.y + commonButtons.STANDARD_BUTTON_SIZE - self.charHeight)
-        self.percentCompleteX2 = self.imageX + commonButtons.STANDARD_BUTTON_SIZE - self.charWidth
+        self.costY = ((_jw if [_jw for _jw in (self.y + commonButtons.STANDARD_BUTTON_SIZE,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        self.costY1 = ((_jw if [_jw for _jw in (self.y + commonButtons.STANDARD_BUTTON_SIZE - self.charHeight,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        self.percentCompleteX2 = (_jw if [_jw for _jw in (self.imageX + commonButtons.STANDARD_BUTTON_SIZE - self.charWidth,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         displayInfoSingleton = DisplayInfoSingleton.getInstance()
         if displayInfoSingleton.getLastWidth() > 320:
             self.rtsLayerCompositePaintableLateInit = UpgradableWideRTSLayerPaintable(self)
@@ -114,15 +117,17 @@ class UpgradableRTSLayerHudPaintable(SelectionHudPaintable):
         self.currentTotalDigits = self.getPrimitiveLongUtil().getCurrentTotalDigits()
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         java_super_call(super(UpgradableRTSLayerHudPaintable, self), "paint", graphics)
         self.rtsLayerCompositePaintableLateInit.paint(graphics)
-        graphics.drawChars(self.percentCompleteArray, 0, self.currentTotalDigits, self.imageX + self.percentCompleteX, self.costY, 0)
+        graphics.drawChars(self.percentCompleteArray, 0, self.currentTotalDigits, (_jw if [_jw for _jw in (self.imageX + self.percentCompleteX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.costY, 0)
         graphics.drawString(self.PERCENT, self.percentCompleteX2, self.costY, 0)
         self.getAnimationInterface().paintXY(graphics, self.imageX, self.y)
     
 
+    @java_hints(rtsLayer="RTSLayer")
     def setRtsLayer(self, rtsLayer):
         self.rtsLayer = rtsLayer
     

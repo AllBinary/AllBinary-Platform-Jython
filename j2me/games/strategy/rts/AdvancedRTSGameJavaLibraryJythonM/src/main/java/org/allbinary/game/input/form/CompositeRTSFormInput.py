@@ -15,10 +15,12 @@
 # package org.allbinary.game.input.form
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.input.form.RTSFormInput import RTSFormInput
 
 
@@ -35,6 +37,7 @@ class CompositeRTSFormInput(RTSFormInput):
         if "isPrimaryWaypointCreator" not in vars(self): self.isPrimaryWaypointCreator = False
     
 
+    @java_hints(groupInterface="list[Group]", isPrimaryWaypointCreator="bool", itemIndex="list[int]")
     def __init__(self, groupInterface, isPrimaryWaypointCreator, itemIndex):
         CompositeRTSFormInput._java_defaults(self)
         from ab.org.allbinary.game.input.form.WaypointRTSFormInput import WaypointRTSFormInput
@@ -45,11 +48,12 @@ class CompositeRTSFormInput(RTSFormInput):
         self.itemIndex = itemIndex
         self.isPrimaryWaypointCreator = isPrimaryWaypointCreator
         self.rtsFormInputArray = [None] * (2)
-        self.rtsFormInputArray[0] = WaypointRTSFormInput(self.groupInterfaceArray, isPrimaryWaypointCreator)
-        self.rtsFormInputArray[1] = UnitRTSFormInput(self.groupInterfaceArray)
+        self.rtsFormInputArray.__setitem__(0, WaypointRTSFormInput(self.groupInterfaceArray, isPrimaryWaypointCreator))
+        self.rtsFormInputArray.__setitem__(1, UnitRTSFormInput(self.groupInterfaceArray))
     
 
     # throws Exception
+    @java_hints(allBinaryGameLayerManager="AllBinaryGameLayerManager")
     def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager):
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
@@ -63,6 +67,7 @@ class CompositeRTSFormInput(RTSFormInput):
     
 
     # throws Exception
+    @java_hints(associatedRtsLayer="CollidableDestroyableDamageableLayer", rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerManager="AllBinaryLayerManager", point="GPoint")
     def processAtPoint(self, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point):
         from ab.org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
         from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
@@ -71,7 +76,7 @@ class CompositeRTSFormInput(RTSFormInput):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         scrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm()
         index = scrollSelectionForm.getSelectedIndexForPoint(point)
-        if java_predicate(self, "isStickyItemSelected") and associatedRtsLayer == CollidableDestroyableDamageableLayer.getNullInstance():
+        if java_predicate(self, "isStickyItemSelected") and associatedRtsLayer is CollidableDestroyableDamageableLayer.getNullInstance():
             if self.getSelectedStickyItemIndex() <= self.itemIndex[0]:
                 self.rtsFormInputArray[0].processAtPoint(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point)
         elif index > self.itemIndex[0]:
@@ -79,6 +84,7 @@ class CompositeRTSFormInput(RTSFormInput):
     
 
     # throws Exception
+    @java_hints(associatedRtsLayer="CollidableDestroyableDamageableLayer", rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerManager="AllBinaryLayerManager", item="ABCustomItem", index="int")
     def processGameSpecific(self, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index):
         from ab.org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
@@ -87,8 +93,8 @@ class CompositeRTSFormInput(RTSFormInput):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         from ab.org.allbinary.string.CommonLabels import CommonLabels
         commonStrings = CommonStrings.getInstance()
-        self.logUtil.putF(unicode(CommonLabels.getInstance().INDEX_LABEL + index) + " > " + unicode(self.itemIndex[0]), self, commonStrings.PROCESS)
-        if java_predicate(self, "isStickyItemSelected") and associatedRtsLayer == CollidableDestroyableDamageableLayer.getNullInstance():
+        self.logUtil.putF((_js if [_js for _js in (CommonLabels.getInstance().INDEX_LABEL,)][0] is not None else "null") + unicode(index) + " > " + unicode(self.itemIndex[0]), self, commonStrings.PROCESS)
+        if java_predicate(self, "isStickyItemSelected") and associatedRtsLayer is CollidableDestroyableDamageableLayer.getNullInstance():
             if self.getSelectedStickyItemIndex() <= self.itemIndex[0]:
                 self.rtsFormInputArray[0].processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
         elif index > self.itemIndex[0]:
@@ -96,6 +102,7 @@ class CompositeRTSFormInput(RTSFormInput):
     
 
     # throws Exception
+    @java_hints(associatedRtsLayer="CollidableDestroyableDamageableLayer", rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerManager="AllBinaryLayerManager", point="GPoint")
     def processSticky(self, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point):
         from ab.org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
         from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
@@ -105,6 +112,7 @@ class CompositeRTSFormInput(RTSFormInput):
     
 
     # throws Exception
+    @java_hints(associatedRtsLayer="CollidableDestroyableDamageableLayer", rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerManager="AllBinaryLayerManager", item="ABCustomItem", index="int")
     def processStickyGameSpecific(self, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index):
         from ab.org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
@@ -121,6 +129,7 @@ class CompositeRTSFormInput(RTSFormInput):
         return java_predicate(self.rtsFormInputArray[0], "isStickyItemSelected")
     
 
+    @java_hints(stickyItemSelected="bool")
     def setStickyItemSelected(self, stickyItemSelected):
         self.rtsFormInputArray[0].setStickyItemSelected(stickyItemSelected)
     
@@ -130,6 +139,7 @@ class CompositeRTSFormInput(RTSFormInput):
         return self.rtsFormInputArray[0].getSelectedStickyItem()
     
 
+    @java_hints(selectedStickyItem="ABCustomItem")
     def setSelectedStickyItem(self, selectedStickyItem):
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
         self.rtsFormInputArray[0].setSelectedStickyItem(selectedStickyItem)

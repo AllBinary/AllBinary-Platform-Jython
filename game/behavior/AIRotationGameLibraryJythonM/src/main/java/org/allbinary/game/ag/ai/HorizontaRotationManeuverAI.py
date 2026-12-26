@@ -15,10 +15,12 @@
 # package org.allbinary.game.ag.ai
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.ai.ArtificialIntelligenceTransitionInterface import ArtificialIntelligenceTransitionInterface
 from ab.org.allbinary.game.ai.BasicAI import BasicAI
@@ -43,6 +45,7 @@ class HorizontaRotationManeuverAI(object):
         if "velocityInterface" not in vars(self): self.velocityInterface = None
     
 
+    @java_hints(ownerLayerInterface="AllBinaryLayer", gameInput="GameInput")
     def __init__(self, ownerLayerInterface, gameInput):
         HorizontaRotationManeuverAI._java_defaults(self)
         from ab.org.allbinary.animation.RotationAnimationInterface import RotationAnimationInterface
@@ -78,6 +81,7 @@ class HorizontaRotationManeuverAI(object):
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processAI(self, allBinaryLayerManager):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         from ab.org.allbinary.animation.RotationAnimationInterface import RotationAnimationInterface
@@ -98,7 +102,7 @@ class HorizontaRotationManeuverAI(object):
             self.accelerate()
             self.drop()
         index = self.circularIndexUtil.getIndex()
-        if index % self.currentSpeedDivisor == 0 and index % 2 == 0:
+        if java_irem(index, self.currentSpeedDivisor) == 0 and (index % 2 if index >= 0 else -(-index % 2)) == 0:
             java_super_call(super(HorizontaRotationManeuverAI, self), "processKeyAI", Canvas.UP)
             self.velocityInterface.limitMaxXYVelocity(java_divide(self.velocityInterface.getMaxForwardVelocity(), self.currentSpeedDivisor))
         self.circularIndexUtil.next()
@@ -127,7 +131,7 @@ class HorizontaRotationManeuverAI(object):
 
     def accelerate(self):
         if self.currentSpeedDivisor > 1:
-            self.currentSpeedDivisor -= 1
+            self.currentSpeedDivisor = self.currentSpeedDivisor - 1 if self.currentSpeedDivisor != -2147483648 else 2147483647
     
 
     def drop(self):

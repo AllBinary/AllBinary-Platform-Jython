@@ -15,9 +15,11 @@
 # package admin.tags
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.admin.tags.TableTag import TableTag
 
 
@@ -43,6 +45,7 @@ class QuoteRequestTag(TableTag):
         self.setTagRequestHelperFactory(QuoteRequestHelperFactory())
     
 
+    @java_hints(storeName="str")
     def setStoreName(self, storeName):
         self.storeName = storeName
     
@@ -76,7 +79,7 @@ class QuoteRequestTag(TableTag):
         try:
             if self.getCommand() is not None:
                 self.getPropertiesHashMap().put(StoreFrontData.getInstance().NAME, self.storeName)
-                if self.getCommand().compareTo("EMAIL") == 0:
+                if java_compare_to(self.getCommand(), "EMAIL") == 0:
                     self.email()
                     return self.EVAL_BODY_INCLUDE
                 else:

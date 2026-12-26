@@ -15,7 +15,9 @@
 # package org.allbinary.business.category
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -27,6 +29,7 @@ class CategoryView(DomNodeInterface):
         if "categoryInterface" not in vars(self): self.categoryInterface = None
     
 
+    @java_hints(categoryInterface="CategoryInterface")
     def __init__(self, categoryInterface):
         CategoryView._init_fields(self)
         self.categoryInterface = categoryInterface
@@ -37,6 +40,7 @@ class CategoryView(DomNodeInterface):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.business.category.CategoryData import CategoryData
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -63,7 +67,7 @@ class CategoryView(DomNodeInterface):
                 categoryPropertiesInterface = categoryInterface.getProperties()
             else:
                 isImpl = InterfaceUtil.viewAll(type(anyType), CommonSeps.getInstance().NEW_LINE)
-                raise Exception("CategoryView found unknown object.\n" + "Show Testing:" + isImpl)
+                raise Exception("CategoryView found unknown object.\n" + "Show Testing:" + (isImpl if isImpl is not None else "null"))
             childCategoryNode = CategoryPropertiesView(categoryPropertiesInterface).toXmlNode(document)
             node.appendChild(childCategoryNode)
         return node

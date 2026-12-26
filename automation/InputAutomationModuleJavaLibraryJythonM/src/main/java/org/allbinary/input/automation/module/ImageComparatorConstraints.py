@@ -15,7 +15,9 @@
 # package org.allbinary.input.automation.module
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.media.image.comparison.ImageComparatorConstraintsInterface import ImageComparatorConstraintsInterface
 
 
@@ -29,6 +31,7 @@ class ImageComparatorConstraints(ImageComparatorConstraintsInterface):
         if "doImageComparisonEveryNthFrame" not in vars(self): self.doImageComparisonEveryNthFrame = 0
     
 
+    @java_hints(doImageComparisonEveryNthFrame="int")
     def __init__(self, doImageComparisonEveryNthFrame):
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
         ImageComparatorConstraints._init_fields(self)
@@ -41,12 +44,14 @@ class ImageComparatorConstraints(ImageComparatorConstraintsInterface):
         return self.avoidVector
     
 
+    @java_hints(frame="int", point="GPoint", color="Color")
     def isColorAllowed(self, frame, point, color):
         from ab.org.allbinary.graphics.GPoint import GPoint
         raise RuntimeError()
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(rectangle="Rectangle")
     def isCollisionWithAvoidRectangles_j1_1(self, rectangle):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.collision.RectangleCollisionUtil import RectangleCollisionUtil
@@ -61,6 +66,7 @@ class ImageComparatorConstraints(ImageComparatorConstraintsInterface):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(point="GPoint")
     def isCollisionWithAvoidRectangles_j1_2(self, point):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.collision.RectangleCollisionUtil import RectangleCollisionUtil
@@ -85,6 +91,7 @@ class ImageComparatorConstraints(ImageComparatorConstraintsInterface):
         return super(ImageComparatorConstraints, self).isCollisionWithAvoidRectangles(*args)
     
 
+    @java_hints(avoidVector="BasicArrayList")
     def setAvoidVector(self, avoidVector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         self.avoidVector = avoidVector
@@ -94,12 +101,14 @@ class ImageComparatorConstraints(ImageComparatorConstraintsInterface):
         return self.maxNonMatchingPixelDeltas
     
 
+    @java_hints(maxNonMatchingPixelDeltas="int")
     def setMaxNonMatchingPixelDeltas(self, maxNonMatchingPixelDeltas):
         self.maxNonMatchingPixelDeltas = maxNonMatchingPixelDeltas
     
 
+    @java_hints(frame="int")
     def isFrameAllowed(self, frame):
-        remainder = ((frame + 1) % self.doImageComparisonEveryNthFrame)
+        remainder = (java_irem(((_jw if [_jw for _jw in (frame + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), self.doImageComparisonEveryNthFrame))
         self.logUtil.putF(" Frame: " + unicode(frame) + " remainder: " + unicode(remainder) + " this.doImageComparisonEveryNthFrame: " + unicode(self.doImageComparisonEveryNthFrame), self, "isCollisionWithAvoidRectangles")
         if remainder == 0:
             return True
@@ -108,6 +117,7 @@ class ImageComparatorConstraints(ImageComparatorConstraintsInterface):
     
 
     # throws Exception
+    @java_hints(bufferedImage="BufferedImage")
     def isImageValid(self, bufferedImage):
         raise RuntimeError()
     
@@ -118,7 +128,7 @@ class ImageComparatorConstraints(ImageComparatorConstraintsInterface):
         size = avoidVector.size()
         for index in range(0, size):
             avoidRectangle = avoidVector.get(index)
-            self.logUtil.putF("Avoid Rectangle: " + unicode(avoidRectangle), self, "log")
+            self.logUtil.putF("Avoid Rectangle: " + java_str(avoidRectangle), self, "log")
 # from java.awt.Color import Color
 # from java.awt.Rectangle import Rectangle
 # from java.awt.image.BufferedImage import BufferedImage

@@ -15,8 +15,10 @@
 # package org.allbinary.business.installer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.business.installer.InitDb import InitDb
 
 
@@ -31,6 +33,7 @@ class DynamicInitDb(InitDb):
             DynamicInitDb._constructor2(self, *args)
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface")
     def _constructor1(self, abeClientInformation):
         from ab.org.allbinary.business.init.db.InitDbHelperFactory import InitDbHelperFactory
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
@@ -39,6 +42,7 @@ class DynamicInitDb(InitDb):
         self.setHelper(InitDbHelperFactory.getInstance(abeClientInformation))
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", databaseConnectionInfoInterface="DatabaseConnectionInfoInterface")
     def _constructor2(self, abeClientInformation, databaseConnectionInfoInterface):
         from ab.org.allbinary.business.init.db.DatabaseConnectionInfoInterface import DatabaseConnectionInfoInterface
         from ab.org.allbinary.business.init.db.InitDbHelperFactory import InitDbHelperFactory

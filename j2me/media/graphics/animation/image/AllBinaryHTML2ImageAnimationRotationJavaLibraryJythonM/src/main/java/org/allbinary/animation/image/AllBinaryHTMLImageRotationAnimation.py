@@ -15,10 +15,12 @@
 # package org.allbinary.animation.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.image.ImageBaseRotationAnimation import ImageBaseRotationAnimation
 
 
@@ -38,7 +40,7 @@ class AllBinaryHTMLImageRotationAnimation(ImageBaseRotationAnimation):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.allbinary.media.image.ImageModifierUtil import ImageModifierUtil
         from ab.org.allbinary.media.image.ImageRotationUtil import ImageRotationUtil
-        from ab.playn.core.Canvas import Canvas
+        from ab.playn.core.CoreCanvas import CoreCanvas
         self.imageRotationUtil = ImageRotationUtil.getInstance()
         self.imageModifierUtil = ImageModifierUtil.getInstanceOrCreate()
         if "originalImage" not in vars(self): self.originalImage = None
@@ -49,6 +51,7 @@ class AllBinaryHTMLImageRotationAnimation(ImageBaseRotationAnimation):
         self.alphaProcessor = AlphaBaseProcessor.getInstance()
     
 
+    @java_hints(originalImage="Image", image="Image", angleInfo="AngleInfo", totalAngle="int", animationBehavior="AnimationBehavior")
     def __init__(self, originalImage, image, angleInfo, totalAngle, animationBehavior):
         AllBinaryHTMLImageRotationAnimation._java_defaults(self)
         from ab.javax.microedition.lcdui.Image import Image
@@ -60,15 +63,16 @@ class AllBinaryHTMLImageRotationAnimation(ImageBaseRotationAnimation):
         self.originalImage = originalImage
         self.imageToShow = image
         self.twoImages[0] = image
-        self.twoImages[1] = ImageCopyUtil.getInstance().createImage(image)
-        self.canvasSurfaceArray[0] = self.getCanvasSurface(self.twoImages[0])
-        self.canvasSurfaceArray[1] = self.getCanvasSurface(self.twoImages[1])
+        self.twoImages.__setitem__(1, ImageCopyUtil.getInstance().createImage(image))
+        self.canvasSurfaceArray.__setitem__(0, self.getCanvasSurface(self.twoImages[0]))
+        self.canvasSurfaceArray.__setitem__(1, self.getCanvasSurface(self.twoImages[1]))
     
 
+    @java_hints(image="Image")
     def getCanvasSurface(self, image):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
-        from ab.playn.core.Canvas import Canvas
+        from ab.playn.core.CoreCanvas import CoreCanvas
         from ab.playn.core.ImageImpl import ImageImpl
         from ab.playn.core.PlayN import PlayN
         from ab.playn.html.HtmlGraphics import HtmlGraphics
@@ -82,6 +86,7 @@ class AllBinaryHTMLImageRotationAnimation(ImageBaseRotationAnimation):
         return canvas
     
 
+    @java_hints(basicColor="BasicColor")
     def setBasicColorP(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         changed = False
@@ -92,6 +97,7 @@ class AllBinaryHTMLImageRotationAnimation(ImageBaseRotationAnimation):
             self.updateImage()
     
 
+    @java_hints(alpha="int")
     def setAlpha(self, alpha):
         from ab.org.allbinary.animation.image.AlphaProcessor import AlphaProcessor
         changed = False
@@ -114,7 +120,7 @@ class AllBinaryHTMLImageRotationAnimation(ImageBaseRotationAnimation):
     
 
     def updateImage(self):
-        from ab.playn.core.Canvas import Canvas
+        from ab.playn.core.CoreCanvas import CoreCanvas
         canvasSurface = self.canvasSurfaceArray[self.bufferedImageIndex]
         canvasSurface.save()
         self.imageRotationUtil.rotateImageCanvasSurfaceClear(self.originalImage, self.twoImages[self.bufferedImageIndex], canvasSurface, self.angleInfo.getAngle() + 90)
@@ -124,6 +130,7 @@ class AllBinaryHTMLImageRotationAnimation(ImageBaseRotationAnimation):
         self.swap()
     
 
+    @java_hints(index="int")
     def setFrame(self, index):
         java_super_call(super(AllBinaryHTMLImageRotationAnimation, self), "setFrame", index)
         self.updateImage()
@@ -137,6 +144,7 @@ class AllBinaryHTMLImageRotationAnimation(ImageBaseRotationAnimation):
             self.bufferedImageIndex = 0
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         graphics.drawImage(self.imageToShow, x, y, self.anchor)
@@ -149,7 +157,7 @@ class AllBinaryHTMLImageRotationAnimation(ImageBaseRotationAnimation):
 # from org.allbinary.media.image.ImageModifierUtil import ImageModifierUtil
 # from org.allbinary.media.image.ImageRotationUtil import ImageRotationUtil
 # from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
-# from playn.core.Canvas import Canvas
+# from playn.core.CoreCanvas import CoreCanvas
 # from playn.core.ImageImpl import ImageImpl
 # from playn.core.PlayN import PlayN
 # from playn.html.HtmlGraphics import HtmlGraphics

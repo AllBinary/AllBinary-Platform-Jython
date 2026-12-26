@@ -15,9 +15,11 @@
 # package org.allbinary.animation.vector
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.animation.Animation import Animation
 from ab.org.allbinary.graphics.color.ColorCompositeInterface import ColorCompositeInterface
@@ -39,6 +41,7 @@ class LineAnimation(object):
         self.line = [[0] * (2) for _ in range(2)]
     
 
+    @java_hints(basicColor="BasicColor")
     def __init__(self, basicColor):
         LineAnimation._java_defaults(self)
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
@@ -47,6 +50,7 @@ class LineAnimation(object):
         self.setBasicColorP(basicColor)
     
 
+    @java_hints(x="int", y="int")
     def init(self, x, y):
         self.newLine[0][0] = x
         self.newLine[0][1] = y
@@ -57,6 +61,7 @@ class LineAnimation(object):
         self.newLine = self.tempLine
     
 
+    @java_hints(x="int", y="int", z="int")
     def setPosition(self, x, y, z):
         self.newLine[0][0] = self.line[1][0]
         self.newLine[0][1] = self.line[1][1]
@@ -67,6 +72,7 @@ class LineAnimation(object):
         self.newLine = self.tempLine
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         currentLine = self.line
@@ -83,6 +89,7 @@ class LineAnimation(object):
         return java_super_call(super(LineAnimation, self), "getBasicColorP")
     
 
+    @java_hints(basicColor="BasicColor")
     def setBasicColorP(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         java_super_call(super(LineAnimation, self), "setBasicColorP", basicColor)

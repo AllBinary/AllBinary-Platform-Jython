@@ -15,7 +15,10 @@
 # package org.allbinary.logic.communication.http.file.upload
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.apache.commons.fileupload.FileItem import FileItem
 
 
@@ -31,6 +34,7 @@ class AbFileItem(FileItem):
         if "byteArray" not in vars(self): self.byteArray = None
     
 
+    @java_hints(name="str", fieldName="str", byteArray="list[int]")
     def __init__(self, name, fieldName, byteArray):
         AbFileItem._init_fields(self)
         self.name = name
@@ -65,6 +69,7 @@ class AbFileItem(FileItem):
     
 
     # throws UnsupportedEncodingException
+    @java_hints(encoding="str")
     def getString_j1(self, encoding):
         return bytes(self.byteArray, encoding).decode()
     
@@ -89,6 +94,7 @@ class AbFileItem(FileItem):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(file="File")
     def write_j1_1(self, file):
         from ab.java.io.File import File
         raise Exception(self.commonStrings.NOT_IMPLEMENTED)
@@ -96,6 +102,7 @@ class AbFileItem(FileItem):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(file="AbFile")
     def write_j1_2(self, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         raise Exception(self.commonStrings.NOT_IMPLEMENTED)
@@ -119,6 +126,7 @@ class AbFileItem(FileItem):
         return self.fieldName
     
 
+    @java_hints(name="str")
     def setFieldName(self, name):
         self.fieldName = name
     
@@ -131,6 +139,7 @@ class AbFileItem(FileItem):
             return True
     
 
+    @java_hints(state="bool")
     def setFormField(self, state):
         pass
     
@@ -146,6 +155,7 @@ class AbFileItem(FileItem):
         raise RuntimeError(self.commonStrings.NOT_IMPLEMENTED)
     
 
+    @java_hints(fih="FileItemHeaders")
     def setHeaders(self, fih):
         from ab.org.apache.commons.fileupload.FileItemHeaders import FileItemHeaders
         raise RuntimeError(self.commonStrings.NOT_IMPLEMENTED)

@@ -15,7 +15,9 @@
 # package org.allbinary.input.automation.module.osgi
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.osgi.OSGIServiceVisitorInterface import OSGIServiceVisitorInterface
 
 
@@ -33,12 +35,14 @@ class InputAutomationModuleOSGIServiceVisitor(OSGIServiceVisitorInterface):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(anyType="object")
     def visit_j1_1(self, anyType):
         from ab.org.allbinary.osgi.OSGIServiceInterface import OSGIServiceInterface
         return self.visit(anyType)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(osgiServiceInterface="OSGIServiceInterface")
     def visit_j1_2(self, osgiServiceInterface):
         from ab.bundle.input.automation.module.InputAutomationModuleService import InputAutomationModuleService
         from ab.org.allbinary.input.automation.InputAutomationJFrame import InputAutomationJFrame

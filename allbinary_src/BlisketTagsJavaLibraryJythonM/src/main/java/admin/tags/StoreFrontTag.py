@@ -15,8 +15,10 @@
 # package admin.tags
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.tags.CustomTagSupport import CustomTagSupport
 
 
@@ -42,10 +44,12 @@ class StoreFrontTag(CustomTagSupport):
         StoreFrontTag._init_fields(self)
     
 
+    @java_hints(command="str")
     def setCommand(self, command):
         self.command = command
     
 
+    @java_hints(value="str")
     def setStoreName(self, value):
         self.storeName = value
     
@@ -101,9 +105,9 @@ class StoreFrontTag(CustomTagSupport):
             if self.command is not None:
                 self.propertiesHashMap = StdUtil.getInstance().createHashMap()
                 self.propertiesHashMap.put(StoreFrontData.getInstance().NAME, self.storeName)
-                if ((self.command > GLOBALS2.GETCURRENTLOCATION) - (self.command < GLOBALS2.GETCURRENTLOCATION)) == 0:
+                if java_compare_to(self.command, GLOBALS2.GETCURRENTLOCATION) == 0:
                     self.pageContext.getOut().print_(self.getCurrentLocation())
-                elif ((self.command > GLOBALS2.GETCURRENTHOMELOCATION) - (self.command < GLOBALS2.GETCURRENTHOMELOCATION)) == 0:
+                elif java_compare_to(self.command, GLOBALS2.GETCURRENTHOMELOCATION) == 0:
                     self.pageContext.getOut().print_(self.getCurrentHomeLocation())
             return self.SKIP_BODY
         except LicensingException as e:

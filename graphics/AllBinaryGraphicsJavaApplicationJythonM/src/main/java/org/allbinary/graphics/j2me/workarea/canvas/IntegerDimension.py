@@ -15,7 +15,9 @@
 # package org.allbinary.graphics.j2me.workarea.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class IntegerDimension(object):
@@ -25,6 +27,7 @@ class IntegerDimension(object):
         if "height" not in vars(self): self.height = 0
     
 
+    @java_hints(width="int", height="int")
     def __init__(self, width, height):
         IntegerDimension._init_fields(self)
         self.setWidth(width)
@@ -35,6 +38,7 @@ class IntegerDimension(object):
         return self.width
     
 
+    @java_hints(width="int")
     def setWidth(self, width):
         self.width = width
     
@@ -43,6 +47,7 @@ class IntegerDimension(object):
         return self.height
     
 
+    @java_hints(height="int")
     def setHeight(self, height):
         self.height = height
 

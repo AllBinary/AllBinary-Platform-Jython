@@ -15,8 +15,10 @@
 # package org.allbinary.logic.io
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.io.InputStream import InputStream
 
@@ -31,6 +33,7 @@ class AbFileInputStream(InputStream):
         if "fileInputStream" not in vars(self): self.fileInputStream = None
     
 
+    @java_hints(fileInputStream="FileInputStream")
     def __init__(self, fileInputStream):
         AbFileInputStream._java_defaults(self)
         from ab.java.io.FileInputStream import FileInputStream
@@ -40,6 +43,7 @@ class AbFileInputStream(InputStream):
         self.fileInputStream = fileInputStream
     
 
+    @java_hints(readlimit="int")
     def mark(self, readlimit):
         self.fileInputStream.mark(readlimit)
     
@@ -77,11 +81,13 @@ class AbFileInputStream(InputStream):
     
 
     # throws IOException
+    @java_hints(b="list[int]")
     def read_j1(self, b):
         return self.fileInputStream.read(b)
     
 
     # throws IOException
+    @java_hints(buffer="list[int]", offset="int", count="int")
     def read_j3(self, buffer, offset, count):
         return self.fileInputStream.read(buffer, offset, count)
 
@@ -92,6 +98,7 @@ class AbFileInputStream(InputStream):
     
 
     # throws IOException
+    @java_hints(n="long")
     def skip(self, n):
         return self.fileInputStream.skip(n)
 # from java.io.FileInputStream import FileInputStream

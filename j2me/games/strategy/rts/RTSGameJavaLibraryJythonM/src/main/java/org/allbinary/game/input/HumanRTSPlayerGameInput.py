@@ -15,10 +15,13 @@
 # package org.allbinary.game.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.input.motion.gesture.observer.BaseMotionGestureEventListener import BaseMotionGestureEventListener
 from ab.org.allbinary.game.input.RTSPlayerGameInput import RTSPlayerGameInput
@@ -73,6 +76,7 @@ class HumanRTSPlayerGameInput(object):
         self.multiSelectPaintable = MultiSelectPaintable()
     
 
+    @java_hints(gameCanvas="AllBinaryGameCanvas", inputList="BasicArrayList", playerInputId="int", towerInfoPaintable="RTSLayerInfoPaintable", rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerPositionFinderInterface="LayerPositionFinderInterface", selectRTSLayerVisitorFactoryInterface="SelectRTSLayerVisitorFactoryInterface", touchButtonsBuilderFactory="TouchButtonsBuilderFactory")
     def __init__(self, gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface, touchButtonsBuilderFactory):
         HumanRTSPlayerGameInput._java_defaults(self)
         from ab.org.allbinary.game.layer.RTSGameStrings import RTSGameStrings
@@ -95,6 +99,7 @@ class HumanRTSPlayerGameInput(object):
     
 
     # throws Exception
+    @java_hints(allBinaryGameLayerManager="AllBinaryGameLayerManager")
     def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager):
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
@@ -105,6 +110,7 @@ class HumanRTSPlayerGameInput(object):
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager")
     def processDraggingMotionInput(self, layerManager):
         from ab.org.allbinary.game.input.form.RTSFormInput import RTSFormInput
         from ab.org.allbinary.graphics.GPoint import GPoint
@@ -112,14 +118,14 @@ class HumanRTSPlayerGameInput(object):
         from ab.org.allbinary.input.motion.gesture.MotionGestureInput import MotionGestureInput
         from ab.org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        motionGestureEvent = self.getMotionGestureInputList().get(self.getMotionGestureInputList().size() - 1)
+        motionGestureEvent = self.getMotionGestureInputList().get((_jw if [_jw for _jw in (self.getMotionGestureInputList().size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         motionGestureInput = motionGestureEvent.getMotionGesture()
         rtsFormInput = self.getSelectedRtsFormInput()
-        if motionGestureInput == self.PRESSED:
+        if motionGestureInput is self.PRESSED:
             point = motionGestureEvent.getCurrentPoint()
             if self.getRtsPlayerLayerInterface().getCurrentScrollSelectionForm().isInForm(point):
                 self.isDragging = rtsFormInput.processSticky(self.getSelectedRtsLayer(), self.getRtsPlayerLayerInterface(), layerManager, point)
-        elif motionGestureInput == self.RELEASED:
+        elif motionGestureInput is self.RELEASED:
             point = motionGestureEvent.getCurrentPoint()
             if self.getRtsPlayerLayerInterface().getCurrentScrollSelectionForm().isInForm(point):
                 rtsFormInput.processAtPoint(self.getSelectedRtsLayer(), self.getRtsPlayerLayerInterface(), layerManager, point)
@@ -167,7 +173,7 @@ class HumanRTSPlayerGameInput(object):
         stringBuffer.appendint(rectY2)
         self.logUtil.putF(unicode(stringBuffer), self, self.METHOD)
         rtsLayer = None
-        for index in range(rtsLayerList.size() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (rtsLayerList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             rtsLayer = rtsLayerList.get(index)
             stringBuffer.delete(0, stringBuffer.length())
             viewPosition = rtsLayer.getViewPosition()
@@ -184,29 +190,30 @@ class HumanRTSPlayerGameInput(object):
                 rtsLayer.select()
                 self.getSelectedBuildingPlayerGameInput().addSelectedRTSLayer(rtsLayer)
         gameLayer = self.getSelectedBuildingPlayerGameInput().getLastSelectedRtsLayer()
-        if gameLayer != CollidableDestroyableDamageableLayer.getNullInstance():
+        if gameLayer is not CollidableDestroyableDamageableLayer.getNullInstance():
             lastRTSLayer = gameLayer
-            if lastRTSLayer.getScrollSelectionForm() != ScrollSelectionForm.getNullScrollSelectionForm():
+            if lastRTSLayer.getScrollSelectionForm() is not ScrollSelectionForm.getNullScrollSelectionForm():
                 self.updateForm(lastRTSLayer.getScrollSelectionForm(), lastRTSLayer.getRTSFormInput())
                 self.setSelectedRtsLayer(lastRTSLayer)
         self.updatePaintable()
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager")
     def processSelectionBoxMotionInput(self, layerManager):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.graphics.PointFactory import PointFactory
         from ab.org.allbinary.input.motion.gesture.MotionGestureInput import MotionGestureInput
         from ab.org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        for index in range(self.getMotionGestureInputList().size() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (self.getMotionGestureInputList().size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             motionGestureEvent = self.getMotionGestureInputList().get(index)
             motionGestureInput = motionGestureEvent.getMotionGesture()
             point = motionGestureEvent.getCurrentPoint()
-            if motionGestureInput == self.touchMotionGestureFactory.PRESSED:
+            if motionGestureInput is self.touchMotionGestureFactory.PRESSED:
                 self.startPoint = point
                 self.endPoint = point
-            elif motionGestureInput == self.touchMotionGestureFactory.RELEASED:
+            elif motionGestureInput is self.touchMotionGestureFactory.RELEASED:
                 self.endPoint = point
                 self.makeSelection()
                 self.startPoint = PointFactory.getInstance().ZERO_ZERO
@@ -216,6 +223,7 @@ class HumanRTSPlayerGameInput(object):
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager")
     def processMotionInput(self, layerManager):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         if self.getMotionGestureInputList().size() > 0:
@@ -227,6 +235,7 @@ class HumanRTSPlayerGameInput(object):
         self.getMotionGestureInputList().clear()
     
 
+    @java_hints(selectedRtsFormInput="RTSFormInput")
     def setSelectedRtsFormInput(self, selectedRtsFormInput):
         from ab.org.allbinary.game.input.form.RTSFormInput import RTSFormInput
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -240,12 +249,13 @@ class HumanRTSPlayerGameInput(object):
         self.setSelectedRtsLayer(CollidableDestroyableDamageableLayer.getNullInstance())
     
 
+    @java_hints(rtsLayer="RTSLayer")
     def updateFormForLayer(self, rtsLayer):
         from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
         from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
         from ab.org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
         scrollSelectionForm = rtsLayer.getScrollSelectionForm()
-        if scrollSelectionForm != ScrollSelectionForm.getNullScrollSelectionForm() and self.getRtsPlayerLayerInterface().getGroupInterface()[0] == rtsLayer.getGroupInterface()[0]:
+        if scrollSelectionForm is not ScrollSelectionForm.getNullScrollSelectionForm() and self.getRtsPlayerLayerInterface().getGroupInterface()[0] == rtsLayer.getGroupInterface()[0]:
             self.updateForm(scrollSelectionForm, rtsLayer.getRTSFormInput())
             self.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(CollidableDestroyableDamageableLayer.getNullInstance())
             self.setSelectedRtsLayer(rtsLayer)
@@ -255,6 +265,7 @@ class HumanRTSPlayerGameInput(object):
             self.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(CollidableDestroyableDamageableLayer.getNullInstance())
     
 
+    @java_hints(scrollSelectionForm="ScrollSelectionForm", rtfFormInput="RTSFormInput")
     def updateForm(self, scrollSelectionForm, rtfFormInput):
         from ab.org.allbinary.game.input.form.RTSFormInput import RTSFormInput
         from ab.org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
@@ -263,6 +274,7 @@ class HumanRTSPlayerGameInput(object):
     
 
     # throws Exception
+    @java_hints(rtSLayer="CollidableDestroyableDamageableLayer", geographicMapCellPosition="GeographicMapCellPosition")
     def setSelectedRTSLayer(self, rtSLayer, geographicMapCellPosition):
         from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
         from ab.org.allbinary.input.motion.button.EndLevelNoBuildingSelectedTouchButtonsBuilder import EndLevelNoBuildingSelectedTouchButtonsBuilder
@@ -275,17 +287,17 @@ class HumanRTSPlayerGameInput(object):
         from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
         from ab.org.allbinary.media.audio.ErrorSound import ErrorSound
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        if rtSLayer != CollidableDestroyableDamageableLayer.getNullInstance() and self.getRtsPlayerLayerInterface().getGroupInterface()[0] != rtSLayer.getGroupInterface()[0]:
+        if rtSLayer is not CollidableDestroyableDamageableLayer.getNullInstance() and self.getRtsPlayerLayerInterface().getGroupInterface()[0] != rtSLayer.getGroupInterface()[0]:
             self.getRtsPlayerLayerInterface().add(ErrorSound.getInstance())
             GameNotificationEventHandler.getInstance().fireEvent(self.notYoursGameNotificationEvent)
             return
         gameCanvas = self.getGameCanvas()
-        if rtSLayer != CollidableDestroyableDamageableLayer.getNullInstance():
+        if rtSLayer is not CollidableDestroyableDamageableLayer.getNullInstance():
             self.getRtsPlayerLayerInterface().add(SelectBuildingSound.getInstance())
             rtsLayer = rtSLayer
             rtsLayer.select()
             self.updateFormForLayer(rtsLayer)
-            if gameCanvas.getGameState() == self.gameStateFactory.PLAYING_GAME_STATE:
+            if gameCanvas.getGameState() is self.gameStateFactory.PLAYING_GAME_STATE:
                 if java_predicate(rtsLayer, "isSelfUpgradeable"):
                     gameCanvas.updateCurrentTouchInputFactory(RTSTouchButtonsBuilder())
                 else:
@@ -300,7 +312,7 @@ class HumanRTSPlayerGameInput(object):
             self.getRtsPlayerLayerInterface().setCurrentScrollSelectionForm(self.getRtsPlayerLayerInterface().getBuildingScrollSelectionForm())
             self.setSelectedRtsFormInput(self.getRtsPlayerLayerInterface().getRTSFormInput())
             self.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(CollidableDestroyableDamageableLayer.getNullInstance())
-            if gameCanvas.getGameState() == self.gameStateFactory.PLAYING_GAME_STATE:
+            if gameCanvas.getGameState() is self.gameStateFactory.PLAYING_GAME_STATE:
                 gameCanvas.updateCurrentTouchInputFactory(NoBuildingSelectedTouchButtonsBuilder())
             else:
                 endLevelNoBuildingSelectedTouchButtonsBuilder = EndLevelNoBuildingSelectedTouchButtonsBuilder()
@@ -332,12 +344,13 @@ class HumanRTSPlayerGameInput(object):
             self.getRTSLayerInfoPaintable().updateRTSLayerInfoInit(NullInitUpdatePaintable.getInstance())
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.graphics.PointFactory import PointFactory
         from ab.org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
         java_super_call(super(HumanRTSPlayerGameInput, self), "paint", graphics)
-        if self.startPoint != PointFactory.getInstance().ZERO_ZERO and self.endPoint != PointFactory.getInstance().ZERO_ZERO:
+        if self.startPoint is not PointFactory.getInstance().ZERO_ZERO and self.endPoint is not PointFactory.getInstance().ZERO_ZERO:
             graphics.setColor(int(BasicColorFactory.getInstance().RED))
             rectX1 = self.startPoint.getX()
             rectY1 = self.startPoint.getY()
@@ -349,14 +362,16 @@ class HumanRTSPlayerGameInput(object):
             if rectY1 > rectY2:
                 rectY2 = rectY1
                 rectY1 = self.endPoint.getY()
-            graphics.drawRect(rectX1, rectY1, rectX2 - rectX1, rectY2 - rectY1)
+            graphics.drawRect(rectX1, rectY1, (_jw if [_jw for _jw in (rectX2 - rectX1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (rectY2 - rectY1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
+    @java_hints(motionGestureEvent="MotionGestureEvent")
     def onMotionGestureEvent(self, motionGestureEvent):
         from ab.org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
         self.getMotionGestureInputList().add(motionGestureEvent)
     
 
+    @java_hints(motionGestureEvent="MotionGestureEvent")
     def onScrolledMotionGestureEvent(self, motionGestureEvent):
         from ab.org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
         pass
@@ -367,6 +382,7 @@ class HumanRTSPlayerGameInput(object):
         return self.selectedRtsLayer
     
 
+    @java_hints(selectedRtsLayer="CollidableDestroyableDamageableLayer")
     def setSelectedRtsLayer(self, selectedRtsLayer):
         from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
         self.selectedRtsLayer = selectedRtsLayer

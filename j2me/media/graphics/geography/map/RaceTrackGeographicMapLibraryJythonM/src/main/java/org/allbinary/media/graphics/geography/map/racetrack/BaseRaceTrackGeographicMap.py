@@ -15,9 +15,12 @@
 # package org.allbinary.media.graphics.geography.map.racetrack
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
 from ab.org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapInterface import RaceTrackGeographicMapInterface
@@ -40,6 +43,7 @@ class BaseRaceTrackGeographicMap(object):
         if "miniGeographicMap" not in vars(self): self.miniGeographicMap = None
     
 
+    @java_hints(raceTrackInfo="RaceTrackInfo", raceTrackData="RaceTrackData", tiledLayer="AllBinaryTiledLayer", miniGeographicMap="BasicGeographicMap", geographicMapCellPositionFactoryInterface="GeographicMapCellPositionFactoryInterface", geographicMapCellPositionBaseFactory="GeographicMapCellPositionBaseFactory", geographicMapCellTypeFactory="GeographicMapCellTypeFactory")
     def __init__(self, raceTrackInfo, raceTrackData, tiledLayer, miniGeographicMap, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory):
         BaseRaceTrackGeographicMap._java_defaults(self)
         from ab.org.allbinary.string.CommonStrings import CommonStrings
@@ -70,10 +74,12 @@ class BaseRaceTrackGeographicMap(object):
         return self.raceTrackInfo
     
 
+    @java_hints(aRaceTrackInfo="RaceTrackInfo")
     def setRaceTrackInfo(self, aRaceTrackInfo):
         self.raceTrackInfo = aRaceTrackInfo
     
 
+    @java_hints(miniBasicGeographicMap="BasicGeographicMap")
     def setMiniBasicGeographicMap(self, miniBasicGeographicMap):
         self.miniGeographicMap = miniBasicGeographicMap
     
@@ -86,6 +92,7 @@ class BaseRaceTrackGeographicMap(object):
         return self.raceTrackData
     
 
+    @java_hints(raceTrackData="RaceTrackData")
     def setRaceTrackData(self, raceTrackData):
         self.raceTrackData = raceTrackData
     
@@ -107,11 +114,13 @@ class BaseRaceTrackGeographicMap(object):
         return java_super_call(super(BaseRaceTrackGeographicMap, self), "getAllBinaryTiledLayer")
     
 
+    @java_hints(cellTypeId="int")
     def getCellTypeFromMapCellTypeInt(self, cellTypeId):
         return java_super_call(super(BaseRaceTrackGeographicMap, self), "getCellTypeFromMapCellTypeInt", cellTypeId)
     
 
     # throws Exception
+    @java_hints(cellPosition="GeographicMapCellPosition")
     def getCellTypeAt(self, cellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType

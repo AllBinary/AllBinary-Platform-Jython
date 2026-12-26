@@ -15,13 +15,16 @@
 # package org.allbinary.media.graphics.geography.map.racetrack
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class BasicGeographicMapFactory(object):
     
 
     # throws Exception
+    @java_hints(raceTrackInfo="RaceTrackInfo", raceTrackData="RaceTrackData", tiledLayerFactoryInterface="AllBinaryTiledLayerFactoryInterface", geographicMapCellPositionFactoryInterface="GeographicMapCellPositionFactoryInterface", geographicMapCellTypeFactory="GeographicMapCellTypeFactory")
     def getInstance(self, raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory):
         from ab.org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
         from ab.org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
@@ -29,7 +32,7 @@ class BasicGeographicMapFactory(object):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory import GeographicMapCellPositionBaseFactory
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface import GeographicMapCellPositionFactoryInterface
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
-        return BasicGeographicMap(SmallIntegerSingletonFactory.getInstance().getAt(int(raceTrackInfo.getId()) + 100 + 1), raceTrackInfo.getName(), raceTrackData.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayerFactoryInterface.getMiniInstance(raceTrackData), BasicColorFactory.getInstance().CLEAR_COLOR, BasicColorFactory.getInstance().CLEAR_COLOR, geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory(), geographicMapCellTypeFactory)
+        return BasicGeographicMap(SmallIntegerSingletonFactory.getInstance().getAt((_jw if [_jw for _jw in (int(raceTrackInfo.getId()) + 100 + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), raceTrackInfo.getName(), raceTrackData.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayerFactoryInterface.getMiniInstance(raceTrackData), BasicColorFactory.getInstance().CLEAR_COLOR, BasicColorFactory.getInstance().CLEAR_COLOR, geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory(), geographicMapCellTypeFactory)
 # from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
 # from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
 # from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap

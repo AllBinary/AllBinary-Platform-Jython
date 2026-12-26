@@ -15,8 +15,11 @@
 # package org.allbinary.graphics.draw
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -38,17 +41,19 @@ class DrawStringUtil(object):
         return DrawStringUtil.instance
     
 
+    @java_hints(graphics="Graphics", string="str", offset="int", length="int", x="int", y="int")
     def drawCenterString(self, graphics, string, offset, length, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         width = (graphics.getFont().substringWidth(string, offset, length) >> 1)
         try:
-            graphics.drawSubstring(string, offset, length, x - width, y, self.anchor)
+            graphics.drawSubstring(string, offset, length, (_jw if [_jw for _jw in (x - width,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, self.anchor)
         except Exception as e:
             PreLogUtil.put(unicode(StringMaker().append("Exception: stringLength: ").appendint(len(string)).append(" offset: ").appendint(offset).append(" currentLength: ").appendint(length)), self, "drawCenterString")
     
 
+    @java_hints(graphics="Graphics", stringArray="list[str]", maxWidth="int", charHeight="int", x="int", y="int")
     def drawCenterStrings(self, graphics, stringArray, maxWidth, charHeight, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         extraLines = 0
@@ -58,24 +63,23 @@ class DrawStringUtil(object):
                 width = graphics.getFont().stringWidth(string)
                 minTotalLines = 1
                 if width > maxWidth:
-                    minTotalLines = (int(width / maxWidth)) + 1
-                linePortion = int(len(string) / minTotalLines)
+                    minTotalLines = (_jw if [_jw for _jw in ((java_idiv(width, maxWidth)) + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                linePortion = java_idiv(len(string), minTotalLines)
                 offset = 0
                 currentLength = linePortion
                 size = len(string)
                 while offset < size:
-                    if offset + currentLength > size:
-                        currentLength = size - offset
-                    if offset + currentLength != size:
-                        while currentLength > 0 and stringArray[index].charAt(offset + currentLength) != ' ':
-                            currentLength -= 1
+                    if (_jw if [_jw for _jw in (offset + currentLength,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) > size:
+                        currentLength = (_jw if [_jw for _jw in (size - offset,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    if (_jw if [_jw for _jw in (offset + currentLength,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) != size:
+                        while currentLength > 0 and stringArray[index][(_jw if [_jw for _jw in (offset + currentLength,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] != ' ':
+                            currentLength = currentLength - 1 if currentLength != -2147483648 else 2147483647
                         if currentLength <= 4:
                             currentLength = linePortion
-                    extraLines = extraLines + 1
-                    self.drawCenterString(graphics, string, offset, currentLength, x, y + ((index + (extraLines - 1)) * charHeight))
-                    offset = offset + currentLength
+                    self.drawCenterString(graphics, string, offset, currentLength, x, (_jw if [_jw for _jw in (y + ((index + ([extraLines for extraLines in (extraLines + 1,)][0] - 1 if extraLines < 1073741823 else ([extraLines for extraLines in (extraLines + 1,)][0] - 1 if extraLines != 2147483647 else [extraLines for extraLines in (-2147483648,)][0] + 4294967295))) * charHeight),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                    offset = (_jw if [_jw for _jw in (offset + currentLength,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     currentLength = linePortion
-                extraLines -= 1
+                extraLines = extraLines - 1 if extraLines != -2147483648 else 2147483647
 # from javax.microedition.lcdui.Font import Font
 # from javax.microedition.lcdui.Graphics import Graphics
 # from org.allbinary.AndroidUtil import AndroidUtil

@@ -15,8 +15,11 @@
 # package org.allbinary.midlet
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.javax.microedition.lcdui.CommandListener import CommandListener
@@ -54,7 +57,7 @@ class AllBinaryMidlet(object):
     @staticmethod
     def getNullInstance():
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if AllBinaryMidlet.NULL_ALLBINARY_MIDLET == NullUtil.getInstance().NULL_OBJECT:
+        if AllBinaryMidlet.NULL_ALLBINARY_MIDLET is NullUtil.getInstance().NULL_OBJECT:
             AllBinaryMidlet.NULL_ALLBINARY_MIDLET = AllBinaryMidlet()
         return AllBinaryMidlet.NULL_ALLBINARY_MIDLET
     
@@ -66,6 +69,7 @@ class AllBinaryMidlet(object):
         self.logUtil.putF(self.commonStrings.CONSTRUCTOR, self, "AllBinaryMidlet::AllBinaryMidlet")
     
 
+    @java_hints(newDisplay="Displayable")
     def setDisplay(self, newDisplay):
         from ab.javax.microedition.lcdui.Display import Display
         from ab.javax.microedition.lcdui.Displayable import Displayable
@@ -73,8 +77,10 @@ class AllBinaryMidlet(object):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         title = StringUtil.getInstance().EMPTY_STRING
-        if newDisplay != NullCanvas.NULL_CANVAS:
+        if newDisplay is not NullCanvas.NULL_CANVAS:
             title = newDisplay.getTitle()
+            if title is None:
+                title = StringUtil.getInstance().EMPTY_STRING
             self.logUtil.putF(unicode(StringMaker().append(self.SETTING_).append(title).append(self._DISPLAY_).append(StringUtil.getInstance().toString(newDisplay))), self, self.SET_DISPLAY)
         display = self.getDisplay()
         display.setCurrent(newDisplay)
@@ -91,6 +97,7 @@ class AllBinaryMidlet(object):
         return Display.getDisplay(self).getCurrent()
     
 
+    @java_hints(destroyed="bool")
     def setDestroyed(self, destroyed):
         self.midletDestroyed = destroyed
     
@@ -113,10 +120,12 @@ class AllBinaryMidlet(object):
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     
 
+    @java_hints(unconditional="bool", isProgress="bool")
     def destroyAppInRunnable(self, unconditional, isProgress):
         pass
     
 
+    @java_hints(unconditional="bool")
     def destroyApp(self, unconditional):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.system.Memory import Memory
@@ -130,6 +139,7 @@ class AllBinaryMidlet(object):
     
 
     # throws Exception
+    @java_hints(hashtable="ABHashtable[object, object]")
     def setStartStateHashtable(self, hashtable):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
@@ -157,6 +167,7 @@ class AllBinaryMidlet(object):
         return StdUtil.getInstance().NULL_TABLE
     
 
+    @java_hints(command="Command", displayable="Displayable")
     def commandAction(self, command, displayable):
         from ab.javax.microedition.lcdui.Command import Command
         from ab.javax.microedition.lcdui.Displayable import Displayable

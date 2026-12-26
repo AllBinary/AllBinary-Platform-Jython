@@ -15,8 +15,10 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
@@ -37,6 +39,7 @@ class NullRTSLayer(object):
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager")
     def processInput(self, layerManager):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         raise RuntimeError()
@@ -56,6 +59,7 @@ class NullRTSLayer(object):
         raise RuntimeError()
     
 
+    @java_hints(currentScrollSelectionForm="ScrollSelectionForm")
     def setCurrentScrollSelectionForm(self, currentScrollSelectionForm):
         from ab.org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
         raise RuntimeError()
@@ -71,18 +75,21 @@ class NullRTSLayer(object):
         raise RuntimeError()
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         raise RuntimeError()
     
 
     # throws Exception
+    @java_hints(destroyedEvent="DestroyedEvent")
     def onDestroyed(self, destroyedEvent):
         from ab.org.allbinary.game.combat.destroy.event.DestroyedEvent import DestroyedEvent
         raise RuntimeError()
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processTick(self, allBinaryLayerManager):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         raise RuntimeError()
@@ -99,6 +106,7 @@ class NullRTSLayer(object):
         return NullRTSFormInputFactory.getInstance()
     
 
+    @java_hints(sound="Sound")
     def add(self, sound):
         from ab.org.allbinary.media.audio.Sound import Sound
         raise RuntimeError()

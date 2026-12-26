@@ -15,7 +15,10 @@
 # package org.allbinary.game.configuration.feature
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -42,6 +45,7 @@ class GameFeatureUtil(object):
     
 
     # throws Exception
+    @java_hints(choiceGroup="ChoiceGroup")
     def setDefault(self, choiceGroup):
         from ab.org.allbinary.game.configuration.feature.Features import Features
         from ab.org.allbinary.game.configuration.feature.Feature import Feature
@@ -76,6 +80,7 @@ class GameFeatureUtil(object):
     
 
     # throws Exception
+    @java_hints(choiceGroup="ChoiceGroup")
     def updateMultiple(self, choiceGroup):
         from ab.org.allbinary.game.configuration.feature.Features import Features
         from ab.org.allbinary.game.configuration.feature.Feature import Feature
@@ -108,6 +113,7 @@ class GameFeatureUtil(object):
     
 
     # throws Exception
+    @java_hints(choiceGroup="ChoiceGroup")
     def updateExclusiveForChoiceGroup(self, choiceGroup):
         from ab.javax.microedition.lcdui.ChoiceGroup import ChoiceGroup
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -133,6 +139,7 @@ class GameFeatureUtil(object):
                 self.updateExclusive(selectedChoiceLabel)
     
 
+    @java_hints(itemLabel="str")
     def isExclusive(self, itemLabel):
         from ab.org.allbinary.game.configuration.feature.GameFeatureChoiceGroups import GameFeatureChoiceGroups
         from ab.java.util.Enumeration import Enumeration
@@ -146,6 +153,7 @@ class GameFeatureUtil(object):
     
 
     # throws Exception
+    @java_hints(selectedChoiceLabel="str")
     def updateExclusive(self, selectedChoiceLabel):
         from ab.org.allbinary.game.configuration.feature.Feature import Feature
         from ab.org.allbinary.game.configuration.feature.GameFeatureChoiceGroups import GameFeatureChoiceGroups
@@ -168,6 +176,7 @@ class GameFeatureUtil(object):
     
 
     # throws Exception
+    @java_hints(gameFeature="Feature", list_="BasicArrayList")
     def updateExclusiveList(self, gameFeature, list_):
         from ab.org.allbinary.game.configuration.feature.Features import Features
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList

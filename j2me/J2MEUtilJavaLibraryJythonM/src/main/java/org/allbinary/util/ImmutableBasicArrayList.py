@@ -15,8 +15,10 @@
 # package org.allbinary.util
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.util.BasicArrayListS import BasicArrayListS
 
 
@@ -29,6 +31,7 @@ class ImmutableBasicArrayList(BasicArrayListS):
         if "name" not in vars(self): self.name = None
     
 
+    @java_hints(name="str", size="int")
     def __init__(self, name, size):
         ImmutableBasicArrayList._java_defaults(self)
         super(ImmutableBasicArrayList, self).__init__(size)
@@ -36,12 +39,14 @@ class ImmutableBasicArrayList(BasicArrayListS):
         self.name = name
     
 
+    @java_hints(e="object")
     def add(self, e):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         ForcedLogUtil.log(self.name, self)
         return True
     
 
+    @java_hints(index="int", element="object")
     def addAt(self, index, element):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         ForcedLogUtil.log(self.name, self)

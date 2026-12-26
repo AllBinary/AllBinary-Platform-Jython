@@ -15,8 +15,10 @@
 # package org.allbinary.logic.io
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.io.OutputStream import OutputStream
 
 
@@ -31,6 +33,7 @@ class AbFileOutputStream(OutputStream):
 
     # throws FileNotFoundException
     @staticmethod
+    @java_hints(file="AbFile")
     def createFromAbFile(file):
         from ab.java.io.FileNotFoundException import FileNotFoundException
         from ab.java.io.FileOutputStream import FileOutputStream
@@ -41,6 +44,7 @@ class AbFileOutputStream(OutputStream):
 
     # throws FileNotFoundException
     @staticmethod
+    @java_hints(file="AbFile", append="bool")
     def createFromAbFileAppend(file, append):
         from ab.java.io.FileNotFoundException import FileNotFoundException
         from ab.java.io.FileOutputStream import FileOutputStream
@@ -50,6 +54,7 @@ class AbFileOutputStream(OutputStream):
 
     # throws FileNotFoundException
     @staticmethod
+    @java_hints(name="str")
     def createFromFilePath(name):
         from ab.java.io.FileNotFoundException import FileNotFoundException
         from ab.java.io.FileOutputStream import FileOutputStream
@@ -58,12 +63,14 @@ class AbFileOutputStream(OutputStream):
 
     # throws FileNotFoundException
     @staticmethod
+    @java_hints(name="str", append="bool")
     def createFromFilePathAppend(name, append):
         from ab.java.io.FileNotFoundException import FileNotFoundException
         from ab.java.io.FileOutputStream import FileOutputStream
         return AbFileOutputStream(FileOutputStream(name))
     
 
+    @java_hints(fileOutputStream="FileOutputStream")
     def __init__(self, fileOutputStream):
         AbFileOutputStream._java_defaults(self)
         from ab.java.io.FileNotFoundException import FileNotFoundException
@@ -84,17 +91,20 @@ class AbFileOutputStream(OutputStream):
 
     # throws IOException
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(buffer="list[int]")
     def write_j1_1(self, buffer):
         self.fileOutputStream.write(buffer)
     
 
     # throws IOException
+    @java_hints(buffer="list[int]", offset="int", count="int")
     def write_j3(self, buffer, offset, count):
         self.fileOutputStream.write(buffer, offset, count)
     
 
     # throws IOException
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(b="int")
     def write_j1_2(self, b):
         self.fileOutputStream.write(b)
 

@@ -15,9 +15,11 @@
 # package org.allbinary.game.input.event
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
 
@@ -44,6 +46,7 @@ class PressGameKeyEventHandler(BasicEventHandler):
         PressGameKeyEventHandler._init_fields(self)
     
 
+    @java_hints(playerGameInput="PlayerGameInput")
     def addListener(self, playerGameInput):
         from ab.org.allbinary.game.input.PlayerGameInput import PlayerGameInput
         if not (self.list_.contains(playerGameInput)):
@@ -55,6 +58,7 @@ class PressGameKeyEventHandler(BasicEventHandler):
         java_super_call(super(PressGameKeyEventHandler, self), "removeAllListeners")
     
 
+    @java_hints(eventListenerInterface="EventListenerInterface")
     def removeListener(self, eventListenerInterface):
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
         self.list_.remove(eventListenerInterface)
@@ -62,14 +66,13 @@ class PressGameKeyEventHandler(BasicEventHandler):
     
 
     # throws Exception
+    @java_hints(eventObject="AllBinaryEventObject")
     def fireEvent(self, eventObject):
         from ab.org.allbinary.game.input.PlayerGameInput import PlayerGameInput
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         from ab.org.allbinary.logic.util.event.EventStrings import EventStrings
         index = self.list_.size()
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             try:
                 playerGameInput = self.list_.objectArray[index]
                 playerGameInput.onPressGameKeyEvent(eventObject)
@@ -79,6 +82,7 @@ class PressGameKeyEventHandler(BasicEventHandler):
     
 
     # throws Exception
+    @java_hints(eventObject="AllBinaryEventObject", eventListenerInterface="EventListenerInterface")
     def process(self, eventObject, eventListenerInterface):
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface

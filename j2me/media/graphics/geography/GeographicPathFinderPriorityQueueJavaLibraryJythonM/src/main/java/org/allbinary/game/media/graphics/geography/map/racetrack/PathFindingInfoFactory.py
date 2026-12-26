@@ -15,9 +15,11 @@
 # package org.allbinary.game.media.graphics.geography.map.racetrack
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.media.graphics.geography.map.racetrack.BasePathFindingInfoFactory import BasePathFindingInfoFactory
 
@@ -42,6 +44,7 @@ class PathFindingInfoFactory(BasePathFindingInfoFactory):
     
 
     @staticmethod
+    @java_hints(max="int")
     def initMax(max):
         PathFindingInfoFactory.MAX = max
     
@@ -59,6 +62,7 @@ class PathFindingInfoFactory(BasePathFindingInfoFactory):
     
 
     # throws Exception
+    @java_hints(geographicMapInterface="BasicGeographicMap", mapArray="list[list[int]]")
     def getInstancePathFindingInfo(self, geographicMapInterface, mapArray):
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
         from ab.org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory import RaceTrackRoadsGeographicMapCellHistoryFactory
@@ -73,6 +77,7 @@ class PathFindingInfoFactory(BasePathFindingInfoFactory):
     
 
     # throws Exception
+    @java_hints(geographicMapInterface="BasicGeographicMap", pathFindingInfo="PathFindingInfo", mapArray="list[list[int]]")
     def init(self, geographicMapInterface, pathFindingInfo, mapArray):
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
         from ab.org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
@@ -81,6 +86,7 @@ class PathFindingInfoFactory(BasePathFindingInfoFactory):
     
 
     # throws Exception
+    @java_hints(geographicMapInterface="BasicGeographicMap", pathFindingInfo="PathFindingInfo", mapArray="list[list[int]]", cellPosition="GeographicMapCellPosition")
     def buildPathFindingNodesForCellPosition(self, geographicMapInterface, pathFindingInfo, mapArray, cellPosition):
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
@@ -89,6 +95,7 @@ class PathFindingInfoFactory(BasePathFindingInfoFactory):
     
 
     # throws Exception
+    @java_hints(geographicMapInterface="BasicGeographicMap", pathFindingInfo="PathFindingInfo", mapArray="list[list[int]]")
     def buildPathFindingNodes(self, geographicMapInterface, pathFindingInfo, mapArray):
         from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap

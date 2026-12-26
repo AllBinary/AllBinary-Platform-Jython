@@ -15,7 +15,9 @@
 # package org.allbinary.media.image.comparison
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 # Java interface
@@ -27,11 +29,13 @@ class ImageComparatorConstraintsInterface(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(rectangle="Rectangle")
     def isCollisionWithAvoidRectangles_j1_1(self, rectangle):
         raise NotImplementedError()
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(point="GPoint")
     def isCollisionWithAvoidRectangles_j1_2(self, point):
         from ab.org.allbinary.graphics.GPoint import GPoint
         raise NotImplementedError()
@@ -46,16 +50,19 @@ class ImageComparatorConstraintsInterface(object):
         return super(ImageComparatorConstraintsInterface, self).isCollisionWithAvoidRectangles(*args)
     
 
+    @java_hints(frame="int", point="GPoint", color="Color")
     def isColorAllowed(self, frame, point, color):
         from ab.org.allbinary.graphics.GPoint import GPoint
         raise NotImplementedError()
     
 
     # throws Exception
+    @java_hints(bufferedImage="BufferedImage")
     def isImageValid(self, bufferedImage):
         raise NotImplementedError()
     
 
+    @java_hints(frame="int")
     def isFrameAllowed(self, frame):
         raise NotImplementedError()
 # from java.awt.Rectangle import Rectangle

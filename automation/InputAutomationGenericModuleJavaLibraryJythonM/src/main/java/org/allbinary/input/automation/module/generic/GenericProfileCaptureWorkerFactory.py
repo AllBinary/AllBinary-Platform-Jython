@@ -15,7 +15,9 @@
 # package org.allbinary.input.automation.module.generic
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class GenericProfileCaptureWorkerFactory(object):
@@ -27,6 +29,7 @@ class GenericProfileCaptureWorkerFactory(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(genericProfile="GenericProfile")
     def getInstance(genericProfile):
         from ab.org.allbinary.input.automation.module.generic.SavedCaptureImagesWorker import SavedCaptureImagesWorker
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -39,9 +42,9 @@ class GenericProfileCaptureWorkerFactory(object):
         size = vector.size()
         for index in range(0, size):
             genericProfileDataWorkerType = vector.get(index)
-            if genericProfileDataWorkerType == GenericProfileDataWorkerType.SCREEN_CAPTURE:
+            if genericProfileDataWorkerType is GenericProfileDataWorkerType.SCREEN_CAPTURE:
                 return ScreenCaptureImagesWorker()
-            elif genericProfileDataWorkerType == GenericProfileDataWorkerType.SAVED_CAPTURE:
+            elif genericProfileDataWorkerType is GenericProfileDataWorkerType.SAVED_CAPTURE:
                 return SavedCaptureImagesWorker(genericProfileDataWorkerType)
         raise Exception("No CaptureWorkerInterface specified in GenericProfile")
 # from org.allbinary.util.BasicArrayList import BasicArrayList

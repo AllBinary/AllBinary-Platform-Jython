@@ -15,8 +15,10 @@
 # package org.allbinary.game.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.java.lang.JavaRuntimeStatic import java_bases
@@ -59,6 +61,7 @@ class TestingInputSingleton(object):
         pass
     
 
+    @java_hints(aTestInputInterface="TestInputInterface")
     def initInputProcessorsForTestInput(self, aTestInputInterface):
         from ab.org.allbinary.game.input.GameInputProcessor import GameInputProcessor
         from ab.org.allbinary.game.input.GameInputProcessor import GameInputProcessor
@@ -78,80 +81,88 @@ class TestingInputSingleton(object):
             
 
             # throws Exception
+            @java_hints(allbinaryLayerManager="AllBinaryLayerManager", gameKeyEvent="GameKeyEvent")
             def processEvent(self, allbinaryLayerManager, gameKeyEvent):
                 from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
                 from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
                 testInputInterface.up()
-        self.inputProcessorArray[Canvas.UP] = _JavaListenerN66410()
-            
+        self.inputProcessorArray.__setitem__(Canvas.UP, _JavaListenerN66410()
+            )
         _java_listener_owner = self
         class _JavaListenerN66558(GameInputProcessor):
             
             
 
             # throws Exception
+            @java_hints(allbinaryLayerManager="AllBinaryLayerManager", gameKeyEvent="GameKeyEvent")
             def processEvent(self, allbinaryLayerManager, gameKeyEvent):
                 from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
                 from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
                 testInputInterface.down()
-        self.inputProcessorArray[Canvas.DOWN] = _JavaListenerN66558()
-            
+        self.inputProcessorArray.__setitem__(Canvas.DOWN, _JavaListenerN66558()
+            )
         _java_listener_owner = self
         class _JavaListenerN66706(GameInputProcessor):
             
             
 
             # throws Exception
+            @java_hints(allbinaryLayerManager="AllBinaryLayerManager", gameKeyEvent="GameKeyEvent")
             def processEvent(self, allbinaryLayerManager, gameKeyEvent):
                 from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
                 from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
                 testInputInterface.left()
-        self.inputProcessorArray[Canvas.LEFT] = _JavaListenerN66706()
-            
+        self.inputProcessorArray.__setitem__(Canvas.LEFT, _JavaListenerN66706()
+            )
         _java_listener_owner = self
         class _JavaListenerN66854(GameInputProcessor):
             
             
 
             # throws Exception
+            @java_hints(allbinaryLayerManager="AllBinaryLayerManager", gameKeyEvent="GameKeyEvent")
             def processEvent(self, allbinaryLayerManager, gameKeyEvent):
                 from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
                 from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
                 testInputInterface.right()
-        self.inputProcessorArray[Canvas.RIGHT] = _JavaListenerN66854()
-            
+        self.inputProcessorArray.__setitem__(Canvas.RIGHT, _JavaListenerN66854()
+            )
         _java_listener_owner = self
         class _JavaListenerN67002(GameInputProcessor):
             
             
 
             # throws Exception
+            @java_hints(allbinaryLayerManager="AllBinaryLayerManager", gameKeyEvent="GameKeyEvent")
             def processEvent(self, allbinaryLayerManager, gameKeyEvent):
                 from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
                 from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
                 testInputInterface.strafeLeft()
-        self.inputProcessorArray[Canvas.KEY_NUM7] = _JavaListenerN67002()
-            
+        self.inputProcessorArray.__setitem__(Canvas.KEY_NUM7, _JavaListenerN67002()
+            )
         _java_listener_owner = self
         class _JavaListenerN67150(GameInputProcessor):
             
             
 
             # throws Exception
+            @java_hints(allbinaryLayerManager="AllBinaryLayerManager", gameKeyEvent="GameKeyEvent")
             def processEvent(self, allbinaryLayerManager, gameKeyEvent):
                 from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
                 from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
                 testInputInterface.strafeRight()
-        self.inputProcessorArray[Canvas.KEY_NUM9] = _JavaListenerN67150()
-            
+        self.inputProcessorArray.__setitem__(Canvas.KEY_NUM9, _JavaListenerN67150()
+            )
         GameInputProcessorUtil.init(self.inputProcessorArray)
     
 
     # throws Exception
+    @java_hints(allbinaryLayerManager="AllBinaryLayerManager", list_="BasicArrayList")
     def processInputList(self, allbinaryLayerManager, list_):
         with self._lock:
             return TestingInputSingleton.__dict__["_processInputList_unlocked"].__get__(self, TestingInputSingleton)(allbinaryLayerManager, list_)
 
+    @java_hints(allbinaryLayerManager="AllBinaryLayerManager", list_="BasicArrayList")
     def _processInputList_unlocked(self, allbinaryLayerManager, list_):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
@@ -166,16 +177,19 @@ class TestingInputSingleton(object):
     
 
     # throws Exception
+    @java_hints(allbinaryLayerManager="AllBinaryLayerManager")
     def processInput(self, allbinaryLayerManager):
         with self._lock:
             return TestingInputSingleton.__dict__["_processInput_unlocked"].__get__(self, TestingInputSingleton)(allbinaryLayerManager)
 
+    @java_hints(allbinaryLayerManager="AllBinaryLayerManager")
     def _processInput_unlocked(self, allbinaryLayerManager):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         self.processInputList(allbinaryLayerManager, self.getGameKeyEventList())
         self.getGameKeyEventList().clear()
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.testInputPaintable.paint(graphics)

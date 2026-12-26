@@ -15,9 +15,11 @@
 # package org.allbinary.animation.image.sprite
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.RotationAnimation import RotationAnimation
 
 
@@ -32,6 +34,7 @@ class HackRotationSpriteIndexedAnimation(RotationAnimation):
         if "image" not in vars(self): self.image = None
     
 
+    @java_hints(sprite="Sprite", image="Image", angleInfo="AngleInfo", animationBehavior="AnimationBehavior")
     def __init__(self, sprite, image, angleInfo, animationBehavior):
         HackRotationSpriteIndexedAnimation._java_defaults(self)
         from ab.javax.microedition.lcdui.Image import Image
@@ -50,18 +53,21 @@ class HackRotationSpriteIndexedAnimation(RotationAnimation):
         return self.getSize()
     
 
+    @java_hints(g="Graphics", frame="int", x="int", y="int")
     def paintFrame(self, g, frame, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.setFrame(frame)
         self.paintXY(g, x, y)
     
 
+    @java_hints(g="Graphics", x="int", y="int")
     def paintXY(self, g, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.sprite.setPosition(x, y)
         self.paint(g)
     
 
+    @java_hints(g="Graphics")
     def paint(self, g):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.sprite.paint(g)
@@ -79,6 +85,7 @@ class HackRotationSpriteIndexedAnimation(RotationAnimation):
         return self.sprite.getRawFrameCount()
     
 
+    @java_hints(frame="int")
     def setFrame(self, frame):
         self.sprite.setFrame(frame)
     
@@ -87,6 +94,7 @@ class HackRotationSpriteIndexedAnimation(RotationAnimation):
         return self.sprite.getFrame()
     
 
+    @java_hints(sequence="list[int]")
     def setSequence(self, sequence):
         pass
     

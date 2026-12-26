@@ -15,11 +15,14 @@
 # package org.allbinary.graphics.j2me.workarea.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventListener import MyGraphicItemEventListener
@@ -71,6 +74,7 @@ class CanvasJPanel(object):
             CanvasJPanel._constructor3(self, *args)
     
 
+    @java_hints(workAreaJTreeJPanel="WorkAreaJTreeJPanel", dimension="Dimension", x="int", y="int")
     def _constructor4(self, workAreaJTreeJPanel, dimension, x, y):
         CanvasJPanel._java_defaults(self)
         from ab.org.allbinary.graphics.j2me.workarea.canvas.Grid import Grid
@@ -90,6 +94,7 @@ class CanvasJPanel(object):
                 self.guiLog.put("Constructor Error", self, "contructor", e)
     
 
+    @java_hints(workAreaJTreeJPanel="WorkAreaJTreeJPanel", dimension="Dimension", canvasDom="CanvasDom")
     def _constructor3(self, workAreaJTreeJPanel, dimension, canvasDom):
         CanvasJPanel._java_defaults(self)
         from ab.org.allbinary.graphics.j2me.workarea.canvas.Grid import Grid
@@ -127,12 +132,12 @@ class CanvasJPanel(object):
         from ab.org.allbinary.graphics.PointFactory import PointFactory
         from ab.org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventService import MyGraphicItemEventService
         from ab.org.allbinary.logic.StdUtil import StdUtil
-        self.frameLabel = CanvasTreeLabel("FrameLabel" + unicode(int(CanvasJPanel.frame)))
+        self.frameLabel = CanvasTreeLabel("FrameLabel" + (_js if [_js for _js in (unicode(int(CanvasJPanel.frame)),)][0] is not None else "null"))
         self.canvasTreeNode = DefaultMutableTreeNode(self.frameLabel)
-        CanvasJPanel.frame += 1
+        CanvasJPanel.frame = CanvasJPanel.frame + 1 if CanvasJPanel.frame != 2147483647 else -2147483648
         self.workAreaJTreeJPanel.add(self.getTreeNode())
         self.graphicItemHashMap = StdUtil.getInstance().createHashMap()
-        self.grid.grid = PointFactory.getInstance().createXY(0, 0)
+        setattr(self.grid, "grid", PointFactory.getInstance().createXY(0, 0))
         self.setCanvasDimension(IntegerDimension(0, 0))
         self.selectedTool = None
         self.addKeyListener(self)
@@ -150,6 +155,7 @@ class CanvasJPanel(object):
     
 
     # throws Exception
+    @java_hints(x="int", y="int")
     def setCanvasSize(self, x, y):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension import IntegerDimension
         from ab.org.allbinary.graphics.j2me.GraphicsException import GraphicsException
@@ -168,20 +174,22 @@ class CanvasJPanel(object):
         self.grid.isChanged = True
     
 
+    @java_hints(point="GPoint")
     def setGrid_j1(self, point):
         from ab.org.allbinary.graphics.GPoint import GPoint
         self.setGrid(point.getX(), point.getY())
     
 
+    @java_hints(xSize="int", ySize="int")
     def setGrid_j2(self, xSize, ySize):
         from ab.org.allbinary.graphics.PointFactory import PointFactory
         from ab.org.allbinary.graphics.j2me.GraphicsException import GraphicsException
         try:
             if xSize >= java_divide(self.getCanvasDimension().getWidth(), 2) or xSize < 1:
-                raise GraphicsException("X Size Error: " + unicode(xSize) + " WorkArea X: " + unicode(self.getCanvasDimension().getWidth()), self, "setGrid")
+                raise GraphicsException("X Size Error: " + unicode(xSize) + " WorkArea X: " + java_str(self.getCanvasDimension().getWidth()), self, "setGrid")
             if ySize >= java_divide(self.getCanvasDimension().getHeight(), 2) or ySize < 1:
-                raise GraphicsException("Y Size Error" + unicode(ySize) + " WorkArea Y: " + unicode(self.getCanvasDimension().getHeight()), self, "setGrid")
-            self.grid.grid = PointFactory.getInstance().createXY(xSize, ySize)
+                raise GraphicsException("Y Size Error" + unicode(ySize) + " WorkArea Y: " + java_str(self.getCanvasDimension().getHeight()), self, "setGrid")
+            setattr(self.grid, "grid", PointFactory.getInstance().createXY(xSize, ySize))
             self.grid.isChanged = True
         except Exception as e:
             pass
@@ -204,10 +212,12 @@ class CanvasJPanel(object):
         return self.angle
     
 
+    @java_hints(angle="float")
     def setAngle(self, angle):
         self.angle = angle
     
 
+    @java_hints(angle="float")
     def addAngle(self, angle):
         self.setAngle(self.angle + angle)
     
@@ -245,6 +255,7 @@ class CanvasJPanel(object):
     
 
     # throws Exception
+    @java_hints(howMuch="int", explosionType="int")
     def explode(self, howMuch, explosionType):
         from ab.org.allbinary.animation.VectorExplosionGenerator import VectorExplosionGenerator
         from ab.org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
@@ -260,7 +271,7 @@ class CanvasJPanel(object):
             newPoints.addPoints(basicArrayList)
             item.setPointsInterface(newPoints)
             angleDelta = RandomRotationFactory.getInstance().getNextRandomAngle(howMuch)
-            item.setAngle(angleDelta)
+            item.setAngle(float(angleDelta))
         self.repaint()
     
 
@@ -306,6 +317,7 @@ class CanvasJPanel(object):
     
 
     # throws Exception
+    @java_hints(graphicItem="GraphicItemInterface")
     def duplicateGraphicItem(self, graphicItem):
         from ab.org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
         graphicItemClone = graphicItem.duplicate()
@@ -314,6 +326,7 @@ class CanvasJPanel(object):
     
 
     # throws Exception
+    @java_hints(hashMap="HashMap")
     def duplicateGraphicItemHashMap(self, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
@@ -351,6 +364,7 @@ class CanvasJPanel(object):
         return self.selectedTool
     
 
+    @java_hints(graphics="Graphics")
     def drawItems(self, graphics):
         from ab.org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
         angleDouble = float(self.angle)
@@ -361,6 +375,7 @@ class CanvasJPanel(object):
             item.paint(graphics, angleDouble, self.getCanvasDimension(), self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
     
 
+    @java_hints(graphics="Graphics")
     def drawGrid(self, graphics):
         xAdjust = java_divide((self.getWidth() % self.getXPixelsPerWorkAreaPixel()), 2)
         yAdjust = java_divide((self.getHeight() % self.getYPixelsPerWorkAreaPixel()), 2)
@@ -369,12 +384,17 @@ class CanvasJPanel(object):
         xRight = self.getWidth() - xAdjust
         yLower = self.getHeight() - yAdjust
         graphics.setColor(CanvasJPanel.gridColor)
-        for value in range(yAdjust, self.getHeight() - yAdjust + 1, self.getYPixelsPerWorkAreaPixel()):
+        value = yAdjust
+        while value <= self.getHeight() - yAdjust:
             graphics.drawLine(xLeft, value, xRight, value)
-        for value in range(xAdjust, self.getWidth() - xAdjust + 1, self.getYPixelsPerWorkAreaPixel()):
+            value += self.getYPixelsPerWorkAreaPixel()
+        value = xAdjust
+        while value <= self.getWidth() - xAdjust:
             graphics.drawLine(value, yUpper, value, yLower)
+            value += self.getYPixelsPerWorkAreaPixel()
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         try:
             if self.getGrid().isChanged:
@@ -407,11 +427,12 @@ class CanvasJPanel(object):
         self.grid.isChanged = True
     
 
+    @java_hints(mouseEvent="MouseEvent")
     def mouseClicked(self, mouseEvent):
         from ab.org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         from ab.org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
         from ab.org.allbinary.graphics.j2me.workarea.tools.MouseStrings import MouseStrings
-        StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_CLICKED_LABEL + self.logMouseEvent(mouseEvent))
+        StatusFactory.getInstance().setStatusNoLog((_js if [_js for _js in (MouseStrings.getInstance().MOUSE_CLICKED_LABEL,)][0] is not None else "null") + (_js if [_js for _js in (self.logMouseEvent(mouseEvent),)][0] is not None else "null"))
         if self.getSelectedTool() is not None and java_predicate(self.getSelectedTool(), "isActive"):
             graphicItem = self.getSelectedTool()
             graphicItem.mouseClicked(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
@@ -427,21 +448,24 @@ class CanvasJPanel(object):
         self.workAreaJTreeJPanel.repaint()
     
 
+    @java_hints(mouseEvent="MouseEvent")
     def mouseEntered(self, mouseEvent):
         from ab.org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         StatusFactory.getInstance().setStatusNoLog(self.logMouseEvent(mouseEvent))
     
 
+    @java_hints(mouseEvent="MouseEvent")
     def mouseExited(self, mouseEvent):
         from ab.org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         StatusFactory.getInstance().setStatusNoLog(self.logMouseEvent(mouseEvent))
     
 
+    @java_hints(mouseEvent="MouseEvent")
     def mousePressed(self, mouseEvent):
         from ab.org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         from ab.org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
         from ab.org.allbinary.graphics.j2me.workarea.tools.MouseStrings import MouseStrings
-        StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_PRESSED_LABEL + self.logMouseEvent(mouseEvent))
+        StatusFactory.getInstance().setStatusNoLog((_js if [_js for _js in (MouseStrings.getInstance().MOUSE_PRESSED_LABEL,)][0] is not None else "null") + (_js if [_js for _js in (self.logMouseEvent(mouseEvent),)][0] is not None else "null"))
         if self.getSelectedTool() is not None:
             graphicItem = self.getSelectedTool()
             graphicItem.mousePressed(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
@@ -450,11 +474,12 @@ class CanvasJPanel(object):
         self.repaint()
     
 
+    @java_hints(mouseEvent="MouseEvent")
     def mouseReleased(self, mouseEvent):
         from ab.org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         from ab.org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
         from ab.org.allbinary.graphics.j2me.workarea.tools.MouseStrings import MouseStrings
-        StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_RELEASED_LABEL + self.logMouseEvent(mouseEvent))
+        StatusFactory.getInstance().setStatusNoLog((_js if [_js for _js in (MouseStrings.getInstance().MOUSE_RELEASED_LABEL,)][0] is not None else "null") + (_js if [_js for _js in (self.logMouseEvent(mouseEvent),)][0] is not None else "null"))
         graphicItem = self.getSelectedTool()
         if graphicItem is not None:
             graphicItem.mouseReleased(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
@@ -463,11 +488,12 @@ class CanvasJPanel(object):
         self.repaint()
     
 
+    @java_hints(mouseEvent="MouseEvent")
     def mouseDragged(self, mouseEvent):
         from ab.org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         from ab.org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
         from ab.org.allbinary.graphics.j2me.workarea.tools.MouseStrings import MouseStrings
-        StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_DRAGGED_LABEL + self.logMouseEvent(mouseEvent))
+        StatusFactory.getInstance().setStatusNoLog((_js if [_js for _js in (MouseStrings.getInstance().MOUSE_DRAGGED_LABEL,)][0] is not None else "null") + (_js if [_js for _js in (self.logMouseEvent(mouseEvent),)][0] is not None else "null"))
         graphicItem = self.getSelectedTool()
         if graphicItem is not None:
             graphicItem.mouseDragged(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
@@ -476,11 +502,12 @@ class CanvasJPanel(object):
         self.repaint()
     
 
+    @java_hints(mouseEvent="MouseEvent")
     def mouseMoved(self, mouseEvent):
         from ab.org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         from ab.org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
         from ab.org.allbinary.graphics.j2me.workarea.tools.MouseStrings import MouseStrings
-        StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_MOVED_LABEL + self.logMouseEvent(mouseEvent))
+        StatusFactory.getInstance().setStatusNoLog((_js if [_js for _js in (MouseStrings.getInstance().MOUSE_MOVED_LABEL,)][0] is not None else "null") + (_js if [_js for _js in (self.logMouseEvent(mouseEvent),)][0] is not None else "null"))
         if self.getSelectedTool() is not None and java_predicate(self.getSelectedTool(), "isActive"):
             graphicItem = self.getSelectedTool()
             graphicItem.mouseMoved(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
@@ -489,6 +516,7 @@ class CanvasJPanel(object):
         self.repaint()
     
 
+    @java_hints(mouseEvent="MouseEvent")
     def logMouseEvent(self, mouseEvent):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.math.PositionStrings import PositionStrings
@@ -502,6 +530,7 @@ class CanvasJPanel(object):
         return unicode(stringBuffer)
     
 
+    @java_hints(keyEvent="KeyEvent")
     def keyPressed(self, keyEvent):
         from ab.org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         from ab.org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
@@ -535,14 +564,17 @@ class CanvasJPanel(object):
         self.repaint()
     
 
+    @java_hints(keyEvent="KeyEvent")
     def keyReleased(self, keyEvent):
         pass
     
 
+    @java_hints(keyEvent="KeyEvent")
     def keyTyped(self, keyEvent):
         pass
     
 
+    @java_hints(evt="MyGraphicItemEvent")
     def delete(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent import MyGraphicItemEvent
         self.getGraphicItemHashMap().remove(evt.getTreeNode())
@@ -551,6 +583,7 @@ class CanvasJPanel(object):
         self.workAreaJTreeJPanel.repaint()
     
 
+    @java_hints(evt="MyGraphicItemEvent")
     def deselect(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
         from ab.org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent import MyGraphicItemEvent
@@ -561,6 +594,7 @@ class CanvasJPanel(object):
             self.workAreaJTreeJPanel.repaint()
     
 
+    @java_hints(evt="MyGraphicItemEvent")
     def highlight(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
         from ab.org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent import MyGraphicItemEvent
@@ -584,6 +618,7 @@ class CanvasJPanel(object):
     
 
     # throws Exception
+    @java_hints(event="MyGraphicItemEvent")
     def duplicate_j1(self, event):
         from ab.org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
         from ab.org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent import MyGraphicItemEvent
@@ -601,6 +636,7 @@ class CanvasJPanel(object):
         return super(CanvasJPanel, self).duplicate(*args)
     
 
+    @java_hints(event="MyGraphicItemEvent")
     def rotate(self, event):
         from ab.org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
         from ab.org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent import MyGraphicItemEvent
@@ -614,6 +650,7 @@ class CanvasJPanel(object):
         return self.canvasDimension
     
 
+    @java_hints(canvasDimension="IntegerDimension")
     def setCanvasDimension(self, canvasDimension):
         self.canvasDimension = canvasDimension
     

@@ -15,8 +15,10 @@
 # package org.allbinary.business.context.modules.storefronts
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.business.context.modules.storefronts.BasicStoreFrontInterface import BasicStoreFrontInterface
 
 
@@ -63,6 +65,7 @@ class BasicStoreFront(BasicStoreFrontInterface):
         BasicStoreFront._init_fields(self)
     
 
+    @java_hints(storeHashMap="HashMap")
     def _constructor1(self, storeHashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
@@ -102,7 +105,7 @@ class BasicStoreFront(BasicStoreFrontInterface):
 
     def getTestHtmlPath(self):
         from ab.org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        return URLGLOBALS.getTestHtmlPath() + self.getCurrentHostNamePath()
+        return (_js if [_js for _js in (URLGLOBALS.getTestHtmlPath(),)][0] is not None else "null") + (_js if [_js for _js in (self.getCurrentHostNamePath(),)][0] is not None else "null")
     
 
     def getCurrentHostName(self):

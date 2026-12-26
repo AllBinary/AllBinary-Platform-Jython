@@ -15,7 +15,10 @@
 # package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -39,6 +42,7 @@ class PaymentTransactionInterfaceRequestFactory(object):
     
 
     # throws Exception
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def getInstance_j1(self, transformInfoInterface):
         from ab.org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceFactory import PaymentTransactionInterfaceFactory
         from ab.java.util.HashMap import HashMap
@@ -62,7 +66,7 @@ class PaymentTransactionInterfaceRequestFactory(object):
             pageContext = httpTransformInfoInterface.getPageContext()
             httpServletRequest = pageContext.getRequest()
             command = httpServletRequest.getParameter(GLOBALS2.ADMINCOMMAND)
-            if command is not None and ((command > GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) - (command < GLOBALS2.AUTHORIZEFORMEVALBODYONERROR)) == 0:
+            if command is not None and java_compare_to(command, GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0:
                 return self.generateFromTestData(transformInfoInterface)
             else:
                 propertiesHashMap = httpTransformInfoInterface.getPropertiesHashMap()
@@ -93,6 +97,7 @@ class PaymentTransactionInterfaceRequestFactory(object):
     
 
     # throws Exception
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def generateFromTestData(self, transformInfoInterface):
         from ab.org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceFactory import PaymentTransactionInterfaceFactory
         from ab.java.util.HashMap import HashMap
@@ -133,7 +138,7 @@ class PaymentTransactionInterfaceRequestFactory(object):
             orderReview.setPaymentMethod(gatewayName)
             orderReview.setUserName("testing")
             orderId = httpServletRequest.getParameter("orderNumber")
-            if orderId is None or ((orderId > StringUtil.getInstance().EMPTY_STRING) - (orderId < StringUtil.getInstance().EMPTY_STRING)) == 0:
+            if orderId is None or java_compare_to(orderId, StringUtil.getInstance().EMPTY_STRING) == 0:
                 orderId = OrderIdGenerator().getNext()
                 orderReview.setId(orderId)
                 account = httpServletRequest.getParameter("account")

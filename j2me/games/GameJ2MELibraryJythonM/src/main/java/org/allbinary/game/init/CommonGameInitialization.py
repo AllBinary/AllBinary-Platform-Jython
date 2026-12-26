@@ -15,10 +15,12 @@
 # package org.allbinary.game.init
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.init.BaseGameInitialization import BaseGameInitialization
 
 
@@ -32,6 +34,7 @@ class CommonGameInitialization(BaseGameInitialization):
         self.commonStrings = CommonStrings.getInstance()
     
 
+    @java_hints(resourceInitializationArray="list[ResourceInitialization]", portion="int")
     def __init__(self, resourceInitializationArray, portion):
         CommonGameInitialization._java_defaults(self)
         from ab.org.allbinary.game.resource.ResourceInitialization import ResourceInitialization
@@ -40,6 +43,7 @@ class CommonGameInitialization(BaseGameInitialization):
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface", commandListener="CommandListener", level="int")
     def init(self, abeClientInformation, commandListener, level):
         from ab.javax.microedition.lcdui.CommandListener import CommandListener
         from ab.org.allbinary.game.resource.ResourceLoadingLevelFactory import ResourceLoadingLevelFactory

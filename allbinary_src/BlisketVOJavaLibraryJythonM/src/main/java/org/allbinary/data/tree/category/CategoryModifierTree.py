@@ -15,9 +15,12 @@
 # package org.allbinary.data.tree.category
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.data.tree.category.CategoryPrivateTree import CategoryPrivateTree
@@ -42,6 +45,7 @@ class CategoryModifierTree(object):
         self.directory = Directory.getInstance()
     
 
+    @java_hints(categoryFactoryInterface="CategoryFactoryInterface")
     def __init__(self, categoryFactoryInterface):
         CategoryModifierTree._java_defaults(self)
         from ab.org.allbinary.business.category.CategoryFactoryInterface import CategoryFactoryInterface
@@ -53,10 +57,12 @@ class CategoryModifierTree(object):
             self.logUtil.putF(self.commonStrings.START, self, "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)")
     
 
+    @java_hints(parentCategoryInterface="CategoryInterface", newChildCategoryInterface="CategoryInterface")
     def insert(self, parentCategoryInterface, newChildCategoryInterface):
         with self._lock:
             return CategoryModifierTree.__dict__["_insert_unlocked"].__get__(self, CategoryModifierTree)(parentCategoryInterface, newChildCategoryInterface)
 
+    @java_hints(parentCategoryInterface="CategoryInterface", newChildCategoryInterface="CategoryInterface")
     def _insert_unlocked(self, parentCategoryInterface, newChildCategoryInterface):
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
@@ -68,7 +74,7 @@ class CategoryModifierTree(object):
                 self.logUtil.putF("Inserting", self, "insert()")
             if java_predicate(parentCategoryInterface, "isValid"):
                 parentCategoryInterface.addChild(newChildCategoryInterface)
-                directoryToBeCreatedAbPath = AbPath(unicode(newChildCategoryInterface.getRootFilePath()) + unicode(newChildCategoryInterface.getPath()), StringUtil.getInstance().EMPTY_STRING)
+                directoryToBeCreatedAbPath = AbPath((_js if [_js for _js in (unicode(newChildCategoryInterface.getRootFilePath()),)][0] is not None else "null") + (_js if [_js for _js in (unicode(newChildCategoryInterface.getPath()),)][0] is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
                 self.directory.create(directoryToBeCreatedAbPath)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
                     self.logUtil.putF("Saving", self, "insert()")
@@ -81,10 +87,12 @@ class CategoryModifierTree(object):
                 self.logUtil.put(self.commonStrings.FAILURE, self, "insert", e)
     
 
+    @java_hints(parentCategoryInterface="CategoryInterface", existingChildCategoryInterface="CategoryInterface")
     def delete(self, parentCategoryInterface, existingChildCategoryInterface):
         with self._lock:
             return CategoryModifierTree.__dict__["_delete_unlocked"].__get__(self, CategoryModifierTree)(parentCategoryInterface, existingChildCategoryInterface)
 
+    @java_hints(parentCategoryInterface="CategoryInterface", existingChildCategoryInterface="CategoryInterface")
     def _delete_unlocked(self, parentCategoryInterface, existingChildCategoryInterface):
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
@@ -94,7 +102,7 @@ class CategoryModifierTree(object):
         try:
             if java_predicate(parentCategoryInterface, "isValid"):
                 parentCategoryInterface.addChild(existingChildCategoryInterface)
-                directoryToBeDeletedAbPath = AbPath(unicode(existingChildCategoryInterface.getRootFilePath()) + unicode(existingChildCategoryInterface.getPath()), StringUtil.getInstance().EMPTY_STRING)
+                directoryToBeDeletedAbPath = AbPath((_js if [_js for _js in (unicode(existingChildCategoryInterface.getRootFilePath()),)][0] is not None else "null") + (_js if [_js for _js in (unicode(existingChildCategoryInterface.getPath()),)][0] is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
                 self.delete(existingChildCategoryInterface)
                 parentCategoryInterface.removeChild(existingChildCategoryInterface)
                 self.save(parentCategoryInterface)

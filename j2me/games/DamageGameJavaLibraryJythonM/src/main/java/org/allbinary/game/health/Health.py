@@ -15,7 +15,10 @@
 # package org.allbinary.game.health
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.health.HealthInterface import HealthInterface
 
@@ -32,14 +35,16 @@ class Health(HealthInterface):
         self.healthListenerInterface = NullHealthListener.NULL_HEALTH_LISTENER
     
 
+    @java_hints(maxHealth="int")
     def __init__(self, maxHealth):
         Health._init_fields(self)
         self.setMaxHealth(maxHealth)
         self.setHealth(maxHealth)
     
 
+    @java_hints(ahealth="int")
     def heal(self, ahealth):
-        newHealth = self.getHealth() + ahealth
+        newHealth = (_jw if [_jw for _jw in (self.getHealth() + ahealth,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if newHealth > self.getMaxHealth():
             self.setHealth(self.getMaxHealth())
         else:
@@ -57,6 +62,7 @@ class Health(HealthInterface):
             return False
     
 
+    @java_hints(ahealth="int")
     def damage(self, ahealth):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -69,7 +75,7 @@ class Health(HealthInterface):
             stringBuffer.append(unicode(self))
             ForcedLogUtil.log(unicode(stringBuffer), self)
             return
-        health = self.getHealth() - ahealth
+        health = (_jw if [_jw for _jw in (self.getHealth() - ahealth,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         self.setHealth(health)
     
 
@@ -84,10 +90,12 @@ class Health(HealthInterface):
         return self.maxHealth
     
 
+    @java_hints(maxHealth="int")
     def setMaxHealth(self, maxHealth):
         self.maxHealth = maxHealth
     
 
+    @java_hints(health="int")
     def setHealth(self, health):
         if health > self.getMaxHealth():
             self.health = self.getMaxHealth()
@@ -103,6 +111,7 @@ class Health(HealthInterface):
         return self.health
     
 
+    @java_hints(healthGraphic="HealthListenerInterface")
     def addListener(self, healthGraphic):
         self.healthListenerInterface = healthGraphic
     

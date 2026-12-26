@@ -15,8 +15,11 @@
 # package org.allbinary.input.automation.actions.script.condition
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 # from javax.swing.JPanel import JPanel
 
 
@@ -49,6 +52,7 @@ class TimeIntervalActionScriptConditionJPanel(JPanel):
         if "titleJLabel" not in vars(self): self.titleJLabel = None
     
 
+    @java_hints(timeIntervalActionScriptConditionInterface="TimeIntervalActionScriptConditionInterface")
     def __init__(self, timeIntervalActionScriptConditionInterface):
         TimeIntervalActionScriptConditionJPanel._java_defaults(self)
         super(TimeIntervalActionScriptConditionJPanel, self).__init__()
@@ -60,12 +64,12 @@ class TimeIntervalActionScriptConditionJPanel(JPanel):
     
 
     def set(self):
-        self.getTimeIntervalJTextField().setText(unicode(self.timeIntervalActionScriptConditionInterface.getTimeDelayHelper().delay))
+        self.getTimeIntervalJTextField().setText(java_str(self.timeIntervalActionScriptConditionInterface.getTimeDelayHelper().delay))
         self.timeIntervalActionScriptConditionInterface.log()
     
 
     def update(self):
-        self.timeIntervalActionScriptConditionInterface.getTimeDelayHelper().delay = unicode(self.getTimeIntervalJTextField().getText())
+        setattr([_jt0 for _jt0 in (self.timeIntervalActionScriptConditionInterface.getTimeDelayHelper(),)][0], "delay", int(self.getTimeIntervalJTextField().getText()))
         self.timeIntervalActionScriptConditionInterface.log()
     
 
@@ -73,6 +77,7 @@ class TimeIntervalActionScriptConditionJPanel(JPanel):
         return self.timeIntervalJTextField
     
 
+    @java_hints(timeIntervalJTextField="JTextField")
     def setTimeIntervalJTextField(self, timeIntervalJTextField):
         self.timeIntervalJTextField = timeIntervalJTextField
     
@@ -81,6 +86,7 @@ class TimeIntervalActionScriptConditionJPanel(JPanel):
         return self.timeIntervalActionJDialog
     
 
+    @java_hints(timeIntervalActionJDialog="JDialog")
     def setTimeIntervalActionJDialog(self, timeIntervalActionJDialog):
         self.timeIntervalActionJDialog = timeIntervalActionJDialog
     
@@ -101,6 +107,7 @@ class TimeIntervalActionScriptConditionJPanel(JPanel):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "okJButtonActionPerformed") else _java_listener_owner).okJButtonActionPerformed(evt)
         self.okJButton.addActionListener(_JavaListenerN67026()
@@ -108,7 +115,7 @@ class TimeIntervalActionScriptConditionJPanel(JPanel):
         self.jLabel2.setText("Time (ms):")
         timeIntervalActionJDialogLayout = GroupLayout(self.timeIntervalActionJDialog.getContentPane())
         self.timeIntervalActionJDialog.getContentPane().setLayout(timeIntervalActionJDialogLayout)
-        timeIntervalActionJDialogLayout.setHorizontalGroup(timeIntervalActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(timeIntervalActionJDialogLayout.createSequentialGroup().addGroup(timeIntervalActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.TRAILING).addGroup(GroupLayout.Alignment.LEADING, timeIntervalActionJDialogLayout.createSequentialGroup().addGap(82, 82, 82).addComponent(self.okJButton)).addGroup(GroupLayout.Alignment.LEADING, timeIntervalActionJDialogLayout.createSequentialGroup().addGap(32, 32, 32).addGroup(timeIntervalActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(timeIntervalActionJDialogLayout.createSequentialGroup().addComponent(self.jLabel2).addGap(16, 16, 16).addComponent(self.timeIntervalJTextField, GroupLayout.DEFAULT_SIZE, 85, Short.MAX_VALUE)).addComponent(self.titleJLabel)))).addContainerGap(36, Short.MAX_VALUE)))
+        timeIntervalActionJDialogLayout.setHorizontalGroup(timeIntervalActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(timeIntervalActionJDialogLayout.createSequentialGroup().addGroup(timeIntervalActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.TRAILING).addGroup(GroupLayout.Alignment.LEADING, timeIntervalActionJDialogLayout.createSequentialGroup().addGap(82, 82, 82).addComponent(self.okJButton)).addGroup(GroupLayout.Alignment.LEADING, timeIntervalActionJDialogLayout.createSequentialGroup().addGap(32, 32, 32).addGroup(timeIntervalActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(timeIntervalActionJDialogLayout.createSequentialGroup().addComponent(self.jLabel2).addGap(16, 16, 16).addComponent(self.timeIntervalJTextField, GroupLayout.DEFAULT_SIZE, 85, 32767)).addComponent(self.titleJLabel)))).addContainerGap(36, 32767)))
         timeIntervalActionJDialogLayout.setVerticalGroup(timeIntervalActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(timeIntervalActionJDialogLayout.createSequentialGroup().addContainerGap().addComponent(self.titleJLabel).addGap(20, 20, 20).addGroup(timeIntervalActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel2).addComponent(self.timeIntervalJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addGap(15, 15, 15).addComponent(self.okJButton).addContainerGap()))
         self.setMinimumSize(Dimension(100, 0))
         self.timeIntervalActionJButton.setText("Edit")
@@ -117,6 +124,7 @@ class TimeIntervalActionScriptConditionJPanel(JPanel):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "timeIntervalActionJButtonActionPerformed") else _java_listener_owner).timeIntervalActionJButtonActionPerformed(evt)
         self.timeIntervalActionJButton.addActionListener(_JavaListenerN68211()
@@ -124,15 +132,17 @@ class TimeIntervalActionScriptConditionJPanel(JPanel):
         self.jLabel1.setText("Time Interval:")
         layout = GroupLayout(self)
         self.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.jLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addComponent(self.timeIntervalActionJButton)))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.jLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, 32767).addComponent(self.timeIntervalActionJButton)))
         layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel1).addComponent(self.timeIntervalActionJButton)))
     
 
+    @java_hints(evt="ActionEvent")
     def okJButtonActionPerformed(self, evt):
         self.update()
         self.getTimeIntervalActionJDialog().setVisible(False)
     
 
+    @java_hints(evt="ActionEvent")
     def timeIntervalActionJButtonActionPerformed(self, evt):
         self.getTimeIntervalActionJDialog().setVisible(True)
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil

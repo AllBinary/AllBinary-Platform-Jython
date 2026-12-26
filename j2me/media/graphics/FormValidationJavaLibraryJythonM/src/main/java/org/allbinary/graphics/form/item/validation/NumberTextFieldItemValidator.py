@@ -15,8 +15,11 @@
 # package org.allbinary.graphics.form.item.validation
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.control.validate.ValidatorBase import ValidatorBase
 
 
@@ -35,6 +38,7 @@ class NumberTextFieldItemValidator(ValidatorBase):
         if "maxChars" not in vars(self): self.maxChars = 0
     
 
+    @java_hints(textFieldItem="ABTextFieldItem", maxChars="int", min="int", max="int")
     def __init__(self, textFieldItem, maxChars, min, max):
         NumberTextFieldItemValidator._java_defaults(self)
         from ab.org.allbinary.graphics.form.item.ABTextFieldItem import ABTextFieldItem
@@ -46,11 +50,13 @@ class NumberTextFieldItemValidator(ValidatorBase):
         self.maxChars = maxChars
     
 
+    @java_hints(value="int")
     def isNumberValid(self, value):
         from ab.org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
         return BooleanFactory.getInstance().TRUE
     
 
+    @java_hints(value="int")
     def toNumberVector(self, value):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -84,7 +90,7 @@ class NumberTextFieldItemValidator(ValidatorBase):
         string = self.textFieldItem.getString()
         textLength = len(string)
         label = self.textFieldItem.getLabel()
-        name = label[0:len(label) - 2]
+        name = java_substring(label, 0, (_jw if [_jw for _jw in (len(label) - 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
         stringMaker = StringMaker()
         if textLength > 0 and textLength < self.maxChars:

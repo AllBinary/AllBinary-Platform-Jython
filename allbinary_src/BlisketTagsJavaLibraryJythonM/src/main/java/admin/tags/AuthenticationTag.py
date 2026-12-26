@@ -15,9 +15,12 @@
 # package admin.tags
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.tags.CustomTagSupport import CustomTagSupport
 
 
@@ -53,22 +56,27 @@ class AuthenticationTag(CustomTagSupport):
         self.password = stringUtil.EMPTY_STRING
     
 
+    @java_hints(command="str")
     def setCommand(self, command):
         self.command = command
     
 
+    @java_hints(userName="str")
     def setUserName(self, userName):
         self.userName = userName
     
 
+    @java_hints(value="str")
     def setPassword(self, value):
         self.password = value
     
 
+    @java_hints(value="str")
     def setNewPassword(self, value):
         self.newPassword_field = value
     
 
+    @java_hints(values="BasicArrayList")
     def setRoles(self, values):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         self.roles = values
@@ -303,7 +311,7 @@ class AuthenticationTag(CustomTagSupport):
                 self.logUtil.putF(unicode(stringBuffer), self, self.tagStrings.DO_START_TAG)
             if self.command is not None:
                 self.propertiesHashMap = StdUtil.getInstance().createHashMap()
-                if ((self.command > GLOBALS2.NEWPASSWORD) - (self.command < GLOBALS2.NEWPASSWORD)) == 0:
+                if java_compare_to(self.command, GLOBALS2.NEWPASSWORD) == 0:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
                         self.logUtil.putF("New Password", self, self.tagStrings.DO_START_TAG)
                     if not (self.newPassword()):
@@ -312,7 +320,7 @@ class AuthenticationTag(CustomTagSupport):
                     else:
                         self.pageContext.getOut().print_("New Password Was Sent.<p/>")
                         return self.SKIP_BODY
-                elif ((self.command > GLOBALS2.CHANGEPASSWORD) - (self.command < GLOBALS2.CHANGEPASSWORD)) == 0:
+                elif java_compare_to(self.command, GLOBALS2.CHANGEPASSWORD) == 0:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
                         self.logUtil.putF("Change Password", self, self.tagStrings.DO_START_TAG)
                     if not (self.changePassword()):
@@ -321,7 +329,7 @@ class AuthenticationTag(CustomTagSupport):
                     else:
                         self.pageContext.getOut().print_("Password Changed Successfully.<p/>")
                         return self.SKIP_BODY
-                elif ((self.command > WeblisketSessionData.INVALIDATESESSION) - (self.command < WeblisketSessionData.INVALIDATESESSION)) == 0:
+                elif java_compare_to(self.command, WeblisketSessionData.INVALIDATESESSION) == 0:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
                         self.logUtil.putF("INVALIDATESESSION", self, self.tagStrings.DO_START_TAG)
                     return self.invalidateSession()
@@ -331,21 +339,21 @@ class AuthenticationTag(CustomTagSupport):
                             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
                                 self.logUtil.putF("Processing Invalidation", self, self.tagStrings.DO_START_TAG)
                             self.pageContext.getOut().print_("Please login again.<p>")
-                            if ((self.command > GLOBALS2.PROCESSBODYIFAUTHENTICATED) - (self.command < GLOBALS2.PROCESSBODYIFAUTHENTICATED)) == 0:
+                            if java_compare_to(self.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0:
                                 return TagSupport.SKIP_BODY
                             else:
                                 return TagSupport.EVAL_BODY_INCLUDE
                         else:
                             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
                                 self.logUtil.putF("Preparing session for invalidation", self, self.tagStrings.DO_START_TAG)
-                            if ((self.command > GLOBALS2.PROCESSBODYIFAUTHENTICATED) - (self.command < GLOBALS2.PROCESSBODYIFAUTHENTICATED)) == 0:
+                            if java_compare_to(self.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0:
                                 return TagSupport.SKIP_BODY
                             else:
                                 return TagSupport.EVAL_BODY_INCLUDE
-                    if (self.userName is None or ((self.userName > stringUtil.EMPTY_STRING) - (self.userName < stringUtil.EMPTY_STRING)) == 0) and (self.password is None or ((self.password > stringUtil.EMPTY_STRING) - (self.password < stringUtil.EMPTY_STRING)) == 0) and self.roles is not None and java_predicate(self, "isAuthenticationSessionValid"):
+                    if (self.userName is None or java_compare_to(self.userName, stringUtil.EMPTY_STRING) == 0) and (self.password is None or java_compare_to(self.password, stringUtil.EMPTY_STRING) == 0) and self.roles is not None and java_predicate(self, "isAuthenticationSessionValid"):
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
                             self.logUtil.putF("Authenticated session is valid", self, self.tagStrings.DO_START_TAG)
-                        if ((self.command > GLOBALS2.PROCESSBODYIFAUTHENTICATED) - (self.command < GLOBALS2.PROCESSBODYIFAUTHENTICATED)) == 0:
+                        if java_compare_to(self.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0:
                             return TagSupport.EVAL_BODY_INCLUDE
                         else:
                             return TagSupport.SKIP_BODY
@@ -356,7 +364,7 @@ class AuthenticationTag(CustomTagSupport):
                             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
                                 self.logUtil.putF("Role is valid - Processing new login", self, self.tagStrings.DO_START_TAG)
                             self.pageContext.getOut().print_(self.validRole())
-                            if ((self.command > GLOBALS2.PROCESSBODYIFAUTHENTICATED) - (self.command < GLOBALS2.PROCESSBODYIFAUTHENTICATED)) == 0:
+                            if java_compare_to(self.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0:
                                 return self.EVAL_BODY_INCLUDE
                             else:
                                 return self.SKIP_BODY
@@ -364,18 +372,18 @@ class AuthenticationTag(CustomTagSupport):
                             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
                                 self.logUtil.putF("Role is not valid - Processing new login", self, self.tagStrings.DO_START_TAG)
                             self.pageContext.getOut().print_(self.invalidRole())
-                            if ((self.command > GLOBALS2.PROCESSBODYIFAUTHENTICATED) - (self.command < GLOBALS2.PROCESSBODYIFAUTHENTICATED)) == 0:
+                            if java_compare_to(self.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0:
                                 return self.SKIP_BODY
                             else:
                                 return self.EVAL_BODY_INCLUDE
                     else:
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
                             self.logUtil.putF("Invalid Login", self, self.tagStrings.DO_START_TAG)
-                        if self.userName is not None and ((self.userName > stringUtil.EMPTY_STRING) - (self.userName < stringUtil.EMPTY_STRING)) != 0 and self.password is not None and ((self.password > stringUtil.EMPTY_STRING) - (self.password < stringUtil.EMPTY_STRING)) != 0:
+                        if self.userName is not None and java_compare_to(self.userName, stringUtil.EMPTY_STRING) != 0 and self.password is not None and java_compare_to(self.password, stringUtil.EMPTY_STRING) != 0:
                             self.pageContext.getOut().print_("Sorry your username and/or password is invalid.<p/>")
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
                         self.logUtil.putF(unicode(StringMaker().append("Major authentication error - userName: ").append(self.userName).append(" Password: ").append(self.password).append(" Command: ").append(self.command)), self, self.tagStrings.DO_START_TAG)
-                    if ((self.command > GLOBALS2.PROCESSBODYIFAUTHENTICATED) - (self.command < GLOBALS2.PROCESSBODYIFAUTHENTICATED)) == 0:
+                    if java_compare_to(self.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0:
                         return TagSupport.SKIP_BODY
                     else:
                         return TagSupport.EVAL_BODY_INCLUDE

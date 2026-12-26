@@ -15,7 +15,9 @@
 # package org.allbinary.media.graphics.geography.map.platform
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class BasicPlatormGeographicMapCellType(object):
@@ -25,6 +27,7 @@ class BasicPlatormGeographicMapCellType(object):
     
 
     @staticmethod
+    @java_hints(type_="int")
     def createType(type_):
         from ab.org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -35,6 +38,7 @@ class BasicPlatormGeographicMapCellType(object):
         return basicPlatormGeographicMapCellType
     
 
+    @java_hints(types="BasicArrayList")
     def __init__(self, types):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -51,11 +55,13 @@ class BasicPlatormGeographicMapCellType(object):
         self.types = typeArray
     
 
+    @java_hints(type_="GeographicMapCellType")
     def isType(self, type_):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
         return self.hasType(type_.getType())
     
 
+    @java_hints(type_="int")
     def hasType(self, type_):
         size = len(self.types)
         for index in range(0, size):

@@ -15,8 +15,10 @@
 # package org.allbinary.data.tables.context.module.storefronts
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.data.tables.BasicDataTableInterface import BasicDataTableInterface
 
 
@@ -26,6 +28,7 @@ class StoreFrontsEntityInterface(BasicDataTableInterface):
     
 
     # throws Exception
+    @java_hints(name="str")
     def getStoreFrontInterface(self, name):
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
         raise NotImplementedError()
@@ -36,15 +39,18 @@ class StoreFrontsEntityInterface(BasicDataTableInterface):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def delete(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(values="BasicArrayList")
     def insert(self, values):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         raise NotImplementedError()
     
 
+    @java_hints(updatedValues="HashMap")
     def update(self, updatedValues):
         from ab.java.util.HashMap import HashMap
         raise NotImplementedError()

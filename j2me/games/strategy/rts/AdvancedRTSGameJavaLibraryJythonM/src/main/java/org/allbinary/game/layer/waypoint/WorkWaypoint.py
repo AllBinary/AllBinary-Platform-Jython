@@ -15,9 +15,11 @@
 # package org.allbinary.game.layer.waypoint
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.layer.waypoint.Waypoint import Waypoint
 
@@ -27,6 +29,7 @@ class WorkWaypoint(Waypoint):
     ID = None
     
 
+    @java_hints(ownerLayer="PathFindingLayerInterface")
     def __init__(self, ownerLayer):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.media.audio.WorkSound import WorkSound
@@ -34,6 +37,7 @@ class WorkWaypoint(Waypoint):
     
 
     # throws Exception
+    @java_hints(unitLayer="UnitLayer")
     def visit(self, unitLayer):
         from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
         from ab.org.allbinary.game.layer.geological.resources.GeologicalGeographicMapCellPosition import GeologicalGeographicMapCellPosition
@@ -50,9 +54,7 @@ class WorkWaypoint(Waypoint):
             geologicalGeographicMapCellPosition = None
             geologicalResource = None
             index = occupyList.size()
-            while True:
-                index = index - 1
-                if not (index >= 0): break
+            while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
                 geologicalGeographicMapCellPosition = occupyList.get(index)
                 geologicalResource = geologicalGeographicMapCellPosition.getGeologicalResource()
                 if geologicalResource.getTotal() >= 1:
@@ -61,7 +63,7 @@ class WorkWaypoint(Waypoint):
                     geologicalResource.remove(maxResourceLoad)
                     unitLayer.setLoad(maxResourceLoad)
             waypointInfoHudPaintable = self.ownerLayer.getHudPaintable()
-            if self.ownerLayer == waypointInfoHudPaintable.getRtsLayer():
+            if self.ownerLayer is waypointInfoHudPaintable.getRtsLayer():
                 waypointInfoHudPaintable.updateSelectionInfo()
             if not (outOfResources):
                 unitWaypointBehavior = unitLayer.getWaypointBehavior()

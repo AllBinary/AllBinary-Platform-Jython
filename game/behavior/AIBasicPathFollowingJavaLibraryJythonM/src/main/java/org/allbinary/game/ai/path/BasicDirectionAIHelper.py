@@ -15,8 +15,10 @@
 # package org.allbinary.game.ai.path
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import math
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class BasicDirectionAIHelper(object):
@@ -26,6 +28,7 @@ class BasicDirectionAIHelper(object):
         if "angleInfo" not in vars(self): self.angleInfo = None
     
 
+    @java_hints(name="str", angleInfo="AngleInfo")
     def __init__(self, name, angleInfo):
         from ab.org.allbinary.math.AngleInfo import AngleInfo
         BasicDirectionAIHelper._init_fields(self)
@@ -33,12 +36,13 @@ class BasicDirectionAIHelper(object):
         self.angleInfo = angleInfo
     
 
+    @java_hints(frame="int")
     def turnAI(self, frame):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         keyDirection = -1
         directionAngle = self.angleInfo.getAngleIncrementInfo().getFrameAngle(frame)
         angle = self.angleInfo.getAngle()
-        degrees = abs(directionAngle - angle)
+        degrees = abs((_jw if [_jw for _jw in (directionAngle - angle,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         if degrees < 180:
             if angle > directionAngle:
                 keyDirection = Canvas.LEFT
@@ -52,6 +56,7 @@ class BasicDirectionAIHelper(object):
         return keyDirection
     
 
+    @java_hints(frame="int")
     def getAIKeyPressed(self, frame):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         angle = ((int(self.angleInfo.getAngleIncrementInfo().getFrameAngle(int(frame))) + 32768) % 65536 - 32768)
@@ -61,6 +66,7 @@ class BasicDirectionAIHelper(object):
             return Canvas.UP
     
 
+    @java_hints(geographicMapDirectionData="Direction")
     def getAIKeyPressedFromDirection(self, geographicMapDirectionData):
         from ab.org.allbinary.direction.Direction import Direction
         from ab.org.allbinary.direction.DirectionFactory import DirectionFactory
@@ -68,13 +74,13 @@ class BasicDirectionAIHelper(object):
         keyDirection = -1
         angleIncrementInfo = self.angleInfo.getAngleIncrementInfo()
         directionFactory = DirectionFactory.getInstance()
-        if geographicMapDirectionData == directionFactory.DOWN:
+        if geographicMapDirectionData is directionFactory.DOWN:
             keyDirection = self.getAIKeyPressed(angleIncrementInfo.DOWN_FRAME)
-        elif geographicMapDirectionData == directionFactory.UP:
+        elif geographicMapDirectionData is directionFactory.UP:
             keyDirection = self.getAIKeyPressed(angleIncrementInfo.UP_FRAME)
-        elif geographicMapDirectionData == directionFactory.LEFT:
+        elif geographicMapDirectionData is directionFactory.LEFT:
             keyDirection = self.getAIKeyPressed(angleIncrementInfo.LEFT_FRAME)
-        elif geographicMapDirectionData == directionFactory.RIGHT:
+        elif geographicMapDirectionData is directionFactory.RIGHT:
             keyDirection = self.getAIKeyPressed(angleIncrementInfo.RIGHT_FRAME)
         return keyDirection
     

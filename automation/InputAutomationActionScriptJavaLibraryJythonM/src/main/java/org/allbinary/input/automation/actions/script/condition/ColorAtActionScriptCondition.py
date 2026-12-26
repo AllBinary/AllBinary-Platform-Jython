@@ -15,9 +15,12 @@
 # package org.allbinary.input.automation.actions.script.condition
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.input.automation.actions.script.condition.BasicProfileActionScriptCondition import BasicProfileActionScriptCondition
 from ab.org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptConditionInterface import ColorAtActionScriptConditionInterface
@@ -49,6 +52,7 @@ class ColorAtActionScriptCondition(object):
             ColorAtActionScriptCondition._constructor0(self, *args)
     
 
+    @java_hints(node="Node")
     def _constructor1(self, node):
         ColorAtActionScriptCondition._java_defaults(self)
         from ab.org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptConditionData import ColorAtActionScriptConditionData
@@ -72,30 +76,30 @@ class ColorAtActionScriptCondition(object):
             nodeList = actionNode.getChildNodes()
             for index in range(0, nodeList.getLength()):
                 childNode = nodeList.item(index)
-                if childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.LOCATION_X) == 0:
+                if java_compare_to(childNode.getNodeName(), ColorAtActionScriptConditionData.LOCATION_X) == 0:
                     locationX = DomNodeHelper.getTextNodeValue(childNode)
-                    self.point.x = unicode(locationX)
-                elif childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.LOCATION_Y) == 0:
+                    setattr(self.point, "x", int(locationX))
+                elif java_compare_to(childNode.getNodeName(), ColorAtActionScriptConditionData.LOCATION_Y) == 0:
                     locationY = DomNodeHelper.getTextNodeValue(childNode)
-                    self.point.y = unicode(locationY)
-                elif childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.MIN_RED) == 0:
+                    setattr(self.point, "y", int(locationY))
+                elif java_compare_to(childNode.getNodeName(), ColorAtActionScriptConditionData.MIN_RED) == 0:
                     string = DomNodeHelper.getTextNodeValue(childNode)
-                    self.getColorRangeInterface().setMinRed(unicode(string))
-                elif childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.MAX_RED) == 0:
+                    self.getColorRangeInterface().setMinRed(int(string))
+                elif java_compare_to(childNode.getNodeName(), ColorAtActionScriptConditionData.MAX_RED) == 0:
                     string = DomNodeHelper.getTextNodeValue(childNode)
-                    self.getColorRangeInterface().setMaxRed(unicode(string))
-                elif childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.MIN_GREEN) == 0:
+                    self.getColorRangeInterface().setMaxRed(int(string))
+                elif java_compare_to(childNode.getNodeName(), ColorAtActionScriptConditionData.MIN_GREEN) == 0:
                     string = DomNodeHelper.getTextNodeValue(childNode)
-                    self.getColorRangeInterface().setMinGreen(unicode(string))
-                elif childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.MAX_GREEN) == 0:
+                    self.getColorRangeInterface().setMinGreen(int(string))
+                elif java_compare_to(childNode.getNodeName(), ColorAtActionScriptConditionData.MAX_GREEN) == 0:
                     string = DomNodeHelper.getTextNodeValue(childNode)
-                    self.getColorRangeInterface().setMaxGreen(unicode(string))
-                elif childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.MIN_BLUE) == 0:
+                    self.getColorRangeInterface().setMaxGreen(int(string))
+                elif java_compare_to(childNode.getNodeName(), ColorAtActionScriptConditionData.MIN_BLUE) == 0:
                     string = DomNodeHelper.getTextNodeValue(childNode)
-                    self.getColorRangeInterface().setMinBlue(unicode(string))
-                elif childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.MAX_BLUE) == 0:
+                    self.getColorRangeInterface().setMinBlue(int(string))
+                elif java_compare_to(childNode.getNodeName(), ColorAtActionScriptConditionData.MAX_BLUE) == 0:
                     string = DomNodeHelper.getTextNodeValue(childNode)
-                    self.getColorRangeInterface().setMaxBlue(unicode(string))
+                    self.getColorRangeInterface().setMaxBlue(int(string))
         else:
             raise Exception("Color At Action Script Condition Node Null")
         self.init()
@@ -118,6 +122,7 @@ class ColorAtActionScriptCondition(object):
         return self.point
     
 
+    @java_hints(point="Point")
     def setPoint(self, point):
         self.point = point
     
@@ -138,19 +143,20 @@ class ColorAtActionScriptCondition(object):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.StdUtil import StdUtil
         hashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(ColorAtActionScriptConditionData.LOCATION_X, unicode(self.getPoint().x))
-        hashMap.put(ColorAtActionScriptConditionData.LOCATION_Y, unicode(self.getPoint().y))
-        hashMap.put(ColorAtActionScriptConditionData.MIN_RED, unicode(self.getColorRangeInterface().getMinRed()))
-        hashMap.put(ColorAtActionScriptConditionData.MAX_RED, unicode(self.getColorRangeInterface().getMaxRed()))
-        hashMap.put(ColorAtActionScriptConditionData.MIN_GREEN, unicode(self.getColorRangeInterface().getMinGreen()))
-        hashMap.put(ColorAtActionScriptConditionData.MAX_GREEN, unicode(self.getColorRangeInterface().getMaxGreen()))
-        hashMap.put(ColorAtActionScriptConditionData.MIN_BLUE, unicode(self.getColorRangeInterface().getMinBlue()))
-        hashMap.put(ColorAtActionScriptConditionData.MAX_BLUE, unicode(self.getColorRangeInterface().getMaxBlue()))
-        self.logUtil.putF("HashMap: " + unicode(hashMap), self, "toHashMap()")
+        hashMap.put(ColorAtActionScriptConditionData.LOCATION_X, java_str(self.getPoint().x))
+        hashMap.put(ColorAtActionScriptConditionData.LOCATION_Y, java_str(self.getPoint().y))
+        hashMap.put(ColorAtActionScriptConditionData.MIN_RED, java_str(self.getColorRangeInterface().getMinRed()))
+        hashMap.put(ColorAtActionScriptConditionData.MAX_RED, java_str(self.getColorRangeInterface().getMaxRed()))
+        hashMap.put(ColorAtActionScriptConditionData.MIN_GREEN, java_str(self.getColorRangeInterface().getMinGreen()))
+        hashMap.put(ColorAtActionScriptConditionData.MAX_GREEN, java_str(self.getColorRangeInterface().getMaxGreen()))
+        hashMap.put(ColorAtActionScriptConditionData.MIN_BLUE, java_str(self.getColorRangeInterface().getMinBlue()))
+        hashMap.put(ColorAtActionScriptConditionData.MAX_BLUE, java_str(self.getColorRangeInterface().getMaxBlue()))
+        self.logUtil.putF("HashMap: " + (_js if [_js for _js in (unicode(hashMap),)][0] is not None else "null"), self, "toHashMap()")
         return hashMap
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptConditionData import ColorAtActionScriptConditionData
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
@@ -162,16 +168,17 @@ class ColorAtActionScriptCondition(object):
     
 
     # throws Exception
+    @java_hints(frame="long")
     def shouldProcess(self, frame):
         from ab.org.allbinary.graphics.color.ColorCacheFactory import ColorCacheFactory
         from ab.org.allbinary.graphics.color.ColorCacheable import ColorCacheable
         from ab.org.allbinary.input.media.image.capture.CapturedBufferedImagesCacheSingleton import CapturedBufferedImagesCacheSingleton
         from ab.org.allbinary.logic.util.cache.AutomaticCacheInterface import AutomaticCacheInterface
         from ab.org.allbinary.media.image.cache.BufferedImageFrameCacheable import BufferedImageFrameCacheable
-        capturedBufferedImageCacheable = (CapturedBufferedImagesCacheSingleton.getInstance()).get(unicode(frame))
+        capturedBufferedImageCacheable = (CapturedBufferedImagesCacheSingleton.getInstance()).get((frame))
         bufferedImage = capturedBufferedImageCacheable.getBufferedImage()
         automaticCacheInterface = ColorCacheFactory.getInstance()
-        colorInteger = unicode(bufferedImage.getRGB(self.getPoint().x, self.getPoint().y))
+        colorInteger = int(bufferedImage.getRGB(self.getPoint().x, self.getPoint().y))
         colorCacheable = automaticCacheInterface.get(colorInteger)
         color = colorCacheable.getColor()
         if self.colorRangeInterface.isInRange(color):
@@ -191,6 +198,7 @@ class ColorAtActionScriptCondition(object):
         return self.colorRangeInterface
     
 
+    @java_hints(colorRangeInterface="ColorRangeInterface")
     def setColorRangeInterface(self, colorRangeInterface):
         from ab.org.allbinary.media.image.analysis.ColorRangeInterface import ColorRangeInterface
         self.colorRangeInterface = colorRangeInterface

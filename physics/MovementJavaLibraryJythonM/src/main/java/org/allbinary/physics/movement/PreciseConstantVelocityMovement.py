@@ -3,9 +3,11 @@
 # package org.allbinary.physics.movement
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.physics.movement.BasicConstantVelocityMovement import BasicConstantVelocityMovement
 
 
@@ -25,6 +27,7 @@ class PreciseConstantVelocityMovement(BasicConstantVelocityMovement):
         self.factorValue = ScaleFactorFactory.getInstance().DEFAULT_SCALE_VALUE
     
 
+    @java_hints(basicDecimal="BasicDecimal", velocityProperties="BasicVelocityProperties")
     def __init__(self, basicDecimal, velocityProperties):
         PreciseConstantVelocityMovement._java_defaults(self)
         from ab.org.allbinary.game.physics.velocity.BasicVelocityProperties import BasicVelocityProperties
@@ -33,12 +36,14 @@ class PreciseConstantVelocityMovement(BasicConstantVelocityMovement):
         PreciseConstantVelocityMovement._init_fields(self)
     
 
+    @java_hints(speedBasicDecimal="BasicDecimal", angle="int", otherAngle="int")
     def init(self, speedBasicDecimal, angle, otherAngle):
         from ab.org.allbinary.logic.math.BasicDecimal import BasicDecimal
         pass
     
 
     # throws Exception
+    @java_hints(layer="AllBinaryGameLayer")
     def process(self, layer):
         from ab.org.allbinary.game.layer.AllBinaryGameLayer import AllBinaryGameLayer
         from ab.org.allbinary.game.physics.velocity.BasicVelocityProperties import BasicVelocityProperties
@@ -48,7 +53,7 @@ class PreciseConstantVelocityMovement(BasicConstantVelocityMovement):
         self.accumulatedX = int((self.accumulatedX + velocityProperties.getVelocityXBasicDecimalP().getUnscaled()))
         self.accumulatedY = int((self.accumulatedY + velocityProperties.getVelocityYBasicDecimalP().getUnscaled()))
         self.accumulatedZ = int((self.accumulatedZ + velocityProperties.getVelocityZBasicDecimalP().getUnscaled()))
-        layer.moveDXYZ(int(self.accumulatedX / self.factorValue), int(self.accumulatedY / self.factorValue), int(self.accumulatedZ / self.factorValue))
+        layer.moveDXYZ(java_idiv(self.accumulatedX, self.factorValue), java_idiv(self.accumulatedY, self.factorValue), java_idiv(self.accumulatedZ, self.factorValue))
         if mathUtil.abs(self.accumulatedX) > self.factorValue:
             self.accumulatedX = 0
         if mathUtil.abs(self.accumulatedY) > self.factorValue:

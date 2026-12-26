@@ -15,7 +15,9 @@
 # package org.allbinary.logic.communication.log.config.type
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -29,6 +31,7 @@ class LogConfigType(object):
         if "description" not in vars(self): self.description = None
     
 
+    @java_hints(name="str", description="str")
     def __init__(self, name, description):
         LogConfigType._init_fields(self)
         self.name = name
@@ -44,10 +47,12 @@ class LogConfigType(object):
         return self.description
     
 
+    @java_hints(value="str")
     def setName(self, value):
         self.name = value
     
 
+    @java_hints(value="str")
     def setDescription(self, value):
         self.description = value
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil

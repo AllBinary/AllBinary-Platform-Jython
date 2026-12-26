@@ -15,9 +15,11 @@
 # package tags.generic.order.history
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.tags.StoreValidationTransformTag import StoreValidationTransformTag
 
 
@@ -39,6 +41,7 @@ class OrderHistoryTag(StoreValidationTransformTag):
         OrderHistoryTag._init_fields(self)
     
 
+    @java_hints(value="str")
     def setStatus(self, value):
         self.status = value
     
@@ -74,13 +77,13 @@ class OrderHistoryTag(StoreValidationTransformTag):
             self.setName("Basic Order History View")
             self.setObjectFile("views.generic.order.history.ValidationView")
             if self.getCommand() is not None:
-                if self.getCommand().compareTo(OrderHistoryData.SETSTATUS) == 0:
+                if java_compare_to(self.getCommand(), OrderHistoryData.SETSTATUS) == 0:
                     self.getPropertiesHashMap().put(OrderHistoryData.STATUS, self.status)
                     self.pageContext.getOut().print_(self.setOrderStatus())
-                elif self.getCommand().compareTo(GLOBALS2.VIEW) == 0:
+                elif java_compare_to(self.getCommand(), GLOBALS2.VIEW) == 0:
                     pass
                 else:
-                    raise Exception("No Such View Command: " + unicode(self.getCommand()))
+                    raise Exception("No Such View Command: " + (_js if [_js for _js in (self.getCommand(),)][0] is not None else "null"))
                 return java_super_call(super(OrderHistoryTag, self), "doStartTag")
             raise Exception("Command Null")
         except LicensingException as e:

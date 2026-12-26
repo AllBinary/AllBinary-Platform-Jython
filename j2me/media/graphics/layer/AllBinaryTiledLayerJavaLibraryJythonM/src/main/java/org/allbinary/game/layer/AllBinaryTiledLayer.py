@@ -15,9 +15,12 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.graphics.paint.PaintableInterface import PaintableInterface
 from ab.org.allbinary.layer.Layer import Layer
@@ -46,6 +49,7 @@ class AllBinaryTiledLayer(object):
         if "dataId" not in vars(self): self.dataId = None
     
 
+    @java_hints(dataId="int", width="int", height="int", cellWidth="int", cellHeight="int")
     def __init__(self, dataId, width, height, cellWidth, cellHeight):
         AllBinaryTiledLayer._java_defaults(self)
         super(AllBinaryTiledLayer, self).__init__(0, 0)
@@ -62,6 +66,7 @@ class AllBinaryTiledLayer(object):
         self.halfCellHeight = (int(cellHeight) >> (int(1) & 31))
     
 
+    @java_hints(mapTwoDArray="list[list[int]]")
     def setCells(self, mapTwoDArray):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         stringBuffer = StringMaker()
@@ -81,6 +86,7 @@ class AllBinaryTiledLayer(object):
                 self.setCell(col, row, mapTwoDArray[row][col])
     
 
+    @java_hints(mapTwoDArray="list[list[int]]", fromTileId="int", toTileId="int")
     def updateCells(self, mapTwoDArray, fromTileId, toTileId):
         rows = self.getRows()
         columns = self.getColumns()
@@ -95,11 +101,13 @@ class AllBinaryTiledLayer(object):
         return __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(self))
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass
     
 
+    @java_hints(graphics="Graphics")
     def paintThreed(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass
@@ -125,6 +133,7 @@ class AllBinaryTiledLayer(object):
         return self.cellHeight
     
 
+    @java_hints(col="int", row="int")
     def getCell(self, col, row):
         return -1
     
@@ -137,6 +146,7 @@ class AllBinaryTiledLayer(object):
         return -1
     
 
+    @java_hints(col="int", row="int", tileIndex="int")
     def setCell(self, col, row, tileIndex):
         pass
     
@@ -161,6 +171,7 @@ class AllBinaryTiledLayer(object):
         return self.halfCellHeight
     
 
+    @java_hints(column="int", row="int")
     def isOnTileLayer(self, column, row):
         if self.getColumns() > column and self.getRows() > row and row >= 0 and column >= 0:
             return True
@@ -168,6 +179,7 @@ class AllBinaryTiledLayer(object):
             return False
     
 
+    @java_hints(animationTileIndex="int")
     def getAnimatedTile(self, animationTileIndex):
         return animationTileIndex
 # from javax.microedition.lcdui.Graphics import Graphics

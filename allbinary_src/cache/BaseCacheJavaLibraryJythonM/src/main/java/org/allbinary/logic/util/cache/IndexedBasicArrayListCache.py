@@ -15,8 +15,10 @@
 # package org.allbinary.logic.util.cache
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.util.cache.BaseBasicArrayListCache import BaseBasicArrayListCache
 from ab.org.allbinary.logic.util.cache.CacheInterface import CacheInterface
@@ -39,6 +41,7 @@ class IndexedBasicArrayListCache(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(size="int")
     def createCache(size):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         indexedBasicArrayListCache = IndexedBasicArrayListCache()
@@ -54,15 +57,17 @@ class IndexedBasicArrayListCache(object):
     
 
     # throws Exception
+    @java_hints(size="int")
     def init(self, size):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         if self.size < size:
             self.list_.ensureCapacity(size)
-            for index in range(size - 1, self.size - 1, -1):
+            for index in range((_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.size - 1, -1):
                 self.addDefault()
             self.size = size
     
 
+    @java_hints(index="int")
     def getAt(self, index):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         return self.list_.objectArray[index]
@@ -75,18 +80,21 @@ class IndexedBasicArrayListCache(object):
     
 
     # throws Exception
+    @java_hints(anyType="object")
     def addObject(self, anyType):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         self.list_.add(anyType)
     
 
     # throws Exception
+    @java_hints(cacheableInterface="CacheableInterface")
     def add(self, cacheableInterface):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         self.list_.add(cacheableInterface)
     
 
     # throws Exception
+    @java_hints(cacheableInterfaces="list[CacheableInterface]")
     def addArray(self, cacheableInterfaces):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         raise Exception("No Imple")

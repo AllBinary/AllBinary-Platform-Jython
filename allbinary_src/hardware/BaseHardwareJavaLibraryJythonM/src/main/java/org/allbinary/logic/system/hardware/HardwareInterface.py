@@ -15,13 +15,16 @@
 # package org.allbinary.logic.system.hardware
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 # Java interface
 class HardwareInterface(object):
     
 
+    @java_hints(index="int")
     def getComponent(self, index):
         from ab.org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
         raise NotImplementedError()
@@ -34,10 +37,12 @@ class HardwareInterface(object):
         return self.toString()
     
 
+    @java_hints(hardwareInterface="HardwareInterface")
     def compareTo(self, hardwareInterface):
         raise NotImplementedError()
     
 
+    @java_hints(hardwareInterface="HardwareInterface")
     def difference(self, hardwareInterface):
         from ab.org.allbinary.util.ABHashtable import ABHashtable
         raise NotImplementedError()

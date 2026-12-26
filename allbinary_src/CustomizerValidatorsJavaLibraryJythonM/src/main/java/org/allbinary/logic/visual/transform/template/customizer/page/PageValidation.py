@@ -15,9 +15,12 @@
 # package org.allbinary.logic.visual.transform.template.customizer.page
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 from ab.org.allbinary.logic.control.validate.Validation import Validation
@@ -56,6 +59,7 @@ class PageValidation(object):
         self.title = TitleValidation()
     
 
+    @java_hints(document="Document")
     def _constructor1_1(self, document):
         PageValidation._java_defaults(self)
         from ab.org.allbinary.business.page.PageData import PageData
@@ -70,6 +74,7 @@ class PageValidation(object):
         self.title = TitleValidation(node)
     
 
+    @java_hints(hashMap="HashMap")
     def _constructor1_2(self, hashMap):
         PageValidation._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -78,6 +83,7 @@ class PageValidation(object):
         self.getFormData(hashMap)
     
 
+    @java_hints(hashMap="HashMap")
     def getFormData(self, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation import TitleValidation
@@ -94,7 +100,7 @@ class PageValidation(object):
             if not (java_predicate(self.title, "isValid")):
                 valid = False
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("PageValidation: " + unicode(valid), self, self.commonStrings.IS_VALID)
+                self.logUtil.putF("PageValidation: " + java_str(valid), self, self.commonStrings.IS_VALID)
             return valid
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
@@ -122,6 +128,7 @@ class PageValidation(object):
         return None
     
 
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
@@ -129,6 +136,7 @@ class PageValidation(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.business.page.PageData import PageData
         from ab.org.w3c.dom.Document import Document

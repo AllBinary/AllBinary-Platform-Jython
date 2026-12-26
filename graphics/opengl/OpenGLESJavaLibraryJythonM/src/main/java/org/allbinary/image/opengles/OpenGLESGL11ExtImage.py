@@ -15,9 +15,11 @@
 # package org.allbinary.image.opengles
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
 
 
@@ -36,6 +38,7 @@ class OpenGLESGL11ExtImage(OpenGLESImage):
         if "rectangle" not in vars(self): self.rectangle = None
     
 
+    @java_hints(image="Image", bitmapFactory="PlatformBitmapBaseFactory", textureFactory="PlatformTextureBaseFactory")
     def __init__(self, image, bitmapFactory, textureFactory):
         OpenGLESGL11ExtImage._java_defaults(self)
         from ab.javax.microedition.lcdui.Image import Image
@@ -48,6 +51,7 @@ class OpenGLESGL11ExtImage(OpenGLESImage):
         self.rectangle = [0, self.getHeight(), self.getWidth(), -self.getHeight()]
     
 
+    @java_hints(displayChangeEvent="DisplayChangeEvent")
     def onDisplayChangeEvent(self, displayChangeEvent):
         from ab.org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
         from ab.org.allbinary.graphics.displayable.event.DisplayChangeEvent import DisplayChangeEvent
@@ -58,6 +62,7 @@ class OpenGLESGL11ExtImage(OpenGLESImage):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "onResize", e)
     
 
+    @java_hints(gl="GL")
     def set(self, gl):
         from ab.javax.microedition.khronos.opengles.GL import GL
         from ab.javax.microedition.khronos.opengles.GL10 import GL10
@@ -74,13 +79,14 @@ class OpenGLESGL11ExtImage(OpenGLESImage):
             OpenGLLogUtil.getInstance().logError(gl11, self)
     
 
+    @java_hints(gl="GL10", x="int", y="int", z="int")
     def draw(self, gl, x, y, z):
         from ab.javax.microedition.khronos.opengles.GL10 import GL10
         from ab.javax.microedition.khronos.opengles.GL11Ext import GL11Ext
         gl.glEnable(GL10.GL_TEXTURE_2D)
         gl.glBindTexture(GL10.GL_TEXTURE_2D, self.openGLESImageProperties.textureID)
         gl11Ext = gl
-        gl11Ext.glDrawTexfOES(float(x), float((self.a - y)), float(z), float(self.getWidth()), float(self.getHeight()))
+        gl11Ext.glDrawTexfOES(float(x), float(((_jw if [_jw for _jw in (self.a - y,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))), float(z), float(self.getWidth()), float(self.getHeight()))
         gl.glDisable(GL10.GL_TEXTURE_2D)
 # from javax.microedition.khronos.opengles.GL import GL
 # from javax.microedition.khronos.opengles.GL10 import GL10

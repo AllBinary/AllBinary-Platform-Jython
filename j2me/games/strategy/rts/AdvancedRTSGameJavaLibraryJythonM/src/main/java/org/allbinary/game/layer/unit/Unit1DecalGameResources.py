@@ -15,10 +15,12 @@
 # package org.allbinary.game.layer.unit
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.layer.resources.BasicGameResources import BasicGameResources
 
@@ -31,7 +33,7 @@ class Unit1DecalGameResources(BasicGameResources):
     @staticmethod
     def getInstance():
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if Unit1DecalGameResources.instance == NullUtil.getInstance().NULL_OBJECT:
+        if Unit1DecalGameResources.instance is NullUtil.getInstance().NULL_OBJECT:
             Unit1DecalGameResources.instance = Unit1DecalGameResources()
         return Unit1DecalGameResources.instance
     
@@ -49,6 +51,7 @@ class Unit1DecalGameResources(BasicGameResources):
     
 
     # throws Exception
+    @java_hints(ROOT="str", sizeString="str")
     def append(self, ROOT, sizeString):
         java_super_call(super(Unit1DecalGameResources, self), "append", ROOT, sizeString)
     

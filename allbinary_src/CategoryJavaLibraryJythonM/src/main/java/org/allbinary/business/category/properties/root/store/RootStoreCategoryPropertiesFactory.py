@@ -15,7 +15,9 @@
 # package org.allbinary.business.category.properties.root.store
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface import CategoryPropertiesFactoryInterface
 
 
@@ -41,6 +43,7 @@ class RootStoreCategoryPropertiesFactory(CategoryPropertiesFactoryInterface):
             RootStoreCategoryPropertiesFactory._constructor2_3(self, *args)
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def _constructor1(self, transformInfoInterface):
         from ab.org.allbinary.business.category.properties.root.store.RootStoreCategoryProperties import RootStoreCategoryProperties
         from ab.org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
@@ -49,6 +52,7 @@ class RootStoreCategoryPropertiesFactory(CategoryPropertiesFactoryInterface):
         self.categoryPropertiesInterface = RootStoreCategoryProperties(transformInfoInterface)
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", abPath="AbPath")
     def _constructor2_1(self, transformInfoInterface, abPath):
         from ab.org.allbinary.business.category.properties.root.store.RootStoreCategoryProperties import RootStoreCategoryProperties
         from ab.org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
@@ -58,6 +62,7 @@ class RootStoreCategoryPropertiesFactory(CategoryPropertiesFactoryInterface):
         self.categoryPropertiesInterface = RootStoreCategoryProperties(transformInfoInterface, abPath)
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", node="Node")
     def _constructor2_2(self, transformInfoInterface, node):
         from ab.org.allbinary.business.category.properties.root.store.RootStoreCategoryProperties import RootStoreCategoryProperties
         from ab.org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
@@ -67,6 +72,7 @@ class RootStoreCategoryPropertiesFactory(CategoryPropertiesFactoryInterface):
         self.categoryPropertiesInterface = RootStoreCategoryProperties(transformInfoInterface, node)
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", categoryPropertiesHashMap="HashMap")
     def _constructor2_3(self, transformInfoInterface, categoryPropertiesHashMap):
         from ab.org.allbinary.business.category.properties.root.store.RootStoreCategoryProperties import RootStoreCategoryProperties
         from ab.java.util.HashMap import HashMap

@@ -15,8 +15,10 @@
 # package admin.taghelpers
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.admin.taghelpers.ModifyTable import ModifyTable
 
 
@@ -35,6 +37,7 @@ class WorkFlowRequestHelper(ModifyTable):
         if "workFlowInterface" not in vars(self): self.workFlowInterface = None
     
 
+    @java_hints(hashMap="HashMap", pageContext="PageContext")
     def __init__(self, hashMap, pageContext):
         WorkFlowRequestHelper._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -54,13 +57,13 @@ class WorkFlowRequestHelper(ModifyTable):
         try:
             stringUtil = StringUtil.getInstance()
             WorkFlowEntityFactory.getInstance().create2().delete(self.workFlowInterface.getName(), stringUtil.EMPTY_STRING)
-            success = "Successfully Removed the workflow with " + unicode(WorkFlowData.getInstance().NAME) + "= " + self.workFlowInterface.getName() + " from "
+            success = "Successfully Removed the workflow with " + (_js if [_js for _js in (WorkFlowData.getInstance().NAME,)][0] is not None else "null") + "= " + (_js if [_js for _js in (self.workFlowInterface.getName(),)][0] is not None else "null") + " from "
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
                 self.logUtil.putF(success, self, "delete()")
             return success
         except Exception as e:
             try:
-                error = "Failed to remove workflow with " + unicode(WorkFlowData.getInstance().NAME) + "= " + self.workFlowInterface.getName() + " from "
+                error = "Failed to remove workflow with " + (_js if [_js for _js in (WorkFlowData.getInstance().NAME,)][0] is not None else "null") + "= " + (_js if [_js for _js in (self.workFlowInterface.getName(),)][0] is not None else "null") + " from "
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                     self.logUtil.put(self.commonStrings.EXCEPTION, self, "delete()", e)
                 raise Exception(e)

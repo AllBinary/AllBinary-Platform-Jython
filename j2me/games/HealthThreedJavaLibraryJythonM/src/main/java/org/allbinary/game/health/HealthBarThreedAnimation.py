@@ -15,10 +15,12 @@
 # package org.allbinary.game.health
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.health.HealthBarAnimation import HealthBarAnimation
 
 
@@ -37,6 +39,7 @@ class HealthBarThreedAnimation(HealthBarAnimation):
         self.object3dProcessor = Object3dProcessorUtil.getInstance().getInstanceObject3dProcessor()
     
 
+    @java_hints(layerInterface="AllBinaryLayer", location="int")
     def __init__(self, layerInterface, location):
         HealthBarThreedAnimation._java_defaults(self)
         from ab.min3d.objectPrimitives.Rectangle import Rectangle
@@ -45,7 +48,7 @@ class HealthBarThreedAnimation(HealthBarAnimation):
         HealthBarThreedAnimation._init_fields(self)
         self.basicColor = self.basicColorFactory.GREEN
         self.colorP = int(self.basicColor)
-        self.rectangle = Rectangle(0, 0, 1, 1, self.basicColor)
+        self.rectangle = Rectangle(0.0, 0.0, 1, 1, self.basicColor)
         self.rectangle.setDoubleSidedEnabled(True)
         self.rectangle.setNormalsEnabled(False)
         self.rectangle.setTexturesEnabled(False)
@@ -56,9 +59,7 @@ class HealthBarThreedAnimation(HealthBarAnimation):
         colorBufferList = self.rectangle.getVertices().getColor4BufferList()
         size = colorBufferList.size()
         index = size
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             colorBufferList.set(index, self.basicColor)
     
 
@@ -66,28 +67,29 @@ class HealthBarThreedAnimation(HealthBarAnimation):
         from ab.min3d.core.Number3dBufferList import Number3dBufferList
         number3dBufferList = self.rectangle.getVertices().getPointsOnFacesNumber3dBufferList()
         width = self.x2
-        height = self.thickness * 2
+        height = (_jw if [_jw for _jw in (self.thickness * 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         segsH = 1
         segsW = 1
         row = 0
         col = 0
-        w = float(int(width / segsW))
-        h = float(int(height / segsH))
+        w = float(java_idiv(width, segsW))
+        h = float(java_idiv(height, segsH))
         width5 = float(width) / 2.0
         height5 = float(height) / 2.0
         index = 0
         for row in range(0, segsH + 1):
             for col in range(0, segsW + 1):
-                index = index + 1
-                number3dBufferList.set((index - 1), float(col) * w - width5, float(row) * h - height5, 0.0)
+                number3dBufferList.set(([index for index in (index + 1,)][0] - 1 if index < 1073741823 else ([index for index in (index + 1,)][0] - 1 if index != 2147483647 else [index for index in (-2147483648,)][0] + 4294967295)), float(col) * w - width5, float(row) * h - height5, 0.0)
     
 
+    @java_hints(newX2="int")
     def onHealthChange(self, newX2):
         java_super_call(super(HealthBarThreedAnimation, self), "onHealthChange", newX2)
         self.updateColor()
         self.updateSize()
     
 
+    @java_hints(graphics="Graphics", x="int", y="int", z="int")
     def paintThreedXYZ(self, graphics, x, y, z):
         from ab.javax.microedition.khronos.opengles.GL10 import GL10
         from ab.javax.microedition.lcdui.Graphics import Graphics

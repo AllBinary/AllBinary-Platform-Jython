@@ -15,7 +15,9 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
 
@@ -47,6 +49,7 @@ class NullPathFindingLayer(PathFindingLayerInterface):
     
 
     # throws Exception
+    @java_hints(ownerLayer="PathFindingLayerInterface")
     def handleCost(self, ownerLayer):
         raise RuntimeError()
     
@@ -60,17 +63,20 @@ class NullPathFindingLayer(PathFindingLayerInterface):
     
 
     # throws Exception
+    @java_hints(targetGameLayer="PathFindingLayerInterface")
     def setTarget(self, targetGameLayer):
         raise RuntimeError()
     
 
     # throws Exception
+    @java_hints(geographicMapCellHistory="GeographicMapCellHistory", geographicMapCellPositionBasicArrayList="BasicArrayList")
     def init(self, geographicMapCellHistory, geographicMapCellPositionBasicArrayList):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         raise RuntimeError()
     
 
+    @java_hints(geographicMapCellPosition="GeographicMapCellPosition")
     def getMoveOutOfBuildAreaPath(self, geographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -78,17 +84,20 @@ class NullPathFindingLayer(PathFindingLayerInterface):
     
 
     # throws Exception
+    @java_hints(pathsList="BasicArrayList")
     def setClosestGeographicMapCellHistory(self, pathsList):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         raise RuntimeError()
     
 
+    @java_hints(geographicMapCellPosition="GeographicMapCellPosition")
     def teleportTo(self, geographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         raise RuntimeError()
     
 
     # throws Exception
+    @java_hints(resource="int")
     def setLoad(self, resource):
         raise RuntimeError()
     
@@ -112,16 +121,19 @@ class NullPathFindingLayer(PathFindingLayerInterface):
     
 
     # throws Exception
+    @java_hints(reason="str")
     def trackTo(self, reason):
         raise RuntimeError()
     
 
     # throws Exception
+    @java_hints(dx="int", dy="int")
     def trackToDXY(self, dx, dy):
         raise RuntimeError()
     
 
     # throws Exception
+    @java_hints(allbinaryLayer="AllBinaryLayer", cellPosition="GeographicMapCellPosition")
     def buildingChase(self, allbinaryLayer, cellPosition):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition

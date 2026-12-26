@@ -15,9 +15,12 @@
 # package org.allbinary.business.user.commerce.inventory.item
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.control.validate.Validation import Validation
 
 
@@ -37,6 +40,7 @@ class BasicItemValidation(Validation):
         if "itemInterface" not in vars(self): self.itemInterface = None
     
 
+    @java_hints(itemInterface="ItemInterface")
     def __init__(self, itemInterface):
         BasicItemValidation._java_defaults(self)
         super(BasicItemValidation, self).__init__()
@@ -50,50 +54,50 @@ class BasicItemValidation(Validation):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
-            if self.itemInterface.getId() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getId()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getId()) > AbSqlData.MAXNUM:
+            if self.itemInterface.getId() is None or len(self.itemInterface.getId()) < 1 or len(self.itemInterface.getId()) > AbSqlData.MAXNUM:
                 return False
             stringValidationUtil = StringValidationUtil.getInstance()
             if self.itemInterface.getId() is not None and not (stringValidationUtil.isNumber(self.itemInterface.getId())):
                 return False
-            if self.itemInterface.getNumber() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getNumber()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getNumber()) > AbSqlData.MAXNUM:
+            if self.itemInterface.getNumber() is None or len(self.itemInterface.getNumber()) < 1 or len(self.itemInterface.getNumber()) > AbSqlData.MAXNUM:
                 return False
             if self.itemInterface.getNumber() is not None and not (stringValidationUtil.isNumber(self.itemInterface.getNumber())):
                 return False
-            if self.itemInterface.getInBaskets() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getInBaskets()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getInBaskets()) > AbSqlData.MAXNUM:
+            if self.itemInterface.getInBaskets() is None or len(self.itemInterface.getInBaskets()) < 1 or len(self.itemInterface.getInBaskets()) > AbSqlData.MAXNUM:
                 return False
             if self.itemInterface.getInBaskets() is not None and not (stringValidationUtil.isNumber(self.itemInterface.getInBaskets())):
                 return False
-            if self.itemInterface.getWeight() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getWeight()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getWeight()) > self.MAXWEIGHT:
+            if self.itemInterface.getWeight() is None or len(self.itemInterface.getWeight()) < 1 or len(self.itemInterface.getWeight()) > self.MAXWEIGHT:
                 return False
             if self.itemInterface.getWeight() is not None and not (stringValidationUtil.isNumber(self.itemInterface.getWeight())):
                 return False
-            if self.itemInterface.getEnabled() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getEnabled()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getEnabled()) > AbSqlData.MAXSTRING:
+            if self.itemInterface.getEnabled() is None or len(self.itemInterface.getEnabled()) < 1 or len(self.itemInterface.getEnabled()) > AbSqlData.MAXSTRING:
                 return False
-            if self.itemInterface.getNewOrUsed() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getNewOrUsed()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getNewOrUsed()) > AbSqlData.MAXSTRING:
+            if self.itemInterface.getNewOrUsed() is None or len(self.itemInterface.getNewOrUsed()) < 1 or len(self.itemInterface.getNewOrUsed()) > AbSqlData.MAXSTRING:
                 return False
-            if self.itemInterface.getSummary() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getSummary()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getSummary()) > AbSqlData.MAXSTRING:
+            if self.itemInterface.getSummary() is None or len(self.itemInterface.getSummary()) < 1 or len(self.itemInterface.getSummary()) > AbSqlData.MAXSTRING:
                 return False
-            if self.itemInterface.getDescription() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getDescription()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getDescription()) > AbSqlData.MAXBLOB:
+            if self.itemInterface.getDescription() is None or len(self.itemInterface.getDescription()) < 1 or len(self.itemInterface.getDescription()) > AbSqlData.MAXBLOB:
                 return False
-            if self.itemInterface.getKeywords() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getKeywords()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getKeywords()) > AbSqlData.MAXSTRING:
+            if self.itemInterface.getKeywords() is None or len(self.itemInterface.getKeywords()) < 1 or len(self.itemInterface.getKeywords()) > AbSqlData.MAXSTRING:
                 return False
-            if self.itemInterface.getCategory() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getCategory()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getCategory()) > AbSqlData.MAXSTRING:
+            if self.itemInterface.getCategory() is None or len(self.itemInterface.getCategory()) < 1 or len(self.itemInterface.getCategory()) > AbSqlData.MAXSTRING:
                 return False
-            if self.itemInterface.getType() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getType()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getType()) > AbSqlData.MAXSTRING:
+            if self.itemInterface.getType() is None or len(self.itemInterface.getType()) < 1 or len(self.itemInterface.getType()) > AbSqlData.MAXSTRING:
                 return False
             if self.itemInterface.getPrice() is None or not (java_predicate(self.itemInterface.getPrice(), "isValid")):
                 return False
-            if self.itemInterface.getCustoms() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getCustoms()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getCustoms()) > AbSqlData.MAXNUM:
+            if self.itemInterface.getCustoms() is None or len(self.itemInterface.getCustoms()) < 1 or len(self.itemInterface.getCustoms()) > AbSqlData.MAXNUM:
                 return False
-            if self.itemInterface.getDownloads() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getDownloads()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getDownloads()) > AbSqlData.MAXNUM:
+            if self.itemInterface.getDownloads() is None or len(self.itemInterface.getDownloads()) < 1 or len(self.itemInterface.getDownloads()) > AbSqlData.MAXNUM:
                 return False
-            if self.itemInterface.getGroups() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getGroups()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getGroups()) > AbSqlData.MAXNUM:
+            if self.itemInterface.getGroups() is None or len(self.itemInterface.getGroups()) < 1 or len(self.itemInterface.getGroups()) > AbSqlData.MAXNUM:
                 return False
-            if self.itemInterface.getOptions() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getOptions()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getOptions()) > AbSqlData.MAXNUM:
+            if self.itemInterface.getOptions() is None or len(self.itemInterface.getOptions()) < 1 or len(self.itemInterface.getOptions()) > AbSqlData.MAXNUM:
                 return False
-            if self.itemInterface.getPermissions() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getPermissions()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getPermissions()) > AbSqlData.MAXNUM:
+            if self.itemInterface.getPermissions() is None or len(self.itemInterface.getPermissions()) < 1 or len(self.itemInterface.getPermissions()) > AbSqlData.MAXNUM:
                 return False
-            if self.itemInterface.getSpecials() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getSpecials()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getSpecials()) > AbSqlData.MAXNUM:
+            if self.itemInterface.getSpecials() is None or len(self.itemInterface.getSpecials()) < 1 or len(self.itemInterface.getSpecials()) > AbSqlData.MAXNUM:
                 return False
             return True
         except Exception as e:
@@ -110,50 +114,50 @@ class BasicItemValidation(Validation):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             stringBuffer = StringMaker()
-            if self.itemInterface.getId() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getId()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getId()) > AbSqlData.MAXNUM:
+            if self.itemInterface.getId() is None or len(self.itemInterface.getId()) < 1 or len(self.itemInterface.getId()) > AbSqlData.MAXNUM:
                 stringBuffer.append("Id is invalid. Must be number < " + unicode(AbSqlData.MAXNUM) + " and > 0 digits.<br />")
             stringValidationUtil = StringValidationUtil.getInstance()
             if self.itemInterface.getId() is not None and not (stringValidationUtil.isNumber(self.itemInterface.getId())):
                 stringBuffer.append("Id is invalid. Must be > 0.<br />")
-            if self.itemInterface.getNumber() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getNumber()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getNumber()) > AbSqlData.MAXNUM:
+            if self.itemInterface.getNumber() is None or len(self.itemInterface.getNumber()) < 1 or len(self.itemInterface.getNumber()) > AbSqlData.MAXNUM:
                 stringBuffer.append("Number of items is invalid. Must be number < " + unicode(AbSqlData.MAXNUM) + " and > 0 digits.<br />")
             if self.itemInterface.getNumber() is not None and not (stringValidationUtil.isNumber(self.itemInterface.getNumber())):
                 stringBuffer.append("Number of items value is not a valid number.<br />")
-            if self.itemInterface.getInBaskets() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getInBaskets()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getInBaskets()) > AbSqlData.MAXNUM:
+            if self.itemInterface.getInBaskets() is None or len(self.itemInterface.getInBaskets()) < 1 or len(self.itemInterface.getInBaskets()) > AbSqlData.MAXNUM:
                 stringBuffer.append("Number in baskets is invalid. Must be < " + unicode(AbSqlData.MAXNUM) + " and > 0 digits.<br />")
             if self.itemInterface.getInBaskets() is not None and not (stringValidationUtil.isNumber(self.itemInterface.getInBaskets())):
                 stringBuffer.append("In Baskets value is not a valid number.<br />")
-            if self.itemInterface.getWeight() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getWeight()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getWeight()) > self.MAXWEIGHT:
+            if self.itemInterface.getWeight() is None or len(self.itemInterface.getWeight()) < 1 or len(self.itemInterface.getWeight()) > self.MAXWEIGHT:
                 stringBuffer.append("Weight value is invalid. Must be < " + unicode(self.MAXWEIGHT) + " and > 0 digits.<br />")
             if self.itemInterface.getWeight() is not None and not (stringValidationUtil.isNumber(self.itemInterface.getWeight())):
                 stringBuffer.append("Weight value is not a valid number.<br />")
-            if self.itemInterface.getEnabled() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getEnabled()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getEnabled()) > AbSqlData.MAXSTRING:
+            if self.itemInterface.getEnabled() is None or len(self.itemInterface.getEnabled()) < 1 or len(self.itemInterface.getEnabled()) > AbSqlData.MAXSTRING:
                 stringBuffer.append("For Sale value is invalid. Must be < " + unicode(AbSqlData.MAXSTRING) + " and > 0 characters long.<br />")
-            if self.itemInterface.getNewOrUsed() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getNewOrUsed()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getNewOrUsed()) > AbSqlData.MAXSTRING:
+            if self.itemInterface.getNewOrUsed() is None or len(self.itemInterface.getNewOrUsed()) < 1 or len(self.itemInterface.getNewOrUsed()) > AbSqlData.MAXSTRING:
                 stringBuffer.append("New Or Used value is invalid. Must be < " + unicode(AbSqlData.MAXSTRING) + " and > 0 characters long.<br />")
-            if self.itemInterface.getSummary() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getSummary()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getSummary()) > AbSqlData.MAXSTRING:
+            if self.itemInterface.getSummary() is None or len(self.itemInterface.getSummary()) < 1 or len(self.itemInterface.getSummary()) > AbSqlData.MAXSTRING:
                 stringBuffer.append("Summary value is invalid. Must be < " + unicode(AbSqlData.MAXSTRING) + " and > 0 characters long.<br />")
-            if self.itemInterface.getDescription() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getDescription()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getDescription()) > AbSqlData.MAXBLOB:
+            if self.itemInterface.getDescription() is None or len(self.itemInterface.getDescription()) < 1 or len(self.itemInterface.getDescription()) > AbSqlData.MAXBLOB:
                 stringBuffer.append("Description value is invalid. Must be < " + unicode(AbSqlData.MAXBLOB) + " and > 0 characters long.<br />")
-            if self.itemInterface.getKeywords() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getKeywords()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getKeywords()) > AbSqlData.MAXSTRING:
+            if self.itemInterface.getKeywords() is None or len(self.itemInterface.getKeywords()) < 1 or len(self.itemInterface.getKeywords()) > AbSqlData.MAXSTRING:
                 stringBuffer.append("Keywords value is invalid. Must be < " + unicode(AbSqlData.MAXSTRING) + " and > 0 characters long.<br />")
-            if self.itemInterface.getCategory() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getCategory()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getCategory()) > AbSqlData.MAXSTRING:
+            if self.itemInterface.getCategory() is None or len(self.itemInterface.getCategory()) < 1 or len(self.itemInterface.getCategory()) > AbSqlData.MAXSTRING:
                 stringBuffer.append("Category value is invalid. Must be < " + unicode(AbSqlData.MAXSTRING) + " and > 0 characters long.<br />")
-            if self.itemInterface.getType() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getType()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getType()) > AbSqlData.MAXSTRING:
+            if self.itemInterface.getType() is None or len(self.itemInterface.getType()) < 1 or len(self.itemInterface.getType()) > AbSqlData.MAXSTRING:
                 stringBuffer.append("Type value is invalid. Must be < " + unicode(AbSqlData.MAXSTRING) + " and > 0 characters long.<br />")
             if self.itemInterface.getPrice() is None or not (java_predicate(self.itemInterface.getPrice(), "isValid")):
                 stringBuffer.append("Price value is invalid. Must be < " + unicode(self.MAXPRICE) + " and > 0 in length.<br />")
-            if self.itemInterface.getCustoms() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getCustoms()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getCustoms()) > AbSqlData.MAXNUM:
+            if self.itemInterface.getCustoms() is None or len(self.itemInterface.getCustoms()) < 1 or len(self.itemInterface.getCustoms()) > AbSqlData.MAXNUM:
                 stringBuffer.append("Custom items value is invalid. Must be number < " + unicode(AbSqlData.MAXNUM) + " and > 0 digits.<br />")
-            if self.itemInterface.getDownloads() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getDownloads()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getDownloads()) > AbSqlData.MAXNUM:
+            if self.itemInterface.getDownloads() is None or len(self.itemInterface.getDownloads()) < 1 or len(self.itemInterface.getDownloads()) > AbSqlData.MAXNUM:
                 stringBuffer.append("Downloadable item value is invalid. Must be number < " + unicode(AbSqlData.MAXNUM) + " and > 0 digits.<br />")
-            if self.itemInterface.getGroups() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getGroups()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getGroups()) > AbSqlData.MAXNUM:
+            if self.itemInterface.getGroups() is None or len(self.itemInterface.getGroups()) < 1 or len(self.itemInterface.getGroups()) > AbSqlData.MAXNUM:
                 stringBuffer.append("Group item value is invalid. Must be number < " + unicode(AbSqlData.MAXNUM) + " and > 0 digits.<br />")
-            if self.itemInterface.getOptions() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getOptions()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getOptions()) > AbSqlData.MAXNUM:
+            if self.itemInterface.getOptions() is None or len(self.itemInterface.getOptions()) < 1 or len(self.itemInterface.getOptions()) > AbSqlData.MAXNUM:
                 stringBuffer.append("Option item value is invalid. Must be number < " + unicode(AbSqlData.MAXNUM) + " and > 0 digits.<br />")
-            if self.itemInterface.getPermissions() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getPermissions()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getPermissions()) > AbSqlData.MAXNUM:
+            if self.itemInterface.getPermissions() is None or len(self.itemInterface.getPermissions()) < 1 or len(self.itemInterface.getPermissions()) > AbSqlData.MAXNUM:
                 stringBuffer.append("Permission item value is invalid. Must be number < " + unicode(AbSqlData.MAXNUM) + " and > 0 digits.<br />")
-            if self.itemInterface.getSpecials() is None or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getSpecials()) < 1 or __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.itemInterface.getSpecials()) > AbSqlData.MAXNUM:
+            if self.itemInterface.getSpecials() is None or len(self.itemInterface.getSpecials()) < 1 or len(self.itemInterface.getSpecials()) > AbSqlData.MAXNUM:
                 stringBuffer.append("Special item value is invalid. Must be number < " + unicode(AbSqlData.MAXNUM) + " and > 0 digits.<br />")
             return unicode(stringBuffer)
         except Exception as e:
@@ -167,6 +171,7 @@ class BasicItemValidation(Validation):
         return None
     
 
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node

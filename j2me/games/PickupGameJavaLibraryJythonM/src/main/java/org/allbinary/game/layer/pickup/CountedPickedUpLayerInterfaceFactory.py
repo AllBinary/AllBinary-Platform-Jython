@@ -15,8 +15,10 @@
 # package org.allbinary.game.layer.pickup
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactory import PickedUpLayerInterfaceFactory
@@ -34,6 +36,7 @@ class CountedPickedUpLayerInterfaceFactory(object):
         if "id" not in vars(self): self.id = 0
     
 
+    @java_hints(pickeUpLayerType="PickedUpLayerType", iconLayer="IconLayer", animationInterface="Animation")
     def __init__(self, pickeUpLayerType, iconLayer, animationInterface):
         CountedPickedUpLayerInterfaceFactory._java_defaults(self)
         from ab.org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactoryPool import CountedPickedUpLayerInterfaceFactoryPool
@@ -47,6 +50,7 @@ class CountedPickedUpLayerInterfaceFactory(object):
     
 
     # throws Exception
+    @java_hints(hashtable="ABHashtable[object, object]", x="int", y="int", z="int")
     def getNextInstance(self, hashtable, x, y, z):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         from ab.org.allbinary.string.CommonStrings import CommonStrings

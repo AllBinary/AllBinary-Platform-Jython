@@ -15,8 +15,10 @@
 # package org.allbinary.animation.caption
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.caption.CaptionAnimationHelperBase import CaptionAnimationHelperBase
 
 
@@ -40,6 +42,7 @@ class CaptionAnimationHelper(CaptionAnimationHelperBase):
         self.animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
     
 
+    @java_hints(captionAnimation="Animation", captionDx="int", captionDy="int", dx="int", dy="int")
     def __init__(self, captionAnimation, captionDx, captionDy, dx, dy):
         CaptionAnimationHelper._java_defaults(self)
         from ab.org.allbinary.animation.caption.CaptionAnimation import CaptionAnimation
@@ -50,7 +53,7 @@ class CaptionAnimationHelper(CaptionAnimationHelperBase):
     
 
     def isShowing(self):
-        if self.animation == self.captionAnimation:
+        if self.animation is self.captionAnimation:
             return True
         else:
             return False
@@ -63,6 +66,7 @@ class CaptionAnimationHelper(CaptionAnimationHelperBase):
             self.animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
     
 
+    @java_hints(message="str", basicColor="BasicColor")
     def update(self, message, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         self.textAnimation.setBasicColorP(basicColor)
@@ -71,6 +75,7 @@ class CaptionAnimationHelper(CaptionAnimationHelperBase):
         self.timeHelper.setStartTimeTNT()
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.animation.paintXY(graphics, x, y)

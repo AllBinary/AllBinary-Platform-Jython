@@ -15,9 +15,12 @@
 # package org.allbinary.data.tables.user
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 from ab.org.allbinary.data.tables.user.UserEntityInterface import UserEntityInterface
@@ -59,6 +62,7 @@ class UserEntity(object):
         self.setTableName(self.tableName)
     
 
+    @java_hints(values="BasicArrayList")
     def insert(self, values):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -80,6 +84,7 @@ class UserEntity(object):
     
 
     # throws Exception
+    @java_hints(storeFrontInterface="StoreFrontInterface")
     def getStoreManagers(self, storeFrontInterface):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -92,7 +97,7 @@ class UserEntity(object):
         from ab.org.allbinary.logic.StdUtil import StdUtil
         keysAndValues = StdUtil.getInstance().createHashMap()
         usersVector = BasicArrayListD()
-        keysAndValues.put(unicode(UserRoleData.NAME), unicode(UserRoleFactory.getInstance().STOREMANAGER))
+        keysAndValues.put(UserRoleData.NAME, unicode(UserRoleFactory.getInstance().STOREMANAGER))
         keysAndValues.put(UserData.PERMISSIONS, storeFrontInterface.getName())
         usersHashMapVector = java_super_call(super(UserEntity, self), "getRows", keysAndValues)
         size = usersHashMapVector.size()
@@ -111,6 +116,7 @@ class UserEntity(object):
     
 
     # throws Exception
+    @java_hints(userRole="UserRole")
     def getUsersWithRole(self, userRole):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -121,7 +127,7 @@ class UserEntity(object):
         from ab.org.allbinary.logic.StdUtil import StdUtil
         keysAndValues = StdUtil.getInstance().createHashMap()
         usersVector = BasicArrayListD()
-        keysAndValues.put(unicode(UserRoleData.NAME), unicode(userRole))
+        keysAndValues.put(UserRoleData.NAME, unicode(userRole))
         usersHashMapVector = java_super_call(super(UserEntity, self), "getRows", keysAndValues)
         size = usersHashMapVector.size()
         for index in range(0, size):
@@ -132,6 +138,7 @@ class UserEntity(object):
     
 
     # throws Exception
+    @java_hints(storeFrontInterface="StoreFrontInterface")
     def getUsers(self, storeFrontInterface):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -153,6 +160,7 @@ class UserEntity(object):
     
 
     # throws Exception
+    @java_hints(userName="str")
     def getUser(self, userName):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.user.CreateUserFactory import CreateUserFactory
@@ -168,6 +176,7 @@ class UserEntity(object):
             return None
     
 
+    @java_hints(key="str", value="str")
     def deleteWhere(self, key, value):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
@@ -180,6 +189,7 @@ class UserEntity(object):
                 self.logUtil.put(self.commonStrings.FAILURE, self, "deleteWhere", e)
     
 
+    @java_hints(userName="str", password="str")
     def login(self, userName, password):
         from ab.org.allbinary.business.entry.EntryData import EntryData
         from ab.org.allbinary.business.user.UserData import UserData
@@ -192,11 +202,11 @@ class UserEntity(object):
             isUserNameAndPasswordCorrect = 0
             result = java_super_call(super(UserEntity, self), "getField", UserData.USERNAME, userName, UserData.PASSWORD)
             encryption = java_super_call(super(UserEntity, self), "getField", UserData.USERNAME, userName, EntryData.getInstance().ENCRYPTION)
-            if encryption is not None and ((encryption > self.stringUtil.EMPTY_STRING) - (encryption < self.stringUtil.EMPTY_STRING)) != 0:
-                isUserNameAndPasswordCorrect = ((result > SuperCrypt(int(int(encryption))).encrypt(password)) - (result < SuperCrypt(int(int(encryption))).encrypt(password)))
+            if encryption is not None and java_compare_to(encryption, self.stringUtil.EMPTY_STRING) != 0:
+                isUserNameAndPasswordCorrect = java_compare_to(result, SuperCrypt(int(int(encryption))).encrypt(password))
             else:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF("Command Success but login failed for user: " + userName + " because user did not exist", self, "login")
+                    self.logUtil.putF("Command Success but login failed for user: " + (userName if userName is not None else "null") + " because user did not exist", self, "login")
                 return GLOBALS2.LOGINFAILED
             if isUserNameAndPasswordCorrect == 0:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
@@ -227,6 +237,7 @@ class UserEntity(object):
             return "Error"
     
 
+    @java_hints(userName="str", updatedValues="HashMap")
     def update(self, userName, updatedValues):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.user.UserData import UserData
@@ -244,7 +255,7 @@ class UserEntity(object):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         entryData = EntryData.getInstance()
         stringBuffer = StringMaker()
-        stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName).append(self.sqlStrings.START).append(UserData.USERNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.PREFIXNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.FIRSTNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.LASTNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.MIDDLENAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.SUFFIXNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.COMPANY).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.POSITIONATCOMPANY).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.MAINEMAIL).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.SECONDARYEMAIL).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.HOMEPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.CELLPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.WORKPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.OTHERCONTACT).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.ELECTRONICDEVICE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.FAX).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(unicode(UserRoleData.NAME)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.CONFIGURATION).append(self.sqlTypeStrings.BLOB_NOT_NULL).append(UserData.PERMISSIONS).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(entryData.ENCRYPTION).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(UserData.SECRET).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.PASSWORD).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.ENABLE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(entryData.TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData.LASTMODIFIED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(UserData.USERNAME).append(self.sqlStrings.END)
+        stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName).append(self.sqlStrings.START).append(UserData.USERNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.PREFIXNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.FIRSTNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.LASTNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.MIDDLENAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.SUFFIXNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.COMPANY).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.POSITIONATCOMPANY).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.MAINEMAIL).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.SECONDARYEMAIL).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.HOMEPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.CELLPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.WORKPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.OTHERCONTACT).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.ELECTRONICDEVICE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.FAX).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserRoleData.NAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.CONFIGURATION).append(self.sqlTypeStrings.BLOB_NOT_NULL).append(UserData.PERMISSIONS).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(entryData.ENCRYPTION).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(UserData.SECRET).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.PASSWORD).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.ENABLE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(entryData.TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData.LASTMODIFIED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(UserData.USERNAME).append(self.sqlStrings.END)
         return unicode(stringBuffer)
     
 

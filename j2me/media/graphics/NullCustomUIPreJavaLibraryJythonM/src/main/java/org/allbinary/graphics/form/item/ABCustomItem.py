@@ -3,7 +3,9 @@
 # package org.allbinary.graphics.form.item
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -16,26 +18,30 @@ class ABCustomItem(object):
         from ab.org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
         from ab.org.allbinary.logic.NullUtil import NullUtil
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
-        if ABCustomItem.NULL_CUSTOM_ITEM == NullUtil.getInstance().NULL_OBJECT:
+        if ABCustomItem.NULL_CUSTOM_ITEM is NullUtil.getInstance().NULL_OBJECT:
             ABCustomItem.NULL_CUSTOM_ITEM = ABCustomItem(StringUtil.getInstance().EMPTY_STRING, BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE)
         return ABCustomItem.NULL_CUSTOM_ITEM
     
 
+    @java_hints(label="str", backgroundBasicColor="BasicColor", foregroundBasicColor="BasicColor")
     def __init__(self, label, backgroundBasicColor, foregroundBasicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         pass
     
 
+    @java_hints(owner="Screen")
     def setOwner(self, owner):
         from ab.javax.microedition.lcdui.Screen import Screen
         pass
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintUnselected(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass
@@ -50,6 +56,7 @@ class ABCustomItem(object):
         return StringUtil.getInstance().EMPTY_STRING
     
 
+    @java_hints(label="str")
     def setLabel(self, label):
         pass
     
@@ -58,6 +65,7 @@ class ABCustomItem(object):
         return 0
     
 
+    @java_hints(height="int")
     def setHeight(self, height):
         pass
     
@@ -66,6 +74,7 @@ class ABCustomItem(object):
         return 0.0
     
 
+    @java_hints(value="float")
     def setValue(self, value):
         pass
     
@@ -78,6 +87,7 @@ class ABCustomItem(object):
         return 0
     
 
+    @java_hints(graphics="Graphics")
     def preMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass

@@ -15,8 +15,10 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
 from ab.org.allbinary.graphics.paint.InitUpdatePaintable import InitUpdatePaintable
@@ -47,7 +49,7 @@ class SelectionHudPaintable(object):
         from ab.org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
         from ab.org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
         from ab.org.allbinary.input.motion.button.CommonButtons import CommonButtons
-        self.y = CommonButtons.getInstance().STANDARD_BUTTON_SIZE + 17
+        self.y = ((((CommonButtons.getInstance().STANDARD_BUTTON_SIZE + 17) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if "primitiveLongUtil" not in vars(self): self.primitiveLongUtil = None
         self.updateMyFontProcessor = UpdateMyFontProcessor(self)
         self.myFontProcessor = self.updateMyFontProcessor
@@ -72,6 +74,7 @@ class SelectionHudPaintable(object):
         self.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000)
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -91,8 +94,8 @@ class SelectionHudPaintable(object):
         touchButtonLocationHelper = TouchButtonLocationHelper()
         displayInfoSingleton = DisplayInfoSingleton.getInstance()
         self.x = commonButtons.STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf()
-        self.textX = self.getX() + 4
-        self.width = displayInfoSingleton.getLastWidth() - self.getX() * 2
+        self.textX = (_jw if [_jw for _jw in (self.getX() + 4,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        self.width = displayInfoSingleton.getLastWidth() - (_jw if [_jw for _jw in (self.getX() * 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         self.imageX = self.getWidth() + touchButtonLocationHelper.getColumnsRemainderHalf() - 10
         self.myFontProcessor = self.updateMyFontProcessor
     
@@ -110,6 +113,7 @@ class SelectionHudPaintable(object):
         return self.primitiveLongUtil
     
 
+    @java_hints(animationInterface="Animation")
     def setAnimationInterface(self, animationInterface):
         from ab.org.allbinary.animation.Animation import Animation
         self.animationInterface = animationInterface
@@ -120,6 +124,7 @@ class SelectionHudPaintable(object):
         return self.animationInterface
     
 
+    @java_hints(name="str")
     def setName(self, name):
         self.name = name
     
@@ -128,6 +133,7 @@ class SelectionHudPaintable(object):
         return self.name
     
 
+    @java_hints(basicColor="BasicColor")
     def setBasicColorP(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         self.basicColor = basicColor
@@ -139,6 +145,7 @@ class SelectionHudPaintable(object):
         return self.basicColor
     
 
+    @java_hints(color="int")
     def setColor(self, color):
         self.color = color
     
@@ -151,6 +158,7 @@ class SelectionHudPaintable(object):
         return self.width
     
 
+    @java_hints(height="int")
     def setHeight(self, height):
         self.height = height
     
@@ -163,6 +171,7 @@ class SelectionHudPaintable(object):
         return self.x
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.myFontProcessor.process(graphics)

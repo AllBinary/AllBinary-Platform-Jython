@@ -15,10 +15,13 @@
 # package org.allbinary.game.score
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.score.HighScores import HighScores
@@ -55,6 +58,7 @@ class RecordStoreHighScores(HighScores):
         if "recordComparatorInterface" not in vars(self): self.recordComparatorInterface = None
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", gameInfo="GameInfo", name="str", heading="str", columnTwoHeading="str", recordComparatorInterface="RecordComparator")
     def __init__(self, abeClientInformation, gameInfo, name, heading, columnTwoHeading, recordComparatorInterface):
         RecordStoreHighScores._java_defaults(self)
         from ab.javax.microedition.rms.RecordComparator import RecordComparator
@@ -69,11 +73,13 @@ class RecordStoreHighScores(HighScores):
     
 
     @staticmethod
+    @java_hints(abeClientInformation="AbeClientInformationInterface", gameInfo="GameInfo", highScoreName="str", heading="str", columnTwoHeading="str", recordComparatorInterface="RecordComparator")
     def getInstance(abeClientInformation, gameInfo, highScoreName, heading, columnTwoHeading, recordComparatorInterface):
         with RecordStoreHighScores._lock:
             return RecordStoreHighScores._getInstance_unlocked(abeClientInformation, gameInfo, highScoreName, heading, columnTwoHeading, recordComparatorInterface)
 
     @staticmethod
+    @java_hints(abeClientInformation="AbeClientInformationInterface", gameInfo="GameInfo", highScoreName="str", heading="str", columnTwoHeading="str", recordComparatorInterface="RecordComparator")
     def _getInstance_unlocked(abeClientInformation, gameInfo, highScoreName, heading, columnTwoHeading, recordComparatorInterface):
         from ab.javax.microedition.rms.RecordComparator import RecordComparator
         from ab.org.allbinary.game.GameInfo import GameInfo
@@ -86,6 +92,7 @@ class RecordStoreHighScores(HighScores):
         return highScoresCanBeNull
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface")
     def getRecordId(self, abeClientInformation):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
@@ -93,10 +100,12 @@ class RecordStoreHighScores(HighScores):
         return self.platformRecordIdUtil.getRecordId(abeClientInformation, unicode(StringMaker().append(CommonSeps.getInstance().UNDERSCORE).append(self.getName()).append(self.RECORD_ID)))
     
 
+    @java_hints(newHighScore="HighScore")
     def addHighScore(self, newHighScore):
         with self._lock:
             return RecordStoreHighScores.__dict__["_addHighScore_unlocked"].__get__(self, RecordStoreHighScores)(newHighScore)
 
+    @java_hints(newHighScore="HighScore")
     def _addHighScore_unlocked(self, newHighScore):
         from ab.javax.microedition.rms.RecordStore import RecordStore
         from ab.javax.microedition.rms.RecordStoreException import RecordStoreException
@@ -252,10 +261,12 @@ class RecordStoreHighScores(HighScores):
     
 
     # throws Exception
+    @java_hints(newHighScore="HighScore")
     def isBestScore(self, newHighScore):
         with self._lock:
             return RecordStoreHighScores.__dict__["_isBestScore_unlocked"].__get__(self, RecordStoreHighScores)(newHighScore)
 
+    @java_hints(newHighScore="HighScore")
     def _isBestScore_unlocked(self, newHighScore):
         from ab.javax.microedition.rms.RecordComparator import RecordComparator
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList

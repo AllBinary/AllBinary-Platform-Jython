@@ -15,9 +15,11 @@
 # package org.allbinary.game.layer.unit
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_new_inner
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.layer.SteeringVisitor import SteeringVisitor
 from ab.org.allbinary.game.layer.CollidableRTSBehavior import CollidableRTSBehavior
 
@@ -31,6 +33,7 @@ class CollidableUnitBehavior(CollidableRTSBehavior):
             super(CollidableUnitBehavior.SimpleSteeringVisitor, self).__init__()
         
 
+        @java_hints(anyType="object")
         def visit(self, anyType):
             from ab.org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
             from ab.org.allbinary.logic.NullUtil import NullUtil
@@ -59,9 +62,10 @@ class CollidableUnitBehavior(CollidableRTSBehavior):
     def _init_fields(self):
         from ab.org.allbinary.game.layer.geographic.map.LayerPartialCellPositionsUtil import LayerPartialCellPositionsUtil
         self.layerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance()
-        self.simpleSteeringVisitor = java_new_inner(self, SimpleSteeringVisitor)
+        self.simpleSteeringVisitor = java_new_inner(self, CollidableUnitBehavior.SimpleSteeringVisitor)
     
 
+    @java_hints(collidable="bool")
     def __init__(self, collidable):
         CollidableUnitBehavior._java_defaults(self)
         super(CollidableUnitBehavior, self).__init__(collidable)
@@ -69,6 +73,7 @@ class CollidableUnitBehavior(CollidableRTSBehavior):
     
 
     # throws Exception
+    @java_hints(ownerLayer="CollidableCompositeLayer", collidableInterfaceCompositeInterface="CollidableCompositeLayer")
     def collideNone(self, ownerLayer, collidableInterfaceCompositeInterface):
         from ab.org.allbinary.game.layer.unit.UnitLayer import UnitLayer
         from ab.org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
@@ -80,6 +85,7 @@ class CollidableUnitBehavior(CollidableRTSBehavior):
     
 
     # throws Exception
+    @java_hints(ownerLayer="CollidableCompositeLayer", collidableInterfaceCompositeInterface="CollidableCompositeLayer")
     def steer(self, ownerLayer, collidableInterfaceCompositeInterface):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         from ab.org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
@@ -99,6 +105,7 @@ class CollidableUnitBehavior(CollidableRTSBehavior):
     
 
     # throws Exception
+    @java_hints(ownerLayer="CollidableCompositeLayer", collidableInterfaceCompositeInterface="CollidableCompositeLayer")
     def chase(self, ownerLayer, collidableInterfaceCompositeInterface):
         from ab.org.allbinary.game.layer.unit.UnitLayer import UnitLayer
         from ab.org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
@@ -115,6 +122,7 @@ class CollidableUnitBehavior(CollidableRTSBehavior):
     
 
     # throws Exception
+    @java_hints(ownerLayer="CollidableCompositeLayer", unitLayer="UnitLayer")
     def collideUnit(self, ownerLayer, unitLayer):
         from ab.org.allbinary.game.layer.unit.UnitLayer import UnitLayer
         from ab.org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
@@ -134,7 +142,7 @@ class CollidableUnitBehavior(CollidableRTSBehavior):
         tiledLayer = basicGeographicMap.getAllBinaryTiledLayer()
         if ownerLayer.getXP() < unitLayer.getXP() and ownerLayer.getX2() > unitLayer.getXP():
             diff = ownerLayer.getWidth() + 1
-            self.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, -diff, 0, partialPositionList)
+            self.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, (_jw if [_jw for _jw in (-diff,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0, partialPositionList)
             if not (dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)):
                 x = unitLayer.getXP() - diff
                 y = ownerLayer.getYP()
@@ -150,7 +158,7 @@ class CollidableUnitBehavior(CollidableRTSBehavior):
                 unitLayer.setPosition(x, y, unitLayer.getZP())
         if ownerLayer.getYP() < unitLayer.getYP() and ownerLayer.getY2() > unitLayer.getYP():
             diff = ownerLayer.getHeight() + 1
-            self.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, 0, -diff, partialPositionList)
+            self.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, 0, (_jw if [_jw for _jw in (-diff,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), partialPositionList)
             if not (dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)):
                 x = ownerLayer.getXP()
                 y = unitLayer.getYP() - diff

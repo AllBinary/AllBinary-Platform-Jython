@@ -15,8 +15,10 @@
 # package org.allbinary.graphics.pipeline
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class BasicGraphicsPipeline(object):
@@ -27,12 +29,14 @@ class BasicGraphicsPipeline(object):
         self.noDecimalTrigTable = NoDecimalTrigTable.getInstance()
     
 
+    @java_hints(points="BasicArrayList")
     def __init__(self, points):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         BasicGraphicsPipeline._init_fields(self)
         self.pointBasicArrayList = points
     
 
+    @java_hints(points="BasicArrayList")
     def setInitMatrix(self, points):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         self.pointBasicArrayList = points
@@ -43,6 +47,7 @@ class BasicGraphicsPipeline(object):
     
 
     # throws Exception
+    @java_hints(x="int", y="int")
     def translate(self, x, y):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.graphics.PointFactory import PointFactory
@@ -62,12 +67,14 @@ class BasicGraphicsPipeline(object):
     
 
     # throws Exception
+    @java_hints(angle="Angle")
     def rotateToAngle(self, angle):
         from ab.org.allbinary.math.Angle import Angle
         self.rotate(int(angle.getValue()))
     
 
     # throws Exception
+    @java_hints(angle="int")
     def rotate(self, angle):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.graphics.PointFactory import PointFactory
@@ -91,7 +98,7 @@ class BasicGraphicsPipeline(object):
                 y = secondPoint.getY() * sin
                 secondX = (secondPoint.getX() * cos) - y
                 secondY = (secondPoint.getX() * sin) + (secondPoint.getY() * cos)
-                point = pointFactory.createXY(int(secondX / 10000), int(secondY / 10000))
+                point = pointFactory.createXY(java_idiv((_jw if [_jw for _jw in (secondX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 10000), java_idiv((_jw if [_jw for _jw in (secondY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 10000))
                 newBasicArrayList.add(point)
             else:
                 newBasicArrayList.add(secondPoint)
@@ -99,6 +106,7 @@ class BasicGraphicsPipeline(object):
     
 
     # throws Exception
+    @java_hints(width="int")
     def mirror(self, width):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.graphics.PointFactory import PointFactory

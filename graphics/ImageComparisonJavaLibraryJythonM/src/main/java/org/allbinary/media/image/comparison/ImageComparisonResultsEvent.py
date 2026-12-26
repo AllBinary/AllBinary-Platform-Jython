@@ -15,8 +15,10 @@
 # package org.allbinary.media.image.comparison
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
 
 
@@ -29,6 +31,7 @@ class ImageComparisonResultsEvent(AllBinaryEventObject):
         if "imageComparisonResult" not in vars(self): self.imageComparisonResult = None
     
 
+    @java_hints(anyType="object", imageComparisonInfo="ImageComparisonResult")
     def __init__(self, anyType, imageComparisonInfo):
         ImageComparisonResultsEvent._java_defaults(self)
         super(ImageComparisonResultsEvent, self).__init__(anyType)
@@ -40,6 +43,7 @@ class ImageComparisonResultsEvent(AllBinaryEventObject):
         return self.imageComparisonResult
     
 
+    @java_hints(imageComparisonResult="ImageComparisonResult")
     def setImageComparisonResult(self, imageComparisonResult):
         self.imageComparisonResult = imageComparisonResult
 

@@ -15,8 +15,10 @@
 # package org.allbinary.media.graphics.geography.map.racetrack
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
 
 
@@ -31,6 +33,7 @@ class RaceTrackGeographicMapCellType(GeographicMapCellType):
         if "travelCost" not in vars(self): self.travelCost = 0
     
 
+    @java_hints(name="str", type_="int", travelCost="int", reset="int")
     def __init__(self, name, type_, travelCost, reset):
         RaceTrackGeographicMapCellType._java_defaults(self)
         super(RaceTrackGeographicMapCellType, self).__init__(type_, reset)

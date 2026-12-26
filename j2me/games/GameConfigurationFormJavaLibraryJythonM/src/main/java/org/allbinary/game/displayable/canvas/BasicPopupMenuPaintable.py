@@ -15,10 +15,12 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
 from ab.org.allbinary.graphics.paint.Paintable import Paintable
@@ -56,6 +58,7 @@ class BasicPopupMenuPaintable(object):
         if "animationInterface" not in vars(self): self.animationInterface = None
     
 
+    @java_hints(rectangle="Rectangle", backgroundBasicColor="BasicColor", foregroundBasicColor="BasicColor")
     def __init__(self, rectangle, backgroundBasicColor, foregroundBasicColor):
         BasicPopupMenuPaintable._java_defaults(self)
         from ab.org.allbinary.J2MEUtil import J2MEUtil
@@ -76,11 +79,13 @@ class BasicPopupMenuPaintable(object):
         self.init(rectangle)
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.AndroidUtil import AndroidUtil
         from ab.org.allbinary.J2MEUtil import J2MEUtil
+        from ab.org.allbinary.animation.text.TextAnimation import TextAnimation
         from ab.org.allbinary.game.configuration.feature.Features import Features
         from ab.org.allbinary.game.layer.SWTUtil import SWTUtil
         from ab.org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
@@ -99,18 +104,22 @@ class BasicPopupMenuPaintable(object):
         else:
             BORDER = MyFontProcessor.defaultCharWidth(font) * 2
         self.BORDER = BORDER
-        self.heightOffset = self.rectangle.getHeight() - (font.getHeight() * __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(BasicPopupMenuPaintable.NAME))
+        self.heightOffset = self.rectangle.getHeight() - (font.getHeight() * len(BasicPopupMenuPaintable.NAME))
         if java_predicate(OpenGLFeatureUtil.getInstance(), "isAnyThreed"):
             self.heightOffset -= font.getHeight() + 2
             if java_predicate(AndroidUtil, "isAndroid"):
                 self.heightOffset = font.getHeight()
             else:
                 self.heightOffset -= font.getHeight() + 2
-        self.offset = (int(self.heightOffset) >> (int(1) & 31)) + ((4 if java_predicate(SWTJOGLProcessor.getInstance(), "isJOGL") else 0))
+        self.offset = (_jw if [_jw for _jw in ((int(self.heightOffset) >> (int(1) & 31)) + ((4 if java_predicate(SWTJOGLProcessor.getInstance(), "isJOGL") else 0)),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        if not (java_predicate(TextAnimation, "isFontTextureOffset")):
+            self.BORDER = self.rectangle.getWidth() >> 1
+            self.offset = (self.rectangle.getHeight() - (font.getHeight() * len(self.label))) >> 1
         self.myFontProcessor = MyFontProcessor.getInstance()
     
 
     # throws Exception
+    @java_hints(rectangle="Rectangle")
     def init(self, rectangle):
         from ab.org.allbinary.J2MEUtil import J2MEUtil
         from ab.org.allbinary.animation.vector.RectangleFilledAnimation import RectangleFilledAnimation
@@ -126,6 +135,7 @@ class BasicPopupMenuPaintable(object):
             rectangleFilledAnimation.setHeight(height)
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.graphics.GPoint import GPoint
@@ -137,7 +147,7 @@ class BasicPopupMenuPaintable(object):
         height = self.rectangle.getHeight()
         self.animationInterface.paintXY(graphics, x, y)
         self.basicSetColorUtil.setBasicColorP(graphics, self.foregroundBasicColor)
-        self.drawStringUtil.paintVerticle(graphics, self.label, x + self.BORDER, y + self.offset, 0)
+        self.drawStringUtil.paintVerticle(graphics, self.label, (_jw if [_jw for _jw in (x + self.BORDER,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + self.offset,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
         graphics.drawRect(x, y, width, height)
 # from javax.microedition.lcdui.Font import Font
 # from javax.microedition.lcdui.Graphics import Graphics
@@ -145,6 +155,7 @@ class BasicPopupMenuPaintable(object):
 # from org.allbinary.J2MEUtil import J2MEUtil
 # from org.allbinary.animation.Animation import Animation
 # from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
+# from org.allbinary.animation.text.TextAnimation import TextAnimation
 # from org.allbinary.animation.vector.RectangleFilledAnimation import RectangleFilledAnimation
 # from org.allbinary.game.configuration.feature.Features import Features
 # from org.allbinary.game.layer.SWTUtil import SWTUtil

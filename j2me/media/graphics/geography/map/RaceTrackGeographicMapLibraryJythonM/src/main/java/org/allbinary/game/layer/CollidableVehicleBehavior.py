@@ -15,9 +15,11 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior import CollidableDestroyableDamageableBehavior
 
 
@@ -34,6 +36,7 @@ class CollidableVehicleBehavior(CollidableDestroyableDamageableBehavior):
         if "halfImpactVelocityY" not in vars(self): self.halfImpactVelocityY = 0
     
 
+    @java_hints(collidable="bool")
     def __init__(self, collidable):
         CollidableVehicleBehavior._java_defaults(self)
         super(CollidableVehicleBehavior, self).__init__(collidable)
@@ -41,6 +44,7 @@ class CollidableVehicleBehavior(CollidableDestroyableDamageableBehavior):
     
 
     # throws Exception
+    @java_hints(ownerLayer="CollidableCompositeLayer", collidableInterfaceCompositeInterface="CollidableCompositeLayer")
     def collide(self, ownerLayer, collidableInterfaceCompositeInterface):
         from ab.org.allbinary.game.layer.pickup.PickedUpLayerInterface import PickedUpLayerInterface
         from ab.org.allbinary.game.collision.CollisionType import CollisionType
@@ -48,21 +52,23 @@ class CollidableVehicleBehavior(CollidableDestroyableDamageableBehavior):
         from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
         collisionTypeFactory = CollisionTypeFactory.getInstance()
         collisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
-        if collisionType == collisionTypeFactory.PICKUP:
+        if collisionType is collisionTypeFactory.PICKUP:
             collidableDestroyableDamageableLayer = (ownerLayer)
             collidableDestroyableDamageableLayer.getPickupBehavior().doPickupLayer(collidableInterfaceCompositeInterface)
-        elif collisionType == collisionTypeFactory.COLLISION:
+        elif collisionType is collisionTypeFactory.COLLISION:
             java_super_call(super(CollidableVehicleBehavior, self), "collide", ownerLayer, collidableInterfaceCompositeInterface)
         else:
             self.collideVehicle(ownerLayer, collidableInterfaceCompositeInterface)
     
 
+    @java_hints(ownerLayer="CollidableCompositeLayer", collidableInterfaceCompositeInterface="CollidableInterfaceCompositeInterface")
     def collideInterface(self, ownerLayer, collidableInterfaceCompositeInterface):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.game.collision.CollidableInterfaceCompositeInterface import CollidableInterfaceCompositeInterface
         ForcedLogUtil.log("Don't Use Interface Version It Is Slower", self)
     
 
+    @java_hints(ownerLayer="CollidableCompositeLayer", vehiclePropertiesCompositeInterface="VehiclePropertiesCompositeInterface")
     def collideVehicle(self, ownerLayer, vehiclePropertiesCompositeInterface):
         ownerVehicleLayerInterface = (ownerLayer)
         ownerVehicleProperties = ownerVehicleLayerInterface.getVehicleProperties()
@@ -83,9 +89,10 @@ class CollidableVehicleBehavior(CollidableDestroyableDamageableBehavior):
             pass
         self.collideFriction(ownerVehicleLayerInterface)
         self.collideFriction(vehiclePropertiesCompositeInterface)
-        self.totalImpactVelocity = impactVelocityX + impactVelocityY
+        self.totalImpactVelocity = (_jw if [_jw for _jw in (impactVelocityX + impactVelocityY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
     
 
+    @java_hints(vehiclePropertiesCompositeInterface="VehiclePropertiesCompositeInterface")
     def collideFriction(self, vehiclePropertiesCompositeInterface):
         vehicleFrictionProperties = vehiclePropertiesCompositeInterface.getVehicleProperties().getVehicleFrictionProperties()
         vehiclePropertiesCompositeInterface.getVehicleProperties().getVehicleFrictionProperties().friction(vehiclePropertiesCompositeInterface.getVehicleProperties().getVelocityProperties(), vehicleFrictionProperties.getCrashFrictionNominator())

@@ -15,7 +15,9 @@
 # package org.allbinary.logic.io.file.filter
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class BasicFileFilterUtil(object):
@@ -26,6 +28,7 @@ class BasicFileFilterUtil(object):
     
 
     @staticmethod
+    @java_hints(extension="str")
     def getInstance(extension):
         from ab.org.allbinary.logic.io.file.filter.VisitorFileFilter import VisitorFileFilter
         from ab.org.allbinary.logic.io.file.visitor.IncludeFileExtensionsBooleanFileVisitor import IncludeFileExtensionsBooleanFileVisitor

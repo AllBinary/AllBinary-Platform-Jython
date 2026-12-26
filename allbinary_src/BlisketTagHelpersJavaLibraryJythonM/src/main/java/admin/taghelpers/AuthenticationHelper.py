@@ -15,13 +15,15 @@
 # package admin.taghelpers
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_equals
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import datetime
 from ab.java.util.Calendar import Calendar
-from ab.java.util.Date import Date
 from ab.admin.taghelpers.TagHelper import TagHelper
 
 
@@ -57,12 +59,14 @@ class AuthenticationHelper(TagHelper):
             AuthenticationHelper._constructor2_2(self, *args)
     
 
+    @java_hints(hashMap="HashMap", pageContext="PageContext")
     def _constructor2_1(self, hashMap, pageContext):
         AuthenticationHelper._java_defaults(self)
         from ab.java.util.HashMap import HashMap
         AuthenticationHelper.__jconstructor2(self, hashMap, pageContext.getRequest())
     
 
+    @java_hints(hashMap="HashMap", httpServletRequest="HttpServletRequest")
     def _constructor2_2(self, hashMap, httpServletRequest):
         AuthenticationHelper._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -191,6 +195,7 @@ class AuthenticationHelper(TagHelper):
             return False
     
 
+    @java_hints(roles="BasicArrayList")
     def isAuthenticationSessionValid(self, roles):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.business.user.UserInterface import UserInterface
@@ -229,11 +234,12 @@ class AuthenticationHelper(TagHelper):
 
     def nextAttempt(self):
         if self.attemptsInteger is not None and int(self.attemptsInteger) > 0:
-            self.weblisketSession.setAttempts(int(int(self.attemptsInteger) + 1))
+            self.weblisketSession.setAttempts(int((_jw if [_jw for _jw in (int(self.attemptsInteger) + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
         else:
             self.weblisketSession.setAttempts(int(1))
     
 
+    @java_hints(userName="str", password="str")
     def processIfNewLogin(self, userName, password):
         from ab.org.allbinary.business.user.UserInterface import UserInterface
         from ab.org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
@@ -244,12 +250,12 @@ class AuthenticationHelper(TagHelper):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR):
-                self.logUtil.putF("Starting: " + userName, self, "processIfNewLogin()")
-            if userName is not None and ((userName > StringUtil.getInstance().EMPTY_STRING) - (userName < StringUtil.getInstance().EMPTY_STRING)) != 0 and password is not None and ((password > StringUtil.getInstance().EMPTY_STRING) - (password < StringUtil.getInstance().EMPTY_STRING)) != 0:
+                self.logUtil.putF("Starting: " + (userName if userName is not None else "null"), self, "processIfNewLogin()")
+            if userName is not None and java_compare_to(userName, StringUtil.getInstance().EMPTY_STRING) != 0 and password is not None and java_compare_to(password, StringUtil.getInstance().EMPTY_STRING) != 0:
                 login = None
                 userEntityInterface = UserEntityFactory.getInstance()
                 login = userEntityInterface.login(userName, password)
-                if ((login > GLOBALS2.LOGINSUCCESS) - (login < GLOBALS2.LOGINSUCCESS)) == 0:
+                if java_compare_to(login, GLOBALS2.LOGINSUCCESS) == 0:
                     userInterface = userEntityInterface.getUser(userName)
                     if java_predicate(userInterface, "isSessionValid"):
                         self.weblisketSession.setAttempts(int(0))
@@ -289,7 +295,7 @@ class AuthenticationHelper(TagHelper):
             timeCreated = self.weblisketSession.getCreationTime()
             stringBuffer = StringMaker()
             lastAccess = self.weblisketSession.getLastAccessedTime()
-            stringBuffer.append("Time Since Last Access: " + unicode((calendar.getTimeInMillis() - lastAccess)) + "<br/>\n")
+            stringBuffer.append("Time Since Last Access: " + java_str((calendar.getTimeInMillis() - lastAccess)) + "<br/>\n")
             if self.role is not None:
                 stringBuffer.append("Auth: ")
                 stringBuffer.append(self.authenticated)

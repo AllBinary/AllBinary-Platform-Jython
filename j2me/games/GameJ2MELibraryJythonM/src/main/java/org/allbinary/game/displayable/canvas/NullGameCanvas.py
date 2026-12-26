@@ -15,9 +15,11 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
@@ -51,13 +53,14 @@ class NullGameCanvas(AllBinaryGameCanvas):
     @staticmethod
     def getInstance():
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if NullGameCanvas.instance == NullUtil.getInstance().NULL_OBJECT:
+        if NullGameCanvas.instance is NullUtil.getInstance().NULL_OBJECT:
             NullGameCanvas.instance = NullGameCanvas.createNull()
         return NullGameCanvas.instance
     
 
     # throws Exception
     @staticmethod
+    @java_hints(gameLayerManager="AllBinaryGameLayerManager")
     def createCanvas(gameLayerManager):
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
         nullGameCanvas = NullGameCanvas(gameLayerManager)
@@ -66,6 +69,7 @@ class NullGameCanvas(AllBinaryGameCanvas):
         return nullGameCanvas
     
 
+    @java_hints(gameLayerManager="AllBinaryGameLayerManager")
     def __init__(self, gameLayerManager):
         NullGameCanvas._java_defaults(self)
         from ab.javax.microedition.lcdui.NullCommandListener import NullCommandListener
@@ -85,6 +89,7 @@ class NullGameCanvas(AllBinaryGameCanvas):
         return False
     
 
+    @java_hints(running="bool")
     def setRunning(self, running):
         self.runningNull = running
     
@@ -113,6 +118,7 @@ class NullGameCanvas(AllBinaryGameCanvas):
         self.setPaused(False)
     
 
+    @java_hints(cmdListener="CommandListener")
     def initCommands(self, cmdListener):
         from ab.javax.microedition.lcdui.CommandListener import CommandListener
         self.removeAllCommands()
@@ -120,10 +126,12 @@ class NullGameCanvas(AllBinaryGameCanvas):
     
 
     # throws Exception
+    @java_hints(isProgress="bool")
     def buildGameInit(self, isProgress):
         pass
     
 
+    @java_hints(graphics="Graphics")
     def draw(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass

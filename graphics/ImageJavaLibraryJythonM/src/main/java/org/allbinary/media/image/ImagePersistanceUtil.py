@@ -7,8 +7,11 @@
 # package org.allbinary.media.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -31,6 +34,7 @@ class ImagePersistanceUtil(object):
     
 
     # throws Exception
+    @java_hints(file="AbFile", bufferedImage="BufferedImage")
     def saveWithBatik(self, file, bufferedImage):
         from ab.org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
         from ab.org.allbinary.logic.io.StreamUtil import StreamUtil
@@ -43,16 +47,18 @@ class ImagePersistanceUtil(object):
         finally:
             fileOutputStream.flush()
             StreamUtil.getInstance().close(fileOutputStream)
-        self.logUtil.putF("Wrote Image: " + unicode(file.getAbsolutePath()), self, self.commonStrings.SAVE)
+        self.logUtil.putF("Wrote Image: " + (_js if [_js for _js in (file.getAbsolutePath(),)][0] is not None else "null"), self, self.commonStrings.SAVE)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(filePath="str", bufferedImage="BufferedImage")
     def saveWithImageIO_j2_1(self, filePath, bufferedImage):
         from ab.java.io.File import File
         self.saveWithImageIO(File(filePath), bufferedImage)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(file="File", bufferedImage="BufferedImage")
     def saveWithImageIO_j2_2(self, file, bufferedImage):
         from ab.java.io.File import File
         from ab.java.util.Iterator import Iterator
@@ -70,7 +76,7 @@ class ImagePersistanceUtil(object):
             iwp.setCompressionMode(ImageWriteParam.MODE_EXPLICIT)
             iwp.setCompressionQuality(0.95)
             writer.write(None, IIOImage(bufferedImage, None, None), iwp)
-            self.logUtil.putF("Wrote Image: " + unicode(file.getAbsolutePath()), self, self.commonStrings.SAVE)
+            self.logUtil.putF("Wrote Image: " + (_js if [_js for _js in (file.getAbsolutePath(),)][0] is not None else "null"), self, self.commonStrings.SAVE)
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.SAVE, e)
         finally:

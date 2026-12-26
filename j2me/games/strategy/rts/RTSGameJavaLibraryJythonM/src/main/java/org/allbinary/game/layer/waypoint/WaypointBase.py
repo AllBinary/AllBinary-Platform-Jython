@@ -15,7 +15,9 @@
 # package org.allbinary.game.layer.waypoint
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
 
@@ -31,6 +33,7 @@ class WaypointBase(EventListenerInterface):
         self.allBinaryGameLayerManagerP = AllBinaryGameLayerManager.getNullInstance()
     
 
+    @java_hints(sound="Sound")
     def __init__(self, sound):
         from ab.org.allbinary.media.audio.Sound import Sound
         WaypointBase._init_fields(self)
@@ -43,6 +46,7 @@ class WaypointBase(EventListenerInterface):
     
 
     # throws Exception
+    @java_hints(allBinaryGameLayerManager="AllBinaryGameLayerManager")
     def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager):
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
         self.allBinaryGameLayerManagerP = allBinaryGameLayerManager
@@ -53,6 +57,7 @@ class WaypointBase(EventListenerInterface):
         return self.connectedWaypointList
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -61,6 +66,7 @@ class WaypointBase(EventListenerInterface):
     
 
     # throws Exception
+    @java_hints(geographicMapCellPosition="GeographicMapCellPosition")
     def getPathFindingInfo(self, geographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         from ab.org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
@@ -68,6 +74,7 @@ class WaypointBase(EventListenerInterface):
     
 
     # throws Exception
+    @java_hints(geographicMapCellPosition="GeographicMapCellPosition", pathFindingInfo="PathFindingInfo", multipassState="MultipassState")
     def getPathsList(self, geographicMapCellPosition, pathFindingInfo, multipassState):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         from ab.org.allbinary.media.graphics.geography.pathfinding.MultipassState import MultipassState
@@ -77,6 +84,7 @@ class WaypointBase(EventListenerInterface):
     
 
     # throws Exception
+    @java_hints(geographicMapCellPosition="GeographicMapCellPosition")
     def getPathsListRunnable(self, geographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -84,6 +92,7 @@ class WaypointBase(EventListenerInterface):
     
 
     # throws Exception
+    @java_hints(geographicMapCellPosition="GeographicMapCellPosition")
     def getPathsListFromCacheOnly(self, geographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -91,6 +100,7 @@ class WaypointBase(EventListenerInterface):
     
 
     # throws Exception
+    @java_hints(unitLayer="PathFindingLayerInterface")
     def visit(self, unitLayer):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         pass

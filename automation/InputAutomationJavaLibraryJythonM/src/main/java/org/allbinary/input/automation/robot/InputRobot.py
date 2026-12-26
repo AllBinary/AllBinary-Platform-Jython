@@ -15,8 +15,11 @@
 # package org.allbinary.input.automation.robot
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
 
 
@@ -29,6 +32,7 @@ class InputRobot(InputRobotInterface):
         if "robot" not in vars(self): self.robot = None
     
 
+    @java_hints(graphicsDevice="GraphicsDevice")
     def __init__(self, graphicsDevice):
         InputRobot._init_fields(self)
         self.robot = Robot(graphicsDevice)
@@ -48,6 +52,7 @@ class InputRobot(InputRobotInterface):
     
 
     # throws Exception
+    @java_hints(rectangle="Rectangle", x="int", y="int")
     def mouseMoveToTarget_j3(self, rectangle, x, y):
         from ab.org.allbinary.input.automation.PointHelper import PointHelper
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -58,11 +63,13 @@ class InputRobot(InputRobotInterface):
         self.logUtil.putF(message, self, "moveMouseToTarget")
     
 
+    @java_hints(point="Point")
     def mouseMove_j1(self, point):
         self.mouseMove(point.x, point.y)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(x="int", y="int")
     def mouseMove_j2_1(self, x, y):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.robot.mouseMove(x, y)
@@ -71,6 +78,7 @@ class InputRobot(InputRobotInterface):
     
 
     # throws Exception
+    @java_hints(rectangle="Rectangle")
     def mouseMoveToTarget_j1(self, rectangle):
         self.mouseMoveToTarget(rectangle, 0, 0)
 
@@ -80,10 +88,12 @@ class InputRobot(InputRobotInterface):
         return super(InputRobot, self).mouseMoveToTarget(*args)
     
 
+    @java_hints(screenRect="Rectangle")
     def createScreenCapture(self, screenRect):
         return self.robot.createScreenCapture(screenRect)
     
 
+    @java_hints(ms="int")
     def delay(self, ms):
         self.robot.delay(ms)
     
@@ -92,6 +102,7 @@ class InputRobot(InputRobotInterface):
         return self.robot.getAutoDelay()
     
 
+    @java_hints(x="int", y="int")
     def getPixelColor(self, x, y):
         return self.robot.getPixelColor(x, y)
     
@@ -100,15 +111,18 @@ class InputRobot(InputRobotInterface):
         return java_predicate(self.robot, "isAutoWaitForIdle")
     
 
+    @java_hints(keycode="int")
     def keyPress(self, keycode):
         self.robot.keyPress(keycode)
     
 
+    @java_hints(keycode="int")
     def keyRelease(self, keycode):
         self.robot.keyRelease(keycode)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(x="int", y="int")
     def mouseMove_j2_2(self, x, y):
         self.robot.mouseMove(x, y)
 
@@ -122,22 +136,27 @@ class InputRobot(InputRobotInterface):
         return super(InputRobot, self).mouseMove(*args)
     
 
+    @java_hints(buttons="int")
     def mousePress(self, buttons):
         self.robot.mousePress(buttons)
     
 
+    @java_hints(buttons="int")
     def mouseRelease(self, buttons):
         self.robot.mouseRelease(buttons)
     
 
+    @java_hints(wheelAmt="int")
     def mouseWheel(self, wheelAmt):
         self.robot.mouseWheel(wheelAmt)
     
 
+    @java_hints(ms="int")
     def setAutoDelay(self, ms):
         self.robot.setAutoDelay(ms)
     
 
+    @java_hints(isOn="bool")
     def setAutoWaitForIdle(self, isOn):
         self.robot.setAutoWaitForIdle(isOn)
     

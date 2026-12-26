@@ -15,8 +15,10 @@
 # package org.allbinary.input.automation.module
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class InputAutomationModuleFactoryFactory(object):
@@ -29,6 +31,7 @@ class InputAutomationModuleFactoryFactory(object):
         if "helpSetListenerInterface" not in vars(self): self.helpSetListenerInterface = None
     
 
+    @java_hints(inputAutomationModuleConfigurations="InputAutomationModuleConfigurations", helpSetListenerInterface="HelpSetListener")
     def __init__(self, inputAutomationModuleConfigurations, helpSetListenerInterface):
         from ab.org.allbinary.input.automation.module.DefaultListModelHelper import DefaultListModelHelper
         from ab.java.util.Collection import Collection
@@ -47,9 +50,10 @@ class InputAutomationModuleFactoryFactory(object):
             inputAutomationModuleConfiguration = iterator.next()
             self.add(inputAutomationModuleConfiguration)
         self.defaultListModelHelper.initDefaultModelList()
-        self.logUtil.putF("Loaded " + unicode(self.hashMap.size()) + "/" + unicode(self.defaultListModelHelper.getListModel().getSize()) + " Input Automation Modules", self, "Contructor")
+        self.logUtil.putF("Loaded " + unicode(self.hashMap.size()) + "/" + java_str(self.defaultListModelHelper.getListModel().getSize()) + " Input Automation Modules", self, "Contructor")
     
 
+    @java_hints(inputAutomationModuleConfiguration="InputAutomationModuleConfiguration")
     def add(self, inputAutomationModuleConfiguration):
         from ab.org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
         from ab.org.allbinary.logic.java.help.JavaHelpSetNotifier import JavaHelpSetNotifier
@@ -66,13 +70,14 @@ class InputAutomationModuleFactoryFactory(object):
         return self.defaultListModelHelper.getListModel()
     
 
+    @java_hints(moduleName="str")
     def getInstance(self, moduleName):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         commonStrings = CommonStrings.getInstance()
-        self.logUtil.putF("Getting Module: " + moduleName, self, commonStrings.GET_INSTANCE)
+        self.logUtil.putF("Getting Module: " + (moduleName if moduleName is not None else "null"), self, commonStrings.GET_INSTANCE)
         inputAutomationModuleFactoryInterface = self.hashMap.get(moduleName)
         if inputAutomationModuleFactoryInterface is None:
-            self.logUtil.putF("Module: " + moduleName + " was null", self, commonStrings.GET_INSTANCE)
+            self.logUtil.putF("Module: " + (moduleName if moduleName is not None else "null") + " was null", self, commonStrings.GET_INSTANCE)
         return inputAutomationModuleFactoryInterface
 # from java.util.Collection import Collection
 # from java.util.HashMap import HashMap

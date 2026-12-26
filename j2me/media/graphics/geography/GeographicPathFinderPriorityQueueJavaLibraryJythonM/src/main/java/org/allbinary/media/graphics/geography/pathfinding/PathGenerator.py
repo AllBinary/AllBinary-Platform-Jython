@@ -15,7 +15,9 @@
 # package org.allbinary.media.graphics.geography.pathfinding
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.media.graphics.geography.pathfinding.PathGeneratorInterface import PathGeneratorInterface
 
@@ -34,11 +36,13 @@ class PathGenerator(PathGeneratorInterface):
     
 
     # throws Exception
+    @java_hints(geographicMapInterface="object", totalPaths="int")
     def init(self, geographicMapInterface, totalPaths):
         pass
     
 
     # throws Exception
+    @java_hints(geographicMapInterface="BasicGeographicMap", pathFindingInfo="PathFindingInfo", totalPaths="int")
     def getInstanceNoCache(self, geographicMapInterface, pathFindingInfo, totalPaths):
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -47,6 +51,7 @@ class PathGenerator(PathGeneratorInterface):
     
 
     # throws Exception
+    @java_hints(geographicMapInterface="BasicGeographicMap", geographicMapCellHistory="GeographicMapCellHistory", pathFindingInfo="PathFindingInfo", totalPaths="int")
     def createList(self, geographicMapInterface, geographicMapCellHistory, pathFindingInfo, totalPaths):
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
@@ -55,6 +60,7 @@ class PathGenerator(PathGeneratorInterface):
     
 
     # throws Exception
+    @java_hints(geographicMapInterface="BasicGeographicMap", pathFindingInfo="PathFindingInfo", totalPaths="int")
     def create(self, geographicMapInterface, pathFindingInfo, totalPaths):
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -66,6 +72,7 @@ class PathGenerator(PathGeneratorInterface):
     
 
     # throws Exception
+    @java_hints(geographicMapInterface="BasicGeographicMap", pathFindingInfo="PathFindingInfo", totalPaths="int", multipassState="MultipassState")
     def createN(self, geographicMapInterface, pathFindingInfo, totalPaths, multipassState):
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -77,6 +84,7 @@ class PathGenerator(PathGeneratorInterface):
     
 
     # throws Exception
+    @java_hints(pathList="BasicArrayList", geographicMapCellHistory="GeographicMapCellHistory")
     def isValid(self, pathList, geographicMapCellHistory):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList

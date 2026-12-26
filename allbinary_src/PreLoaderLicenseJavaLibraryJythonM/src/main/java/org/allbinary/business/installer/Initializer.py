@@ -15,7 +15,10 @@
 # package org.allbinary.business.installer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class Initializer(object):
@@ -74,6 +77,7 @@ class Initializer(object):
             Initializer._constructor1_2(self, *args)
     
 
+    @java_hints(map="Map")
     def _constructor1_1(self, map):
         from ab.java.util.HashMap import HashMap
         from ab.java.util.Map import Map
@@ -89,7 +93,7 @@ class Initializer(object):
         for index in range(0, size):
             key = keyArray[index]
             values = map.get(key)
-            hashMap.put(unicode(key), unicode(values[0]))
+            hashMap.put(java_new_string(key), java_new_string(values[0]))
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append("key: ")
             stringBuffer.append(key)
@@ -99,12 +103,14 @@ class Initializer(object):
         self.getFormData(hashMap)
     
 
+    @java_hints(initHashMap="HashMap")
     def _constructor1_2(self, initHashMap):
         from ab.java.util.HashMap import HashMap
         Initializer._init_fields(self)
         self.getFormData(initHashMap)
     
 
+    @java_hints(hashMap="HashMap")
     def getFormData(self, hashMap):
         from ab.org.allbinary.business.installer.InitializerData import InitializerData
         from ab.java.util.HashMap import HashMap
@@ -149,6 +155,7 @@ class Initializer(object):
             self.logUtil.put("Unable to get form data", self, "getFormData()", e)
     
 
+    @java_hints(jdbcDriverClassPathString="str")
     def isJdbcDriverValid(self, jdbcDriverClassPathString):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -210,6 +217,7 @@ class Initializer(object):
         return isValid
     
 
+    @java_hints(jdbcDriver="str")
     def getJdbcDriverValidationInfo(self, jdbcDriver):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         stringBuffer = StringMaker()

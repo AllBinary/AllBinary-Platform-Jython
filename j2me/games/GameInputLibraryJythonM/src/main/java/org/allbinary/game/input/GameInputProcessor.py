@@ -15,7 +15,9 @@
 # package org.allbinary.game.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -33,6 +35,7 @@ class GameInputProcessor(object):
     
 
     # throws Exception
+    @java_hints(allbinaryLayerManager="AllBinaryLayerManager", gameKeyEvent="GameKeyEvent")
     def processEvent(self, allbinaryLayerManager, gameKeyEvent):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
@@ -40,6 +43,7 @@ class GameInputProcessor(object):
     
 
     # throws Exception
+    @java_hints(allbinaryLayerManager="AllBinaryLayerManager", gameKeyEvent="GameKeyEvent")
     def processReleasedEvent(self, allbinaryLayerManager, gameKeyEvent):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
@@ -47,6 +51,7 @@ class GameInputProcessor(object):
     
 
     # throws Exception
+    @java_hints(allbinaryLayerManager="AllBinaryLayerManager", gameKeyEvent="GameKeyEvent", analogValue="int")
     def processAnalog(self, allbinaryLayerManager, gameKeyEvent, analogValue):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
@@ -54,12 +59,14 @@ class GameInputProcessor(object):
     
 
     # throws Exception
+    @java_hints(allbinaryLayerManager="AllBinaryLayerManager", keyAsInteger="int")
     def process(self, allbinaryLayerManager, keyAsInteger):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         pass
     
 
     # throws Exception
+    @java_hints(allbinaryLayerManager="AllBinaryLayerManager", keyAsInteger="int")
     def processReleased(self, allbinaryLayerManager, keyAsInteger):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         pass

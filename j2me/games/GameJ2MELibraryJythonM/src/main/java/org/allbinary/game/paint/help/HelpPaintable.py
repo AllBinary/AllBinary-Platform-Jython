@@ -15,8 +15,10 @@
 # package org.allbinary.game.paint.help
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
 from ab.org.allbinary.graphics.paint.Paintable import Paintable
@@ -55,6 +57,7 @@ class HelpPaintable(object):
         if "charHeight" not in vars(self): self.charHeight = 0
     
 
+    @java_hints(title="str", backgroundBasicColor="BasicColor", basicColor="BasicColor")
     def __init__(self, title, backgroundBasicColor, basicColor):
         HelpPaintable._java_defaults(self)
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
@@ -64,6 +67,7 @@ class HelpPaintable(object):
         self.basicColor = basicColor
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -73,25 +77,27 @@ class HelpPaintable(object):
         self.charHeight = font.getHeight()
         size = len(self.inputInfo)
         for index in range(0, size):
-            self.beginWidthArray[index] = (font.stringWidth(self.inputInfo[index]) >> 1)
+            self.beginWidthArray.__setitem__(index, (font.stringWidth(self.inputInfo[index]) >> 1))
         self.myFontProcessor = MyFontProcessor.getInstance()
     
 
+    @java_hints(inputInfo="list[str]")
     def setInputInfoP(self, inputInfo):
         self.inputInfo = inputInfo
         self.beginWidthArray = [0] * (len(self.inputInfo))
         self.myFontProcessor = self.updateMyFontProcessor
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.myFontProcessor.process(graphics)
         halfWidth = self.displayInfo.getLastHalfWidth()
         graphics.setColor(int(self.basicColor))
-        graphics.drawString(self.title, halfWidth - self.titleBeginWidth, self.charHeight, self.anchor)
+        graphics.drawString(self.title, (_jw if [_jw for _jw in (halfWidth - self.titleBeginWidth,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.charHeight, self.anchor)
         size = len(self.inputInfo)
         for index in range(0, size):
-            graphics.drawString(self.inputInfo[index], halfWidth - self.beginWidthArray[index], (index + 3) * self.charHeight, self.anchor)
+            graphics.drawString(self.inputInfo[index], (_jw if [_jw for _jw in (halfWidth - self.beginWidthArray[index],)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in ((index + 3) * self.charHeight,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
 # from javax.microedition.lcdui.Font import Font
 # from javax.microedition.lcdui.Graphics import Graphics
 # from org.allbinary.graphics.Anchor import Anchor

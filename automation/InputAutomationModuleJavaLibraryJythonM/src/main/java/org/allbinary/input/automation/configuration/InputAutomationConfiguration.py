@@ -15,7 +15,9 @@
 # package org.allbinary.input.automation.configuration
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 #name="inputAutomationConfiguration", 
@@ -43,9 +45,10 @@ class InputAutomationConfiguration(object):
         return self.installed
     
 
+    @java_hints(installed="bool")
     def setInstalled(self, installed):
         self.installed = installed
-        self.logUtil.putF("Installed: " + unicode(installed), self, "setIntalled")
+        self.logUtil.putF("Installed: " + java_str(installed), self, "setIntalled")
     
 
     def getInputAutomationModuleConfigurationList(self):
@@ -66,7 +69,7 @@ class InputAutomationConfiguration(object):
         from ab.org.w3c.dom.Document import Document
         document = DomDocumentHelper.create()
         file = File(InputAutomationConfiguration.FILENAME)
-        FileUtil.getInstance().copy(AbPath(file.getAbsolutePath(), StringUtil.getInstance().EMPTY_STRING), AbPath(unicode(file.getAbsolutePath()) + ".bak.xml", StringUtil.getInstance().EMPTY_STRING))
+        FileUtil.getInstance().copy(AbPath(file.getAbsolutePath(), StringUtil.getInstance().EMPTY_STRING), AbPath((_js if [_js for _js in (file.getAbsolutePath(),)][0] is not None else "null") + ".bak.xml", StringUtil.getInstance().EMPTY_STRING))
         jaxbContext = JAXBContext.newInstance(InputAutomationConfiguration)
         marshaller = jaxbContext.createMarshaller()
         marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, True)

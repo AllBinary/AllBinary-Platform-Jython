@@ -15,10 +15,13 @@
 # package org.allbinary.input.automation.module.osgi
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.System import System
 from ab.java.lang.JavaThread import JavaThread
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import os
 import platform
 import threading
@@ -42,6 +45,7 @@ class InputAutomationNewBundleRunnable(RunnableInterface):
         if "fileBasicArrayList" not in vars(self): self.fileBasicArrayList = None
     
 
+    @java_hints(inputAutomationBundleActivator="InputAutomationBundleActivator")
     def __init__(self, inputAutomationBundleActivator):
         from ab.bundle.input.automation.InputAutomationBundleActivator import InputAutomationBundleActivator
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -51,6 +55,7 @@ class InputAutomationNewBundleRunnable(RunnableInterface):
     
 
     # throws Exception
+    @java_hints(thread="JavaThread")
     def setThread(self, thread):
         pass
     
@@ -63,10 +68,12 @@ class InputAutomationNewBundleRunnable(RunnableInterface):
         return self.running
     
 
+    @java_hints(running="bool")
     def setRunning(self, running):
         with self._lock:
             return InputAutomationNewBundleRunnable.__dict__["_setRunning_unlocked"].__get__(self, InputAutomationNewBundleRunnable)(running)
 
+    @java_hints(running="bool")
     def _setRunning_unlocked(self, running):
         self.running = running
     
@@ -100,7 +107,7 @@ class InputAutomationNewBundleRunnable(RunnableInterface):
         self.logUtil.putF(self.commonStrings.START, self, "getAllJarSymbolicNameHashMap")
         hashMap = StdUtil.getInstance().createHashMap()
         jarFileBasicArrayList = self.getJarModuleFileBasicArrayList()
-        self.logUtil.putF("Jar Module Files: " + unicode(jarFileBasicArrayList), self, "getAllJarSymbolicNameHashMap")
+        self.logUtil.putF("Jar Module Files: " + java_str(jarFileBasicArrayList), self, "getAllJarSymbolicNameHashMap")
         size = jarFileBasicArrayList.size()
         file = None
         for index in range(0, size):
@@ -114,7 +121,7 @@ class InputAutomationNewBundleRunnable(RunnableInterface):
                 else:
                     symbolicName = manifest.getMainAttributes().getValue(Constants.BUNDLE_SYMBOLICNAME)
                     if symbolicName is not None:
-                        hashMap.put(symbolicName, URL(InputAutomationNewBundleRunnable.FILE + file.getAbsolutePath()))
+                        hashMap.put(symbolicName, URL((InputAutomationNewBundleRunnable.FILE if InputAutomationNewBundleRunnable.FILE is not None else "null") + (_js if [_js for _js in (file.getAbsolutePath(),)][0] is not None else "null")))
         return hashMap
     
 
@@ -127,12 +134,12 @@ class InputAutomationNewBundleRunnable(RunnableInterface):
         self.logUtil.putF(self.commonStrings.START, self, "getJarModuleFileBasicArrayList")
         baseJarPath = System.getProperty(InputAutomationNewBundleRunnable.JAR_DIR_PROP)
         if baseJarPath.startswith(InputAutomationNewBundleRunnable.FILE):
-            baseJarPath = baseJarPath[__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(InputAutomationNewBundleRunnable.FILE):]
+            baseJarPath = java_substring(baseJarPath, len(InputAutomationNewBundleRunnable.FILE))
         jarFileFilter = BasicFileFilterUtil.getInstance(".jar")
-        path = baseJarPath + unicode(InputAutomationNewBundleRunnable.INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH)
-        self.logUtil.putF("Path: " + path, self, "getJarModuleFileBasicArrayList")
+        path = (baseJarPath if baseJarPath is not None else "null") + (InputAutomationNewBundleRunnable.INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH if InputAutomationNewBundleRunnable.INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH is not None else "null")
+        self.logUtil.putF("Path: " + (path if path is not None else "null"), self, "getJarModuleFileBasicArrayList")
         file = File(path)
-        self.logUtil.putF("File: " + unicode(file.getAbsolutePath()) + " isDirectory: " + unicode(java_predicate(file, "isDirectory")), self, "getJarModuleFileBasicArrayList")
+        self.logUtil.putF("File: " + (_js if [_js for _js in (file.getAbsolutePath(),)][0] is not None else "null") + " isDirectory: " + java_str(java_predicate(file, "isDirectory")), self, "getJarModuleFileBasicArrayList")
         return SubDirectory.getInstance().search(jarFileFilter, FileWrapperUtil.wrapFile(file))
     
 
@@ -156,16 +163,17 @@ class InputAutomationNewBundleRunnable(RunnableInterface):
     
 
     # throws Exception
+    @java_hints(symbolicName="str")
     def isInstalled(self, symbolicName):
         from ab.org.allbinary.string.CommonLabels import CommonLabels
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
-        self.logUtil.putF(unicode(CommonLabels.getInstance().START) + symbolicName, self, "isInstalled")
+        self.logUtil.putF((_js if [_js for _js in (CommonLabels.getInstance().START,)][0] is not None else "null") + (symbolicName if symbolicName is not None else "null"), self, "isInstalled")
         list_ = self.getInstalledJarSymbolicNameBasicArrayList()
         size = list_.size()
         nextSymbolicName = None
         for index in range(0, size):
             nextSymbolicName = list_.get(index)
-            if ((nextSymbolicName > symbolicName) - (nextSymbolicName < symbolicName)) == 0:
+            if java_compare_to(nextSymbolicName, symbolicName) == 0:
                 return True
         return False
     
@@ -179,7 +187,7 @@ class InputAutomationNewBundleRunnable(RunnableInterface):
         self.logUtil.putF(self.commonStrings.START, self, "findNewModules")
         vector = BasicArrayListD()
         hashMap = self.getAllJarSymbolicNameHashMap()
-        self.logUtil.putF("All: " + unicode(hashMap), self, "findNewModules")
+        self.logUtil.putF("All: " + java_str(hashMap), self, "findNewModules")
         set = hashMap.keySet()
         symbolicNameArray = set.toArray()
         size = len(symbolicNameArray)
@@ -191,13 +199,14 @@ class InputAutomationNewBundleRunnable(RunnableInterface):
     
 
     # throws Exception
+    @java_hints(url="URL")
     def install(self, url):
         from ab.java.net.URL import URL
         from ab.org.osgi.framework.Bundle import Bundle
         from ab.org.osgi.framework.BundleContext import BundleContext
         from ab.bundle.input.automation.InputAutomationBundleActivator import InputAutomationBundleActivator
         from ab.org.allbinary.string.CommonLabels import CommonLabels
-        self.logUtil.putF(CommonLabels.getInstance().START + url, self, "install")
+        self.logUtil.putF((_js if [_js for _js in (CommonLabels.getInstance().START,)][0] is not None else "null") + java_str(url), self, "install")
         bundleContext = InputAutomationBundleActivator.getBundleContext()
         return bundleContext.installBundle(unicode(url))
     
@@ -211,7 +220,7 @@ class InputAutomationNewBundleRunnable(RunnableInterface):
             timeHelper = TimeDelayHelper(1000)
             while java_predicate(self, "isRunning"):
                 timeHelper.setStartTimeTNT()
-                self.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, self.commonStrings.RUN)
+                self.logUtil.putF((_js if [_js for _js in (CommonLabels.getInstance().ELAPSED,)][0] is not None else "null") + java_str(timeHelper.getElapsedTNT()), self, self.commonStrings.RUN)
                 self.updateModules()
                 break
             self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)

@@ -15,7 +15,9 @@
 # package org.allbinary.business.user.commerce.shipping
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.business.user.commerce.shipping.ShippingMethodsInterface import ShippingMethodsInterface
 
 
@@ -30,6 +32,7 @@ class ShippingMethods(ShippingMethodsInterface):
         if "defaultShippingMethodInterface" not in vars(self): self.defaultShippingMethodInterface = None
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", storeFrontInterface="StoreFrontInterface")
     def __init__(self, abeClientInformation, storeFrontInterface):
         from ab.org.allbinary.business.user.commerce.shipping.ShippingMethodsFactory import ShippingMethodsFactory
         from ab.org.allbinary.business.user.commerce.shipping.ShippingMethodsFactory import ShippingMethodsFactory
@@ -46,6 +49,7 @@ class ShippingMethods(ShippingMethodsInterface):
     
 
     # throws Exception
+    @java_hints(name="str")
     def getShippingInterface(self, name):
         from ab.org.allbinary.business.user.commerce.shipping.modules.ShippingInterface import ShippingInterface
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -54,9 +58,9 @@ class ShippingMethods(ShippingMethodsInterface):
         size = self.shippingVector.size()
         for index in range(0, size):
             shipping = self.shippingVector.get(index)
-            if ((name > shipping.getName()) - (name < shipping.getName())) == 0:
+            if java_compare_to(name, shipping.getName()) == 0:
                 return shipping
-        error = "Error Finding Shipping: " + name
+        error = "Error Finding Shipping: " + (name if name is not None else "null")
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SHIPPINGERROR):
             self.logUtil.putF(self.commonStrings.EXCEPTION, self, "getShippingInterface(String name)")
         raise Exception(error)

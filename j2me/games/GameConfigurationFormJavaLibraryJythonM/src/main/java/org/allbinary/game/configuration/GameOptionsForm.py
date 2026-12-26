@@ -15,9 +15,12 @@
 # package org.allbinary.game.configuration
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.graphics.displayable.screen.CommandForm import CommandForm
 
 
@@ -31,6 +34,7 @@ class GameOptionsForm(CommandForm):
         self.meUtil = MIDPUtil.getInstance()
     
 
+    @java_hints(commandListener="CommandListener", title="str", backgrounBasicColor="BasicColor", foregroundBasicColor="BasicColor")
     def __init__(self, commandListener, title, backgrounBasicColor, foregroundBasicColor):
         GameOptionsForm._java_defaults(self)
         from ab.javax.microedition.lcdui.Choice import Choice
@@ -52,6 +56,7 @@ class GameOptionsForm(CommandForm):
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface")
     def closeClientInformation(self, abeClientInformation):
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         java_super_call(super(GameOptionsForm, self), "close")
@@ -116,6 +121,7 @@ class GameOptionsForm(CommandForm):
             self.meUtil.appendItem(self, gauge)
     
 
+    @java_hints(cmdListener="CommandListener")
     def initCommands(self, cmdListener):
         from ab.javax.microedition.lcdui.CommandListener import CommandListener
         from ab.org.allbinary.game.commands.GameCommandsFactory import GameCommandsFactory
@@ -127,6 +133,7 @@ class GameOptionsForm(CommandForm):
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface")
     def save(self, abeClientInformation):
         from ab.org.allbinary.game.configuration.GameConfigurationGauge import GameConfigurationGauge
         from ab.org.allbinary.game.configuration.GameConfigurationTextInput import GameConfigurationTextInput
@@ -152,7 +159,7 @@ class GameOptionsForm(CommandForm):
         GameConfigurationUtil.getInstance().updateCompetitionValue()
         hashtable = StdUtil.getInstance().createHashtable()
         SCALE = GameConfigurationCentral.getInstance().SCALE
-        hashtable.put(SCALE.getName(), unicode(int(SCALE.getValue())))
+        hashtable.put(SCALE.getName(), java_str(int(SCALE.getValue())))
         keyValuePersistance = GameConfigurationPersistanceSingleton.getInstance()
         keyValuePersistance.clear()
         keyValuePersistance.loadAll(abeClientInformation)

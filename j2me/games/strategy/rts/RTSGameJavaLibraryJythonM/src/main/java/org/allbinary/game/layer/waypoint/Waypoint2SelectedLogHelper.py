@@ -15,9 +15,12 @@
 # package org.allbinary.game.layer.waypoint
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.layer.waypoint.Waypoint2LogHelper import Waypoint2LogHelper
 
@@ -68,6 +71,7 @@ class Waypoint2SelectedLogHelper(Waypoint2LogHelper):
         return Waypoint2SelectedLogHelper.instanceC
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface", closeRange="int", sensorRange="int")
     def initRange(self, associatedAdvancedRTSGameLayer, closeRange, sensorRange):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -80,6 +84,7 @@ class Waypoint2SelectedLogHelper(Waypoint2LogHelper):
         self.logUtil.putF(unicode(stringBuffer), self, "selected: initRange")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface", waypointBehaviorBase="WaypointBehaviorBase", layerInterface="PathFindingLayerInterface", anotherTargetDistance="int", isShorterThanCurrentTargetDistance="bool", isCurrentTargetDestroyed="bool")
     def processPossibleTarget(self, associatedAdvancedRTSGameLayer, waypointBehaviorBase, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
@@ -99,6 +104,7 @@ class Waypoint2SelectedLogHelper(Waypoint2LogHelper):
             self.logUtil.putF(unicode(stringBuffer), self, self.PROCESS_POSSIBLE_TARGET)
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface", waypointBehaviorBase="WaypointBehaviorBase", layerInterface="PathFindingLayerInterface", anotherTargetDistance="int")
     def processSetTarget(self, associatedAdvancedRTSGameLayer, waypointBehaviorBase, layerInterface, anotherTargetDistance):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
@@ -114,6 +120,7 @@ class Waypoint2SelectedLogHelper(Waypoint2LogHelper):
         self.logUtil.putF(unicode(stringBuffer), self, "selected: processPossibleTarget2")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface", waypointBehaviorBase="WaypointBehaviorBase", layerInterface="PathFindingLayerInterface", anotherTargetDistance="int")
     def processPossibleTargetCloser(self, associatedAdvancedRTSGameLayer, waypointBehaviorBase, layerInterface, anotherTargetDistance):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
@@ -129,6 +136,7 @@ class Waypoint2SelectedLogHelper(Waypoint2LogHelper):
         self.logUtil.putF(unicode(stringBuffer), self, "selected: processPossibleTarget3")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface", waypointBehaviorBase="WaypointBehaviorBase", layerInterface="PathFindingLayerInterface", anotherTargetDistance="int")
     def setTarget(self, associatedAdvancedRTSGameLayer, waypointBehaviorBase, layerInterface, anotherTargetDistance):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
@@ -146,11 +154,13 @@ class Waypoint2SelectedLogHelper(Waypoint2LogHelper):
         self.logUtil.putF(unicode(stringBuffer), self, "selected: setTarget")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface")
     def setTargetPath(self, associatedAdvancedRTSGameLayer):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         self.logUtil.putF("Target Destroyed", self, "selected: setTargetPath")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface", waypointBehaviorBase="WaypointBehaviorBase")
     def setTargetPathIgnoreNewPath(self, associatedAdvancedRTSGameLayer, waypointBehaviorBase):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
@@ -164,6 +174,7 @@ class Waypoint2SelectedLogHelper(Waypoint2LogHelper):
         self.logUtil.putF(unicode(stringBuffer), self, "selected: setTargetPath")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface", waypointBehaviorBase="WaypointBehaviorBase", targetLayer="PathFindingLayerInterface", size="int")
     def processWaypoint(self, associatedAdvancedRTSGameLayer, waypointBehaviorBase, targetLayer, size):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
@@ -183,6 +194,7 @@ class Waypoint2SelectedLogHelper(Waypoint2LogHelper):
         self.logUtil.putF(unicode(stringBuffer), self, "selected: processWaypoint")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface", waypointBehaviorBase="WaypointBehaviorBase")
     def processWaypointTracked(self, associatedAdvancedRTSGameLayer, waypointBehaviorBase):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
@@ -198,6 +210,7 @@ class Waypoint2SelectedLogHelper(Waypoint2LogHelper):
         self.logUtil.putF(unicode(stringBuffer), self, "selected: processWaypoint")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface", geographicMapCellPosition="GeographicMapCellPosition")
     def processWaypointTrackedVisit(self, associatedAdvancedRTSGameLayer, geographicMapCellPosition):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -209,23 +222,27 @@ class Waypoint2SelectedLogHelper(Waypoint2LogHelper):
         self.logUtil.putF(unicode(stringBuffer), self, "selected: processWaypoint")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface", reason="str")
     def processWaypointTrackedWithoutProgress(self, associatedAdvancedRTSGameLayer, reason):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.logUtil.putF(unicode(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(reason)), self, "turnTo")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface")
     def wander(self, associatedAdvancedRTSGameLayer):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         self.logUtil.putF(associatedAdvancedRTSGameLayer.getName(), self, "wander")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface")
     def targetDestroyed(self, associatedAdvancedRTSGameLayer):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.logUtil.putF(unicode(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Target Destroyed")), self, "selected: processTargeting")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface", dx="int", dy="int")
     def processTargeting(self, associatedAdvancedRTSGameLayer, dx, dy):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -240,6 +257,7 @@ class Waypoint2SelectedLogHelper(Waypoint2LogHelper):
         self.logUtil.putF(unicode(stringBuffer), self, "selected: processTargeting")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface", dx="int", dy="int")
     def processTargetingNonWayPoint(self, associatedAdvancedRTSGameLayer, dx, dy):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -254,6 +272,7 @@ class Waypoint2SelectedLogHelper(Waypoint2LogHelper):
         self.logUtil.putF(unicode(stringBuffer), self, "selected: processTargeting")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface", unitWaypointBehavior2="WaypointBehaviorBase", waypointLayer="PathFindingLayerInterface", reason="str")
     def removeWaypoint(self, associatedAdvancedRTSGameLayer, unitWaypointBehavior2, waypointLayer, reason):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
@@ -269,6 +288,7 @@ class Waypoint2SelectedLogHelper(Waypoint2LogHelper):
         self.logUtil.putF(unicode(stringBuffer), self, "selected: removeWaypoint")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface", unitWaypointBehavior2="WaypointBehaviorBase", list_="BasicArrayList")
     def removeWaypointList(self, associatedAdvancedRTSGameLayer, unitWaypointBehavior2, list_):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
@@ -283,18 +303,21 @@ class Waypoint2SelectedLogHelper(Waypoint2LogHelper):
         self.logUtil.putF(unicode(stringBuffer), self, "selected: removeWaypoint")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface")
     def removeWaypointClear(self, associatedAdvancedRTSGameLayer):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.logUtil.putF(unicode(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Clearing removed waypoint")), self, "selected: removeWaypoint")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface")
     def clearTarget(self, associatedAdvancedRTSGameLayer):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.logUtil.putF(unicode(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Cleared Target")), self, "selected: clearTarget")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface", advancedRTSGameLayer="PathFindingLayerInterface")
     def addWaypointFromUser(self, associatedAdvancedRTSGameLayer, advancedRTSGameLayer):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -308,6 +331,7 @@ class Waypoint2SelectedLogHelper(Waypoint2LogHelper):
         self.logUtil.putF(unicode(stringBuffer), self, "selected: onWaypointEvent")
     
 
+    @java_hints(associatedAdvancedRTSGameLayer="PathFindingLayerInterface")
     def targetMovedSoRetarget(self, associatedAdvancedRTSGameLayer):
         from ab.org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         from ab.org.allbinary.logic.string.StringMaker import StringMaker

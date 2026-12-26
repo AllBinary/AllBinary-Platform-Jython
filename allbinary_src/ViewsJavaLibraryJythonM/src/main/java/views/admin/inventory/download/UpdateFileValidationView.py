@@ -15,10 +15,13 @@
 # package views.admin.inventory.download
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
 from ab.views.admin.inventory.download.DownloadableInventoryItemView import DownloadableInventoryItemView
@@ -38,6 +41,7 @@ class UpdateFileValidationView(object):
         self.commonStrings = CommonStrings.getInstance()
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def __init__(self, transformInfoInterface):
         UpdateFileValidationView._java_defaults(self)
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
@@ -68,9 +72,9 @@ class UpdateFileValidationView(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             command = self.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND)
-            if StringValidationUtil.getInstance().isEmpty(command) or ((command > self.commonStrings.UPDATE) - (command < self.commonStrings.UPDATE)) != 0:
+            if StringValidationUtil.getInstance().isEmpty(command) or java_compare_to(command, self.commonStrings.UPDATE) != 0:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Invalid AdminCommand=" + command, self, self.commonStrings.IS_VALID)
+                    self.logUtil.putF("Invalid AdminCommand=" + (command if command is not None else "null"), self, self.commonStrings.IS_VALID)
                 return False
             try:
                 inventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
@@ -91,7 +95,7 @@ class UpdateFileValidationView(object):
             categoryFile = AbFile.createAbFile(fullCategory)
             if not (java_predicate(categoryFile, "isDirectory")):
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Category Does Not Exist: " + fullCategory, self, self.commonStrings.IS_VALID)
+                    self.logUtil.putF("Category Does Not Exist: " + (fullCategory if fullCategory is not None else "null"), self, self.commonStrings.IS_VALID)
                 return False
             downloadableFileObject = self.getRequestHashMap().get(DownloadItemData.FILE)
             if HttpFileUploadUtil.getInstance().isValid(downloadableFileObject):
@@ -161,6 +165,7 @@ class UpdateFileValidationView(object):
         return None
     
 
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
@@ -186,7 +191,7 @@ class UpdateFileValidationView(object):
         try:
             stringBuffer = StringMaker()
             command = self.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND)
-            if StringValidationUtil.getInstance().isEmpty(command) or ((command > self.commonStrings.UPDATE) - (command < self.commonStrings.UPDATE)) != 0:
+            if StringValidationUtil.getInstance().isEmpty(command) or java_compare_to(command, self.commonStrings.UPDATE) != 0:
                 return StringUtil.getInstance().EMPTY_STRING
             if self.itemInterface is None:
                 ITEM_NOT_FOUND = "Item Does Not Exist"
@@ -200,7 +205,7 @@ class UpdateFileValidationView(object):
             storeFrontInterface = StoreFrontFactory.getInstance(self.getWeblisketSession().getStoreName())
             fullCategory = unicode(StringMaker().append(URLGLOBALS.getWebappPath()).append(storeFrontInterface.getCurrentHostNamePath()).append(self.itemInterface.getCategory()))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Category: " + fullCategory, self, "validationInfo()")
+                self.logUtil.putF("Category: " + (fullCategory if fullCategory is not None else "null"), self, "validationInfo()")
             categoryFile = AbFile.createAbFile(fullCategory)
             if not (java_predicate(categoryFile, "isDirectory")):
                 stringBuffer.append("Category ")
@@ -248,6 +253,7 @@ class UpdateFileValidationView(object):
     
 
     # throws Exception
+    @java_hints(fileName="str", size="long")
     def isValid_j2(self, fileName, size):
         from ab.org.allbinary.logic.io.file.FileData import FileData
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -272,7 +278,7 @@ class UpdateFileValidationView(object):
                     stringBuffer.append("File Size To Large: ")
                     stringBuffer.appendlong(size)
                     stringBuffer.append(">")
-                    stringBuffer.appendint(int(fileData.MAXDOWNLOADABLEFILESIZE))
+                    stringBuffer.appendint(fileData.MAXDOWNLOADABLEFILESIZE)
                     self.logUtil.putF(unicode(stringBuffer), self, self.commonStrings.IS_VALID)
                 return False
         else:
@@ -281,7 +287,7 @@ class UpdateFileValidationView(object):
                 stringBuffer.append("File Size To Small: ")
                 stringBuffer.appendlong(size)
                 stringBuffer.append(">")
-                stringBuffer.appendint(int(fileData.MINDOWNLOADABLEFILESIZE))
+                stringBuffer.appendint(fileData.MINDOWNLOADABLEFILESIZE)
                 self.logUtil.putF(unicode(stringBuffer), self, self.commonStrings.IS_VALID)
             return False
         return True
@@ -292,6 +298,7 @@ class UpdateFileValidationView(object):
         return super(UpdateFileValidationView, self).isValid(*args)
     
 
+    @java_hints(stringBuffer="StringMaker", fileName="str", size="long")
     def validationInfo_j3(self, stringBuffer, fileName, size):
         from ab.org.allbinary.logic.io.file.FileData import FileData
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -301,9 +308,9 @@ class UpdateFileValidationView(object):
             if size < fileData.MAXDOWNLOADABLEFILESIZE:
                 if not (StringValidationUtil.getInstance().isValidRequired(fileName, fileData.MINLEN, fileData.MAXLEN)):
                     stringBuffer.append("File Name must be more than ")
-                    stringBuffer.appendint(int(fileData.MINLEN))
+                    stringBuffer.appendint(fileData.MINLEN)
                     stringBuffer.append(" and less than ")
-                    stringBuffer.appendint(int(fileData.MAXLEN))
+                    stringBuffer.appendint(fileData.MAXLEN)
                     stringBuffer.append(" characters in length: ")
                     stringBuffer.append(fileName)
                     stringBuffer.append("<br/>")
@@ -311,9 +318,9 @@ class UpdateFileValidationView(object):
                     pass
             else:
                 stringBuffer.append("File Is Not The Right Size. ")
-                stringBuffer.appendint(int(fileData.MINDOWNLOADABLEFILESIZE))
+                stringBuffer.appendint(fileData.MINDOWNLOADABLEFILESIZE)
                 stringBuffer.append("< >")
-                stringBuffer.appendint(int(fileData.MAXDOWNLOADABLEFILESIZE))
+                stringBuffer.appendint(fileData.MAXDOWNLOADABLEFILESIZE)
                 stringBuffer.append("<br/>")
 
     def validationInfo(self, *args):

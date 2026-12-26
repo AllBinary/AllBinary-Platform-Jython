@@ -15,7 +15,9 @@
 # package org.allbinary.logic.io.file
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -38,24 +40,29 @@ class AbFileSystem(object):
         return AbFileSystem.instance
     
 
+    @java_hints(path="str")
     def isDirectoryOrFile(self, path):
         return False
     
 
+    @java_hints(path="str")
     def isDirectory(self, path):
         return False
     
 
+    @java_hints(currentDirPath="str")
     def getFilesAsStringArrayForPath(self, currentDirPath):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         return StringUtil.getInstance().getArrayInstance()
     
 
+    @java_hints(fileName="str")
     def readAsString_j1(self, fileName):
         bytes = [0] * (1000000)
         return self.readAsString(fileName, bytes)
     
 
+    @java_hints(fileName="str", bytes="list[int]")
     def readAsString_j2(self, fileName, bytes):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         return StringUtil.getInstance().EMPTY_STRING
@@ -66,6 +73,7 @@ class AbFileSystem(object):
         return super(AbFileSystem, self).readAsString(*args)
     
 
+    @java_hints(closeable="object")
     def close(self, closeable):
         from ab.java.io.InputStream import InputStream
         try:

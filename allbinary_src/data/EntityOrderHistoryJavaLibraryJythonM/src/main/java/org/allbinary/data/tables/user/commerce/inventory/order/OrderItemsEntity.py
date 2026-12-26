@@ -15,9 +15,12 @@
 # package org.allbinary.data.tables.user.commerce.inventory.order
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 from ab.org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntityInterface import OrderItemsEntityInterface
@@ -47,6 +50,7 @@ class OrderItemsEntity(object):
         self.setTableName(self.tableName)
     
 
+    @java_hints(userName="str", order="OrderInterface")
     def insert_j2(self, userName, order):
         from ab.java.util.Set import Set
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -122,9 +126,10 @@ class OrderItemsEntity(object):
                 self.logUtil.putF("Command Success Added: " + unicode(items.size()), self, self.INSERT)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put("Command Failed: " + unicode(vector), self, self.INSERT, e)
+                self.logUtil.put("Command Failed: " + (_js if [_js for _js in (unicode(vector),)][0] is not None else "null"), self, self.INSERT, e)
     
 
+    @java_hints(orderId="str", groupId="str", status="str")
     def setStatus(self, orderId, groupId, status):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.StdUtil import StdUtil
@@ -145,6 +150,7 @@ class OrderItemsEntity(object):
                 self.logUtil.put(self.commonStrings.FAILURE, self, "setStatus", e)
     
 
+    @java_hints(orderId="str")
     def isEverythingShipped(self, orderId):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
@@ -156,7 +162,7 @@ class OrderItemsEntity(object):
             size = itemStatusVector.size()
             for index in range(0, size):
                 status = itemStatusVector.get(index)
-                if ((status > OrderHistoryData.SHIPPED) - (status < OrderHistoryData.SHIPPED)) != 0:
+                if java_compare_to(status, OrderHistoryData.SHIPPED) != 0:
                     return False
             return True
         except Exception as e:
@@ -165,6 +171,7 @@ class OrderItemsEntity(object):
             return False
     
 
+    @java_hints(orderId="str")
     def getBasketReview(self, orderId):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -321,6 +328,7 @@ class OrderItemsEntity(object):
         return java_super_call(super(OrderItemsEntity, self), "dropTable")
     
 
+    @java_hints(values="BasicArrayList")
     def insert_j1(self, values):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         java_super_call(super(OrderItemsEntity, self), "insert", values)

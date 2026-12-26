@@ -15,9 +15,12 @@
 # package org.allbinary.logic.io.file
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_equals
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.logic.io.file.AbFileInterface import AbFileInterface
 
@@ -31,6 +34,7 @@ class AbFile(AbFileInterface):
 
     # throws Exception
     @staticmethod
+    @java_hints(file="AbFile", childPathName="str")
     def createAbFileWithChild(file, childPathName):
         from ab.java.io.File import File
         return AbFile(File(file.getFile(), childPathName))
@@ -38,6 +42,7 @@ class AbFile(AbFileInterface):
 
     # throws Exception
     @staticmethod
+    @java_hints(filePath="str")
     def createAbFile(filePath):
         from ab.java.io.File import File
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
@@ -47,6 +52,7 @@ class AbFile(AbFileInterface):
 
     # throws Exception
     @staticmethod
+    @java_hints(filePath="str", fileName="str")
     def createAbFilePathAndName(filePath, fileName):
         from ab.java.io.File import File
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
@@ -55,6 +61,7 @@ class AbFile(AbFileInterface):
     
 
     @staticmethod
+    @java_hints(abPath="AbPath")
     def createAbFileFromAbPath(abPath):
         from ab.java.io.File import File
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
@@ -62,11 +69,13 @@ class AbFile(AbFileInterface):
     
 
     @staticmethod
+    @java_hints(filePath="str")
     def createAbFileFromRawPath(filePath):
         from ab.java.io.File import File
         return AbFile(File(filePath))
     
 
+    @java_hints(file="File")
     def __init__(self, file):
         from ab.java.io.File import File
         AbFile._init_fields(self)
@@ -173,6 +182,7 @@ class AbFile(AbFileInterface):
         return self.file.list_()
     
 
+    @java_hints(filter="FilenameFilter")
     def listWithFilter(self, filter):
         from ab.java.io.FilenameFilter import FilenameFilter
         return self.file.list_(filter)
@@ -182,11 +192,13 @@ class AbFile(AbFileInterface):
         return self.file.listFiles()
     
 
+    @java_hints(filter="FilenameFilter")
     def listFilesFileNameFilter(self, filter):
         from ab.java.io.FilenameFilter import FilenameFilter
         return self.file.listFiles(filter)
     
 
+    @java_hints(filter="FileFilter")
     def listFilesFileFilter(self, filter):
         return self.file.listFiles(filter)
     
@@ -199,10 +211,12 @@ class AbFile(AbFileInterface):
         return self.file.mkdirs()
     
 
+    @java_hints(dest="AbFile")
     def renameTo(self, dest):
         return self.file.renameTo(dest.getFile())
     
 
+    @java_hints(time="long")
     def setLastModified(self, time):
         return self.file.setLastModified(time)
     
@@ -211,15 +225,18 @@ class AbFile(AbFileInterface):
         return self.file.setReadOnly()
     
 
+    @java_hints(pathname="File")
     def compareTo(self, pathname):
         from ab.java.io.File import File
         return self.file.compareTo(pathname)
     
 
+    @java_hints(obj="object")
     def equals(self, obj):
         from ab.org.allbinary.TsUtil import TsUtil
         return TsUtil.getInstance().equalsNotstring(self.file, obj)
 
+    @java_hints(other="object")
     def __eq__(self, other):
         return self.equals(other)
     

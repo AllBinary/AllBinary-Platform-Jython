@@ -15,8 +15,10 @@
 # package org.allbinary.logic.communication.sql
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.org.allbinary.logic.communication.sql.AbSqlBasic import AbSqlBasic
 
@@ -42,6 +44,7 @@ class AbSqlTable(AbSqlBasic):
         self.DROPPED_SUCCESS = " Dropped Successfully"
     
 
+    @java_hints(databaseConnectionInfoInterface="DbConnectionInfo")
     def __init__(self, databaseConnectionInfoInterface):
         AbSqlTable._java_defaults(self)
         from ab.org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
@@ -49,6 +52,7 @@ class AbSqlTable(AbSqlBasic):
         AbSqlTable._init_fields(self)
     
 
+    @java_hints(tableName="str")
     def setTableName(self, tableName):
         self.tableName = tableName
     
@@ -57,22 +61,24 @@ class AbSqlTable(AbSqlBasic):
         return self.tableName
     
 
+    @java_hints(data="str")
     def createTable(self, data):
         with self._lock:
             return AbSqlTable.__dict__["_createTable_unlocked"].__get__(self, AbSqlTable)(data)
 
+    @java_hints(data="str")
     def _createTable_unlocked(self, data):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             self.executeSQLStatement(data)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.TABLE_CREATION_SUCCESS + self.tableName + " with statement: " + data, self, self.METHOD_CREATED_TABLE)
-            return self.tableName + unicode(self.sqlStrings.CREATE_RETURN)
+                self.logUtil.putF((self.TABLE_CREATION_SUCCESS if self.TABLE_CREATION_SUCCESS is not None else "null") + (self.tableName if self.tableName is not None else "null") + " with statement: " + (data if data is not None else "null"), self, self.METHOD_CREATED_TABLE)
+            return (self.tableName if self.tableName is not None else "null") + (self.sqlStrings.CREATE_RETURN if self.sqlStrings.CREATE_RETURN is not None else "null")
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put("Table Creation Failed: " + self.tableName + " with statement: " + data, self, self.METHOD_CREATED_TABLE, e)
-            return "Failed to Create " + self.tableName + " table."
+                self.logUtil.put("Table Creation Failed: " + (self.tableName if self.tableName is not None else "null") + " with statement: " + (data if data is not None else "null"), self, self.METHOD_CREATED_TABLE, e)
+            return "Failed to Create " + (self.tableName if self.tableName is not None else "null") + " table."
     
 
     def dropTable(self):
@@ -82,16 +88,16 @@ class AbSqlTable(AbSqlBasic):
     def _dropTable_unlocked(self):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        sqlStatement = unicode(self.sqlStrings.DROP_TABLE) + self.tableName
+        sqlStatement = (self.sqlStrings.DROP_TABLE if self.sqlStrings.DROP_TABLE is not None else "null") + (self.tableName if self.tableName is not None else "null")
         try:
             self.executeSQLStatement(sqlStatement)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(unicode(self.SUCCESS_SQL_STATEMENT) + sqlStatement, self, self.METHOD_DROP_TABLE)
-            return self.tableName + self.DROPPED_SUCCESS
+                self.logUtil.putF((self.SUCCESS_SQL_STATEMENT if self.SUCCESS_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_DROP_TABLE)
+            return (self.tableName if self.tableName is not None else "null") + (self.DROPPED_SUCCESS if self.DROPPED_SUCCESS is not None else "null")
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(unicode(self.FAILED_SQL_STATEMENT) + sqlStatement, self, self.METHOD_DROP_TABLE, e)
-            return "Failed to Drop " + self.tableName + " table."
+                self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_DROP_TABLE, e)
+            return "Failed to Drop " + (self.tableName if self.tableName is not None else "null") + " table."
 # from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory

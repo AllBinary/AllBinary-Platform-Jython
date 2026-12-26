@@ -15,10 +15,12 @@
 # package org.allbinary.opengles
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import math
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -38,8 +40,9 @@ class GLUtil(object):
         return GLUtil.instance
     
 
+    @java_hints(p_a="float", p_b="float", p_c="float")
     def makeFloatBuffer3(self, p_a, p_b, p_c):
-        b = ByteBuffer.allocateDirect(3 * self.BYTES_PER_FLOAT)
+        b = ByteBuffer.allocateDirect((_jw if [_jw for _jw in (3 * self.BYTES_PER_FLOAT,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         b.order(ByteOrder.nativeOrder())
         buffer = b.asFloatBuffer()
         buffer.put(p_a)
@@ -49,8 +52,9 @@ class GLUtil(object):
         return buffer
     
 
+    @java_hints(p_a="float", p_b="float", p_c="float", p_d="float")
     def makeFloatBuffer4(self, p_a, p_b, p_c, p_d):
-        b = ByteBuffer.allocateDirect(4 * self.BYTES_PER_FLOAT)
+        b = ByteBuffer.allocateDirect((_jw if [_jw for _jw in (4 * self.BYTES_PER_FLOAT,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         b.order(ByteOrder.nativeOrder())
         buffer = b.asFloatBuffer()
         buffer.put(p_a)
@@ -61,6 +65,7 @@ class GLUtil(object):
         return buffer
     
 
+    @java_hints(byteBuffer="ByteBuffer")
     def makeFloatBuffer(self, byteBuffer):
         b = ByteBuffer.allocateDirect(byteBuffer.limit() * self.BYTES_PER_FLOAT)
         b.order(ByteOrder.nativeOrder())
@@ -75,10 +80,12 @@ class GLUtil(object):
         return buffer
     
 
+    @java_hints(buffer="Buffer", newPosition="int")
     def position(self, buffer, newPosition):
         return buffer.position(newPosition)
     
 
+    @java_hints(uvs="list[float]", angleDegrees="float", pivotU="float", pivotV="float")
     def rotateUVs(self, uvs, angleDegrees, pivotU, pivotV):
         angleRad = math.radians(angleDegrees)
         cosA = math.cos(angleRad)

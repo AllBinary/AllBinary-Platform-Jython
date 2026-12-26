@@ -15,8 +15,10 @@
 # package views.business.context.modules.storefront.generator
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
 
 
@@ -30,6 +32,7 @@ class GeneratorStoreFrontContextView(HttpStoreComponentView):
         self.logUtil = LogUtil.getInstance()
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def __init__(self, transformInfoInterface):
         GeneratorStoreFrontContextView._java_defaults(self)
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
@@ -38,10 +41,11 @@ class GeneratorStoreFrontContextView(HttpStoreComponentView):
         super(GeneratorStoreFrontContextView, self).__init__(transformInfoInterface)
         GeneratorStoreFrontContextView._init_fields(self)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, self.commonStrings.CONSTRUCTOR)
+            self.logUtil.putF("View Name: " + (_js if [_js for _js in (transformInfoInterface.getName(),)][0] is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
     
 
     # throws Exception
+    @java_hints(group="str")
     def view_j1(self, group):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         from ab.org.allbinary.logic.visual.transform.generator.TransformsGeneratorUtil import TransformsGeneratorUtil

@@ -15,7 +15,9 @@
 # package org.allbinary.logic.string
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -37,12 +39,14 @@ class StringValidationUtil(object):
         StringValidationUtil._init_fields(self)
     
 
+    @java_hints(value="str")
     def containsSpaces(self, value):
         if value.find(' ') >= 0:
             return True
         return False
     
 
+    @java_hints(value="str")
     def isNumber(self, value):
         numberOfDecimalPoints = 0
         for index in range(0, len(value)):
@@ -50,24 +54,27 @@ class StringValidationUtil(object):
             if not (self.isNumberFromChar(digit)) and digit != '.':
                 return False
             if digit == '.':
-                numberOfDecimalPoints += 1
+                numberOfDecimalPoints = numberOfDecimalPoints + 1 if numberOfDecimalPoints != 2147483647 else -2147483648
                 if numberOfDecimalPoints > 1:
                     return False
         return True
     
 
+    @java_hints(digit="str")
     def isNumberFromChar(self, digit):
         if digit != '0' and digit != '1' and digit != '2' and digit != '3' and digit != '4' and digit != '5' and digit != '6' and digit != '7' and digit != '8' and digit != '9':
             return False
         return True
     
 
+    @java_hints(value="str", min="int", max="int")
     def isValidRequired(self, value, min, max):
         if len(value) < min or len(value) > max:
             return False
         return True
     
 
+    @java_hints(value="str", min="int", max="int")
     def isValidRequiredNumber(self, value, min, max):
         if self.isEmpty(value) or len(value) < min or len(value) > max:
             return False
@@ -76,6 +83,7 @@ class StringValidationUtil(object):
         return True
     
 
+    @java_hints(value="str", min="int", max="int")
     def isValidNotRequired(self, value, min, max):
         if len(value) > 0:
             if len(value) < min or len(value) > max:
@@ -83,6 +91,7 @@ class StringValidationUtil(object):
         return True
     
 
+    @java_hints(value="str", min="int", max="int")
     def isValidNotRequiredNumber(self, value, min, max):
         if len(value) > 0:
             if ((value > self.stringUtil.NULL_STRING) - (value < self.stringUtil.NULL_STRING)) == 0 or len(value) < min or len(value) > max:
@@ -92,6 +101,7 @@ class StringValidationUtil(object):
         return True
     
 
+    @java_hints(string="str")
     def isEmpty(self, string):
         if ((string > self.stringUtil.NULL_STRING) - (string < self.stringUtil.NULL_STRING)) != 0 and ((string > self.stringUtil.EMPTY_STRING) - (string < self.stringUtil.EMPTY_STRING)) != 0:
             return False

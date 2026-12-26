@@ -15,8 +15,10 @@
 # package admin.taghelpers
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.admin.taghelpers.TagHelper import TagHelper
 
 
@@ -33,6 +35,7 @@ class StoreFrontHelper(TagHelper):
         if "currentHomeLocation" not in vars(self): self.currentHomeLocation = None
     
 
+    @java_hints(hashMap="HashMap", pageContext="PageContext")
     def __init__(self, hashMap, pageContext):
         StoreFrontHelper._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -47,8 +50,8 @@ class StoreFrontHelper(TagHelper):
         storeName = hashMap.get(StoreFrontData.getInstance().NAME)
         if storeName is not None:
             self.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
-            self.currentLocation = Replace(CommonSeps.getInstance().SPACE, "%20").all(self.storeFrontInterface.getCurrentHostName() + self.storeFrontInterface.getCurrentHostNamePath())
-            self.currentHomeLocation = Replace(CommonSeps.getInstance().SPACE, "%20").all(self.storeFrontInterface.getCurrentHomeHostName() + self.storeFrontInterface.getCurrentHomeHostNamePath())
+            self.currentLocation = Replace(CommonSeps.getInstance().SPACE, "%20").all((_js if [_js for _js in (self.storeFrontInterface.getCurrentHostName(),)][0] is not None else "null") + (_js if [_js for _js in (self.storeFrontInterface.getCurrentHostNamePath(),)][0] is not None else "null"))
+            self.currentHomeLocation = Replace(CommonSeps.getInstance().SPACE, "%20").all((_js if [_js for _js in (self.storeFrontInterface.getCurrentHomeHostName(),)][0] is not None else "null") + (_js if [_js for _js in (self.storeFrontInterface.getCurrentHomeHostNamePath(),)][0] is not None else "null"))
         else:
             stringUtil = StringUtil.getInstance()
             self.storeFrontInterface = StoreFront()

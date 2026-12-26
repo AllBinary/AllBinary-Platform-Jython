@@ -15,8 +15,10 @@
 # package org.allbinary.game.layer.building
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -36,10 +38,12 @@ class BuildingPropertiesFactory(object):
         return BuildingPropertiesFactory.instance
     
 
+    @java_hints(buildingLayer="BuildingLayer")
     def getEfficiencyPerLevel(self, buildingLayer):
         return java_divide(10000, buildingLayer.getMaxLevel()) + 10000 % buildingLayer.getMaxLevel()
     
 
+    @java_hints(buildingLayer="BuildingLayer")
     def getDamageFloaters(self, buildingLayer):
         from ab.org.allbinary.game.combat.damage.DamageFloaters import DamageFloaters
         from ab.org.allbinary.game.combat.damage.PtsDamageFloaters import PtsDamageFloaters
@@ -55,6 +59,7 @@ class BuildingPropertiesFactory(object):
     
 
     # throws Exception
+    @java_hints(buildingLayer="BuildingLayer")
     def getHealthBar(self, buildingLayer):
         from ab.org.allbinary.game.configuration.feature.Features import Features
         from ab.org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
@@ -76,6 +81,7 @@ class BuildingPropertiesFactory(object):
         return StdUtil.getInstance().createHashtable()
     
 
+    @java_hints(buildingLayer="BuildingLayer")
     def getTrackingEvent(self, buildingLayer):
         from ab.org.allbinary.game.tracking.TrackingEvent import TrackingEvent
         return TrackingEvent(buildingLayer)

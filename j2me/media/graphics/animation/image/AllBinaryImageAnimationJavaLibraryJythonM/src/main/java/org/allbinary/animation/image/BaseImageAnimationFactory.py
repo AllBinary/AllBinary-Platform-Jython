@@ -15,8 +15,11 @@
 # package org.allbinary.animation.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
 
 
@@ -35,12 +38,14 @@ class BaseImageAnimationFactory(AnimationInterfaceFactoryInterface):
 
     # throws Exception
     @staticmethod
+    @java_hints(image="Image", sequenceArray="list[int]", width="int", height="int", animationBehaviorFactory="AnimationBehaviorFactory")
     def createFactoryBase(image, sequenceArray, width, height, animationBehaviorFactory):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
         return BaseImageAnimationFactory(image, sequenceArray, width, height, 0, 0, animationBehaviorFactory)
     
 
+    @java_hints(image="Image", sequenceArray="list[int]", width="int", height="int", dx="int", dy="int", animationBehaviorFactory="AnimationBehaviorFactory")
     def __init__(self, image, sequenceArray, width, height, dx, dy, animationBehaviorFactory):
         from ab.org.allbinary.animation.image.AnimationFactoryInitializationVisitor import AnimationFactoryInitializationVisitor
         from ab.javax.microedition.lcdui.Image import Image
@@ -57,6 +62,7 @@ class BaseImageAnimationFactory(AnimationInterfaceFactoryInterface):
     
 
     # throws Exception
+    @java_hints(instanceId="int")
     def getInstance(self, instanceId):
         from ab.org.allbinary.animation.Animation import Animation
         from ab.org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
@@ -72,12 +78,13 @@ class BaseImageAnimationFactory(AnimationInterfaceFactoryInterface):
         return self.sequenceArray
     
 
+    @java_hints(scaleProperties="ScaleProperties")
     def setInitialScale(self, scaleProperties):
         from ab.org.allbinary.media.ScaleProperties import ScaleProperties
         self.scaleProperties = scaleProperties
         if self.scaleProperties.shouldScale:
-            self.scaleProperties.scaleWidth = int((self.animationFactoryInitializationVisitor.width * self.scaleProperties.scaleX))
-            self.scaleProperties.scaleHeight = int((self.animationFactoryInitializationVisitor.height * self.scaleProperties.scaleY))
+            self.scaleProperties.scaleWidth = java_d2i((float(self.animationFactoryInitializationVisitor.width) * self.scaleProperties.scaleX))
+            self.scaleProperties.scaleHeight = java_d2i((float(self.animationFactoryInitializationVisitor.height) * self.scaleProperties.scaleY))
         else:
             pass
     

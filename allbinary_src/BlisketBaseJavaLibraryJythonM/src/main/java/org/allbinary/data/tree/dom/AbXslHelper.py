@@ -15,7 +15,10 @@
 # package org.allbinary.data.tree.dom
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -30,6 +33,7 @@ class AbXslHelper(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(xslFile="AbFile", xmlFile="AbFile")
     def translate_j2_1(self, xslFile, xmlFile):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         return self.translate(xslFile.getAbsolutePath(), xmlFile.getAbsolutePath())
@@ -37,6 +41,7 @@ class AbXslHelper(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(xslPath="AbPath", xmlPath="AbPath")
     def translate_j2_2(self, xslPath, xmlPath):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         return self.translate(xslPath.getPath(), xmlPath.getPath())
@@ -44,6 +49,7 @@ class AbXslHelper(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(xsltFilePath="str", xmlFilePath="str")
     def translate_j2_3(self, xsltFilePath, xmlFilePath):
         from ab.org.allbinary.data.tree.dom.XslHelper import XslHelper
         from ab.java.io.ByteArrayOutputStream import ByteArrayOutputStream

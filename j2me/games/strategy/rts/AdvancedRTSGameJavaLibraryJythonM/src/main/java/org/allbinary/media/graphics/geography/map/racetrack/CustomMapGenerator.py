@@ -15,8 +15,10 @@
 # package org.allbinary.media.graphics.geography.map.racetrack
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorBase import CustomMapGeneratorBase
 
 
@@ -36,6 +38,7 @@ class CustomMapGenerator(CustomMapGeneratorBase):
         self.dropCellPositionHistory = DropCellPositionHistory.getInstance()
     
 
+    @java_hints(raceTrackGeographicMap="RaceTrackGeographicMap")
     def __init__(self, raceTrackGeographicMap):
         CustomMapGenerator._java_defaults(self)
         super(CustomMapGenerator, self).__init__()
@@ -52,13 +55,14 @@ class CustomMapGenerator(CustomMapGeneratorBase):
     # throws Exception
     def copyMapIntoCustomMap(self):
         mapArray = self.raceTrackGeographicMap.getRaceTrackData().getMapArray()
-        startIndex2 = len(mapArray[0]) - 1
-        for index in range(len(mapArray) - 1, 0 - 1, -1):
+        startIndex2 = (_jw if [_jw for _jw in (len(mapArray[0]) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        for index in range((_jw if [_jw for _jw in (len(mapArray) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             for index2 in range(startIndex2, 0 - 1, -1):
-                self.customMapArray[index][index2] = self.getCustomType(index2, index, mapArray[index][index2])
+                self.customMapArray[index].__setitem__(index2, self.getCustomType(index2, index, mapArray[index][index2]))
     
 
     # throws Exception
+    @java_hints(column="int", row="int", currentType="int")
     def getCustomType(self, column, row, currentType):
         from ab.org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
         from ab.org.allbinary.game.layer.waypoint.WaypointLayer import WaypointLayer
@@ -70,7 +74,7 @@ class CustomMapGenerator(CustomMapGeneratorBase):
         cellPosition = geographicMapCellPositionFactory.getAt(column, row)
         if self.dropCellPositionHistory.isCellPositionWithDrop(cellPosition):
             layer = self.dropCellPositionHistory.getLayerInterface(cellPosition)
-            if layer == AllBinaryLayer.NULL_ALLBINARY_LAYER:
+            if layer is AllBinaryLayer.NULL_ALLBINARY_LAYER:
                 return emptyType
             rtsLayer = layer
             if not (rtsLayer.getType() == WaypointLayer.getStaticType()):

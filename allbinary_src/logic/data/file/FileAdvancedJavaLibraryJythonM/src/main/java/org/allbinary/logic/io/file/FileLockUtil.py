@@ -15,7 +15,9 @@
 # package org.allbinary.logic.io.file
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -37,6 +39,7 @@ class FileLockUtil(object):
     
 
     # throws Exception
+    @java_hints(vector="BasicArrayList", isReturnOnFailure="bool")
     def getAll(self, vector, isReturnOnFailure):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -46,7 +49,7 @@ class FileLockUtil(object):
             file = vector.get(index)
             fileLock = self.getLock(file)
             if fileLock is not None:
-                self.logUtil.putF("File Lock Obtained: " + unicode(file.getAbsolutePath()), self, "getAll")
+                self.logUtil.putF("File Lock Obtained: " + (_js if [_js for _js in (file.getAbsolutePath(),)][0] is not None else "null"), self, "getAll")
                 fileLockVector.add(fileLock)
             elif isReturnOnFailure:
                 self.logUtil.putF("Total Locks Obtained: " + unicode(fileLockVector.size()), self, "getAll")
@@ -56,12 +59,14 @@ class FileLockUtil(object):
     
 
     # throws Exception
+    @java_hints(vector="BasicArrayList")
     def getAllPossible(self, vector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         return self.getAll(vector, False)
     
 
     # throws Exception
+    @java_hints(vector="BasicArrayList")
     def getAllOrNone(self, vector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -74,6 +79,7 @@ class FileLockUtil(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(file="AbFile")
     def getLock_j1_1(self, file):
         from ab.org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
         try:
@@ -87,6 +93,7 @@ class FileLockUtil(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(fileOutputStream="AbFileOutputStream")
     def getLock_j1_2(self, fileOutputStream):
         from ab.org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
         from ab.org.allbinary.logic.io.StreamUtil import StreamUtil
@@ -103,6 +110,7 @@ class FileLockUtil(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(fileChannel="FileChannel")
     def getLock_j1_3(self, fileChannel):
         try:
             fileLock = fileChannel.tryLock()

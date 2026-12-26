@@ -15,9 +15,11 @@
 # package org.allbinary.game.paint
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
 from ab.org.allbinary.graphics.paint.Paintable import Paintable
@@ -72,6 +74,7 @@ class PressStartMenuPaintable(object):
             self.startString = self.MENU_START
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -82,6 +85,7 @@ class PressStartMenuPaintable(object):
         self.myFontProcessor = MyFontProcessor.getInstance()
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         if java_predicate(self.timeDelayHelper, "isTimeTNT"):
@@ -94,6 +98,7 @@ class PressStartMenuPaintable(object):
             graphics.drawString(self.startString, self.displayInfo.getLastHalfWidth() - self.beginWidth, self.displayInfo.getLastHeight() - self.line, self.anchor)
     
 
+    @java_hints(flash="bool")
     def setFlash(self, flash):
         self.flash = flash
     

@@ -15,9 +15,12 @@
 # package org.allbinary.game.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.game.configuration.persistance.BasicPersitance import BasicPersitance
 
 
@@ -32,6 +35,7 @@ class InputPersistance(BasicPersitance):
         self.hashtableUtil = HashtableUtil.getInstance()
     
 
+    @java_hints(name="str")
     def __init__(self, name):
         InputPersistance._java_defaults(self)
         super(InputPersistance, self).__init__(name)
@@ -39,6 +43,7 @@ class InputPersistance(BasicPersitance):
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface")
     def loadAll(self, abeClientInformation):
         from ab.javax.microedition.rms.RecordEnumeration import RecordEnumeration
         from ab.javax.microedition.rms.RecordStore import RecordStore
@@ -66,6 +71,7 @@ class InputPersistance(BasicPersitance):
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface", hashtable="ABHashtable[object, object]")
     def save(self, abeClientInformation, hashtable):
         from ab.javax.microedition.rms.RecordStore import RecordStore
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil

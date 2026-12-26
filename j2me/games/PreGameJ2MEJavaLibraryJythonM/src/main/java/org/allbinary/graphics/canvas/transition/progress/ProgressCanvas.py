@@ -15,9 +15,12 @@
 # package org.allbinary.graphics.canvas.transition.progress
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.canvas.RunnableCanvas import RunnableCanvas
 from ab.org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
@@ -70,14 +73,19 @@ class ProgressCanvas(object):
         self.background = True
         self.paintable = self.GAUGE_PAINTABLE
         self.inProgress = False
-        self.IN_GAME_PROCESSOR = (Processor()  # Java anonymous class body:
-#         self.pathFindingThreadPool: ThreadPool = PathFindingThreadPool.getInstance()
-#         
-# 
-#         # throws Exception
-#         def process(self) -> None:
-#             self.pathFindingThreadPool.runAPriorityTask()
-)
+        _java_listener_owner = self
+        class _JavaListenerN66866(Processor):
+                
+            def __init__(self, *_java_args):
+                super(_JavaListenerN66866, self).__init__(*_java_args)
+                self.pathFindingThreadPool = PathFindingThreadPool.getInstance()
+
+
+            # throws Exception
+            def process(self):
+                self.pathFindingThreadPool.runAPriorityTask()
+        self.IN_GAME_PROCESSOR = _JavaListenerN66866()
+            
         self.inGameProcessor = Processor.getInstance()
         self.progressEndListener = ProgressEndListener.instance
         self.backgroundLabel = "Background AI Game Loading..."
@@ -86,6 +94,7 @@ class ProgressCanvas(object):
         self.ADD_EARLY_PORTION = "addEarlyPortion"
     
 
+    @java_hints(title="str", backgroundBasicColor="BasicColor", foregroundBasicColor="BasicColor")
     def __init__(self, title, backgroundBasicColor, foregroundBasicColor):
         ProgressCanvas._java_defaults(self)
         from ab.javax.microedition.lcdui.NullCommandListener import NullCommandListener
@@ -96,9 +105,10 @@ class ProgressCanvas(object):
         super(ProgressCanvas, self).__init__(NullCommandListener.NULL_COMMAND_LISTENER, CanvasStrings.getInstance().EMPTY_CHILD_NAME_LIST, False)
         ProgressCanvas._init_fields(self)
         self.backgroundBasicColor = backgroundBasicColor
-        self.gauge = ABCustomGaugeItem(StringUtil.getInstance().EMPTY_STRING, int(self.maxValue), 0, backgroundBasicColor, foregroundBasicColor)
+        self.gauge = ABCustomGaugeItem(StringUtil.getInstance().EMPTY_STRING, java_d2i(self.maxValue), 0, backgroundBasicColor, foregroundBasicColor)
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -108,17 +118,20 @@ class ProgressCanvas(object):
         self.myFontProcessor = MyFontProcessor.getInstance()
     
 
+    @java_hints(gameMidlet="AllBinaryMidlet")
     def init(self, gameMidlet):
         from ab.org.allbinary.midlet.AllBinaryMidlet import AllBinaryMidlet
         self.allbinaryMidlet = gameMidlet
     
 
     # throws Exception
+    @java_hints(graphics="Graphics")
     def update(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass
     
 
+    @java_hints(cmdListener="CommandListener")
     def initCommands(self, cmdListener):
         from ab.javax.microedition.lcdui.CommandListener import CommandListener
         pass
@@ -141,6 +154,7 @@ class ProgressCanvas(object):
         self.inProgress = True
     
 
+    @java_hints(background="bool")
     def startBackground(self, background):
         from ab.org.allbinary.canvas.Processor import Processor
         self.logUtil.putF(self.commonStrings.START, self, self.START_BACKGROUND)
@@ -181,7 +195,7 @@ class ProgressCanvas(object):
     
 
     def isInGame(self):
-        if self.inGameProcessor == self.IN_GAME_PROCESSOR:
+        if self.inGameProcessor is self.IN_GAME_PROCESSOR:
             return True
         return False
     
@@ -190,40 +204,46 @@ class ProgressCanvas(object):
         pass
     
 
+    @java_hints(value="int", text="str", index="int")
     def addEarlyPortion(self, value, text, index):
         from ab.org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.setText(unicode(StringMaker().append(text).append(unicode(SmallIntegerSingletonFactory.getInstance().getAt(index)))))
-        self.gauge.setValue(self.gauge.getValue() + self.getMaxValue() / float(value))
+        self.gauge.setValue(self.gauge.getValue() + (self.getMaxValue() / float(value) if float(value) else java_fdiv(self.getMaxValue(), float(value))))
     
 
+    @java_hints(value="int", text="str", index="int")
     def addPortion(self, value, text, index):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.setText(unicode(StringMaker().append(text).append(unicode(SmallIntegerSingletonFactory.getInstance().getAt(index)))))
         PreLogUtil.put(self.text, self, self.ADD_PORTION)
-        self.gauge.setValue(self.gauge.getValue() + self.getMaxValue() / float(value))
+        self.gauge.setValue(self.gauge.getValue() + (self.getMaxValue() / float(value) if float(value) else java_fdiv(self.getMaxValue(), float(value))))
     
 
+    @java_hints(value="int", text="str")
     def addNormalPortion(self, value, text):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         if self.text != text:
             PreLogUtil.put(text, self, self.ADD_PORTION)
         self.setText(text)
-        self.gauge.setValue(self.gauge.getValue() + self.getMaxValue() / float(value))
+        self.gauge.setValue(self.gauge.getValue() + (self.getMaxValue() / float(value) if float(value) else java_fdiv(self.getMaxValue(), float(value))))
     
 
+    @java_hints(value="int")
     def setValue(self, value):
         self.value = float(value)
         self.gauge.setValue(float(value))
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.paintable.paint(graphics)
     
 
+    @java_hints(graphics="Graphics")
     def paint2(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.myFontProcessor.process(graphics)
@@ -233,6 +253,7 @@ class ProgressCanvas(object):
         self.hasPainted = True
     
 
+    @java_hints(graphics="Graphics")
     def paintThreed(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass
@@ -242,6 +263,7 @@ class ProgressCanvas(object):
         return self.value
     
 
+    @java_hints(text="str")
     def setText(self, text):
         self.text = text
     
@@ -250,6 +272,7 @@ class ProgressCanvas(object):
         return self.text
     
 
+    @java_hints(background="bool")
     def setBackground(self, background):
         self.background = background
     

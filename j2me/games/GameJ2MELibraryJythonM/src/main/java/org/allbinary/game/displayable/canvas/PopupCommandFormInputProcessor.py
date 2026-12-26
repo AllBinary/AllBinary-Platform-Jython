@@ -15,9 +15,11 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.displayable.canvas.CommandFormInputProcessor import CommandFormInputProcessor
 
 
@@ -25,6 +27,7 @@ from ab.org.allbinary.game.displayable.canvas.CommandFormInputProcessor import C
 class PopupCommandFormInputProcessor(CommandFormInputProcessor):
     
 
+    @java_hints(gameKeyEventList="BasicArrayList", playerInputId="int", gameCanvas="MyCanvas", form="ScrollSelectionForm", popupMenuInputProcessor="PopupMenuInputProcessor")
     def __init__(self, gameKeyEventList, playerInputId, gameCanvas, form, popupMenuInputProcessor):
         from ab.org.allbinary.graphics.displayable.MyCanvas import MyCanvas
         from ab.org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
@@ -33,11 +36,13 @@ class PopupCommandFormInputProcessor(CommandFormInputProcessor):
     
 
     # throws Exception
+    @java_hints(key="int")
     def processInput(self, key):
         return java_super_call(super(PopupCommandFormInputProcessor, self), "processInput", key)
     
 
     # throws Exception
+    @java_hints(motionGestureEvent="MotionGestureEvent")
     def processMotionInput(self, motionGestureEvent):
         from ab.org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
         java_super_call(super(PopupCommandFormInputProcessor, self), "processMotionInput", motionGestureEvent)

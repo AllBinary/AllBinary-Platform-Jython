@@ -15,7 +15,10 @@
 # package views.admin.inventory.listings
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.views.admin.inventory.listings.ProductListingInterface import ProductListingInterface
 
 
@@ -35,6 +38,7 @@ class ProductListing(ProductListingInterface):
         self.INVENTORY = ".InventoryView"
     
 
+    @java_hints(searchRequest="SearchRequest")
     def __init__(self, searchRequest):
         from ab.org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntity import StoreFrontsEntity
         from ab.org.allbinary.data.tables.staticpages.StaticPagesEntity import StaticPagesEntity
@@ -48,6 +52,7 @@ class ProductListing(ProductListingInterface):
     
 
     # throws Exception
+    @java_hints(storeFront="StoreFrontInterface")
     def getHashSet(self, storeFront):
         from ab.java.util.HashSet import HashSet
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -62,7 +67,7 @@ class ProductListing(ProductListingInterface):
         size = subStoreVector.size()
         for index in range(0, size):
             subStore = subStoreVector.get(index)
-            substoreKeywords = inventoryColumnUtil.getColumnWhereLike(self.inventory, unicode(AbPathData.getInstance().SEPARATOR) + subStore, self.basicItemData.CATEGORY)
+            substoreKeywords = inventoryColumnUtil.getColumnWhereLike(self.inventory, (_js if [_js for _js in (AbPathData.getInstance().SEPARATOR,)][0] is not None else "null") + (subStore if subStore is not None else "null"), self.basicItemData.CATEGORY)
             keywords.addAllList(substoreKeywords)
         uniqueTokens = UniqueTokens()
         keywordHashSet = uniqueTokens.getWhithoutDashesAndSkipNumberOnlyTokens(keywords)
@@ -70,6 +75,7 @@ class ProductListing(ProductListingInterface):
     
 
     # throws Exception
+    @java_hints(file="str", data="str")
     def savePage(self, file, data):
         from ab.org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
         from ab.org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
@@ -78,7 +84,7 @@ class ProductListing(ProductListingInterface):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING):
-            self.logUtil.putF("Creating File: " + file, self, "generateAll()")
+            self.logUtil.putF("Creating File: " + (file if file is not None else "null"), self, "generateAll()")
         newFile = AbFile.createAbFile(file)
         if newFile.exists():
             newFile.delete()
@@ -91,10 +97,11 @@ class ProductListing(ProductListingInterface):
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING):
                 self.logUtil.putF("Wrote Total Bytes: " + unicode(newFile.length()), self, "generateAll()")
         else:
-            raise Exception("Could Not Create: " + file)
+            raise Exception("Could Not Create: " + (file if file is not None else "null"))
     
 
     # throws Exception
+    @java_hints(keywordData="str", keywordFilenameHashMap="HashMap", vector="BasicArrayList", staticPath="AbPath")
     def create(self, keywordData, keywordFilenameHashMap, vector, staticPath):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -134,7 +141,7 @@ class ProductListing(ProductListingInterface):
             indexStr = StringUtil.getInstance().EMPTY_STRING
             if index > 0:
                 indexStr = unicode(int(index))
-            keywordFilenameHashMap.put(keywordData, pageName + indexStr)
+            keywordFilenameHashMap.put(keywordData, (pageName if pageName is not None else "null") + (indexStr if indexStr is not None else "null"))
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append(unicode(staticPath))
             stringBuffer.append(pageName)
@@ -143,10 +150,11 @@ class ProductListing(ProductListingInterface):
             stringBuffer.append(InputOutputTypeData.getInstance().DEFAULT)
             file = unicode(stringBuffer)
             if not (self.directory.create(staticPath)):
-                raise Exception("Could Not Create Directory: " + unicode(staticPath))
+                raise Exception("Could Not Create Directory: " + java_str(staticPath))
             self.savePage(file, productListingPages[index])
     
 
+    @java_hints(storeFront="StoreFrontInterface", keywordFilenameHashMap="HashMap")
     def addStaticPageInfoToDatabase(self, storeFront, keywordFilenameHashMap):
         from ab.java.util.HashMap import HashMap
         from ab.java.util.Set import Set
@@ -192,7 +200,7 @@ class ProductListing(ProductListingInterface):
             stringBuffer.append(storeFront.getStaticPath())
             staticPath = AbPath(unicode(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING):
-                self.logUtil.putF("Store Static Pages Path: " + unicode(staticPath), self, "generateAll()")
+                self.logUtil.putF("Store Static Pages Path: " + java_str(staticPath), self, "generateAll()")
             keywordHashSet = self.getHashSet(storeFront)
             keywordArray = keywordHashSet.toArray()
             size = len(keywordArray)
@@ -222,6 +230,7 @@ class ProductListing(ProductListingInterface):
     
 
     # throws Exception
+    @java_hints(storeName="str")
     def generateAll_j1(self, storeName):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.globals.GLOBALS2 import GLOBALS2
@@ -230,7 +239,7 @@ class ProductListing(ProductListingInterface):
         try:
             stringBuffer = StringMaker()
             if storeName is not None:
-                if ((storeName > GLOBALS2.GENERATEALLSTORES) - (storeName < GLOBALS2.GENERATEALLSTORES)) != 0:
+                if java_compare_to(storeName, GLOBALS2.GENERATEALLSTORES) != 0:
                     self.searchRequest.setStoreFront(self.storeFronts.getStoreFrontInterface(storeName))
                     stringBuffer.append(self.generateAll())
                     stringBuffer.append("<br />")

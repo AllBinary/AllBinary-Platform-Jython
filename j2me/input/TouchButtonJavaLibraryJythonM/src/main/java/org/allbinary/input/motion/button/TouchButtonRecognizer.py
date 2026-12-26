@@ -15,8 +15,10 @@
 # package org.allbinary.input.motion.button
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 
 
@@ -49,6 +51,7 @@ class TouchButtonRecognizer(object):
     
 
     # throws Exception
+    @java_hints(touchButtonInput="TouchButtonInput", deviceId="int")
     def processRelease(self, touchButtonInput, deviceId):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         self.releaseHelper.release(touchButtonInput, deviceId)
@@ -59,10 +62,12 @@ class TouchButtonRecognizer(object):
     
 
     # throws Exception
+    @java_hints(x="int", y="int", deviceId="int")
     def releaseTouchButtonInput(self, x, y, deviceId):
         with self._lock:
             return TouchButtonRecognizer.__dict__["_releaseTouchButtonInput_unlocked"].__get__(self, TouchButtonRecognizer)(x, y, deviceId)
 
+    @java_hints(x="int", y="int", deviceId="int")
     def _releaseTouchButtonInput_unlocked(self, x, y, deviceId):
         from ab.org.allbinary.input.motion.button.TouchButtonFactory import TouchButtonFactory
         from ab.org.allbinary.input.motion.button.BasicTouchInputFactory import BasicTouchInputFactory
@@ -79,7 +84,7 @@ class TouchButtonRecognizer(object):
             rectangle = None
             point = None
             touchButton = None
-            for index in range(list_.size() - 1, 0 - 1, -1):
+            for index in range((_jw if [_jw for _jw in (list_.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                 touchButton = list_.objectArray[index]
                 rectangle = touchButton.getRectangle()
                 point = rectangle.getPoint()
@@ -91,10 +96,12 @@ class TouchButtonRecognizer(object):
     
 
     # throws Exception
+    @java_hints(x="int", y="int", deviceId="int")
     def pressTouchButtonInput(self, x, y, deviceId):
         with self._lock:
             return TouchButtonRecognizer.__dict__["_pressTouchButtonInput_unlocked"].__get__(self, TouchButtonRecognizer)(x, y, deviceId)
 
+    @java_hints(x="int", y="int", deviceId="int")
     def _pressTouchButtonInput_unlocked(self, x, y, deviceId):
         from ab.org.allbinary.input.motion.button.TouchButtonFactory import TouchButtonFactory
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
@@ -107,7 +114,7 @@ class TouchButtonRecognizer(object):
         touchButton = None
         touchButtonInput = None
         gameKeyEvent = None
-        for index in range(list_.size() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (list_.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             touchButton = list_.objectArray[index]
             rectangle = touchButton.getRectangle()
             point = rectangle.getPoint()

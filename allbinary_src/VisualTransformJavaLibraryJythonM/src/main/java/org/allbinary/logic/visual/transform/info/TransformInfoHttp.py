@@ -15,8 +15,11 @@
 # package org.allbinary.logic.visual.transform.info
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.visual.transform.info.TransformInfo import TransformInfo
 from ab.org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
@@ -51,6 +54,7 @@ class TransformInfoHttp(object):
             TransformInfoHttp._constructor3_3(self, *args)
     
 
+    @java_hints(propertiesHashMap="HashMap", pageContext="PageContext", crud="bool")
     def _constructor3_1(self, propertiesHashMap, pageContext, crud):
         TransformInfoHttp._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -61,10 +65,11 @@ class TransformInfoHttp(object):
         TransformInfoHttp._init_fields(self)
         self.abContext = AbContext(propertiesHashMap, pageContext)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Properties HashMap: " + unicode(propertiesHashMap), self, "Constructor(HashMap, PageContext, boolean)")
+            self.logUtil.putF("Properties HashMap: " + (_js if [_js for _js in (unicode(propertiesHashMap),)][0] is not None else "null"), self, "Constructor(HashMap, PageContext, boolean)")
         self.override(propertiesHashMap)
     
 
+    @java_hints(request="HttpServletRequest", propertiesHashMap="HashMap", pageContext="PageContext")
     def _constructor3_2(self, request, propertiesHashMap, pageContext):
         TransformInfoHttp._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -76,11 +81,12 @@ class TransformInfoHttp(object):
         TransformInfoHttp._init_fields(self)
         self.abContext = AbContext(propertiesHashMap, pageContext)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Properties HashMap: " + unicode(propertiesHashMap), self, "Constructor(HttpServletRequest, HashMap, PageContext)")
+            self.logUtil.putF("Properties HashMap: " + (_js if [_js for _js in (unicode(propertiesHashMap),)][0] is not None else "null"), self, "Constructor(HttpServletRequest, HashMap, PageContext)")
         self.set(RequestParams(request).toHashMap())
         self.override(propertiesHashMap)
     
 
+    @java_hints(databaseHashMap="HashMap", propertiesHashMap="HashMap", pageContext="PageContext")
     def _constructor3_3(self, databaseHashMap, propertiesHashMap, pageContext):
         TransformInfoHttp._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -91,10 +97,11 @@ class TransformInfoHttp(object):
         TransformInfoHttp._init_fields(self)
         self.abContext = AbContext(propertiesHashMap, pageContext)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Properties HashMap: " + unicode(propertiesHashMap), self, "Constructor(HashMap, HashMap, PageContext)")
+            self.logUtil.putF("Properties HashMap: " + (_js if [_js for _js in (unicode(propertiesHashMap),)][0] is not None else "null"), self, "Constructor(HashMap, HashMap, PageContext)")
         self.set(databaseHashMap)
     
 
+    @java_hints(propertiesHashMap="HashMap", pageContext="PageContext")
     def _constructor2(self, propertiesHashMap, pageContext):
         TransformInfoHttp._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -105,10 +112,11 @@ class TransformInfoHttp(object):
         TransformInfoHttp._init_fields(self)
         self.abContext = AbContext(propertiesHashMap, pageContext)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Properties HashMap: " + unicode(propertiesHashMap), self, "Constructor(HashMap, PageContext)")
+            self.logUtil.putF("Properties HashMap: " + (_js if [_js for _js in (unicode(propertiesHashMap),)][0] is not None else "null"), self, "Constructor(HashMap, PageContext)")
         self.set(propertiesHashMap)
     
 
+    @java_hints(parentViewOfThisTransformInfoInterface="TransformInfoHttp")
     def _constructor1(self, parentViewOfThisTransformInfoInterface):
         TransformInfoHttp._java_defaults(self)
         from ab.org.allbinary.business.context.AbContext import AbContext
@@ -118,6 +126,7 @@ class TransformInfoHttp(object):
     
 
     # throws Exception
+    @java_hints(hashMap="HashMap")
     def set(self, hashMap):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
         from ab.java.util.HashMap import HashMap
@@ -128,7 +137,7 @@ class TransformInfoHttp(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Properties HashMap: " + unicode(hashMap), self, "set()")
+            self.logUtil.putF("Properties HashMap: " + (_js if [_js for _js in (unicode(hashMap),)][0] is not None else "null"), self, "set()")
         transformInfoData = TransformInfoData.getInstance()
         self.setName(hashMap.get(transformInfoData.NAME))
         self.setStoreName(hashMap.get(StoreFrontData.getInstance().NAME))
@@ -169,7 +178,7 @@ class TransformInfoHttp(object):
         from ab.org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
         from ab.org.allbinary.globals.URLGLOBALS import URLGLOBALS
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
-        return AbPath(URLGLOBALS.getMainPath() + FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH, self.getTemplateFile())
+        return AbPath((_js if [_js for _js in (URLGLOBALS.getMainPath(),)][0] is not None else "null") + (_js if [_js for _js in (FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH,)][0] is not None else "null"), self.getTemplateFile())
     
 
     # throws Exception
@@ -177,7 +186,7 @@ class TransformInfoHttp(object):
         from ab.org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
         from ab.org.allbinary.globals.URLGLOBALS import URLGLOBALS
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
-        return AbPath(URLGLOBALS.getMainPath() + FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH, self.getObjectConfigFile())
+        return AbPath((_js if [_js for _js in (URLGLOBALS.getMainPath(),)][0] is not None else "null") + (_js if [_js for _js in (FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH,)][0] is not None else "null"), self.getObjectConfigFile())
     
 
     # throws Exception
@@ -185,7 +194,7 @@ class TransformInfoHttp(object):
         from ab.org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
         from ab.org.allbinary.globals.URLGLOBALS import URLGLOBALS
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
-        return AbPath(URLGLOBALS.getMainPath() + FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH, self.getDataFile())
+        return AbPath((_js if [_js for _js in (URLGLOBALS.getMainPath(),)][0] is not None else "null") + (_js if [_js for _js in (FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH,)][0] is not None else "null"), self.getDataFile())
 # from java.util.HashMap import HashMap
 # from javax.servlet.http.HttpServletRequest import HttpServletRequest
 # from javax.servlet.jsp.PageContext import PageContext

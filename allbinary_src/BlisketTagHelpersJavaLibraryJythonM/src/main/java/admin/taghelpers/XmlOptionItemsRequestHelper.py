@@ -15,11 +15,13 @@
 # package admin.taghelpers
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import datetime
 from ab.java.util.Calendar import Calendar
-from ab.java.util.Date import Date
 from ab.admin.taghelpers.ModifyTable import ModifyTable
 
 
@@ -48,6 +50,7 @@ class XmlOptionItemsRequestHelper(ModifyTable):
         if "lastModified" not in vars(self): self.lastModified = None
     
 
+    @java_hints(hashMap="HashMap", pageContext="PageContext")
     def __init__(self, hashMap, pageContext):
         XmlOptionItemsRequestHelper._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -77,7 +80,7 @@ class XmlOptionItemsRequestHelper(ModifyTable):
         values.put(XmlOptionItemData.XML_FILE_STATUS, self.xmlFileStatus)
         values.put(XmlOptionItemData.OPTION_XML_FILE, self.optionXmlFile)
         calendar = Calendar.getInstance()
-        time = unicode(unicode(int(calendar.getTimeInMillis())))
+        time = java_new_string(unicode(int(calendar.getTimeInMillis())))
         values.put(EntryData.getInstance().LASTMODIFIED, time)
         return values
     
@@ -90,7 +93,7 @@ class XmlOptionItemsRequestHelper(ModifyTable):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             calendar = Calendar.getInstance()
-            time = unicode(unicode(int(calendar.getTimeInMillis())))
+            time = java_new_string(unicode(int(calendar.getTimeInMillis())))
             values = BasicArrayListD()
             values.add(self.id)
             values.add(self.xmlFileStatus)
@@ -98,12 +101,12 @@ class XmlOptionItemsRequestHelper(ModifyTable):
             values.add(time)
             values.add(time)
             XmlOptionItemsEntityFactory.getInstance().getXmlOptionItemsEntityInstance().insert(values)
-            success = "Successfully inserted " + self.id + " into items table"
+            success = "Successfully inserted " + (self.id if self.id is not None else "null") + " into items table"
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
                 self.logUtil.putF(success, self, "insert()")
             return success
         except Exception as e:
-            error = "Failed to insert " + self.id + " into items table"
+            error = "Failed to insert " + (self.id if self.id is not None else "null") + " into items table"
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, "inserts()", e)
             return error
@@ -141,7 +144,7 @@ class XmlOptionItemsRequestHelper(ModifyTable):
                 self.logUtil.putF(unicode(StringMaker().append(self.id).append(CommonSeps.getInstance().SPACE).append(success)), self, "update()")
             return success
         except Exception as e:
-            error = "Failed to update: " + self.id
+            error = "Failed to update: " + (self.id if self.id is not None else "null")
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, "update()", e)
             return error

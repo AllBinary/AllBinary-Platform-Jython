@@ -15,7 +15,9 @@
 # package org.allbinary.android
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.android.os.Parcelable import Parcelable
 
@@ -28,6 +30,7 @@ class NullParcelable(Parcelable):
         raise RuntimeError()
     
 
+    @java_hints(dest="Parcel", flags="int")
     def writeToParcel(self, dest, flags):
         from ab.android.os.Parcel import Parcel
         pass

@@ -15,8 +15,11 @@
 # package org.allbinary.business.category.properties
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
 
 
@@ -41,11 +44,13 @@ class CategoryProperties(CategoryPropertiesInterface):
             CategoryProperties._constructor1_3(self, *args)
     
 
+    @java_hints(name="str")
     def _constructor1_1(self, name):
         CategoryProperties._init_fields(self)
         self.category = name
     
 
+    @java_hints(node="Node")
     def _constructor1_2(self, node):
         from ab.org.allbinary.business.category.CategoryUtil import CategoryUtil
         from ab.org.w3c.dom.Node import Node
@@ -53,11 +58,12 @@ class CategoryProperties(CategoryPropertiesInterface):
         self.category = CategoryUtil.getNameFromNode(node)
     
 
+    @java_hints(categoryPropertiesHashMap="HashMap")
     def _constructor1_3(self, categoryPropertiesHashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.category.CategoryData import CategoryData
         CategoryProperties._init_fields(self)
-        self.category = unicode(categoryPropertiesHashMap.get(CategoryData.getInstance().NAME))
+        self.category = java_new_string(categoryPropertiesHashMap.get(CategoryData.getInstance().NAME))
     
 
     def isRealRoot(self):
@@ -77,6 +83,7 @@ class CategoryProperties(CategoryPropertiesInterface):
     
 
     # throws Exception
+    @java_hints(categoryHierarchyInterface="CategoryHierarchyInterface")
     def getPath(self, categoryHierarchyInterface):
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
         from ab.org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
@@ -102,10 +109,10 @@ class CategoryProperties(CategoryPropertiesInterface):
                 else:
                     pathStringBuffer.delete(0, pathStringBuffer.length())
                     list_.addAt(0, unicode(pathStringBuffer.append(abPathData.SEPARATOR).append(nextParentCategoryInterface.getProperties().getValue())))
-                if nextParentCategoryInterface == nextParentCategoryInterface.getHierarchy().getParent():
+                if nextParentCategoryInterface is nextParentCategoryInterface.getHierarchy().getParent():
                     break
                 nextParentCategoryInterface = nextParentCategoryInterface.getHierarchy().getParent()
-                depthIndex += 1
+                depthIndex = depthIndex + 1 if depthIndex != 2147483647 else -2147483648
                 if depthIndex > CategoryProperties.MAXDEPTH:
                     raise Exception("Probably Major Error")
         pathStringBuffer.delete(0, pathStringBuffer.length())
@@ -115,14 +122,14 @@ class CategoryProperties(CategoryPropertiesInterface):
             pathStringBuffer.append(list_.get(index))
         pathStringBuffer.append(abPathData.SEPARATOR)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
-            self.logUtil.putF("path = " + unicode(pathStringBuffer), self, "getPath")
+            self.logUtil.putF("path = " + (_js if [_js for _js in (unicode(pathStringBuffer),)][0] is not None else "null"), self, "getPath")
         return AbPath(unicode(pathStringBuffer), StringUtil.getInstance().EMPTY_STRING)
     
 
     def getFileName(self):
         from ab.org.allbinary.business.category.CategoryData import CategoryData
         from ab.org.allbinary.logic.io.path.AbPathData import AbPathData
-        return self.getValue() + AbPathData.getInstance().EXTENSION_SEP + CategoryData.getInstance().UNCRYPTED_EXTENSION
+        return (_js if [_js for _js in (self.getValue(),)][0] is not None else "null") + (_js if [_js for _js in (AbPathData.getInstance().EXTENSION_SEP,)][0] is not None else "null") + (_js if [_js for _js in (CategoryData.getInstance().UNCRYPTED_EXTENSION,)][0] is not None else "null")
     
 
     # throws Exception
@@ -131,6 +138,7 @@ class CategoryProperties(CategoryPropertiesInterface):
         raise Exception("Not Root")
     
 
+    @java_hints(value="str")
     def setValue(self, value):
         self.category = value
     
@@ -168,6 +176,7 @@ class CategoryProperties(CategoryPropertiesInterface):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node

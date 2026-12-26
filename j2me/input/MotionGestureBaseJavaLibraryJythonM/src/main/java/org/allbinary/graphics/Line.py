@@ -15,8 +15,10 @@
 # package org.allbinary.graphics
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class Line(object):
@@ -28,6 +30,7 @@ class Line(object):
         if "deltaY" not in vars(self): self.deltaY = 0.0
     
 
+    @java_hints(p1="GPoint", p2="GPoint")
     def __init__(self, p1, p2):
         from ab.org.allbinary.graphics.PointFactory import PointFactory
         Line._init_fields(self)
@@ -38,7 +41,7 @@ class Line(object):
     
 
     def getGradient(self):
-        return self.getDeltaY() / self.getDeltaX()
+        return java_fdiv(self.getDeltaY(), self.getDeltaX())
     
 
     def update(self):
@@ -62,11 +65,13 @@ class Line(object):
         return self.p2
     
 
+    @java_hints(p1="GPoint")
     def setP1(self, p1):
         self.p1 = p1
         self.update()
     
 
+    @java_hints(p2="GPoint")
     def setP2(self, p2):
         self.p2 = p2
         self.update()

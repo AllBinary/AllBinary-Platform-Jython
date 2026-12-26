@@ -15,7 +15,9 @@
 # package org.allbinary.business.advertisement
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class GameAdStateBase(object):
@@ -26,15 +28,18 @@ class GameAdStateBase(object):
         if "okayToShowAdsP" not in vars(self): self.okayToShowAdsP = False
     
 
+    @java_hints(adConfiguration="AdConfiguration")
     def __init__(self, adConfiguration):
         GameAdStateBase._init_fields(self)
         self.adConfigurationP = adConfiguration
     
 
+    @java_hints(viewArray="list[object]")
     def initViewArray(self, viewArray):
         pass
     
 
+    @java_hints(anyType="object")
     def onStart(self, anyType):
         self.init()
     
@@ -43,6 +48,7 @@ class GameAdStateBase(object):
         pass
     
 
+    @java_hints(location="int")
     def isShowingAtLocation(self, location):
         return False
     
@@ -59,6 +65,7 @@ class GameAdStateBase(object):
         pass
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -66,6 +73,7 @@ class GameAdStateBase(object):
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     
 
+    @java_hints(gameState="GameState", gameType="GameType")
     def processAdState(self, gameState, gameType):
         from ab.org.allbinary.game.GameType import GameType
         from ab.org.allbinary.game.state.GameState import GameState
@@ -82,6 +90,7 @@ class GameAdStateBase(object):
     
 
     # throws Exception
+    @java_hints(width="int", height="int")
     def playingAdStateWH(self, width, height):
         pass
     
@@ -91,6 +100,7 @@ class GameAdStateBase(object):
         pass
     
 
+    @java_hints(gameIsReady="bool")
     def setGameIsReady(self, gameIsReady):
         pass
     
@@ -111,6 +121,7 @@ class GameAdStateBase(object):
         return False
     
 
+    @java_hints(okayToShowAds="bool")
     def setOkayToShowAds(self, okayToShowAds):
         self.okayToShowAdsP = okayToShowAds
     

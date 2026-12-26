@@ -15,9 +15,11 @@
 # package org.allbinary.data.tree.category
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.data.tree.category.CategoryModifierTree import CategoryModifierTree
@@ -36,6 +38,7 @@ class CategoryLoader(object):
         self.logUtil = LogUtil.getInstance()
     
 
+    @java_hints(categoryFactoryInterface="CategoryFactoryInterface")
     def __init__(self, categoryFactoryInterface):
         CategoryLoader._java_defaults(self)
         from ab.org.allbinary.business.category.CategoryFactoryInterface import CategoryFactoryInterface
@@ -47,10 +50,12 @@ class CategoryLoader(object):
             self.logUtil.putF(self.commonStrings.START, self, "CategoryLoader(CategoryFactoryInterface categoryFactoryInterface)")
     
 
+    @java_hints(categoryInterface="CategoryInterface")
     def getDoc(self, categoryInterface):
         with self._lock:
             return CategoryLoader.__dict__["_getDoc_unlocked"].__get__(self, CategoryLoader)(categoryInterface)
 
+    @java_hints(categoryInterface="CategoryInterface")
     def _getDoc_unlocked(self, categoryInterface):
         from ab.org.allbinary.business.category.CategoryData import CategoryData
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
@@ -87,10 +92,12 @@ class CategoryLoader(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(categoryInterface="CategoryInterface")
     def get_j1_1(self, categoryInterface):
         with self._lock:
             return CategoryLoader.__dict__["_get_j1_1_unlocked"].__get__(self, CategoryLoader)(categoryInterface)
 
+    @java_hints(categoryInterface="CategoryInterface")
     def _get_j1_1_unlocked(self, categoryInterface):
         from ab.org.allbinary.business.category.CategoryData import CategoryData
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
@@ -110,10 +117,12 @@ class CategoryLoader(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(document="Document")
     def get_j1_2(self, document):
         with self._lock:
             return CategoryLoader.__dict__["_get_j1_2_unlocked"].__get__(self, CategoryLoader)(document)
 
+    @java_hints(document="Document")
     def _get_j1_2_unlocked(self, document):
         from ab.org.allbinary.business.category.CategoryData import CategoryData
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
@@ -142,10 +151,12 @@ class CategoryLoader(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(categoryInterface="CategoryInterface")
     def getAll_j1_1(self, categoryInterface):
         with self._lock:
             return CategoryLoader.__dict__["_getAll_j1_1_unlocked"].__get__(self, CategoryLoader)(categoryInterface)
 
+    @java_hints(categoryInterface="CategoryInterface")
     def _getAll_j1_1_unlocked(self, categoryInterface):
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
         from ab.org.w3c.dom.Document import Document
@@ -161,10 +172,12 @@ class CategoryLoader(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(document="Document")
     def getAll_j1_2(self, document):
         with self._lock:
             return CategoryLoader.__dict__["_getAll_j1_2_unlocked"].__get__(self, CategoryLoader)(document)
 
+    @java_hints(document="Document")
     def _getAll_j1_2_unlocked(self, document):
         from ab.org.allbinary.business.category.CategoryData import CategoryData
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
@@ -183,10 +196,12 @@ class CategoryLoader(object):
             return None
     
 
+    @java_hints(parentCategoryInterface="CategoryInterface", categoryNodeList="NodeList")
     def getAll_j2(self, parentCategoryInterface, categoryNodeList):
         with self._lock:
             return CategoryLoader.__dict__["_getAll_j2_unlocked"].__get__(self, CategoryLoader)(parentCategoryInterface, categoryNodeList)
 
+    @java_hints(parentCategoryInterface="CategoryInterface", categoryNodeList="NodeList")
     def _getAll_j2_unlocked(self, parentCategoryInterface, categoryNodeList):
         from ab.org.allbinary.business.category.CategoryData import CategoryData
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
@@ -196,11 +211,13 @@ class CategoryLoader(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             if categoryNodeList is not None:
-                for index in range(0, categoryNodeList.getLength()):
+                index = 0
+                while index < categoryNodeList.getLength():
                     categoryNode = categoryNodeList.item(index)
-                    if categoryNode is not None and categoryNode.getNodeName().compareTo(CategoryData.getInstance().NAME) == 0:
+                    if categoryNode is not None and java_compare_to(categoryNode.getNodeName(), CategoryData.getInstance().NAME) == 0:
                         categoryInterface = self.categoryFactoryInterface.getInstance(parentCategoryInterface.getHierarchy().getRoot(), parentCategoryInterface, categoryNode)
                         parentCategoryInterface.addChild(categoryInterface)
+                    index += 1
             return parentCategoryInterface
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
@@ -217,10 +234,12 @@ class CategoryLoader(object):
         return super(CategoryLoader, self).getAll(*args)
     
 
+    @java_hints(loadedCategoryInterface="CategoryInterface", categoryNodeList="NodeList")
     def addProperties(self, loadedCategoryInterface, categoryNodeList):
         with self._lock:
             return CategoryLoader.__dict__["_addProperties_unlocked"].__get__(self, CategoryLoader)(loadedCategoryInterface, categoryNodeList)
 
+    @java_hints(loadedCategoryInterface="CategoryInterface", categoryNodeList="NodeList")
     def _addProperties_unlocked(self, loadedCategoryInterface, categoryNodeList):
         from ab.org.allbinary.business.category.CategoryData import CategoryData
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
@@ -232,11 +251,13 @@ class CategoryLoader(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             if categoryNodeList is not None:
-                for index in range(0, categoryNodeList.getLength()):
+                index = 0
+                while index < categoryNodeList.getLength():
                     categoryNode = categoryNodeList.item(index)
-                    if categoryNode is not None and categoryNode.getNodeName().compareTo(CategoryData.getInstance().NAME) == 0:
+                    if categoryNode is not None and java_compare_to(categoryNode.getNodeName(), CategoryData.getInstance().NAME) == 0:
                         categoryPropertiesInterface = CategoryProperties(categoryNode)
                         loadedCategoryInterface.addChildProperty(categoryPropertiesInterface)
+                    index += 1
             return loadedCategoryInterface
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):

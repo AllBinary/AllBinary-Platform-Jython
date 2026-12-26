@@ -15,8 +15,11 @@
 # package org.allbinary.layer.event
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
 
 
@@ -32,6 +35,7 @@ class LayerManagerEvent(AllBinaryEventObject):
         if "crud" not in vars(self): self.crud = None
     
 
+    @java_hints(layerManager="LayerManager", crud="str")
     def __init__(self, layerManager, crud):
         LayerManagerEvent._java_defaults(self)
         from ab.org.allbinary.layer.LayerManager import LayerManager
@@ -45,6 +49,7 @@ class LayerManagerEvent(AllBinaryEventObject):
         return self.layerInterface
     
 
+    @java_hints(layerInterface="AllBinaryLayer")
     def setLayerInterface(self, layerInterface):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         self.layerInterface = layerInterface

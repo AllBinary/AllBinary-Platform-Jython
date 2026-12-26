@@ -15,10 +15,13 @@
 # package org.allbinary.image.gui
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.System import System
 from ab.java.lang.JavaThread import JavaThread
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.media.image.ImageProcessorInputCompositeInterface import ImageProcessorInputCompositeInterface
@@ -43,6 +46,7 @@ class CreateIconImagesJPanel(object):
         if "aboveJButton" not in vars(self): self.aboveJButton = None
     
 
+    @java_hints(imageProcessorInput="ImageProcessorInput")
     def __init__(self, imageProcessorInput):
         CreateIconImagesJPanel._java_defaults(self)
         from ab.org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
@@ -51,9 +55,9 @@ class CreateIconImagesJPanel(object):
         self.initComponents()
         self.imageProcessorInput = imageProcessorInput
         numberStringArray = [None] * (101)
-        numberStringArray[0] = unicode(-1)
+        numberStringArray[0] = java_str(-1)
         for index in range(1, 100):
-            numberStringArray[index] = unicode(index)
+            numberStringArray[index] = java_str(index)
         araster = self.imageProcessorInput.getBufferedImageArray()[0].getAlphaRaster()
         if araster is None:
             print("there is no Alpha channel!!!!!!!!!")
@@ -73,7 +77,7 @@ class CreateIconImagesJPanel(object):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
         _java_listener_owner = self
-        class _JavaListenerN66773(Thread):
+        class _JavaListenerN66773(JavaThread):
             
             
 
@@ -111,7 +115,7 @@ class CreateIconImagesJPanel(object):
                         for index in range(0, len(generatedBufferedImageArray)):
                             filePath = files[index].getAbsolutePath()
                             endIndex = filePath.rfind('\\')
-                            path = filePath[0:endIndex + 1]
+                            path = java_substring(filePath, 0, (_jw if [_jw for _jw in (endIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                             stringMaker.delete(0, stringMaker.length())
                             stringMaker.append(path).append(ANDROID).appendint(width).append(CanvasStrings.getInstance()._PNG)
                             newFilePath = unicode(stringMaker)
@@ -132,6 +136,7 @@ class CreateIconImagesJPanel(object):
         return self.imageProcessorInput
     
 
+    @java_hints(imageProcessorInput="ImageProcessorInput")
     def setImageProcessorInput(self, imageProcessorInput):
         from ab.org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
         self.imageProcessorInput = imageProcessorInput
@@ -145,16 +150,18 @@ class CreateIconImagesJPanel(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "aboveJButtonActionPerformed") else _java_listener_owner).aboveJButtonActionPerformed(evt)
         self.aboveJButton.addActionListener(_JavaListenerN68899()
             )
         layout = GroupLayout(self)
         self.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.aboveJButton).addGap(0, 335, Short.MAX_VALUE)))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(self.aboveJButton).addContainerGap(286, Short.MAX_VALUE)))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.aboveJButton).addGap(0, 335, 32767)))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(self.aboveJButton).addContainerGap(286, 32767)))
     
 
+    @java_hints(evt="ActionEvent")
     def aboveJButtonActionPerformed(self, evt):
         self.process()
 # from java.awt.image.BufferedImage import BufferedImage

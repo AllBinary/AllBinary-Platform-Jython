@@ -15,8 +15,10 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.graphics.paint.Paintable import Paintable
 
 
@@ -29,6 +31,7 @@ class EndGamePaintable(Paintable):
         if "gameCanvas" not in vars(self): self.gameCanvas = None
     
 
+    @java_hints(gameCanvas="AllBinaryGameCanvas")
     def __init__(self, gameCanvas):
         EndGamePaintable._java_defaults(self)
         super(EndGamePaintable, self).__init__()
@@ -36,6 +39,7 @@ class EndGamePaintable(Paintable):
         self.gameCanvas = gameCanvas
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.gameCanvas.paintGameOver(graphics)

@@ -18,6 +18,7 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.tags.StoreValidationTransformTag import StoreValidationTransformTag
 
 
@@ -37,29 +38,29 @@ class BillingAddressTag(StoreValidationTransformTag):
         from ab.org.allbinary.globals.GLOBALS2 import GLOBALS2
         try:
             if self.getCommand() is not None:
-                if self.getCommand().compareTo(GLOBALS2.VIEW) == 0:
+                if java_compare_to(self.getCommand(), GLOBALS2.VIEW) == 0:
                     self.setName("Basic Billing Address View")
                     self.setObjectFile("views.generic.address.billing.ValidationView")
-                elif self.getCommand().compareTo(GLOBALS2.EDIT) == 0:
+                elif java_compare_to(self.getCommand(), GLOBALS2.EDIT) == 0:
                     self.setName("Basic Billing Address View")
                     self.setObjectFile("views.generic.address.billing.EditValidationView")
-                elif self.getCommand().compareTo(GLOBALS2.NEW) == 0:
+                elif java_compare_to(self.getCommand(), GLOBALS2.NEW) == 0:
                     self.setName("Basic Billing Address View")
                     self.setObjectFile("views.generic.address.billing.NewValidationView")
-                elif self.getCommand().compareTo(self.commonStrings.INSERT) == 0:
+                elif java_compare_to(self.getCommand(), self.commonStrings.INSERT) == 0:
                     self.setName("Basic Billing Address View")
                     self.setObjectFile("views.generic.address.billing.AddValidationView")
-                elif self.getCommand().compareTo(self.commonStrings.DELETE) == 0:
+                elif java_compare_to(self.getCommand(), self.commonStrings.DELETE) == 0:
                     self.setName("Basic Billing Address View")
                     self.setObjectFile("views.generic.address.billing.DeleteValidationView")
-                elif self.getCommand().compareTo(BillingAddressData.SELECT) == 0:
+                elif java_compare_to(self.getCommand(), BillingAddressData.SELECT) == 0:
                     self.setName("Basic Billing Address View")
                     self.setObjectFile("views.generic.address.billing.SelectValidationView")
-                elif self.getCommand().compareTo(BillingAddressData.SETTOSHIPPINGADDRESS) == 0:
+                elif java_compare_to(self.getCommand(), BillingAddressData.SETTOSHIPPINGADDRESS) == 0:
                     self.setName("Basic Billing Address View")
                     self.setObjectFile("views.generic.address.billing.SetValidationView")
                 else:
-                    raise Exception("No Such View Command: " + unicode(self.getCommand()))
+                    raise Exception("No Such View Command: " + (_js if [_js for _js in (self.getCommand(),)][0] is not None else "null"))
                 return java_super_call(super(BillingAddressTag, self), "doStartTag")
             raise Exception("Command Null")
         except LicensingException as e:

@@ -15,67 +15,82 @@
 # package org.allbinary.business.user.commerce.inventory.order
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 # Java interface
 class OrderHistoryInterface(object):
     
 
+    @java_hints(value="str")
     def setUserName(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(shippingAddress="StreetAddress")
     def setDefaultShippingAddress(self, shippingAddress):
         from ab.org.allbinary.business.user.address.StreetAddress import StreetAddress
         raise NotImplementedError()
     
 
+    @java_hints(billingAddress="StreetAddress")
     def setBillingAddress(self, billingAddress):
         from ab.org.allbinary.business.user.address.StreetAddress import StreetAddress
         raise NotImplementedError()
     
 
+    @java_hints(payment="Payment")
     def setPaymentInfo(self, payment):
         from ab.org.allbinary.business.user.commerce.money.payment.Payment import Payment
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setShipDate(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setOrderDate(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setTransDate(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setCancelDate(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setStatus(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="Money")
     def setSubTotal(self, value):
         from ab.org.allbinary.business.user.commerce.money.Money import Money
         raise NotImplementedError()
     
 
+    @java_hints(value="Money")
     def setShippingCost(self, value):
         from ab.org.allbinary.business.user.commerce.money.Money import Money
         raise NotImplementedError()
     
 
+    @java_hints(value="Money")
     def setTaxes(self, value):
         from ab.org.allbinary.business.user.commerce.money.Money import Money
         raise NotImplementedError()
     
 
+    @java_hints(value="Money")
     def setTotal(self, value):
         from ab.org.allbinary.business.user.commerce.money.Money import Money
         raise NotImplementedError()

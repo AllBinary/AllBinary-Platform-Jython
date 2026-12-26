@@ -15,9 +15,12 @@
 # package org.allbinary.graphics.j2me
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaThread import JavaThread
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import sys
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
@@ -225,6 +228,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="WindowEvent")
             def windowClosing(self, evt):
                 (self if hasattr(self, "exitForm") else _java_listener_owner).exitForm(evt)
         self.addWindowListener(_JavaListenerN69289()
@@ -235,6 +239,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "jButton2ActionPerformed") else _java_listener_owner).jButton2ActionPerformed(evt)
         self.jButton2.addActionListener(_JavaListenerN69428()
@@ -246,6 +251,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "saveJButtonActionPerformed") else _java_listener_owner).saveJButtonActionPerformed(evt)
         self.saveJButton.addActionListener(_JavaListenerN69604()
@@ -257,6 +263,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "jButton1ActionPerformed") else _java_listener_owner).jButton1ActionPerformed(evt)
         self.jButton1.addActionListener(_JavaListenerN69780()
@@ -268,6 +275,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "openJButtonActionPerformed") else _java_listener_owner).openJButtonActionPerformed(evt)
         self.openJButton.addActionListener(_JavaListenerN69956()
@@ -289,6 +297,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "playJButtonMousePressed") else _java_listener_owner).playJButtonMousePressed(evt)
         self.playJButton.addMouseListener(_JavaListenerN70467()
@@ -300,6 +309,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "stopJjButtonMousePressed") else _java_listener_owner).stopJjButtonMousePressed(evt)
         self.stopJjButton.addMouseListener(_JavaListenerN70643()
@@ -314,6 +324,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="ChangeEvent")
             def stateChanged(self, evt):
                 (self if hasattr(self, "jTabbedPaneStateChanged") else _java_listener_owner).jTabbedPaneStateChanged(evt)
         self.jTabbedPane.addChangeListener(_JavaListenerN70986()
@@ -331,6 +342,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "fileJMenuActionPerformed") else _java_listener_owner).fileJMenuActionPerformed(evt)
         self.fileJMenu.addActionListener(_JavaListenerN71425()
@@ -341,6 +353,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "newJMenuItemActionPerformed") else _java_listener_owner).newJMenuItemActionPerformed(evt)
         self.newJMenuItem.addActionListener(_JavaListenerN71564()
@@ -352,6 +365,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "openJMenuItemActionPerformed") else _java_listener_owner).openJMenuItemActionPerformed(evt)
         self.openJMenuItem.addActionListener(_JavaListenerN71740()
@@ -363,6 +377,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "saveJMenuItemMousePressed") else _java_listener_owner).saveJMenuItemMousePressed(evt)
         self.saveJMenuItem.addMouseListener(_JavaListenerN71916()
@@ -376,6 +391,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "exportJMenuItem1ActionPerformed") else _java_listener_owner).exportJMenuItem1ActionPerformed(evt)
         self.exportJMenuItem1.addActionListener(_JavaListenerN72159()
@@ -387,6 +403,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "exitJMenuItemActionPerformed") else _java_listener_owner).exitJMenuItemActionPerformed(evt)
         self.exitJMenuItem.addActionListener(_JavaListenerN72335()
@@ -400,6 +417,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "zoomInJMenuItemMousePressed") else _java_listener_owner).zoomInJMenuItemMousePressed(evt)
         self.zoomInJMenuItem.addMouseListener(_JavaListenerN72578()
@@ -411,6 +429,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "zoomOutJMenuItemMousePressed") else _java_listener_owner).zoomOutJMenuItemMousePressed(evt)
         self.zoomOutJMenuItem.addMouseListener(_JavaListenerN72754()
@@ -424,6 +443,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "explodeAllJMenuItemMousePressed") else _java_listener_owner).explodeAllJMenuItemMousePressed(evt)
         self.explodeAllJMenuItem.addMouseListener(_JavaListenerN72997()
@@ -436,6 +456,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "frameJMenuActionPerformed") else _java_listener_owner).frameJMenuActionPerformed(evt)
         self.frameJMenu.addActionListener(_JavaListenerN73210()
@@ -460,6 +481,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "centerJMenuItemActionPerformed") else _java_listener_owner).centerJMenuItemActionPerformed(evt)
         self.centerJMenuItem.addActionListener(_JavaListenerN73838()
@@ -473,6 +495,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "autoExplodeJMenuItemMousePressed") else _java_listener_owner).autoExplodeJMenuItemMousePressed(evt)
         self.autoExplodeJMenuItem.addMouseListener(_JavaListenerN74081()
@@ -486,6 +509,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "jMenuItem1ActionPerformed") else _java_listener_owner).jMenuItem1ActionPerformed(evt)
         self.jMenuItem1.addActionListener(_JavaListenerN74324()
@@ -497,6 +521,7 @@ class MyFrame(object):
             
             
 
+            @java_hints(evt="MouseEvent")
             def mousePressed(self, evt):
                 (self if hasattr(self, "autoRotateGenerationJMenuItemMousePressed") else _java_listener_owner).autoRotateGenerationJMenuItemMousePressed(evt)
         self.autoRotateGenerationJMenuItem.addMouseListener(_JavaListenerN74500()
@@ -513,6 +538,7 @@ class MyFrame(object):
         self.pack()
     
 
+    @java_hints(evt="MouseEvent")
     def explodeAllJMenuItemMousePressed(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
         from ab.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService import MyCanvasEventService
@@ -523,6 +549,7 @@ class MyFrame(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "explodeAllJMenuItemMousePressed", e)
     
 
+    @java_hints(evt="MouseEvent")
     def autoExplodeJMenuItemMousePressed(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
         from ab.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService import MyCanvasEventService
@@ -533,70 +560,87 @@ class MyFrame(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "autoExplodeJMenuItemMousePressed", e)
     
 
+    @java_hints(evt="MouseEvent")
     def stopJjButtonMousePressed(self, evt):
         self.getSelectedWorkArea().stop()
     
 
+    @java_hints(evt="MouseEvent")
     def playJButtonMousePressed(self, evt):
         self.getSelectedWorkArea().play()
     
 
+    @java_hints(evt="MouseEvent")
     def autoRotateGenerationJMenuItemMousePressed(self, evt):
         self.rotateJDialog.setVisible(True)
     
 
+    @java_hints(evt="MouseEvent")
     def zoomOutJMenuItemMousePressed(self, evt):
         self.getSelectedWorkArea().changeZoom(-1)
     
 
+    @java_hints(evt="MouseEvent")
     def zoomInJMenuItemMousePressed(self, evt):
         self.getSelectedWorkArea().changeZoom(1)
     
 
+    @java_hints(evt="ActionEvent")
     def openJMenuItemActionPerformed(self, evt):
         self.openGraphics()
     
 
+    @java_hints(evt="ActionEvent")
     def exportJMenuItem1ActionPerformed(self, evt):
         self.export()
     
 
+    @java_hints(evt="MouseEvent")
     def saveJMenuItemMousePressed(self, evt):
         self.save()
     
 
+    @java_hints(evt="ChangeEvent")
     def jTabbedPaneStateChanged(self, evt):
         self.updateSelectedWorkArea()
     
 
+    @java_hints(evt="ActionEvent")
     def frameJMenuActionPerformed(self, evt):
         pass
     
 
+    @java_hints(evt="ActionEvent")
     def exitJMenuItemActionPerformed(self, evt):
         __import__("ab.java.lang.System", fromlist=["System"]).System.exit(0)
     
 
+    @java_hints(evt="ActionEvent")
     def newJMenuItemActionPerformed(self, evt):
         self.newGraphics()
     
 
+    @java_hints(evt="ActionEvent")
     def fileJMenuActionPerformed(self, evt):
         pass
     
 
+    @java_hints(evt="WindowEvent")
     def exitForm(self, evt):
         __import__("ab.java.lang.System", fromlist=["System"]).System.exit(0)
     
 
+    @java_hints(evt="ActionEvent")
     def openJButtonActionPerformed(self, evt):
         self.openGraphics()
     
 
+    @java_hints(evt="ActionEvent")
     def jButton2ActionPerformed(self, evt):
         self.newGraphics()
     
 
+    @java_hints(evt="ActionEvent")
     def centerJMenuItemActionPerformed(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
         from ab.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService import MyCanvasEventService
@@ -607,14 +651,17 @@ class MyFrame(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "centerJMenuItemActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def saveJButtonActionPerformed(self, evt):
         self.save()
     
 
+    @java_hints(evt="ActionEvent")
     def jButton1ActionPerformed(self, evt):
         self.export()
     
 
+    @java_hints(evt="ActionEvent")
     def jMenuItem1ActionPerformed(self, evt):
         try:
             self.getSelectedWorkArea().autoMirror()
@@ -622,6 +669,7 @@ class MyFrame(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "centerJMenuItemActionPerformed", e)
     
 
+    @java_hints(files="list[File]")
     def onFiles(self, files):
         from ab.java.io.File import File
         from ab.org.allbinary.dom.DomHelper import DomHelper
@@ -630,7 +678,7 @@ class MyFrame(object):
         from ab.org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface import WorkAreaJPanelInterface
         from ab.org.w3c.dom.Document import Document
         try:
-            self.logUtil.putF("Reading: " + unicode(files), self, "onFiles")
+            self.logUtil.putF("Reading: " + java_str(files), self, "onFiles")
             for index in range(0, len(files)):
                 document = DomHelper.getInstance().createDocument(files[index])
                 workAreaJPanel = WorkAreaJPanel(WorkAreaDom(document), self.getSize())
@@ -671,10 +719,10 @@ class MyFrame(object):
         from ab.org.w3c.dom.Document import Document
         try:
             workAreaJPanel = self.jTabbedPane.getSelectedComponent()
-            file = File(MyFrame.SAVE_PATH + "/" + workAreaJPanel.getName() + self.JAVAEXTENSION)
+            file = File((MyFrame.SAVE_PATH if MyFrame.SAVE_PATH is not None else "null") + "/" + (_js if [_js for _js in (workAreaJPanel.getName(),)][0] is not None else "null") + (self.JAVAEXTENSION if self.JAVAEXTENSION is not None else "null"))
             document = workAreaJPanel.toDocument()
-            self.logUtil.putF("Export: " + DomHelper.getInstance().toString(document), self, "exportJMenuItem1ActionPerformed")
-            self.xslHelper.export(file, unicode(MyFrame.TEMPLATE_EXPORT_PATH) + "/" + self.JAVA_TEMPLATE, document)
+            self.logUtil.putF("Export: " + (_js if [_js for _js in (DomHelper.getInstance().toString(document),)][0] is not None else "null"), self, "exportJMenuItem1ActionPerformed")
+            self.xslHelper.export(file, (MyFrame.TEMPLATE_EXPORT_PATH if MyFrame.TEMPLATE_EXPORT_PATH is not None else "null") + "/" + (self.JAVA_TEMPLATE if self.JAVA_TEMPLATE is not None else "null"), document)
         except Exception as e:
             if LOGGING.contains(LOGGING.MENUEVENT):
                 self.guiLog.put(self.commonStrings.EXCEPTION, self, "export", e)
@@ -687,17 +735,18 @@ class MyFrame(object):
         from ab.org.allbinary.log.LOGGING import LOGGING
         try:
             workAreaJPanel = self.jTabbedPane.getSelectedComponent()
-            DomHelper.getInstance().save(File(MyFrame.SAVE_PATH + "/" + workAreaJPanel.getName() + self.SAVEEXTENSION), workAreaJPanel.toDocument())
+            DomHelper.getInstance().save(File((MyFrame.SAVE_PATH if MyFrame.SAVE_PATH is not None else "null") + "/" + (_js if [_js for _js in (workAreaJPanel.getName(),)][0] is not None else "null") + (self.SAVEEXTENSION if self.SAVEEXTENSION is not None else "null")), workAreaJPanel.toDocument())
         except Exception as e:
             if LOGGING.contains(LOGGING.MENUEVENT):
                 self.guiLog.put(self.commonStrings.EXCEPTION, self, self.commonStrings.SAVE, e)
     
 
     # throws Exception
+    @java_hints(hashMap="HashMap")
     def onHashMap(self, hashMap):
         from ab.java.util.HashMap import HashMap
-        angleIncrementInteger = hashMap.get(unicode(0))
-        totalRotationInteger = hashMap.get(unicode(1))
+        angleIncrementInteger = hashMap.get((0))
+        totalRotationInteger = hashMap.get((1))
         self.getSelectedWorkArea().autoRotate(int(angleIncrementInteger), int(totalRotationInteger))
     
 
@@ -718,11 +767,12 @@ class MyFrame(object):
     
 
     # throws Exception
+    @java_hints(newCanvasInterface="WorkAreaJPanelInterface")
     def add(self, newCanvasInterface):
         from ab.org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface import WorkAreaJPanelInterface
         from ab.org.allbinary.log.LOGGING import LOGGING
         try:
-            MyFrame.numberOfWorkAreas += 1
+            MyFrame.numberOfWorkAreas = MyFrame.numberOfWorkAreas + 1 if MyFrame.numberOfWorkAreas != 2147483647 else -2147483648
             if MyFrame.numberOfWorkAreas == MyFrame.MAXWORKAREAS:
                 raise Exception()
             self.jTabbedPane.addTab(newCanvasInterface.getName(), newCanvasInterface)
@@ -735,19 +785,23 @@ class MyFrame(object):
                 self.guiLog.put(self.commonStrings.EXCEPTION, self, "addNewCanvas", e)
     
 
+    @java_hints(keyEvent="KeyEvent")
     def keyPressed(self, keyEvent):
         self.getSelectedWorkArea().keyPressed(keyEvent)
     
 
+    @java_hints(keyEvent="KeyEvent")
     def keyReleased(self, keyEvent):
         pass
     
 
+    @java_hints(keyEvent="KeyEvent")
     def keyTyped(self, keyEvent):
         pass
     
 
     @staticmethod
+    @java_hints(args="list[str]")
     def main(args):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
@@ -806,12 +860,12 @@ class MyFrame(object):
 
 
 def _MyFrame_SAVE_PATH():
-    return unicode(MyFrame.PATH) + "/save"
+    return (MyFrame.PATH if MyFrame.PATH is not None else "null") + "/save"
 
 lazy_static(MyFrame, "SAVE_PATH", _MyFrame_SAVE_PATH)
 
 def _MyFrame_TEMPLATE_EXPORT_PATH():
-    return unicode(MyFrame.PATH) + "/templates/export"
+    return (MyFrame.PATH if MyFrame.PATH is not None else "null") + "/templates/export"
 
 lazy_static(MyFrame, "TEMPLATE_EXPORT_PATH", _MyFrame_TEMPLATE_EXPORT_PATH)
 

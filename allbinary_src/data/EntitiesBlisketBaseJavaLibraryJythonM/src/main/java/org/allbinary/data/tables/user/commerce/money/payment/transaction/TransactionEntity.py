@@ -15,12 +15,14 @@
 # package org.allbinary.data.tables.user.commerce.money.payment.transaction
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import datetime
 from ab.java.util.Calendar import Calendar
-from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 from ab.org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionEntityInterface import TransactionEntityInterface
@@ -47,6 +49,7 @@ class TransactionEntity(object):
         self.setTableName(self.tableName)
     
 
+    @java_hints(userName="str", orderNumber="str")
     def remove(self, userName, orderNumber):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.user.UserData import UserData
@@ -66,6 +69,7 @@ class TransactionEntity(object):
                 self.logUtil.put(self.commonStrings.FAILURE, self, "remove", e)
     
 
+    @java_hints(userName="str", orderNumber="str", paymentTransactionInterface="PaymentTransactionInterface")
     def add(self, userName, orderNumber, paymentTransactionInterface):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -78,7 +82,7 @@ class TransactionEntity(object):
             values.add(userName)
             values.addAllList(paymentTransactionInterface.toVector())
             calendar = Calendar.getInstance()
-            time = unicode(unicode(int(calendar.getTimeInMillis())))
+            time = java_new_string(unicode(int(calendar.getTimeInMillis())))
             values.add(time)
             values.add(time)
             java_super_call(super(TransactionEntity, self), "insert", values)

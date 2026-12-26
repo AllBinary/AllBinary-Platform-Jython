@@ -15,11 +15,13 @@
 # package org.allbinary.business.user.commerce.inventory.order
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import datetime
-from ab.java.util.Calendar import Calendar
 from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.business.user.commerce.inventory.order.Order import Order
@@ -72,6 +74,7 @@ class OrderHistory(object):
             OrderHistory._constructor2_2(self, *args)
     
 
+    @java_hints(basketInterface="BasketInterface")
     def _constructor1(self, basketInterface):
         OrderHistory._java_defaults(self)
         from ab.org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
@@ -79,6 +82,7 @@ class OrderHistory(object):
         OrderHistory._init_fields(self)
     
 
+    @java_hints(basketInterface="BasketInterface", orderHistory="OrderHistory")
     def _constructor2_1(self, basketInterface, orderHistory):
         OrderHistory._java_defaults(self)
         from ab.org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
@@ -103,6 +107,7 @@ class OrderHistory(object):
         java_super_call(super(OrderHistory, self), "setStoreCancelComments", orderHistory.getStoreCancelComments())
     
 
+    @java_hints(basketInterface="BasketInterface", orderHistoryHashMap="HashMap")
     def _constructor2_2(self, basketInterface, orderHistoryHashMap):
         OrderHistory._java_defaults(self)
         from ab.org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
@@ -153,60 +158,73 @@ class OrderHistory(object):
         java_super_call(super(OrderHistory, self), "setStoreCancelComments", orderHistoryHashMap.get(OrderData.STORECANCELCOMMENT))
     
 
+    @java_hints(value="str")
     def setUserName(self, value):
         self.userName = value
     
 
+    @java_hints(shippingAddress="StreetAddress")
     def setDefaultShippingAddress(self, shippingAddress):
         from ab.org.allbinary.business.user.address.StreetAddress import StreetAddress
         self.shippingAddress = shippingAddress
     
 
+    @java_hints(billingAddress="StreetAddress")
     def setBillingAddress(self, billingAddress):
         from ab.org.allbinary.business.user.address.StreetAddress import StreetAddress
         self.billingAddress = billingAddress
     
 
+    @java_hints(payment="Payment")
     def setPaymentInfo(self, payment):
         from ab.org.allbinary.business.user.commerce.money.payment.Payment import Payment
         self.payment = payment
     
 
+    @java_hints(value="str")
     def setShipDate(self, value):
         self.shipDate = value
     
 
+    @java_hints(value="str")
     def setOrderDate(self, value):
         self.orderDate = value
     
 
+    @java_hints(value="str")
     def setTransDate(self, value):
         self.transDate = value
     
 
+    @java_hints(value="str")
     def setCancelDate(self, value):
         self.cancelDate = value
     
 
+    @java_hints(value="str")
     def setStatus(self, value):
         self.status = value
     
 
+    @java_hints(value="Money")
     def setSubTotal(self, value):
         from ab.org.allbinary.business.user.commerce.money.Money import Money
         self.subTotal = value
     
 
+    @java_hints(value="Money")
     def setShippingCost(self, value):
         from ab.org.allbinary.business.user.commerce.money.Money import Money
         self.shippingCost = value
     
 
+    @java_hints(value="Money")
     def setTaxes(self, value):
         from ab.org.allbinary.business.user.commerce.money.Money import Money
         self.taxes = value
     
 
+    @java_hints(value="Money")
     def setTotal(self, value):
         from ab.org.allbinary.business.user.commerce.money.Money import Money
         self.total = value
@@ -307,6 +325,7 @@ class OrderHistory(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
         from ab.java.util.HashMap import HashMap

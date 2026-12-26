@@ -15,8 +15,10 @@
 # package org.allbinary.animation.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.image.ImageAnimation import ImageAnimation
 
 
@@ -39,6 +41,7 @@ class ImageSegmentAnimation(ImageAnimation):
         if "sequenceArray" not in vars(self): self.sequenceArray = None
     
 
+    @java_hints(image="Image", sequenceArray="list[int]", animationBehavior="AnimationBehavior")
     def __init__(self, image, sequenceArray, animationBehavior):
         ImageSegmentAnimation._java_defaults(self)
         from ab.javax.microedition.lcdui.Image import Image
@@ -62,6 +65,7 @@ class ImageSegmentAnimation(ImageAnimation):
         self.circularIndexUtil.previous()
     
 
+    @java_hints(index="int")
     def setFrame(self, index):
         self.circularIndexUtil.setIndex(index)
     
@@ -74,6 +78,7 @@ class ImageSegmentAnimation(ImageAnimation):
         return self.circularIndexUtil.getSize()
     
 
+    @java_hints(sequenceArray="list[int]")
     def setSequence(self, sequenceArray):
         self.sequenceArray = sequenceArray
     
@@ -82,6 +87,7 @@ class ImageSegmentAnimation(ImageAnimation):
         return self.sequenceArray
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass
@@ -91,6 +97,7 @@ class ImageSegmentAnimation(ImageAnimation):
         return self.startX
     
 
+    @java_hints(startX="int")
     def setStartX(self, startX):
         self.startX = startX
     
@@ -99,6 +106,7 @@ class ImageSegmentAnimation(ImageAnimation):
         return self.startY
     
 
+    @java_hints(startY="int")
     def setStartY(self, startY):
         self.startY = startY
     
@@ -107,6 +115,7 @@ class ImageSegmentAnimation(ImageAnimation):
         return self.drawWidth
     
 
+    @java_hints(drawWidth="int")
     def setDrawWidth(self, drawWidth):
         self.drawWidth = drawWidth
     
@@ -115,6 +124,7 @@ class ImageSegmentAnimation(ImageAnimation):
         return self.drawHeight
     
 
+    @java_hints(drawHeight="int")
     def setDrawHeight(self, drawHeight):
         self.drawHeight = drawHeight
 # from javax.microedition.lcdui.Graphics import Graphics

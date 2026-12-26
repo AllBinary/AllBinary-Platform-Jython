@@ -15,8 +15,10 @@
 # package org.allbinary.game.paint
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.graphics.paint.StatePaintable import StatePaintable
 
 
@@ -36,6 +38,7 @@ class BasicGameDemoPaintable(StatePaintable):
         self.currentStatePaintable = NullPaintable.getInstance()
     
 
+    @java_hints(mainDemoStatePaintable="Paintable", ownershipPaintable="Paintable", helpPaintableInterface="Paintable")
     def __init__(self, mainDemoStatePaintable, ownershipPaintable, helpPaintableInterface):
         BasicGameDemoPaintable._java_defaults(self)
         from ab.org.allbinary.graphics.paint.NullPaintable import NullPaintable
@@ -48,6 +51,7 @@ class BasicGameDemoPaintable(StatePaintable):
         self.helpPaintableInterface = helpPaintableInterface
     
 
+    @java_hints(state="int")
     def setState(self, state):
         if state == 0:
             self.setCurrentStatePaintable(self.getMainDemoStatePaintable())
@@ -57,6 +61,7 @@ class BasicGameDemoPaintable(StatePaintable):
             self.setCurrentStatePaintable(self.ownershipPaintable)
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.getCurrentStatePaintable().paint(graphics)
@@ -67,6 +72,7 @@ class BasicGameDemoPaintable(StatePaintable):
         return self.helpPaintableInterface
     
 
+    @java_hints(currentStatePaintable="Paintable")
     def setCurrentStatePaintable(self, currentStatePaintable):
         from ab.org.allbinary.graphics.paint.Paintable import Paintable
         self.currentStatePaintable = currentStatePaintable

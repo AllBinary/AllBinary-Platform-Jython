@@ -15,8 +15,10 @@
 # package org.allbinary.media.graphics.geography.pathfinding
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBaseInterface import PathFindingNodeCostInfoFactoryBaseInterface
 
 
@@ -26,11 +28,13 @@ class PathFindingNodeCostInfoFactoryInterface(PathFindingNodeCostInfoFactoryBase
     
 
     # throws Exception
+    @java_hints(comingFromGeographicMapCellPosition="GeographicMapCellPosition", geographicMapCellPosition="GeographicMapCellPosition", costFromStart="long", costToEnd="long")
     def getInstance_j4(self, comingFromGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         raise NotImplementedError()
     
 
+    @java_hints(comingFromGeographicMapCellPosition="GeographicMapCellPosition", geographicMapCellPosition="GeographicMapCellPosition")
     def getInstance_j2(self, comingFromGeographicMapCellPosition, geographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         raise NotImplementedError()
@@ -41,6 +45,7 @@ class PathFindingNodeCostInfoFactoryInterface(PathFindingNodeCostInfoFactoryBase
         return super(PathFindingNodeCostInfoFactoryInterface, self).getInstance(*args)
     
 
+    @java_hints(comingFromGeographicMapCellPosition="GeographicMapCellPosition", geographicMapCellPosition="GeographicMapCellPosition")
     def getTotalCost(self, comingFromGeographicMapCellPosition, geographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         raise NotImplementedError()

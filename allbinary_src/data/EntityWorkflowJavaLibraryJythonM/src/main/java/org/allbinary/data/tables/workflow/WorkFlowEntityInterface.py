@@ -15,8 +15,10 @@
 # package org.allbinary.data.tables.workflow
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.data.tables.BasicDataTableInterface import BasicDataTableInterface
 
 
@@ -25,12 +27,14 @@ from ab.org.allbinary.data.tables.BasicDataTableInterface import BasicDataTableI
 class WorkFlowEntityInterface(BasicDataTableInterface):
     
 
+    @java_hints(storeName="str")
     def get_j1(self, storeName):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         raise NotImplementedError()
     
 
     # throws Exception, LicensingException
+    @java_hints(name="str", storeName="str")
     def get_j2(self, name, storeName):
         from ab.org.allbinary.logic.control.workflow.WorkFlowInterface import WorkFlowInterface
         from ab.org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
@@ -42,15 +46,18 @@ class WorkFlowEntityInterface(BasicDataTableInterface):
         return super(WorkFlowEntityInterface, self).get(*args)
     
 
+    @java_hints(name="str", storeName="str")
     def delete(self, name, storeName):
         raise NotImplementedError()
     
 
+    @java_hints(values="BasicArrayList")
     def insert(self, values):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         raise NotImplementedError()
     
 
+    @java_hints(updatedValues="HashMap")
     def update(self, updatedValues):
         from ab.java.util.HashMap import HashMap
         raise NotImplementedError()

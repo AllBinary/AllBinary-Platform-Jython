@@ -14,10 +14,12 @@
 # package org.allbinary.game.input.form
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.input.form.BuildingRTSFormInput import BuildingRTSFormInput
 
 
@@ -34,6 +36,7 @@ class BuildingAdvancedRTSFormInput(BuildingRTSFormInput):
         self.BUILD_BUILDING_RTS_LAYER_EVENT = RTSLayerEvent(NullPathFindingLayer.NULL_PATH_FINDING_LAYER)
     
 
+    @java_hints(groupInterface="list[Group]", isUnitProducer="bool")
     def __init__(self, groupInterface, isUnitProducer):
         BuildingAdvancedRTSFormInput._java_defaults(self)
         from ab.org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
@@ -48,6 +51,7 @@ class BuildingAdvancedRTSFormInput(BuildingRTSFormInput):
     
 
     # throws Exception
+    @java_hints(allBinaryGameLayerManager="AllBinaryGameLayerManager")
     def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager):
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
@@ -68,6 +72,7 @@ class BuildingAdvancedRTSFormInput(BuildingRTSFormInput):
     
 
     # throws Exception
+    @java_hints(rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerInterface="RTSLayer")
     def isBuildAttemptValid(self, rtsPlayerLayerInterface, layerInterface):
         from ab.org.allbinary.game.layer.AdvancedPlayerOwnedRTSLayers import AdvancedPlayerOwnedRTSLayers
         from ab.org.allbinary.game.layer.AdvancedRTSPlayerLayerInterface import AdvancedRTSPlayerLayerInterface
@@ -78,7 +83,7 @@ class BuildingAdvancedRTSFormInput(BuildingRTSFormInput):
         advancedRTSPlayerLayerInterface = rtsPlayerLayerInterface
         advancedPlayerOwnedRTSLayers = advancedRTSPlayerLayerInterface.getAdvancedPlayerOwnedRTSLayers()
         totalHouses = advancedPlayerOwnedRTSLayers.getHouseList().size()
-        if totalHouses < 1 and layerInterface.getName().indexOf(" House") < 0:
+        if totalHouses < 1 and layerInterface.getName().find(" House") < 0:
             rtsPlayerLayerInterface.add(ErrorSound.getInstance())
             if not (rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()):
                 GameNotificationEventHandler.getInstance().fireEvent(self.atLeastOneHouseGameNotificationEvent)
@@ -87,6 +92,7 @@ class BuildingAdvancedRTSFormInput(BuildingRTSFormInput):
     
 
     # throws Exception
+    @java_hints(rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerManager="AllBinaryLayerManager", layerInterface="RTSLayer")
     def add(self, rtsPlayerLayerInterface, layerManager, layerInterface):
         from ab.org.allbinary.game.layer.AdvancedRTSPlayerLayerInterface import AdvancedRTSPlayerLayerInterface
         from ab.org.allbinary.game.layer.RTSLayer import RTSLayer

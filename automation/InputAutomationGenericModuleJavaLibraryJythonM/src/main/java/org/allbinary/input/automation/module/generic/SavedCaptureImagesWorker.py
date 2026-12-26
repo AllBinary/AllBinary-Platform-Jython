@@ -15,10 +15,13 @@
 # package org.allbinary.input.automation.module.generic
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaThread import JavaThread
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.input.media.image.capture.CaptureWorkerInterface import CaptureWorkerInterface
@@ -47,6 +50,7 @@ class SavedCaptureImagesWorker(object):
         if "savedCaptureGenericProfileDataWorkerType" not in vars(self): self.savedCaptureGenericProfileDataWorkerType = None
     
 
+    @java_hints(savedCaptureGenericProfileDataWorkerType="SavedCaptureGenericProfileDataWorkerType")
     def __init__(self, savedCaptureGenericProfileDataWorkerType):
         SavedCaptureImagesWorker._java_defaults(self)
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.SavedCaptureGenericProfileDataWorkerType import SavedCaptureGenericProfileDataWorkerType
@@ -60,6 +64,7 @@ class SavedCaptureImagesWorker(object):
     
 
     # throws Exception
+    @java_hints(thread="JavaThread")
     def setThread(self, thread):
         pass
     
@@ -72,10 +77,12 @@ class SavedCaptureImagesWorker(object):
         return self.running
     
 
+    @java_hints(running="bool")
     def setRunning(self, running):
         with self._lock:
             return SavedCaptureImagesWorker.__dict__["_setRunning_unlocked"].__get__(self, SavedCaptureImagesWorker)(running)
 
+    @java_hints(running="bool")
     def _setRunning_unlocked(self, running):
         self.running = running
     
@@ -102,17 +109,17 @@ class SavedCaptureImagesWorker(object):
                 filePathStringBuffer.append(LongUtil.fillIn(unicode(frame)))
                 filePathStringBuffer.append(MediaDataFactory.getInstance().JPG.getExtension())
                 filePath = unicode(filePathStringBuffer)
-                self.logUtil.putF("Loading Image File Path: " + filePath, self, self.commonStrings.RUN)
+                self.logUtil.putF("Loading Image File Path: " + (filePath if filePath is not None else "null"), self, self.commonStrings.RUN)
                 file = File(filePath)
                 if java_predicate(file, "isFile"):
                     bufferedImage = ImageIO.read(file)
-                    SavedCaptureImagesWorker.index += 1
+                    SavedCaptureImagesWorker.index = SavedCaptureImagesWorker.index + 1 if SavedCaptureImagesWorker.index != 9223372036854775807 else -9223372036854775808
                     CapturedBufferedImagesCacheSingleton.getInstance().add(BufferedImageFrameCacheable(bufferedImage, frame))
                     capturedImageEvent = CapturedImageWorkerResultsEvent(self, frame, bufferedImage)
                     self.fireEvent(capturedImageEvent)
                 else:
-                    self.logUtil.putF("Could Not Load File: " + filePath, self, self.commonStrings.RUN)
-                self.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, self.commonStrings.RUN)
+                    self.logUtil.putF("Could Not Load File: " + (filePath if filePath is not None else "null"), self, self.commonStrings.RUN)
+                self.logUtil.putF((_js if [_js for _js in (CommonLabels.getInstance().ELAPSED,)][0] is not None else "null") + java_str(timeHelper.getElapsedTNT()), self, self.commonStrings.RUN)
                 self.setRunning(False)
             self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
         except Exception as e:

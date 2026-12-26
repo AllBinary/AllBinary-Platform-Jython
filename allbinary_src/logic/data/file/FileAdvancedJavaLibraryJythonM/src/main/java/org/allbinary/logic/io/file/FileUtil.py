@@ -15,9 +15,12 @@
 # package org.allbinary.logic.io.file
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import os
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
@@ -55,6 +58,7 @@ class FileUtil(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(inputStream="InputStream", file="AbFile")
     def write_j2_1(self, inputStream, file):
         from ab.java.io.InputStream import InputStream
         from ab.org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
@@ -65,6 +69,7 @@ class FileUtil(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(inputStream="InputStream", dataOutputStream="AbDataOutputStream")
     def write_j2_2(self, inputStream, dataOutputStream):
         from ab.java.io.InputStream import InputStream
         from ab.org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
@@ -77,6 +82,7 @@ class FileUtil(object):
     
 
     # throws Exception
+    @java_hints(inputStream="InputStream", dataOutputStream="AbDataOutputStream", buffer="list[int]")
     def write_j3(self, inputStream, dataOutputStream, buffer):
         from ab.java.io.InputStream import InputStream
         from ab.org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
@@ -90,6 +96,7 @@ class FileUtil(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(dataInputStream="AbFileInputStream", dataOutputStream="AbDataOutputStream")
     def copy_j2_1(self, dataInputStream, dataOutputStream):
         from ab.org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
         from ab.org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
@@ -103,13 +110,14 @@ class FileUtil(object):
     
 
     # throws Exception
+    @java_hints(file="AbFile", path="AbPath", realPath="AbPath", cloud="str")
     def fixPath(self, file, path, realPath, cloud):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        beginIndex = file.getPath().indexOf(cloud) + len(cloud)
-        endIndex = file.getPath().indexOf(file.getName())
-        fixedPathString = unicode(realPath.toFileSystemString()) + file.getPath().substring(beginIndex, endIndex)
+        beginIndex = file.getPath().find(cloud) + len(cloud)
+        endIndex = file.getPath().find(file.getName())
+        fixedPathString = (_js if [_js for _js in (realPath.toFileSystemString(),)][0] is not None else "null") + (_js if [_js for _js in (java_substring(file.getPath(), beginIndex, endIndex),)][0] is not None else "null")
         fixedPath = AbPath(fixedPathString, StringUtil.getInstance().EMPTY_STRING)
         self.directory.create(fixedPath)
         string = fixedPath.toFileSystemString()
@@ -121,12 +129,14 @@ class FileUtil(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(file="AbFile", path="AbPath", realPath="AbPath", cloud="str")
     def copyToCloud_j4_1(self, file, path, realPath, cloud):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         self.copyToCloud(file, path, realPath, cloud, False, False)
     
 
     # throws Exception
+    @java_hints(file="AbFile", path="AbPath", realPath="AbPath", cloud="str", overwriteNewer="bool", overwriteAll="bool")
     def copyToCloud_j6(self, file, path, realPath, cloud, overwriteNewer, overwriteAll):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
@@ -164,12 +174,14 @@ class FileUtil(object):
     
 
     # throws Exception
+    @java_hints(file="AbFile", outFile="AbFile")
     def copyToCloud_j2(self, file, outFile):
         self.copyToCloud(file, outFile, False, False)
     
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(file="AbFile", outFile="AbFile", overwriteNewer="bool", overwriteAll="bool")
     def copyToCloud_j4_2(self, file, outFile, overwriteNewer, overwriteAll):
         from ab.org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
         from ab.org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
@@ -213,6 +225,7 @@ class FileUtil(object):
     
 
     # throws Exception
+    @java_hints(fromFile="AbFile", toFile="AbFile", overwriteNewer="bool", overwriteAll="bool")
     def copyPrepare(self, fromFile, toFile, overwriteNewer, overwriteAll):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonLabels import CommonLabels
@@ -256,11 +269,13 @@ class FileUtil(object):
     
 
     # throws Exception
+    @java_hints(fromFile="AbFile", toFile="AbFile")
     def copyFile_j2(self, fromFile, toFile):
         self.copyFile(fromFile, toFile, False, False)
     
 
     # throws Exception
+    @java_hints(fromFile="AbFile", toFile="AbFile", overwriteNewer="bool", overwriteAll="bool")
     def copyFile_j4(self, fromFile, toFile, overwriteNewer, overwriteAll):
         from ab.org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
         from ab.org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
@@ -299,6 +314,7 @@ class FileUtil(object):
     
 
     @staticmethod
+    @java_hints(fromFile="AbFile")
     def getNewDirectory(fromFile):
         from ab.org.allbinary.logic.io.file.FilePathData import FilePathData
         from ab.org.allbinary.logic.io.AbIOSystem import AbIOSystem
@@ -309,12 +325,13 @@ class FileUtil(object):
             separatorChar = AbPathData.getInstance().SEPARATOR
         lastIndex = newDirectory.rfind(separatorChar)
         if lastIndex >= len(newDirectory):
-            newDirectory = newDirectory[0:len(newDirectory) - 1]
+            newDirectory = java_substring(newDirectory, 0, (_jw if [_jw for _jw in (len(newDirectory) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             lastIndex = newDirectory.rfind(separatorChar)
-        return newDirectory[lastIndex:len(newDirectory)]
+        return java_substring(newDirectory, lastIndex, len(newDirectory))
     
 
     # throws Exception
+    @java_hints(fromDirectoryAbPath="AbPath", toDirectoryAbPath="AbPath", overwriteNewer="bool", overwriteAll="bool", current="int", total="int")
     def copyDirectoryPortion(self, fromDirectoryAbPath, toDirectoryAbPath, overwriteNewer, overwriteAll, current, total):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
@@ -326,7 +343,7 @@ class FileUtil(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         file = AbFile.createAbFileFromAbPath(fromDirectoryAbPath)
         if not (java_predicate(file, "isDirectory")):
-            raise Exception("Not a directory: " + unicode(file.getPath()))
+            raise Exception("Not a directory: " + (_js if [_js for _js in (file.getPath(),)][0] is not None else "null"))
         fileList = self.directory.search(file, True)
         size = fileList.size()
         stringBuffer = StringMaker()
@@ -334,9 +351,9 @@ class FileUtil(object):
         stringBuffer.append(file.getPath())
         stringBuffer.append(" Total: ")
         stringBuffer.appendint(size)
-        portion = int(size / total) + 1
-        start = portion * current
-        end = start + portion
+        portion = (_jw if [_jw for _jw in (java_idiv(size, total) + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        start = (_jw if [_jw for _jw in (portion * current,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        end = (_jw if [_jw for _jw in (start + portion,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if end > size:
             end = size
         stringBuffer.append(" Section: ")
@@ -352,15 +369,16 @@ class FileUtil(object):
                 pass
             else:
                 path = AbPath(nextFile.getPath(), StringUtil.getInstance().EMPTY_STRING).getPath()
-                beginIndex = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(fromDirectoryAbPath.getPath())
-                if path.indexOf(URLGLOBALS.getWebappPath()) < 0:
-                    beginIndex -= __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(AbPath(URLGLOBALS.getWebappPath(), StringUtil.getInstance().EMPTY_STRING).getPath())
-                newPath = unicode(toDirectoryAbPath.toFileSystemString()) + path.substring(beginIndex)
+                beginIndex = len(fromDirectoryAbPath.getPath())
+                if path.find(URLGLOBALS.getWebappPath()) < 0:
+                    beginIndex = (_jw if [_jw for _jw in (beginIndex - len(AbPath(URLGLOBALS.getWebappPath(), StringUtil.getInstance().EMPTY_STRING).getPath()),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                newPath = (_js if [_js for _js in (toDirectoryAbPath.toFileSystemString(),)][0] is not None else "null") + (_js if [_js for _js in (java_substring(path, beginIndex),)][0] is not None else "null")
                 toFile = AbFile.createAbFileFromAbPath(AbPath(newPath, StringUtil.getInstance().EMPTY_STRING))
                 self.copyFile(nextFile, toFile, overwriteNewer, overwriteAll)
     
 
     # throws Exception
+    @java_hints(fromFile="AbFile", to="AbFile")
     def copyDirectory(self, fromFile, to):
         from ab.org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
@@ -379,9 +397,9 @@ class FileUtil(object):
                 stringBuffer.append(to.getPath())
                 self.logUtil.putF(unicode(stringBuffer), FileUtil.getInstance(), "copyDirectory")
             newDirectory = FileUtil.getNewDirectory(fromFile)
-            newDirectoryAbPath = AbPath(unicode(to.getPath() + AbPathData.getInstance().SEPARATOR) + newDirectory, StringUtil.getInstance().EMPTY_STRING)
+            newDirectoryAbPath = AbPath((_js if [_js for _js in (to.getPath(),)][0] is not None else "null") + (_js if [_js for _js in (AbPathData.getInstance().SEPARATOR,)][0] is not None else "null") + (newDirectory if newDirectory is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
             if not (self.directory.create(newDirectoryAbPath)):
-                raise Exception("Failed to create directory: " + unicode(newDirectoryAbPath))
+                raise Exception("Failed to create directory: " + java_str(newDirectoryAbPath))
             fileArray = FileWrapperUtil.wrapFiles(fromFile.listFiles())
             size = len(fileArray)
             if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
@@ -415,10 +433,12 @@ class FileUtil(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(fromAbPath="AbPath", to="AbPath")
     def copy_j2_2(self, fromAbPath, to):
         with self._lock:
             return FileUtil.__dict__["_copy_j2_2_unlocked"].__get__(self, FileUtil)(fromAbPath, to)
 
+    @java_hints(fromAbPath="AbPath", to="AbPath")
     def _copy_j2_2_unlocked(self, fromAbPath, to):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
@@ -468,7 +488,7 @@ class FileUtil(object):
                         stringBuffer.append(toLocationFile.getPath())
                         self.logUtil.putF(unicode(stringBuffer), FileUtil.getInstance(), COPY)
             elif java_predicate(fromLocationFile, "isDirectory") and java_predicate(toLocationFile, "isDirectory"):
-                if fromAbPath.toFileSystemString().charAt(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(fromAbPath.toFileSystemString()) - 1) == os.sep:
+                if fromAbPath.toFileSystemString()[(_jw if [_jw for _jw in (len(fromAbPath.toFileSystemString()) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] == os.sep:
                     if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
                         self.logUtil.putF("Copying subdirectories", FileUtil.getInstance(), COPY)
                     fileArray = FileWrapperUtil.wrapFiles(fromLocationFile.listFiles())
@@ -510,18 +530,20 @@ class FileUtil(object):
         return super(FileUtil, self).copy(*args)
     
 
+    @java_hints(file="AbFile", skipFiles="list[str]")
     def shouldSkip(self, file, skipFiles):
         size = len(skipFiles)
         skipFile = None
         for index in range(0, size):
             skipFile = skipFiles[index]
-            if file.getPath().compareTo(skipFile) == 0:
+            if java_compare_to(file.getPath(), skipFile) == 0:
                 return True
         return False
     
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(filePath="str", string="str")
     def write_j2_3(self, filePath, string):
         from ab.java.io.OutputStream import OutputStream
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
@@ -536,7 +558,7 @@ class FileUtil(object):
             fileInputStreamFactory = FileStreamFactory.getInstance()
             fileOutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, filePath)
             dataOutputStream = AbDataOutputStream(fileOutputStream)
-            dataOutputStream.write(list(string.encode()), 0, len(string))
+            dataOutputStream.write(java_get_bytes(string), 0, len(string))
             dataOutputStream.flush()
         finally:
             StreamUtil.getInstance().close(dataOutputStream)
@@ -553,6 +575,7 @@ class FileUtil(object):
         return super(FileUtil, self).write(*args)
     
 
+    @java_hints(file="AbFile", max="int", byteArray1="list[int]")
     def loadFileAsList(self, file, max, byteArray1):
         from ab.org.allbinary.logic.io.file.FileUtil2 import FileUtil2
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList

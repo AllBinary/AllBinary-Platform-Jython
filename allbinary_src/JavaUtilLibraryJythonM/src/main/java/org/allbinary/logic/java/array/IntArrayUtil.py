@@ -15,7 +15,10 @@
 # package org.allbinary.logic.java.array
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class IntArrayUtil(object):
@@ -27,6 +30,7 @@ class IntArrayUtil(object):
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(array="list[int]")
     def toString_j1_1(array):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         stringBuffer = StringMaker()
@@ -39,23 +43,25 @@ class IntArrayUtil(object):
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(array="list[list[int]]")
     def toString_j1_2(array):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         stringBuffer = StringMaker()
         for index in range(0, len(array)):
             stringBuffer.append("{")
             for index2 in range(0, len(array[index])):
-                stringBuffer.appendint(int(array[index][index2]))
-                if index2 < len(array[index]) - 1:
+                stringBuffer.appendint(array[index][index2])
+                if index2 < (_jw if [_jw for _jw in (len(array[index]) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                     stringBuffer.append(", ")
             stringBuffer.append("}")
-            if index < len(array) - 1:
+            if index < (_jw if [_jw for _jw in (len(array) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                 stringBuffer.append(", \n")
         return unicode(stringBuffer)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(array="list[list[list[int]]]")
     def toString_j1_3(array):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         stringBuffer = StringMaker()
@@ -64,14 +70,14 @@ class IntArrayUtil(object):
             for index2 in range(0, len(array[index])):
                 stringBuffer.append("{")
                 for index3 in range(0, len(array[index][index2])):
-                    stringBuffer.appendint(int(array[index][index2][index3]))
-                    if index3 < len(array[index][index2]) - 1:
+                    stringBuffer.appendint(array[index][index2][index3])
+                    if index3 < (_jw if [_jw for _jw in (len(array[index][index2]) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                         stringBuffer.append(", ")
                 stringBuffer.append("}")
-                if index2 < len(array[index]) - 1:
+                if index2 < (_jw if [_jw for _jw in (len(array[index]) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                     stringBuffer.append(", ")
             stringBuffer.append("}")
-            if index < len(array) - 1:
+            if index < (_jw if [_jw for _jw in (len(array) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                 stringBuffer.append(", \n")
         return unicode(stringBuffer)
 

@@ -15,10 +15,12 @@
 # package org.allbinary.logic.io.file.directory
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.logic.io.file.visitor.IncludeFileExtensionsBooleanFileVisitor import IncludeFileExtensionsBooleanFileVisitor
 
 
@@ -37,6 +39,7 @@ class DirectoryOrIncludeFileExtensionBooleanFileVisitor(IncludeFileExtensionsBoo
             DirectoryOrIncludeFileExtensionBooleanFileVisitor._constructor2(self, *args)
     
 
+    @java_hints(filterStringBasicArrayList="BasicArrayList")
     def _constructor1(self, filterStringBasicArrayList):
         DirectoryOrIncludeFileExtensionBooleanFileVisitor._java_defaults(self)
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -45,6 +48,7 @@ class DirectoryOrIncludeFileExtensionBooleanFileVisitor(IncludeFileExtensionsBoo
         self.includesString = None
     
 
+    @java_hints(filterStringBasicArrayList="BasicArrayList", includesString="str")
     def _constructor2(self, filterStringBasicArrayList, includesString):
         DirectoryOrIncludeFileExtensionBooleanFileVisitor._java_defaults(self)
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -53,11 +57,12 @@ class DirectoryOrIncludeFileExtensionBooleanFileVisitor(IncludeFileExtensionsBoo
         self.includesString = includesString
     
 
+    @java_hints(file="AbFile")
     def visit(self, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         if java_predicate(file, "isDirectory"):
             return True
-        if self.includesString is None or file.getAbsolutePath().indexOf(self.includesString) >= 0:
+        if self.includesString is None or file.getAbsolutePath().find(self.includesString) >= 0:
             return java_super_call(super(DirectoryOrIncludeFileExtensionBooleanFileVisitor, self), "visit", file)
         else:
             return False

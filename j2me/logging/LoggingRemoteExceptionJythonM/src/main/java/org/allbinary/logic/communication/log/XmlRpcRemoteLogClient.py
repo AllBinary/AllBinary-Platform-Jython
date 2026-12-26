@@ -15,9 +15,12 @@
 # package org.allbinary.logic.communication.log
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.System import System
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.communication.xmlrpc.XmlRpcAbeClient import XmlRpcAbeClient
 
 
@@ -31,6 +34,7 @@ class XmlRpcRemoteLogClient(XmlRpcAbeClient):
         self.noCrypt = NoCrypt()
     
 
+    @java_hints(clientInfo="AbeClientInformationInterface")
     def __init__(self, clientInfo):
         XmlRpcRemoteLogClient._java_defaults(self)
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
@@ -39,6 +43,7 @@ class XmlRpcRemoteLogClient(XmlRpcAbeClient):
     
 
     # throws Exception
+    @java_hints(anyType="object")
     def get(self, anyType):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         from ab.org.apache.xmlrpc.XmlRpcClient import XmlRpcClient
@@ -52,18 +57,18 @@ class XmlRpcRemoteLogClient(XmlRpcAbeClient):
             param = BasicArrayListD()
             serverUrl = self.getClientInfo().getLicenseServer(self.getServer())
             index = serverUrl.rfind("/")
-            serverUrl = serverUrl[0:index + 1] + "logservssl.php"
+            serverUrl = (_js if [_js for _js in (java_substring(serverUrl, 0, (_jw if [_jw for _jw in (index + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)),)][0] is not None else "null") + "logservssl.php"
             xmlRpcClient = XmlRpcClient(serverUrl)
             self.setClient(xmlRpcClient)
             xmlRpcClient.setBasicAuthentication(StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING)
             hashtable = anyType
             param.add(hashtable)
             result = xmlRpcClient.executeWithCrypt(self.getRemoteMethod(), param, self.noCrypt)
-            print(unicode(CommonLabels.getInstance().RESULT_ + CommonSeps.getInstance().NEW_LINE) + unicode(result))
+            print((_js if [_js for _js in (CommonLabels.getInstance().RESULT_,)][0] is not None else "null") + (_js if [_js for _js in (CommonSeps.getInstance().NEW_LINE,)][0] is not None else "null") + (_js if [_js for _js in (unicode(result),)][0] is not None else "null"))
             return result
         except OSError as e:
             print("IOException Trying Other Servers")
-            if not (unicode(e).startsWith(self.HOST_NOT_RESOLVED)):
+            if not (unicode(e).startswith(self.HOST_NOT_RESOLVED)):
                 return self.tryAnother(anyType)
             else:
                 raise Exception(self.HOST_NOT_RESOLVED_MSG)

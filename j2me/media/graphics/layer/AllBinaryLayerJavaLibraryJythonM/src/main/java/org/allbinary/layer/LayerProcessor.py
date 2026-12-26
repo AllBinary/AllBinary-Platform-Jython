@@ -15,7 +15,9 @@
 # package org.allbinary.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.layer.LayerProcessorInterface import LayerProcessorInterface
 
 
@@ -27,17 +29,20 @@ class LayerProcessor(LayerProcessorInterface):
         if "layerManager" not in vars(self): self.layerManager = None
     
 
+    @java_hints(layerManager="LayerManager")
     def __init__(self, layerManager):
         LayerProcessor._init_fields(self)
         self.layerManager = layerManager
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager", layerInterface="AllBinaryLayer", index="int")
     def processAt(self, allBinaryLayerManager, layerInterface, index):
         raise Exception(self.commonStrings.NOT_IMPLEMENTED)
     
 
     # throws Exception
+    @java_hints(layerInterface="AllBinaryLayer")
     def isProcessorLayer(self, layerInterface):
         raise Exception(self.commonStrings.NOT_IMPLEMENTED)
     
@@ -47,6 +52,7 @@ class LayerProcessor(LayerProcessorInterface):
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def process(self, allBinaryLayerManager):
         layerManager = self.getLayerManager()
         size = layerManager.getSize()

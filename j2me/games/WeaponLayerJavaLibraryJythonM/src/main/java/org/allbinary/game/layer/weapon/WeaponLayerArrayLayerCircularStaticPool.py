@@ -15,7 +15,9 @@
 # package org.allbinary.game.layer.weapon
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -26,7 +28,7 @@ class WeaponLayerArrayLayerCircularStaticPool(object):
         from ab.org.allbinary.util.CircularIndexUtil import CircularIndexUtil
         self.MAX = 5
         self.circularIndexUtil = CircularIndexUtil.createInstance(self.MAX)
-        self.WEAPONLAYER_ARRAY = [None] * (self.MAX * 2)
+        self.WEAPONLAYER_ARRAY = [None] * (((((self.MAX * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         self.TWO_WEAPONLAYER_ARRAY = [None] * (self.MAX)
         self.THREE_WEAPONLAYER_ARRAY = [None] * (self.MAX)
 
@@ -49,6 +51,7 @@ class WeaponLayerArrayLayerCircularStaticPool(object):
         self.THREE_WEAPONLAYER_ARRAY = self.THREE_WEAPONLAYER_ARRAY
     
 
+    @java_hints(size="int")
     def getWeaponLayerArrays(self, size):
         if size == 1:
             return self.WEAPONLAYER_ARRAY
@@ -60,6 +63,7 @@ class WeaponLayerArrayLayerCircularStaticPool(object):
     
 
     # throws Exception
+    @java_hints(size="int")
     def getInstanceArray(self, size):
         weaponLayerArray = self.getWeaponLayerArrays(size)[self.circularIndexUtil.getIndex()]
         self.circularIndexUtil.next()

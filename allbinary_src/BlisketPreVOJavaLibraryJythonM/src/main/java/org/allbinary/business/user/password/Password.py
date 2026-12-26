@@ -15,8 +15,11 @@
 # package org.allbinary.business.user.password
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import random
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class Password(object):
@@ -27,11 +30,13 @@ class Password(object):
         if "password" not in vars(self): self.password = None
     
 
+    @java_hints(password="str")
     def __init__(self, password):
         Password._init_fields(self)
         self.password = password
     
 
+    @java_hints(value="str")
     def set(self, value):
         self.password = value
     
@@ -50,7 +55,7 @@ class Password(object):
         try:
             valid = True
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VALIDATION):
-                self.logUtil.putF("Password: " + self.password, self, commonStrings.IS_VALID)
+                self.logUtil.putF("Password: " + (self.password if self.password is not None else "null"), self, commonStrings.IS_VALID)
             if not (StringValidationUtil.getInstance().isValidRequired(self.password, 6, UserData.MAXLEN)):
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VALIDATION):
                     self.logUtil.putF("Password is invalid", self, commonStrings.IS_VALID)
@@ -72,13 +77,14 @@ class Password(object):
         return stringUtil.EMPTY_STRING
     
 
+    @java_hints(secret="str")
     def toVector(self, secret):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
         from ab.org.allbinary.logic.control.crypt.SuperCrypt import SuperCrypt
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         self.password = StringUtil.getInstance().getNonNull(self.password)
-        random = random.Random().nextInt(SuperCrypt.KEYMAX)
+        random = random.Random().randrange(SuperCrypt.KEYMAX)
         vector = BasicArrayListD()
         vector.add(unicode(int(random)))
         vector.add(secret)
@@ -86,6 +92,7 @@ class Password(object):
         return vector
     
 
+    @java_hints(secret="str")
     def toHashMap(self, secret):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.entry.EntryData import EntryData
@@ -95,7 +102,7 @@ class Password(object):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         self.password = StringUtil.getInstance().getNonNull(self.password)
         values = StdUtil.getInstance().createHashMap()
-        random = random.Random().nextInt(SuperCrypt.KEYMAX)
+        random = random.Random().randrange(SuperCrypt.KEYMAX)
         values.put(EntryData.getInstance().ENCRYPTION, unicode(int(random)))
         values.put(UserData.SECRET, secret)
         values.put(UserData.PASSWORD, SuperCrypt(random).encrypt(self.password))

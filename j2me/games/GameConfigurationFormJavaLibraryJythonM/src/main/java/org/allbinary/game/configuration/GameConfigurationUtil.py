@@ -15,7 +15,10 @@
 # package org.allbinary.game.configuration
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -42,6 +45,7 @@ class GameConfigurationUtil(object):
     
 
     # throws Exception
+    @java_hints(gameOptionsForm="GameOptionsForm", gauge="GameConfigurationGauge")
     def change(self, gameOptionsForm, gauge):
         from ab.org.allbinary.game.configuration.GameConfigurationSingleton import GameConfigurationSingleton
         self.update(gauge)
@@ -51,6 +55,7 @@ class GameConfigurationUtil(object):
     
 
     # throws Exception
+    @java_hints(gauge="GameConfigurationGauge")
     def update(self, gauge):
         from ab.org.allbinary.game.configuration.GameConfigurationSingleton import GameConfigurationSingleton
         from ab.org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
@@ -63,14 +68,15 @@ class GameConfigurationUtil(object):
         stringBuffer.append(self.GAUGE_UPDATE)
         stringBuffer.append(gameConfiguration.getName())
         stringBuffer.append(self.FROM)
-        stringBuffer.appendint(int(int(gameConfiguration.getValue())))
+        stringBuffer.appendint(int(gameConfiguration.getValue()))
         stringBuffer.append(self.TO)
-        stringBuffer.appendint(int(int(value)))
+        stringBuffer.appendint(int(value))
         self.logUtil.putF(unicode(stringBuffer), self, self.commonStrings.UPDATE)
         gameConfiguration.setValue(value)
     
 
     # throws Exception
+    @java_hints(gauge="GameConfigurationGauge")
     def setDefault(self, gauge):
         from ab.org.allbinary.game.configuration.GameConfigurationSingleton import GameConfigurationSingleton
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -80,13 +86,14 @@ class GameConfigurationUtil(object):
         stringBuffer.append("Gauge Default: ")
         stringBuffer.append(gameConfiguration.getName())
         stringBuffer.append(self.TO)
-        stringBuffer.appendint(int(int(gameConfiguration.getDefaultValue())))
+        stringBuffer.appendint(int(gameConfiguration.getDefaultValue()))
         self.logUtil.putF(unicode(stringBuffer), self, "setDefault")
-        gauge.setValue(int(gameConfiguration.getDefaultValue()) - int(gameConfiguration.getMinValue()))
+        gauge.setValue((_jw if [_jw for _jw in (int(gameConfiguration.getDefaultValue()) - int(gameConfiguration.getMinValue()),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         gameConfiguration.setValue(gameConfiguration.getDefaultValue())
     
 
     # throws Exception
+    @java_hints(gameOptionsForm="GameOptionsForm", gameConfiguration="GameConfiguration")
     def updateChallange(self, gameOptionsForm, gameConfiguration):
         from ab.org.allbinary.game.configuration.GameConfigurationSingleton import GameConfigurationSingleton
         from ab.org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
@@ -94,7 +101,7 @@ class GameConfigurationUtil(object):
         from ab.javax.microedition.lcdui.Item import Item
         gameConfigurationSingleton = GameConfigurationSingleton.getInstance()
         gameConfigurationCentral = GameConfigurationCentral.getInstance()
-        if gameConfiguration == gameConfigurationCentral.CHALLENGE_LEVEL:
+        if gameConfiguration is gameConfigurationCentral.CHALLENGE_LEVEL:
             self.logUtil.putF(self.commonStrings.START, self, "updateChallange")
             gameConfigurationCentral.COLLIDE_DAMAGE.setValue(gameConfiguration.getValue())
             gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.setValue(gameConfiguration.getValue())
@@ -107,21 +114,21 @@ class GameConfigurationUtil(object):
                     gauge = item
                     name = item.getLabel()
                     nextGameConfiguration = gameConfigurationSingleton.getInstanceByName(name)
-                    if nextGameConfiguration == gameConfigurationCentral.COLLIDE_DAMAGE:
-                        gauge.setValue(int(gameConfigurationCentral.COLLIDE_DAMAGE.getValue()) - int(gameConfiguration.getMinValue()))
-                    elif nextGameConfiguration == gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL:
-                        gauge.setValue(int(gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue()) - int(gameConfiguration.getMinValue()))
-                    elif nextGameConfiguration == gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL:
-                        gauge.setValue(int(gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue()) - int(gameConfiguration.getMinValue()))
-                    elif nextGameConfiguration == gameConfigurationCentral.SPEED_CHALLENGE_LEVEL:
-                        gauge.setValue(int(gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue()) - int(gameConfiguration.getMinValue()))
+                    if nextGameConfiguration is gameConfigurationCentral.COLLIDE_DAMAGE:
+                        gauge.setValue((_jw if [_jw for _jw in (int(gameConfigurationCentral.COLLIDE_DAMAGE.getValue()) - int(gameConfiguration.getMinValue()),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                    elif nextGameConfiguration is gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL:
+                        gauge.setValue((_jw if [_jw for _jw in (int(gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue()) - int(gameConfiguration.getMinValue()),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                    elif nextGameConfiguration is gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL:
+                        gauge.setValue((_jw if [_jw for _jw in (int(gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue()) - int(gameConfiguration.getMinValue()),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                    elif nextGameConfiguration is gameConfigurationCentral.SPEED_CHALLENGE_LEVEL:
+                        gauge.setValue((_jw if [_jw for _jw in (int(gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue()) - int(gameConfiguration.getMinValue()),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
     def updateCompetitionValue(self):
         from ab.org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
         self.logUtil.putF(self.commonStrings.START, self, "updateCompetitionValue")
         gameConfigurationCentral = GameConfigurationCentral.getInstance()
-        self.COMPETITION_VALUE = int(gameConfigurationCentral.COLLIDE_DAMAGE.getValue()) + int(gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue()) + int(gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue()) + int(gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue())
+        self.COMPETITION_VALUE = (_jw if [_jw for _jw in (int(gameConfigurationCentral.COLLIDE_DAMAGE.getValue()) + int(gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue()) + int(gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue()) + int(gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue()),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         self.COMPETITION_VALUE = (int(self.COMPETITION_VALUE) >> (int(2) & 31))
     
 

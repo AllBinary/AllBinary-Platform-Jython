@@ -15,8 +15,11 @@
 # package org.allbinary.logic.communication.xmlrpc
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class XmlRpcAbeClient(object):
@@ -42,7 +45,7 @@ class XmlRpcAbeClient(object):
         self.TRYING = "Trying Server #"
         self.SEP = CommonLabels.getInstance().COLON_SEP
         self.CLIENT_INFO = "Client Info: \n"
-        self.RESULT = CommonLabels.getInstance().RESULT_ + CommonSeps.getInstance().NEW_LINE
+        self.RESULT = java_str(CommonLabels.getInstance().RESULT_) + java_str(CommonSeps.getInstance().NEW_LINE)
         self.INVALID = "License data is Invalid Trying Other Servers"
         self.EXCEPTION_IN_CLIENT = "Exception in client"
         self.SERVER_REPORTED_ERROR = "Server reported error"
@@ -53,6 +56,7 @@ class XmlRpcAbeClient(object):
         self.myRandomFactory = MyRandomFactory.getInstance()
     
 
+    @java_hints(clientInfo="AbeClientInformationInterface", remoteMethod="str")
     def __init__(self, clientInfo, remoteMethod):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
@@ -76,6 +80,7 @@ class XmlRpcAbeClient(object):
     
 
     # throws Exception
+    @java_hints(anyType="object")
     def get(self, anyType):
         from ab.org.allbinary.logic.NullUtil import NullUtil
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
@@ -84,9 +89,10 @@ class XmlRpcAbeClient(object):
     
 
     # throws Exception
+    @java_hints(anyType="object")
     def tryAnother(self, anyType):
         if self.getServer() < self.getMaxServers():
-            self.setServer(self.getServer() + 1)
+            self.setServer((_jw if [_jw for _jw in (self.getServer() + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         else:
             self.setServer(0)
         if self.getServer() != self.getStart() and not (self.isIsDone()):
@@ -106,6 +112,7 @@ class XmlRpcAbeClient(object):
         return self.client
     
 
+    @java_hints(client="XmlRpcClient")
     def setClient(self, client):
         from ab.org.apache.xmlrpc.XmlRpcClient import XmlRpcClient
         self.client = client
@@ -115,6 +122,7 @@ class XmlRpcAbeClient(object):
         return self.server
     
 
+    @java_hints(server="int")
     def setServer(self, server):
         self.server = server
     
@@ -123,6 +131,7 @@ class XmlRpcAbeClient(object):
         return self.start
     
 
+    @java_hints(start="int")
     def setStart(self, start):
         self.start = start
     
@@ -131,6 +140,7 @@ class XmlRpcAbeClient(object):
         return self.maxServers
     
 
+    @java_hints(maxServers="int")
     def setMaxServers(self, maxServers):
         self.maxServers = maxServers
     
@@ -139,6 +149,7 @@ class XmlRpcAbeClient(object):
         return self.isDone
     
 
+    @java_hints(isDone="bool")
     def setIsDone(self, isDone):
         self.isDone = isDone
     

@@ -15,7 +15,10 @@
 # package org.allbinary.util
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -28,6 +31,7 @@ class CircularIndexUtil(object):
         self.size = 0
     
 
+    @java_hints(index="int", size="int")
     def __init__(self, index, size):
         from ab.jsinterop.annotations.JsConstructor import JsConstructor
         CircularIndexUtil._init_fields(self)
@@ -40,7 +44,7 @@ class CircularIndexUtil(object):
         if self.index >= self.lastIndex:
             self.index = 0
         else:
-            self.index += 1
+            self.index = self.index + 1 if self.index != 2147483647 else -2147483648
         return self.index
     
 
@@ -49,10 +53,11 @@ class CircularIndexUtil(object):
         if self.index < 1:
             self.index = self.lastIndex
         else:
-            self.index -= 1
+            self.index = self.index - 1 if self.index != -2147483648 else 2147483647
         return self.index
     
 
+    @java_hints(index="int")
     def setIndex(self, index):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         if index > self.lastIndex:
@@ -66,21 +71,24 @@ class CircularIndexUtil(object):
     
 
     @staticmethod
+    @java_hints(max="int")
     def createInstance(max):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         return CircularIndexUtil(0, max)
     
 
     @staticmethod
+    @java_hints(index="int", max="int")
     def createInstanceAt(index, max):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         return CircularIndexUtil(index, max)
     
 
+    @java_hints(size="int")
     def setSize(self, size):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         self.size = size
-        self.lastIndex = size - 1
+        self.lastIndex = (_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         self.index = 0
     
 

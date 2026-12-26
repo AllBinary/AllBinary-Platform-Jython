@@ -15,8 +15,11 @@
 # package org.allbinary.time
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import time
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class TimeDelayHelper(object):
@@ -27,6 +30,7 @@ class TimeDelayHelper(object):
         if "delay" not in vars(self): self.delay = 0
     
 
+    @java_hints(delay="int")
     def __init__(self, delay):
         TimeDelayHelper._init_fields(self)
         self.delay = delay
@@ -35,35 +39,39 @@ class TimeDelayHelper(object):
 
     def isTimeTNT(self):
         currentTime = int(time.time() * 1000)
-        if currentTime - self.startTime > self.delay:
+        if (_jw if [_jw for _jw in (currentTime - self.startTime,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000) > self.delay:
             self.startTime = currentTime
             return True
         return False
     
 
+    @java_hints(delay="int")
     def isTimeSinceTNT(self, delay):
         currentTime = int(time.time() * 1000)
-        if currentTime - self.startTime > delay:
+        if (_jw if [_jw for _jw in (currentTime - self.startTime,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000) > delay:
             self.startTime = currentTime
             return True
         return False
     
 
+    @java_hints(currentTime="long")
     def isTime(self, currentTime):
-        if currentTime - self.startTime > self.delay:
+        if (_jw if [_jw for _jw in (currentTime - self.startTime,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000) > self.delay:
             self.startTime = currentTime
             return True
         return False
     
 
+    @java_hints(currentTime="long")
     def isTimeWithoutReset(self, currentTime):
-        if currentTime - self.startTime > self.delay:
+        if (_jw if [_jw for _jw in (currentTime - self.startTime,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000) > self.delay:
             return True
         return False
     
 
+    @java_hints(delay="int", currentTime="long")
     def isTimeSince(self, delay, currentTime):
-        if currentTime - self.startTime > self.delay:
+        if (_jw if [_jw for _jw in (currentTime - self.startTime,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000) > self.delay:
             self.startTime = currentTime
             return True
         return False
@@ -73,10 +81,12 @@ class TimeDelayHelper(object):
         return int(time.time() * 1000) - self.startTime
     
 
+    @java_hints(currentTime="long")
     def getElapsed(self, currentTime):
-        return currentTime - self.startTime
+        return (_jw if [_jw for _jw in (currentTime - self.startTime,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
     
 
+    @java_hints(currentTime="long", time="long")
     def isElapsed(self, currentTime, time):
         if self.getElapsed(currentTime) > time:
             return True
@@ -84,6 +94,7 @@ class TimeDelayHelper(object):
             return False
     
 
+    @java_hints(time="long")
     def isElapsedTNT(self, time):
         if self.getElapsedTNT() > time:
             return True
@@ -91,6 +102,7 @@ class TimeDelayHelper(object):
             return False
     
 
+    @java_hints(startTime="long")
     def setStartTime(self, startTime):
         self.startTime = startTime
     
@@ -117,6 +129,7 @@ class TimeDelayHelper(object):
         return False
     
 
+    @java_hints(currentTime="long")
     def toStringAt(self, currentTime):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.logic.string.StringUtil import StringUtil

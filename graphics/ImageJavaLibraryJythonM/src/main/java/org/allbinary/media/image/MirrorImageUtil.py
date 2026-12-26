@@ -15,8 +15,10 @@
 # package org.allbinary.media.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -38,6 +40,7 @@ class MirrorImageUtil(object):
         MirrorImageUtil._init_fields(self)
     
 
+    @java_hints(bufferedImage="BufferedImage", verticle="bool", horizontal="bool")
     def getImage(self, bufferedImage, verticle, horizontal):
         self.logUtil.putF("Starting", self, "getImage")
         newBufferedImage = self.imageUtil.create(bufferedImage.getWidth(None), bufferedImage.getHeight(None))
@@ -57,22 +60,23 @@ class MirrorImageUtil(object):
         return newBufferedImage
     
 
+    @java_hints(bufferedImage="BufferedImage", verticle="bool", horizontal="bool")
     def getImages(self, bufferedImage, verticle, horizontal):
         width = bufferedImage.getWidth()
         height = bufferedImage.getHeight()
         cellHeight = height
         cellWidth = height
-        numberOfFramesPerOrientation = int(width / cellWidth)
+        numberOfFramesPerOrientation = java_idiv(width, cellWidth)
         numberOfFrames = numberOfFramesPerOrientation
         if verticle:
-            numberOfFrames *= 2
+            numberOfFrames = (_jw if [_jw for _jw in (numberOfFrames * 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if horizontal:
-            numberOfFrames *= 2
+            numberOfFrames = (_jw if [_jw for _jw in (numberOfFrames * 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         self.logUtil.putF("numberOfFramesPerOrientation: " + unicode(numberOfFramesPerOrientation) + " numberOfFrames: " + unicode(numberOfFrames), self, "getImages")
         bufferedImageArray = [None] * (numberOfFrames)
         y = 0
         for index in range(0, numberOfFramesPerOrientation):
-            x = index * cellWidth
+            x = (_jw if [_jw for _jw in (index * cellWidth,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             bufferedImageArray[index] = bufferedImage.getSubimage(x, y, cellWidth, cellHeight)
         for index in range(0, numberOfFramesPerOrientation):
             bufferedImageArray[index + numberOfFramesPerOrientation] = self.getImage(bufferedImageArray[index], verticle, horizontal)

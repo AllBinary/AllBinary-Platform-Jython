@@ -15,7 +15,10 @@
 # package org.allbinary.business.user.commerce.money.payment.types
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class TenderType(object):
@@ -24,13 +27,15 @@ class TenderType(object):
         if "name" not in vars(self): self.name = None
     
 
+    @java_hints(name="str")
     def __init__(self, name):
         TenderType._init_fields(self)
         self.name = name
     
 
+    @java_hints(tenderType="TenderType")
     def isEqual(self, tenderType):
-        if ((unicode(self) > unicode(tenderType)) - (unicode(self) < unicode(tenderType))) == 0:
+        if java_compare_to(unicode(self), unicode(tenderType)) == 0:
             return True
         else:
             return False

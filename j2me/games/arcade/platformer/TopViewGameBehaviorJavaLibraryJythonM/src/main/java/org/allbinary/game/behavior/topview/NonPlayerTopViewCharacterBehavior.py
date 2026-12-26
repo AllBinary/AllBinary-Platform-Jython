@@ -15,8 +15,10 @@
 # package org.allbinary.game.behavior.topview
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.behavior.topview.TopViewCharacterBehavior import TopViewCharacterBehavior
 
 
@@ -40,6 +42,7 @@ class NonPlayerTopViewCharacterBehavior(TopViewCharacterBehavior):
     
 
     # throws Exception
+    @java_hints(layer="AllBinaryLayer", direction="Direction", x="int", y="int", geographicMapInterfaceArray="list[BasicGeographicMap]", geographicMapCellTypeArray="list[GeographicMapCellType]", geographicMapCellPosition="GeographicMapCellPosition")
     def terrainEvent(self, layer, direction, x, y, geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition):
         from ab.org.allbinary.direction.Direction import Direction
         from ab.org.allbinary.direction.DirectionFactory import DirectionFactory
@@ -56,9 +59,9 @@ class NonPlayerTopViewCharacterBehavior(TopViewCharacterBehavior):
         if geographicMapCellPosition.getColumn() > 0 and geographicMapCellPosition.getColumn() < maxColumns:
             nextTerrainGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
             geographicMapCellPositionFactory = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory()
-            if direction == DirectionFactory.getInstance().LEFT:
+            if direction is DirectionFactory.getInstance().LEFT:
                 nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(geographicMapCellPosition.getColumn() - 1, geographicMapCellPosition.getRow())
-            elif direction == DirectionFactory.getInstance().RIGHT:
+            elif direction is DirectionFactory.getInstance().RIGHT:
                 nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(geographicMapCellPosition.getColumn() + 1, geographicMapCellPosition.getRow())
             self.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, nextTerrainGeographicMapCellPosition)
             hasSolidBlock = self.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
@@ -67,6 +70,7 @@ class NonPlayerTopViewCharacterBehavior(TopViewCharacterBehavior):
                 TerrainEventHandler.getInstance(layer).fireEvent(terrainEvent)
     
 
+    @java_hints(layer="AllBinaryLayer", geographicMapInterfaceArray="list[BasicGeographicMap]", x="int", y="int")
     def terrainMove(self, layer, geographicMapInterfaceArray, x, y):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap

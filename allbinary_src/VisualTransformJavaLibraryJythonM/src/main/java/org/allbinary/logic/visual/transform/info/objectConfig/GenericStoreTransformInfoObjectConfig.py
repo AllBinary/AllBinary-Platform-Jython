@@ -15,8 +15,11 @@
 # package org.allbinary.logic.visual.transform.info.objectConfig
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig import TransformInfoObjectConfig
 
 
@@ -40,6 +43,7 @@ class GenericStoreTransformInfoObjectConfig(TransformInfoObjectConfig):
             GenericStoreTransformInfoObjectConfig._constructor4(self, *args)
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoInterface="TransformInfoInterface")
     def _constructor2(self, abeClientInformation, transformInfoInterface):
         GenericStoreTransformInfoObjectConfig._java_defaults(self)
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
@@ -49,6 +53,7 @@ class GenericStoreTransformInfoObjectConfig(TransformInfoObjectConfig):
         self.abeClientInformation = abeClientInformation
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoInterface="TransformInfoInterface", document="Document")
     def _constructor3(self, abeClientInformation, transformInfoInterface, document):
         GenericStoreTransformInfoObjectConfig._java_defaults(self)
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
@@ -60,6 +65,7 @@ class GenericStoreTransformInfoObjectConfig(TransformInfoObjectConfig):
         self.setDocument(self.generate(self.toXmlDoc()))
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoInterface="TransformInfoInterface", name="str", type_="str")
     def _constructor4(self, abeClientInformation, transformInfoInterface, name, type_):
         GenericStoreTransformInfoObjectConfig._java_defaults(self)
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
@@ -71,6 +77,7 @@ class GenericStoreTransformInfoObjectConfig(TransformInfoObjectConfig):
     
 
     # throws Exception
+    @java_hints(objectConfigDocument="Document")
     def generate_j1(self, objectConfigDocument):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
@@ -94,6 +101,7 @@ class GenericStoreTransformInfoObjectConfig(TransformInfoObjectConfig):
     
 
     # throws Exception
+    @java_hints(transformInfoHttpStoreInterface="TransformInfoHttp", objectConfigDocumentString="str")
     def createReplaceHashMap(self, transformInfoHttpStoreInterface, objectConfigDocumentString):
         from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData import TransformInfoObjectConfigData
         from ab.java.util.HashMap import HashMap
@@ -104,13 +112,14 @@ class GenericStoreTransformInfoObjectConfig(TransformInfoObjectConfig):
         storeName = transformInfoHttpStoreInterface.getStoreName()
         hashMap = self.createHashMap(transformInfoHttpStoreInterface, objectConfigDocumentString)
         transformInfoObjectConfigData = TransformInfoObjectConfigData.getInstance()
-        hashMap.put(transformInfoObjectConfigData.VARKEY + StoreFrontData.getInstance().NAME, storeName)
+        hashMap.put((transformInfoObjectConfigData.VARKEY if transformInfoObjectConfigData.VARKEY is not None else "null") + (_js if [_js for _js in (StoreFrontData.getInstance().NAME,)][0] is not None else "null"), storeName)
         pageName = TransformTemplateCustomizerUtil.getInstance().getPageNameHack(self.getTransformInfoInterface().getName(), storeName)
-        hashMap.put(transformInfoObjectConfigData.VARKEY + TransformInfoData.getInstance().PARTIAL, pageName)
+        hashMap.put((transformInfoObjectConfigData.VARKEY if transformInfoObjectConfigData.VARKEY is not None else "null") + (_js if [_js for _js in (TransformInfoData.getInstance().PARTIAL,)][0] is not None else "null"), pageName)
         return hashMap
     
 
     # throws Exception
+    @java_hints(transformInfoHttpStoreInterface="TransformInfoHttp", objectConfigDocumentString="str")
     def createHashMap(self, transformInfoHttpStoreInterface, objectConfigDocumentString):
         from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData import TransformInfoObjectConfigData
         from ab.java.util.HashMap import HashMap
@@ -130,13 +139,13 @@ class GenericStoreTransformInfoObjectConfig(TransformInfoObjectConfig):
         propertiesHashMap = transformInfoHttpStoreInterface.getPropertiesHashMap()
         templateNameOverride = StringUtil.getInstance().getNonNull(propertiesHashMap.get(TransformInfoData.getInstance().PARTIAL))
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("TemplateNameOverride: " + templateNameOverride, self, "generate()")
+            self.logUtil.putF("TemplateNameOverride: " + (templateNameOverride if templateNameOverride is not None else "null"), self, "generate()")
         templateNameStringBuffer = StringMaker()
         templateNameStringBuffer.append(storeName)
         templateNameStringBuffer.append(templateNameOverride)
         templateNameStringBuffer.append(CommonSeps.getInstance().SPACE)
         templateNameStringBuffer.append(RootTransformInfoData.NAME)
-        templateNameKey = TransformInfoObjectConfigData.getInstance().VARKEY + TransformInfoData.getInstance().OWNER
+        templateNameKey = (_js if [_js for _js in (TransformInfoObjectConfigData.getInstance().VARKEY,)][0] is not None else "null") + (_js if [_js for _js in (TransformInfoData.getInstance().OWNER,)][0] is not None else "null")
         if objectConfigDocumentString.find(templateNameKey) != -1:
             templateInterface = TransformTemplateFactory.getInstance().getInstance(self.abeClientInformation, unicode(templateNameStringBuffer), transformInfoHttpStoreInterface.getPropertiesHashMap(), transformInfoHttpStoreInterface.getPageContext())
             selectedTemplate = templateInterface.getName()
@@ -145,6 +154,7 @@ class GenericStoreTransformInfoObjectConfig(TransformInfoObjectConfig):
     
 
     # throws Exception
+    @java_hints(objectConfigDocumentString="str", hashMap="HashMap")
     def generate_j2(self, objectConfigDocumentString, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
@@ -156,7 +166,7 @@ class GenericStoreTransformInfoObjectConfig(TransformInfoObjectConfig):
         replace = Replace(hashMap)
         newObjectConfigDocument = DomDocumentHelper.create(replace.all(objectConfigDocumentString))
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Final ObjectConfig: " + XmlDocumentHelper.toString(newObjectConfigDocument), self, "generate()")
+            self.logUtil.putF("Final ObjectConfig: " + (_js if [_js for _js in (XmlDocumentHelper.toString(newObjectConfigDocument),)][0] is not None else "null"), self, "generate()")
         return newObjectConfigDocument
 
     def generate(self, *args):

@@ -15,7 +15,9 @@
 # package org.allbinary.animation.text
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
 
 
@@ -28,6 +30,7 @@ class CustomTextBoxIndexedAnimationFactory(AnimationInterfaceFactoryInterface):
         if "maxLength" not in vars(self): self.maxLength = 0
     
 
+    @java_hints(fontSize="int", maxLength="int")
     def __init__(self, fontSize, maxLength):
         from ab.org.allbinary.media.ScaleProperties import ScaleProperties
         CustomTextBoxIndexedAnimationFactory._init_fields(self)
@@ -37,6 +40,7 @@ class CustomTextBoxIndexedAnimationFactory(AnimationInterfaceFactoryInterface):
     
 
     # throws Exception
+    @java_hints(instanceId="int")
     def getInstance(self, instanceId):
         from ab.org.allbinary.animation.text.CustomTextBox2 import CustomTextBox2
         from ab.org.allbinary.animation.text.CustomTextBoxIndexedAnimation import CustomTextBoxIndexedAnimation
@@ -54,6 +58,7 @@ class CustomTextBoxIndexedAnimationFactory(AnimationInterfaceFactoryInterface):
         return CustomTextBoxIndexedAnimation(customTextBox)
     
 
+    @java_hints(scaleProperties="ScaleProperties")
     def setInitialScale(self, scaleProperties):
         from ab.org.allbinary.media.ScaleProperties import ScaleProperties
         fontSize = self.scaleProperties.scaleHeight

@@ -15,10 +15,12 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.combat.destroy.event.DestroyedEventListenerInterface import DestroyedEventListenerInterface
 from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
@@ -63,6 +65,7 @@ class AdvancedRTSGameLayer(object):
         return AdvancedRTSGameLayer(RemoteInfo.REMOTE_INFO, NullPathFindingLayer.NULL_PATH_FINDING_LAYER, AdvancedRTSProperties.createPropertiesSimulated(), GroupFactory.getInstance().NULL_GROUP_ARRAY, StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, Health.NULL_HEALTH, NullRTSFormInputFactory.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance(), RectangleFactory.SINGLETON, 0, 0, TileLayerPositionIntoViewPosition())
     
 
+    @java_hints(remoteInfo="RemoteInfo", parentLayer="PathFindingLayerInterface", advancedRTSProperties="AdvancedRTSProperties", groupInterface="list[Group]", rootName="str", name="str", healthInterface="Health", rtsFormInput="RTSFormInput", animationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", emptyAnimationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", baseAnimationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", buildAnimationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", verticleBuildAnimationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", proceduralAnimationInterfaceFactoryInterface="ProceduralAnimationInterfaceFactoryInterface", rectangle="Rectangle", x="int", y="int", viewPosition="ViewPositionBase")
     def __init__(self, remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition):
         AdvancedRTSGameLayer._java_defaults(self)
         from ab.org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
@@ -85,22 +88,25 @@ class AdvancedRTSGameLayer(object):
     
 
     # throws Exception
+    @java_hints(geographicMapInterface="BasicGeographicMap")
     def updateWaypointBehavior(self, geographicMapInterface):
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
         java_super_call(super(AdvancedRTSGameLayer, self), "updateWaypointBehavior", geographicMapInterface)
         self.getWaypointBehavior().getWaypoint().setAllBinaryGameLayerManager(self.allBinaryGameLayerManagerP)
     
 
+    @java_hints(rtsPlayerLayerInterface="RTSPlayerLayerInterface")
     def initVisibility(self, rtsPlayerLayerInterface):
         from ab.org.allbinary.game.GameTypeFactory import GameTypeFactory
         advancedRTSPlayerLayerInterface = rtsPlayerLayerInterface
-        if java_predicate(advancedRTSPlayerLayerInterface, "isLocalPlayer") or advancedRTSPlayerLayerInterface.getGameType() == GameTypeFactory.getInstance().BOT:
+        if java_predicate(advancedRTSPlayerLayerInterface, "isLocalPlayer") or advancedRTSPlayerLayerInterface.getGameType() is GameTypeFactory.getInstance().BOT:
             self.setVisible(True)
         else:
             self.setVisible(False)
     
 
     # throws Exception
+    @java_hints(rtsPlayerLayerInterface="RTSPlayerLayerInterface")
     def construct(self, rtsPlayerLayerInterface):
         from ab.org.allbinary.game.layer.building.event.BuildingEventHandler import BuildingEventHandler
         java_super_call(super(AdvancedRTSGameLayer, self), "construct", rtsPlayerLayerInterface)
@@ -109,6 +115,7 @@ class AdvancedRTSGameLayer(object):
     
 
     # throws Exception
+    @java_hints(destroyed="bool")
     def setDestroyed(self, destroyed):
         from ab.org.allbinary.game.layer.RTSLayerUtil import RTSLayerUtil
         from ab.org.allbinary.game.combat.destroy.event.DestroyedEventHandler import DestroyedEventHandler
@@ -125,6 +132,7 @@ class AdvancedRTSGameLayer(object):
         return self.parentLayer
     
 
+    @java_hints(parentLayer="PathFindingLayerInterface")
     def setParentLayer(self, parentLayer):
         self.parentLayer = parentLayer
     
@@ -133,6 +141,7 @@ class AdvancedRTSGameLayer(object):
         return self.waypointBehaviorBase
     
 
+    @java_hints(unitWaypointHelper="WaypointBehaviorBase")
     def setWaypointBehavior(self, unitWaypointHelper):
         self.waypointBehaviorBase = unitWaypointHelper
     
@@ -154,7 +163,7 @@ class AdvancedRTSGameLayer(object):
 
     def shouldAddWaypointFromBuilding(self):
         from ab.org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-        if self.parentLayer != NullPathFindingLayer.NULL_PATH_FINDING_LAYER:
+        if self.parentLayer is not NullPathFindingLayer.NULL_PATH_FINDING_LAYER:
             parentAdvancedRTSGameLayer = self.parentLayer
             if parentAdvancedRTSGameLayer.getType() != 1:
                 return True
@@ -168,6 +177,7 @@ class AdvancedRTSGameLayer(object):
     
 
     # throws Exception
+    @java_hints(allbinaryLayer="AllBinaryLayer", cellPosition="GeographicMapCellPosition")
     def buildingChase(self, allbinaryLayer, cellPosition):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         from ab.org.allbinary.direction.Direction import Direction
@@ -183,7 +193,7 @@ class AdvancedRTSGameLayer(object):
         angleInfo = self.getRotationAnimationInterface().getAngleInfoP()
         angle = FrameUtil.getInstance().adjustAngleToFrameAngle(angleInfo.getAngle() + 90)
         gameKeyEventFactory = GameKeyEventFactory.getInstance()
-        if buildingDirection == DirectionFactory.getInstance().UP:
+        if buildingDirection is DirectionFactory.getInstance().UP:
             self.rtsLayer2LogHelper.buildingAbove(self)
             if angle > 180 and angle < 360:
                 self.rtsLayer2LogHelper.buildingChaseLeft(self, angle)
@@ -195,7 +205,7 @@ class AdvancedRTSGameLayer(object):
                 self.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(self, Canvas.RIGHT))
                 if angle >= 170:
                     return True
-        elif buildingDirection == DirectionFactory.getInstance().DOWN:
+        elif buildingDirection is DirectionFactory.getInstance().DOWN:
             self.rtsLayer2LogHelper.buildingDown(self)
             if angle > 180 and angle < 360:
                 self.rtsLayer2LogHelper.buildingChaseLeft(self, angle)
@@ -207,7 +217,7 @@ class AdvancedRTSGameLayer(object):
                 self.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(self, Canvas.LEFT))
                 if angle < 45:
                     return True
-        elif buildingDirection == DirectionFactory.getInstance().LEFT:
+        elif buildingDirection is DirectionFactory.getInstance().LEFT:
             self.rtsLayer2LogHelper.buildingLeft()
             if angle > 90 and angle < 270:
                 self.rtsLayer2LogHelper.buildingChaseDown(self, angle)
@@ -219,7 +229,7 @@ class AdvancedRTSGameLayer(object):
                 self.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(self, Canvas.RIGHT))
                 if angle > 45:
                     return True
-        elif buildingDirection == DirectionFactory.getInstance().RIGHT:
+        elif buildingDirection is DirectionFactory.getInstance().RIGHT:
             self.rtsLayer2LogHelper.buildingRight()
             if angle > 90 and angle < 270:
                 self.rtsLayer2LogHelper.buildingChaseDown(self, angle)
@@ -247,6 +257,7 @@ class AdvancedRTSGameLayer(object):
         return self.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList()
     
 
+    @java_hints(selected="bool")
     def setSelected(self, selected):
         from ab.org.allbinary.game.layer.waypoint.Waypoint2LogHelper import Waypoint2LogHelper
         from ab.org.allbinary.game.layer.waypoint.Waypoint2SelectedLogHelper import Waypoint2SelectedLogHelper
@@ -266,6 +277,7 @@ class AdvancedRTSGameLayer(object):
                 self.waypointRunnableLogHelperP = WaypointRunnableLogHelper.getInstance()
     
 
+    @java_hints(destroyedEvent="DestroyedEvent")
     def onDestroyed(self, destroyedEvent):
         from ab.org.allbinary.game.combat.destroy.event.DestroyedEvent import DestroyedEvent
         from ab.org.allbinary.game.combat.destroy.event.DestroyedEventHandler import DestroyedEventHandler

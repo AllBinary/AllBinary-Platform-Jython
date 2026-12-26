@@ -18,6 +18,7 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.tags.StoreValidationTransformTag import StoreValidationTransformTag
 
 
@@ -36,11 +37,11 @@ class StoreFrontStatisticsTag(StoreValidationTransformTag):
         from ab.org.allbinary.globals.GLOBALS2 import GLOBALS2
         try:
             if self.getCommand() is not None:
-                if self.getCommand().compareTo(GLOBALS2.VIEW) == 0:
+                if java_compare_to(self.getCommand(), GLOBALS2.VIEW) == 0:
                     self.setName("Validation StoreFrontStatistics View")
                     self.setObjectFile("views.admin.storefront.statistics.ValidationStoreFrontStatisticsView")
                 else:
-                    raise Exception("No Such View Command: " + unicode(self.getCommand()))
+                    raise Exception("No Such View Command: " + (_js if [_js for _js in (self.getCommand(),)][0] is not None else "null"))
                 return java_super_call(super(StoreFrontStatisticsTag, self), "doStartTag")
             raise Exception("Command Null")
         except LicensingException as e:

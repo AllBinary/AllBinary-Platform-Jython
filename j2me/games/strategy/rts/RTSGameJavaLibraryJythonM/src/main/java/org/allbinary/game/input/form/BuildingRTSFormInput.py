@@ -15,10 +15,13 @@
 # package org.allbinary.game.input.form
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.game.input.form.RTSFormInput import RTSFormInput
 
 
@@ -52,6 +55,7 @@ class BuildingRTSFormInput(RTSFormInput):
         self.dropCellPositionHistory = DropCellPositionHistory.getInstance()
     
 
+    @java_hints(groupInterface="list[Group]", isUnitProducer="bool")
     def __init__(self, groupInterface, isUnitProducer):
         BuildingRTSFormInput._java_defaults(self)
         from ab.org.allbinary.game.layer.RTSGameStrings import RTSGameStrings
@@ -77,6 +81,7 @@ class BuildingRTSFormInput(RTSFormInput):
     
 
     # throws Exception
+    @java_hints(allBinaryGameLayerManager="AllBinaryGameLayerManager")
     def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager):
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
@@ -96,6 +101,7 @@ class BuildingRTSFormInput(RTSFormInput):
     
 
     # throws Exception
+    @java_hints(associatedRtsLayer="CollidableDestroyableDamageableLayer", rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerManager="AllBinaryLayerManager", item="ABCustomItem", itemIndex="int")
     def processGameSpecific(self, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, itemIndex):
         from ab.org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
@@ -109,6 +115,7 @@ class BuildingRTSFormInput(RTSFormInput):
         return self.dropCellPositionHistory.isCellPositionWithDrop(self.getSelectedGeographicCellPosition())
     
 
+    @java_hints(item="ABCustomItem")
     def isDemoLocked(self, item):
         from ab.org.allbinary.game.layer.DemoLockedWithCostLayerInterfaceFactoryInterface import DemoLockedWithCostLayerInterfaceFactoryInterface
         from ab.org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem import LayerInterfaceFactoryImageItem
@@ -123,6 +130,7 @@ class BuildingRTSFormInput(RTSFormInput):
     
 
     # throws Exception
+    @java_hints(rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerManager="AllBinaryLayerManager", item="ABCustomItem", itemIndex="int")
     def buildFromMotionInput(self, rtsPlayerLayerInterface, layerManager, item, itemIndex):
         from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
         from ab.org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
@@ -151,13 +159,13 @@ class BuildingRTSFormInput(RTSFormInput):
             LockedFeatureNotificationUtil.getInstance().fireWithColor(geographicMapInterface.getForegroundBasicColor())
             return
         geographicMapCellPosition = self.getSelectedGeographicCellPosition()
-        if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
+        if geographicMapCellPosition is not SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
             if not (java_predicate(self, "isPositionBlocked")):
                 geographicMapCellType = geographicMapInterface.getCellTypeAt(geographicMapCellPosition)
                 raceTrackGeographicMapCellTypeFactory = geographicMapInterface.getGeographicMapCellTypeFactory()
                 if not (raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType)):
-                    if self.newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer.getNullInstance():
-                        self.newUnconstructedRTSLayerInterfaceArray[itemIndex] = self.getInstance(layerManager, item, geographicMapCellPosition)
+                    if self.newUnconstructedRTSLayerInterfaceArray[itemIndex] is CollidableDestroyableDamageableLayer.getNullInstance():
+                        self.newUnconstructedRTSLayerInterfaceArray.__setitem__(itemIndex, self.getInstance(layerManager, item, geographicMapCellPosition))
                     else:
                         positionedLayer = self.newUnconstructedRTSLayerInterfaceArray[itemIndex]
                         cellPoint = geographicMapCellPosition.getPoint()
@@ -180,6 +188,7 @@ class BuildingRTSFormInput(RTSFormInput):
     
 
     # throws Exception
+    @java_hints(rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerManager="AllBinaryLayerManager", layerInterface="RTSLayer", itemIndex="int")
     def attemptBuild(self, rtsPlayerLayerInterface, layerManager, layerInterface, itemIndex):
         from ab.org.allbinary.game.layer.GeographicMapCellPositionAreaBase import GeographicMapCellPositionAreaBase
         from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
@@ -203,7 +212,7 @@ class BuildingRTSFormInput(RTSFormInput):
         if not (self.isBuildAttemptValid(rtsPlayerLayerInterface, layerInterface)):
             return False
         geographicMapCellType = None
-        for index in range(occupyList.size() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (occupyList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             geographicMapCompositeInterface = layerManager
             geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]
             geographicMapCellType = geographicMapInterface.getCellTypeAt(occupyList.get(index))
@@ -225,7 +234,7 @@ class BuildingRTSFormInput(RTSFormInput):
         self.logUtil.putF(unicode(stringBuffer), self, "attemptBuild")
         if cost <= capital.getTotalMoney():
             layerInterface.construct(rtsPlayerLayerInterface)
-            self.newUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer.getNullInstance()
+            self.newUnconstructedRTSLayerInterfaceArray.__setitem__(itemIndex, CollidableDestroyableDamageableLayer.getNullInstance())
             capital.removeMoney(cost)
             self.add(rtsPlayerLayerInterface, layerManager, layerInterface)
             return True
@@ -237,6 +246,7 @@ class BuildingRTSFormInput(RTSFormInput):
     
 
     # throws Exception
+    @java_hints(rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerInterface="RTSLayer")
     def isBuildAttemptValid(self, rtsPlayerLayerInterface, layerInterface):
         from ab.org.allbinary.game.layer.GeographicMapCellPositionAreaBase import GeographicMapCellPositionAreaBase
         from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
@@ -266,6 +276,7 @@ class BuildingRTSFormInput(RTSFormInput):
     
 
     # throws Exception
+    @java_hints(rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerManager="AllBinaryLayerManager", layerInterface="RTSLayer")
     def add(self, rtsPlayerLayerInterface, layerManager, layerInterface):
         from ab.org.allbinary.game.input.RTSPlayerGameInput import RTSPlayerGameInput
         from ab.org.allbinary.game.layer.GeographicMapCellPositionAreaBase import GeographicMapCellPositionAreaBase
@@ -286,6 +297,7 @@ class BuildingRTSFormInput(RTSFormInput):
             GameNotificationEventHandler.getInstance().fireEvent(self.buildingGameNotificationEvent)
     
 
+    @java_hints(layerInterface="RTSLayer")
     def isSurroundingCellsOffMap(self, layerInterface):
         from ab.org.allbinary.game.layer.GeographicMapCellPositionAreaBase import GeographicMapCellPositionAreaBase
         from ab.org.allbinary.game.layer.RTSLayer import RTSLayer

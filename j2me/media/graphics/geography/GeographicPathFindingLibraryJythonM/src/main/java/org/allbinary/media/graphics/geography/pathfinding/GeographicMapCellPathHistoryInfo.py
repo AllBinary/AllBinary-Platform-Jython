@@ -15,7 +15,9 @@
 # package org.allbinary.media.graphics.geography.pathfinding
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class GeographicMapCellPathHistoryInfo(object):
@@ -37,6 +39,7 @@ class GeographicMapCellPathHistoryInfo(object):
         return self.previousGeographicMapCellPosition
     
 
+    @java_hints(previousGeographicMapCellPosition="GeographicMapCellPosition")
     def setPreviousGeographicMapCellPosition(self, previousGeographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         self.previousGeographicMapCellPosition = previousGeographicMapCellPosition
@@ -47,6 +50,7 @@ class GeographicMapCellPathHistoryInfo(object):
         return self.previousOnPathGeographicMapCellPosition
     
 
+    @java_hints(previousOnPathGeographicMapCellPosition="GeographicMapCellPosition")
     def setPreviousOnPathGeographicMapCellPosition(self, previousOnPathGeographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         self.previousOnPathGeographicMapCellPosition = previousOnPathGeographicMapCellPosition
@@ -57,6 +61,7 @@ class GeographicMapCellPathHistoryInfo(object):
         return self.nextUnvisitedOnPathGeographicMapCellPosition
     
 
+    @java_hints(nextUnvisitedOnPathGeographicMapCellPosition="GeographicMapCellPosition")
     def setNextUnvisitedOnPathGeographicMapCellPosition(self, nextUnvisitedOnPathGeographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         self.nextUnvisitedOnPathGeographicMapCellPosition = nextUnvisitedOnPathGeographicMapCellPosition
@@ -67,6 +72,7 @@ class GeographicMapCellPathHistoryInfo(object):
         return self.nextOnPathGeographicMapCellPosition
     
 
+    @java_hints(nextOnPathGeographicMapCellPosition="GeographicMapCellPosition")
     def setNextOnPathGeographicMapCellPosition(self, nextOnPathGeographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         self.nextOnPathGeographicMapCellPosition = nextOnPathGeographicMapCellPosition
@@ -77,6 +83,7 @@ class GeographicMapCellPathHistoryInfo(object):
         return self.nextChosenOnPathGeographicMapCellPosition
     
 
+    @java_hints(nextChosenOnPathGeographicMapCellPosition="GeographicMapCellPosition")
     def setNextChosenOnPathGeographicMapCellPosition(self, nextChosenOnPathGeographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         self.nextChosenOnPathGeographicMapCellPosition = nextChosenOnPathGeographicMapCellPosition

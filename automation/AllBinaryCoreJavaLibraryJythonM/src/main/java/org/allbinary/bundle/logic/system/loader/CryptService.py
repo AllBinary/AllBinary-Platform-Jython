@@ -15,8 +15,10 @@
 # package org.allbinary.bundle.logic.system.loader
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class CryptService(object):
@@ -35,9 +37,10 @@ class CryptService(object):
         from ab.org.allbinary.globals.URLGLOBALS import URLGLOBALS
         CryptService._init_fields(self)
         Globals.getInstance().init(__import__("ab.java.lang.ClassLoader", fromlist=["ClassLoader"]).ClassLoader.getSystemClassLoader(), "./")
-        self.logUtil.putF("Set Globals: " + unicode(URLGLOBALS.getWebappPath()), self, self.commonStrings.CONSTRUCTOR)
+        self.logUtil.putF("Set Globals: " + (_js if [_js for _js in (URLGLOBALS.getWebappPath(),)][0] is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", name="str", inputStream="InputStream")
     def getDecryptedInputStream(self, abeClientInformation, name, inputStream):
         from ab.java.io.ByteArrayInputStream import ByteArrayInputStream
         from ab.java.io.InputStream import InputStream
@@ -55,6 +58,7 @@ class CryptService(object):
         return None
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", e="Exception")
     def showLicenseDialog(self, abeClientInformation, e):
         from ab.org.allbinary.gui.dialog.BasicTextJDialog import BasicTextJDialog
         from ab.org.allbinary.gui.dialog.ExitCloseListener import ExitCloseListener
@@ -68,7 +72,7 @@ class CryptService(object):
             basicTextJDialog = BasicTextJDialog(unicode(e))
             try:
                 abeLicenseInterface = AbeLicenseInterfaceFactory.getInstance().getLicenseInstance(abeClientInformation)
-                if abeLicenseInterface != AbeNoLicense.getInstance():
+                if abeLicenseInterface is not AbeNoLicense.getInstance():
                     if java_predicate(abeLicenseInterface, "isValid"):
                         basicTextJDialog.setText("Subscription Invalid")
             except LicensingException as e2:

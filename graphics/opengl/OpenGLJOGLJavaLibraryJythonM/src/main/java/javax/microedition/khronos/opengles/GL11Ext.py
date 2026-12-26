@@ -3,8 +3,10 @@
 # package javax.microedition.khronos.opengles
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.javax.microedition.khronos.opengles.GL import GL
 
 
@@ -29,22 +31,27 @@ class GL11Ext(GL):
     GL_WEIGHT_ARRAY_TYPE_OES = 34473
     
 
+    @java_hints(target="int", pname="int", param="list[float]", offset="int")
     def glTexParameterfv(self, target, pname, param, offset):
         raise NotImplementedError()
     
 
+    @java_hints(matrixpaletteindex="int")
     def glCurrentPaletteMatrixOES(self, matrixpaletteindex):
         raise NotImplementedError()
     
 
+    @java_hints(x="float", y="float", z="float", width="float", height="float")
     def glDrawTexfOES(self, x, y, z, width, height):
         raise NotImplementedError()
     
 
+    @java_hints(coords="list[float]", offset="int")
     def glDrawTexfvOES_j2(self, coords, offset):
         raise NotImplementedError()
     
 
+    @java_hints(coords="FloatBuffer")
     def glDrawTexfvOES_j1(self, coords):
         raise NotImplementedError()
 
@@ -54,14 +61,17 @@ class GL11Ext(GL):
         return super(GL11Ext, self).glDrawTexfvOES(*args)
     
 
+    @java_hints(x="int", y="int", z="int", width="int", height="int")
     def glDrawTexiOES(self, x, y, z, width, height):
         raise NotImplementedError()
     
 
+    @java_hints(coords="list[int]", offset="int")
     def glDrawTexivOES_j2(self, coords, offset):
         raise NotImplementedError()
     
 
+    @java_hints(coords="IntBuffer")
     def glDrawTexivOES_j1(self, coords):
         raise NotImplementedError()
 
@@ -71,14 +81,17 @@ class GL11Ext(GL):
         return super(GL11Ext, self).glDrawTexivOES(*args)
     
 
+    @java_hints(x="int", y="int", z="int", width="int", height="int")
     def glDrawTexsOES(self, x, y, z, width, height):
         raise NotImplementedError()
     
 
+    @java_hints(coords="list[int]", offset="int")
     def glDrawTexsvOES_j2(self, coords, offset):
         raise NotImplementedError()
     
 
+    @java_hints(coords="ShortBuffer")
     def glDrawTexsvOES_j1(self, coords):
         raise NotImplementedError()
 
@@ -88,14 +101,17 @@ class GL11Ext(GL):
         return super(GL11Ext, self).glDrawTexsvOES(*args)
     
 
+    @java_hints(x="int", y="int", z="int", width="int", height="int")
     def glDrawTexxOES(self, x, y, z, width, height):
         raise NotImplementedError()
     
 
+    @java_hints(coords="list[int]", offset="int")
     def glDrawTexxvOES_j2(self, coords, offset):
         raise NotImplementedError()
     
 
+    @java_hints(coords="IntBuffer")
     def glDrawTexxvOES_j1(self, coords):
         raise NotImplementedError()
 
@@ -105,10 +121,12 @@ class GL11Ext(GL):
         return super(GL11Ext, self).glDrawTexxvOES(*args)
     
 
+    @java_hints(cap="int")
     def glEnable(self, cap):
         raise NotImplementedError()
     
 
+    @java_hints(array="int")
     def glEnableClientState(self, array):
         raise NotImplementedError()
     
@@ -118,11 +136,13 @@ class GL11Ext(GL):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(size="int", type_="int", stride="int", pointer="Buffer")
     def glMatrixIndexPointerOES_j4_1(self, size, type_, stride, pointer):
         raise NotImplementedError()
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(size="int", type_="int", stride="int", offset="int")
     def glMatrixIndexPointerOES_j4_2(self, size, type_, stride, offset):
         raise NotImplementedError()
 
@@ -137,11 +157,13 @@ class GL11Ext(GL):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(size="int", type_="int", stride="int", pointer="Buffer")
     def glWeightPointerOES_j4_1(self, size, type_, stride, pointer):
         raise NotImplementedError()
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(size="int", type_="int", stride="int", offset="int")
     def glWeightPointerOES_j4_2(self, size, type_, stride, offset):
         raise NotImplementedError()
 

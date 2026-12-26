@@ -15,8 +15,10 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.graphics.paint.InitUpdatePaintable import InitUpdatePaintable
 
 
@@ -40,15 +42,18 @@ class RTSLayerInfoPaintable(InitUpdatePaintable):
         self.initUpdatePaintable.update()
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.initUpdatePaintable.paint(graphics)
     
 
+    @java_hints(hudPaintable="InitUpdatePaintable")
     def updateRTSLayerInfoInit(self, hudPaintable):
         self.initUpdatePaintable = hudPaintable
     
 
+    @java_hints(hudPaintable="SelectionHudPaintable")
     def updateRTSLayerInfoSelection(self, hudPaintable):
         hudPaintable.updateSelectionInfo()
         self.initUpdatePaintable = hudPaintable

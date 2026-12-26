@@ -15,13 +15,15 @@
 # package org.allbinary.data.tables.user.commerce.inventory.order
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import random
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import datetime
 from ab.java.util.Calendar import Calendar
-from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 from ab.org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityInterface import OrderHistoryEntityInterface
@@ -48,6 +50,7 @@ class OrderHistoryEntity(object):
         self.setTableName(self.tableName)
     
 
+    @java_hints(userName="str", order="Order")
     def insert_j2(self, userName, order):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -99,7 +102,7 @@ class OrderHistoryEntity(object):
             vector.add(userName)
             vector.add(order.getStoreName())
             calendar = Calendar.getInstance()
-            time = unicode(unicode(int(calendar.getTimeInMillis())))
+            time = java_new_string(unicode(int(calendar.getTimeInMillis())))
             vector.add(ZERO)
             vector.add(time)
             vector.add(ZERO)
@@ -110,7 +113,7 @@ class OrderHistoryEntity(object):
                 vector.add(paymentInterface.getName())
                 vector.add(paymentInterface.getType())
                 vector.add(paymentInterface.getExpiration())
-                random = random.Random().nextInt(SuperCrypt.KEYMAX)
+                random = random.Random().randrange(SuperCrypt.KEYMAX)
                 vector.add(SuperCrypt(random).encrypt(paymentInterface.getNumber()))
                 vector.add(unicode(int(random)))
             else:
@@ -162,9 +165,10 @@ class OrderHistoryEntity(object):
                 self.logUtil.putF(self.commonStrings.SUCCESS, self, self.INSERT)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put("Command Failed: " + unicode(vector), self, self.INSERT, e)
+                self.logUtil.put("Command Failed: " + java_str(vector), self, self.INSERT, e)
     
 
+    @java_hints(values="BasicArrayList")
     def insert_j1(self, values):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -183,6 +187,7 @@ class OrderHistoryEntity(object):
         return super(OrderHistoryEntity, self).insert(*args)
     
 
+    @java_hints(orderId="str", status="str")
     def setStatus(self, orderId, status):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
@@ -192,12 +197,12 @@ class OrderHistoryEntity(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             calendar = Calendar.getInstance()
-            time = unicode(unicode(int(calendar.getTimeInMillis())))
+            time = java_new_string(unicode(int(calendar.getTimeInMillis())))
             updateHashMap = StdUtil.getInstance().createHashMap()
             updateHashMap.put(OrderHistoryData.STATUS, status)
-            if ((status > OrderHistoryData.CANCELLED) - (status < OrderHistoryData.CANCELLED)) == 0:
+            if java_compare_to(status, OrderHistoryData.CANCELLED) == 0:
                 updateHashMap.put(OrderHistoryData.CANCELDATE, time)
-            elif ((status > OrderHistoryData.SHIPPED) - (status < OrderHistoryData.SHIPPED)) == 0:
+            elif java_compare_to(status, OrderHistoryData.SHIPPED) == 0:
                 updateHashMap.put(OrderHistoryData.SHIPPEDDATE, time)
             java_super_call(super(OrderHistoryEntity, self), "updateWhere", OrderData.ID, orderId, updateHashMap)
         except Exception as e:
@@ -205,6 +210,7 @@ class OrderHistoryEntity(object):
                 self.logUtil.put(self.commonStrings.FAILURE, self, "setStatus", e)
     
 
+    @java_hints(orderId="str", paymentMethod="str")
     def setPaymentMethod(self, orderId, paymentMethod):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
@@ -215,7 +221,7 @@ class OrderHistoryEntity(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             calendar = Calendar.getInstance()
-            time = unicode(unicode(int(calendar.getTimeInMillis())))
+            time = java_new_string(unicode(int(calendar.getTimeInMillis())))
             updateHashMap = StdUtil.getInstance().createHashMap()
             updateHashMap.put(PaymentData.METHOD, paymentMethod)
             updateHashMap.put(OrderHistoryData.TRANSDATE, time)
@@ -226,6 +232,7 @@ class OrderHistoryEntity(object):
     
 
     # throws Exception
+    @java_hints(storeFrontInterface="StoreFrontInterface")
     def getStoreOrders(self, storeFrontInterface):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -248,6 +255,7 @@ class OrderHistoryEntity(object):
     
 
     # throws Exception
+    @java_hints(userName="str")
     def getOrders_j1(self, userName):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -269,6 +277,7 @@ class OrderHistoryEntity(object):
     
 
     # throws Exception
+    @java_hints(status="str", fromDate="str", toDate="str")
     def getOrders_j3(self, status, fromDate, toDate):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -290,6 +299,7 @@ class OrderHistoryEntity(object):
     
 
     # throws Exception
+    @java_hints(fromDate="str", toDate="str")
     def getOrders_j2(self, fromDate, toDate):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -313,6 +323,7 @@ class OrderHistoryEntity(object):
     
 
     # throws Exception
+    @java_hints(id="str")
     def getOrder(self, id):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.user.commerce.inventory.basket.Basket import Basket
@@ -434,6 +445,7 @@ class OrderHistoryEntity(object):
     
 
     # throws Exception
+    @java_hints(whereHashMap="HashMap", orderHashMap="HashMap")
     def update(self, whereHashMap, orderHashMap):
         from ab.java.util.HashMap import HashMap
         try:

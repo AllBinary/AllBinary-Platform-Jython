@@ -15,8 +15,11 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
 from ab.org.allbinary.graphics.paint.InitUpdatePaintable import InitUpdatePaintable
@@ -71,6 +74,7 @@ class StartIntermissionPaintable(object):
         self.EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING
     
 
+    @java_hints(gameCanvas="AllBinaryGameCanvas", stringArray="list[str]", basicColor="BasicColor", font="Font")
     def __init__(self, gameCanvas, stringArray, basicColor, font):
         StartIntermissionPaintable._java_defaults(self)
         from ab.javax.microedition.lcdui.Font import Font
@@ -86,6 +90,7 @@ class StartIntermissionPaintable(object):
         self.font = font
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -95,6 +100,7 @@ class StartIntermissionPaintable(object):
         self.myFontProcessor = MyFontProcessor.getInstance()
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -105,9 +111,9 @@ class StartIntermissionPaintable(object):
         displayInfo = DisplayInfoSingleton.getInstance()
         self.basicSetColorUtil.setBasicColorP3(graphics, self.basicColor, self.color)
         beginWidth = 0
-        for index in range(len(self.lineYOffsetArray) - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (len(self.lineYOffsetArray) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             if self.hasChanged:
-                self.lastWidth[index] = (graphics.getFont().stringWidth(self.stringArray[index]) >> 1)
+                self.lastWidth.__setitem__(index, (graphics.getFont().stringWidth(self.stringArray[index]) >> 1))
             beginWidth = self.lastWidth[index]
             graphics.drawString(self.stringArray[index], displayInfo.getLastHalfWidth() - beginWidth, displayInfo.getLastHalfHeight() - self.lineYOffsetArray[index], self.anchor)
         self.hasChanged = False
@@ -117,11 +123,12 @@ class StartIntermissionPaintable(object):
     def update(self):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         level = self.gameCanvas.getLayerManager().getGameInfo().getCurrentLevel()
-        self.stringArray[0] = unicode(StringMaker().append(self.BEGIN_LEVEL).appendint(level))
-        for index in range(len(self.stringArray) - 1, 1 - 1, -1):
+        self.stringArray.__setitem__(0, unicode(StringMaker().append(self.BEGIN_LEVEL).appendint(level)))
+        for index in range((_jw if [_jw for _jw in (len(self.stringArray) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 1 - 1, -1):
             self.stringArray[index] = self.EMPTY_STRING
     
 
+    @java_hints(basicColor="BasicColor")
     def setBasicColorP(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         self.basicColor = basicColor

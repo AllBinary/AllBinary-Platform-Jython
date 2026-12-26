@@ -15,9 +15,11 @@
 # package org.allbinary.game.layer.waypoint
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.layer.SelectionHudPaintable import SelectionHudPaintable
 
 
@@ -43,6 +45,7 @@ class WaypointInfoHudPaintable(SelectionHudPaintable):
         self.keyvalueDrawString = KeyValueDrawString("Owner: ", self.textX)
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -59,6 +62,7 @@ class WaypointInfoHudPaintable(SelectionHudPaintable):
         self.keyvalueDrawString.update(rtsLayer.getParentLayer().getName())
     
 
+    @java_hints(rtsLayer="RTSLayer")
     def setRtsLayer(self, rtsLayer):
         from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
         self.rtsLayerP = rtsLayer
@@ -69,6 +73,7 @@ class WaypointInfoHudPaintable(SelectionHudPaintable):
         return self.rtsLayerP
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         java_super_call(super(WaypointInfoHudPaintable, self), "paint", graphics)

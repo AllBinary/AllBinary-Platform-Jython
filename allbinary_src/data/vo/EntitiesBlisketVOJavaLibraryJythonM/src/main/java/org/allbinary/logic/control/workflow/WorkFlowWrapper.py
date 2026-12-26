@@ -15,7 +15,9 @@
 # package org.allbinary.logic.control.workflow
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.logic.control.workflow.WorkFlowInterface import WorkFlowInterface
 
 
@@ -29,6 +31,7 @@ class WorkFlowWrapper(WorkFlowInterface):
         if "anyType" not in vars(self): self.anyType = None
     
 
+    @java_hints(anyType="object")
     def __init__(self, anyType):
         WorkFlowWrapper._init_fields(self)
         self.anyType = anyType

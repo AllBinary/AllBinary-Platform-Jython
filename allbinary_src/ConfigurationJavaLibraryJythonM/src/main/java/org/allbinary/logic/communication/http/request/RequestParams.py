@@ -15,7 +15,10 @@
 # package org.allbinary.logic.communication.http.request
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 #Note: if request is destroyed or messed up this will not work. Use fileRequestParams
@@ -48,18 +51,21 @@ class RequestParams(object):
         self.logUtil.putF("New RequestParams Size: 0", self, self.commonStrings.CONSTRUCTOR)
     
 
+    @java_hints(request="HttpServletRequest")
     def _constructor1_1(self, request):
         RequestParams._init_fields(self)
         self.map = request.getParameterMap()
         self.logUtil.putF("RequestParams Size: " + unicode(self.getMap().keySet().size()), self, self.commonStrings.CONSTRUCTOR)
     
 
+    @java_hints(pageContext="PageContext")
     def _constructor1_2(self, pageContext):
         RequestParams._init_fields(self)
         self.map = pageContext.getRequest().getParameterMap()
         self.logUtil.putF("Request Params Size: " + unicode(self.getMap().keySet().size()), self, self.commonStrings.CONSTRUCTOR)
     
 
+    @java_hints(map="Map")
     def setMap(self, map):
         from ab.java.util.Map import Map
         self.map = map
@@ -70,6 +76,7 @@ class RequestParams(object):
         return self.map
     
 
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.logic.communication.http.request.RequestData import RequestData
         from ab.org.allbinary.logic.communication.http.request.RequestData import RequestData
@@ -93,7 +100,7 @@ class RequestParams(object):
                 stringBuffer.append(self.VALUE)
                 stringBuffer.append(values[0])
                 self.logUtil.putF(unicode(stringBuffer), self, "toXmlNode(document)")
-                node.appendChild(ModDomHelper.createNameValueNodes(document, RequestData.PARAMETER, unicode(key), unicode(values[0])))
+                node.appendChild(ModDomHelper.createNameValueNodes(document, RequestData.PARAMETER, java_new_string(key), java_new_string(values[0])))
             return node
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "toXmlNode(document)", e)
@@ -114,7 +121,7 @@ class RequestParams(object):
         for i in range(0, size):
             key = keyArray[i]
             values = self.map.get(key)
-            hashMap.put(unicode(key), unicode(values[0]))
+            hashMap.put(java_new_string(key), java_new_string(values[0]))
         stringBuffer.delete(0, stringBuffer.length())
         stringBuffer.append("RequestParams: ")
         stringBuffer.append(unicode(self.map))

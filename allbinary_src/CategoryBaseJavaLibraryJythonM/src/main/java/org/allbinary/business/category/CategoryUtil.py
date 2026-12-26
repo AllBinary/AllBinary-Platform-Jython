@@ -15,7 +15,10 @@
 # package org.allbinary.business.category
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 
 
@@ -28,11 +31,13 @@ class CategoryUtil(object):
     
 
     @staticmethod
+    @java_hints(categoryPath="AbPath")
     def getPathLevel(categoryPath):
         with CategoryUtil._lock:
             return CategoryUtil._getPathLevel_unlocked(categoryPath)
 
     @staticmethod
+    @java_hints(categoryPath="AbPath")
     def _getPathLevel_unlocked(categoryPath):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.allbinary.logic.io.path.AbPathData import AbPathData
@@ -42,11 +47,13 @@ class CategoryUtil(object):
     
 
     @staticmethod
+    @java_hints(node="Node")
     def getNameFromNode(node):
         with CategoryUtil._lock:
             return CategoryUtil._getNameFromNode_unlocked(node)
 
     @staticmethod
+    @java_hints(node="Node")
     def _getNameFromNode_unlocked(node):
         from ab.org.allbinary.business.category.CategoryData import CategoryData
         from ab.org.allbinary.business.category.CategoryData import CategoryData

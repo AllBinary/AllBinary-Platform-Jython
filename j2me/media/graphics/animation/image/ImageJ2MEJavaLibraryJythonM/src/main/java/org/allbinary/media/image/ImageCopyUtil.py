@@ -15,9 +15,11 @@
 # package org.allbinary.media.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -49,12 +51,14 @@ class ImageCopyUtil(object):
     
 
     # throws Exception
+    @java_hints(originalImage="Image")
     def createImageForRotation(self, originalImage):
         from ab.javax.microedition.lcdui.Image import Image
         return self.createImage(originalImage)
     
 
     # throws Exception
+    @java_hints(originalImage="Image")
     def createImage(self, originalImage):
         from ab.javax.microedition.lcdui.Image import Image
         if not (self.features.isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)):
@@ -69,6 +73,7 @@ class ImageCopyUtil(object):
     
 
     # throws Exception
+    @java_hints(originalImage="Image", canvasScale="float", resize="bool")
     def createImageScale(self, originalImage, canvasScale, resize):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.javax.microedition.lcdui.Image import Image

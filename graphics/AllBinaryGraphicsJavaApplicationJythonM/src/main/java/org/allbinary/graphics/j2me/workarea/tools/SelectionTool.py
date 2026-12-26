@@ -15,8 +15,10 @@
 # package org.allbinary.graphics.j2me.workarea.tools
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import math
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
 
 
@@ -38,12 +40,14 @@ class SelectionTool(GraphicItemInterface):
         self.endPoint = self.startPoint
     
 
+    @java_hints(canvasJPanel="CanvasJPanel")
     def __init__(self, canvasJPanel):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
         SelectionTool._init_fields(self)
         self.canvasJPanel = canvasJPanel
     
 
+    @java_hints(color="Color")
     def setColor(self, color):
         pass
     
@@ -56,6 +60,7 @@ class SelectionTool(GraphicItemInterface):
         return None
     
 
+    @java_hints(points="Points")
     def setPointsInterface(self, points):
         pass
     
@@ -76,28 +81,34 @@ class SelectionTool(GraphicItemInterface):
         pass
     
 
+    @java_hints(point="GPoint")
     def setFulcrumPoint(self, point):
         from ab.org.allbinary.graphics.GPoint import GPoint
         pass
     
 
     # throws Exception
+    @java_hints(x="int", y="int")
     def translate(self, x, y):
         pass
     
 
+    @java_hints(theta="float")
     def setRotate(self, theta):
         pass
     
 
+    @java_hints(theta="float")
     def addRotate(self, theta):
         pass
     
 
+    @java_hints(angle="float")
     def setAngle(self, angle):
         pass
     
 
+    @java_hints(angle="float")
     def addAngle(self, angle):
         pass
     
@@ -144,6 +155,7 @@ class SelectionTool(GraphicItemInterface):
         return yRect
     
 
+    @java_hints(g="Graphics", canvasAngle="float", dimension="IntegerDimension", x="int", y="int")
     def paint(self, g, canvasAngle, dimension, x, y):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension import IntegerDimension
         g.setColor(self.rectColor)
@@ -155,6 +167,7 @@ class SelectionTool(GraphicItemInterface):
     
 
     # throws Exception
+    @java_hints(canvasDom="CanvasDom")
     def toDom(self, canvasDom):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.CanvasDom import CanvasDom
         from ab.org.w3c.dom.Node import Node
@@ -166,6 +179,7 @@ class SelectionTool(GraphicItemInterface):
         return None
     
 
+    @java_hints(point="GPoint")
     def addPoint(self, point):
         from ab.org.allbinary.graphics.GPoint import GPoint
         pass
@@ -180,22 +194,27 @@ class SelectionTool(GraphicItemInterface):
         return SelectionTool.NAME
     
 
+    @java_hints(mouseEvent="MouseEvent", xPixelsPerCell="int", yPixelsPerCell="int")
     def mouseClicked(self, mouseEvent, xPixelsPerCell, yPixelsPerCell):
         pass
     
 
+    @java_hints(mouseEvent="MouseEvent", xPixelsPerCell="int", yPixelsPerCell="int")
     def mouseMoved(self, mouseEvent, xPixelsPerCell, yPixelsPerCell):
         pass
     
 
+    @java_hints(mouseEvent="MouseEvent")
     def mouseEntered(self, mouseEvent):
         pass
     
 
+    @java_hints(mouseEvent="MouseEvent")
     def mouseExited(self, mouseEvent):
         pass
     
 
+    @java_hints(mouseEvent="MouseEvent", xPixelsPerCell="int", yPixelsPerCell="int")
     def mousePressed(self, mouseEvent, xPixelsPerCell, yPixelsPerCell):
         from ab.org.allbinary.graphics.j2me.workarea.tools.MouseStrings import MouseStrings
         from ab.org.allbinary.graphics.PointFactory import PointFactory
@@ -204,6 +223,7 @@ class SelectionTool(GraphicItemInterface):
         self.endPoint = self.startPoint
     
 
+    @java_hints(mouseEvent="MouseEvent", xPixelsPerCell="int", yPixelsPerCell="int")
     def mouseReleased(self, mouseEvent, xPixelsPerCell, yPixelsPerCell):
         from ab.org.allbinary.graphics.j2me.workarea.tools.MouseStrings import MouseStrings
         from ab.org.allbinary.graphics.PointFactory import PointFactory
@@ -213,21 +233,25 @@ class SelectionTool(GraphicItemInterface):
         self.makeSelection()
     
 
+    @java_hints(mouseEvent="MouseEvent", xPixelsPerCell="int", yPixelsPerCell="int")
     def mouseDragged(self, mouseEvent, xPixelsPerCell, yPixelsPerCell):
         from ab.org.allbinary.graphics.PointFactory import PointFactory
         self.endPoint = PointFactory.getInstance().createXY(mouseEvent.getX(), mouseEvent.getY())
     
 
+    @java_hints(keyEvent="KeyEvent")
     def keyPressed(self, keyEvent):
         if keyEvent.getKeyCode() == keyEvent.VK_CONTROL:
             self.controlIdDown = True
     
 
+    @java_hints(keyEvent="KeyEvent")
     def keyReleased(self, keyEvent):
         if keyEvent.getKeyCode() == keyEvent.VK_CONTROL:
             self.controlIdDown = False
     
 
+    @java_hints(keyEvent="KeyEvent")
     def keyTyped(self, keyEvent):
         pass
     

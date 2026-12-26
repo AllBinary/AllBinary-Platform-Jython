@@ -15,8 +15,11 @@
 # package org.allbinary.media.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -38,6 +41,7 @@ class ImageRotationUtil(object):
         ImageRotationUtil._init_fields(self)
     
 
+    @java_hints(originalImage="Image", image="Image", totalAngle="int")
     def rotateImage(self, originalImage, image, totalAngle):
         from ab.org.allbinary.media.image.SwtOpenGLESImageBridge import SwtOpenGLESImageBridge
         from ab.javax.microedition.lcdui.Image import Image
@@ -53,7 +57,7 @@ class ImageRotationUtil(object):
                 openGLESImage.openGLESImageProperties.angle = totalAngle
                 return
             else:
-                PreLogUtil.put("OpenGL but image is: " + unicode(image) + " type: " + unicode(image.getType()), self, "rotateImage")
+                PreLogUtil.put("OpenGL but image is: " + java_str(image) + " type: " + java_str(image.getType()), self, "rotateImage")
         originalSwtImage = (originalImage2.getImage())
         gc = None
         copySwtImage = None
@@ -63,10 +67,11 @@ class ImageRotationUtil(object):
             gc = swtImage.getGc()
             self.imageSwtRotationUtil.rotateImage(originalSwtImage, copySwtImage, gc, totalAngle)
         else:
-            PreLogUtil.put("No rotation for: " + unicode(image), self, "rotateImage")
+            PreLogUtil.put("No rotation for: " + (_js if [_js for _js in (unicode(image),)][0] is not None else "null"), self, "rotateImage")
     
 
     # throws Exception
+    @java_hints(originalImage="Image", rotationInDegrees="int")
     def createRotatedImage(self, originalImage, rotationInDegrees):
         from ab.javax.microedition.lcdui.Image import Image
         return originalImage

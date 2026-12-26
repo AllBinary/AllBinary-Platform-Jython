@@ -15,7 +15,10 @@
 # package org.allbinary.animation.resource
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.animation.resource.FeatureResourceAnimationInterfaceFactoryInterface import FeatureResourceAnimationInterfaceFactoryInterface
 
 
@@ -33,6 +36,7 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory(FeatureResourceAnima
         if "initialized" not in vars(self): self.initialized = False
     
 
+    @java_hints(name="str", hashtable="ABHashtable[object, object]", rectangleHashtable="ABHashtable[object, object]", rectangleArrayHashtable="ABHashtable[object, object]")
     def __init__(self, name, hashtable, rectangleHashtable, rectangleArrayHashtable):
         from ab.org.allbinary.util.ABHashtable import ABHashtable
         BaseResourceAnimationInterfaceFactoryInterfaceFactory._init_fields(self)
@@ -47,6 +51,7 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory(FeatureResourceAnima
     
 
     # throws Exception
+    @java_hints(level="int")
     def init(self, level):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonStrings import CommonStrings
@@ -56,12 +61,14 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory(FeatureResourceAnima
     
 
     # throws Exception
+    @java_hints(imageCache="ImageCache", level="int")
     def initImageCache(self, imageCache, level):
         from ab.org.allbinary.image.ImageCache import ImageCache
         pass
     
 
     # throws Exception
+    @java_hints(resource="str", animationInterfaceFactoryInterface="BasicAnimationInterfaceFactoryInterface")
     def add(self, resource, animationInterfaceFactoryInterface):
         from ab.org.allbinary.animation.BasicAnimationInterfaceFactoryInterface import BasicAnimationInterfaceFactoryInterface
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -71,6 +78,7 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory(FeatureResourceAnima
     
 
     # throws Exception
+    @java_hints(resource="str")
     def getBasicAnimationInterfaceFactoryInstance(self, resource):
         from ab.org.allbinary.animation.BasicAnimationInterfaceFactoryInterface import BasicAnimationInterfaceFactoryInterface
         from ab.org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
@@ -81,6 +89,7 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory(FeatureResourceAnima
     
 
     # throws Exception
+    @java_hints(resource="str")
     def getRectangle(self, resource):
         from ab.org.allbinary.graphics.Rectangle import Rectangle
         from ab.org.allbinary.graphics.RectangleFactory import RectangleFactory
@@ -91,12 +100,14 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory(FeatureResourceAnima
     
 
     # throws Exception
+    @java_hints(resource="str", rectangle="Rectangle")
     def addRectangle(self, resource, rectangle):
         from ab.org.allbinary.graphics.Rectangle import Rectangle
         self.rectangleHashtable.put(resource, rectangle)
     
 
     # throws Exception
+    @java_hints(resource="str")
     def getRectangleArrayOfArrays(self, resource):
         from ab.org.allbinary.graphics.Rectangle import Rectangle
         from ab.org.allbinary.graphics.RectangleFactory import RectangleFactory
@@ -109,6 +120,7 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory(FeatureResourceAnima
     
 
     # throws Exception
+    @java_hints(resource="str", rectangleArrayOfArrays="list[list[Rectangle]]")
     def addRectangleArrayOfArrays(self, resource, rectangleArrayOfArrays):
         from ab.org.allbinary.graphics.Rectangle import Rectangle
         self.rectangleArrayOfArraysHashtable.put(resource, rectangleArrayOfArrays)
@@ -118,6 +130,7 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory(FeatureResourceAnima
         return False
     
 
+    @java_hints(level="int")
     def isLoadingLevel(self, level):
         from ab.org.allbinary.game.resource.ResourceLoadingLevelFactory import ResourceLoadingLevelFactory
         resourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
@@ -151,6 +164,7 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory(FeatureResourceAnima
         return self.rectangleArrayOfArraysHashtable
     
 
+    @java_hints(initialized="bool")
     def setInitialized(self, initialized):
         self.initialized = initialized
     

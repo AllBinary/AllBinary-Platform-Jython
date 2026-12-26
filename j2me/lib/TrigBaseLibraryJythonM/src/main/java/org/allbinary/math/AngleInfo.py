@@ -15,7 +15,10 @@
 # package org.allbinary.math
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class AngleInfo(object):
@@ -28,18 +31,21 @@ class AngleInfo(object):
     
 
     @staticmethod
+    @java_hints(angleIncrement="int")
     def getInstance(angleIncrement):
         from ab.org.allbinary.math.AngleIncrementInfoFactory import AngleIncrementInfoFactory
         from ab.jsinterop.annotations.JsMethod import JsMethod
         return AngleInfo(AngleIncrementInfoFactory.getInstance().getAt(angleIncrement))
     
 
+    @java_hints(angleIncrementInfo="AngleIncrementInfo")
     def __init__(self, angleIncrementInfo):
         from ab.jsinterop.annotations.JsConstructor import JsConstructor
         AngleInfo._init_fields(self)
         self.angleIncrementInfo = angleIncrementInfo
     
 
+    @java_hints(frame="int")
     def adjustAngle(self, frame):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         newAngle = self.angleIncrementInfo.getAngleIncrement() * frame - 90
@@ -51,6 +57,7 @@ class AngleInfo(object):
         return self.angle
     
 
+    @java_hints(angle="int")
     def setAngle(self, angle):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         self.angle = angle

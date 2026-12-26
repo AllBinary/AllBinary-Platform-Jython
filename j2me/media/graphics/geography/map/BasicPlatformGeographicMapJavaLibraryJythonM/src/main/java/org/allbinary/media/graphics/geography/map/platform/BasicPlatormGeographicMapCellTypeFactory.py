@@ -15,9 +15,11 @@
 # package org.allbinary.media.graphics.geography.map.platform
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_equals
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
 
 
@@ -39,6 +41,7 @@ class BasicPlatormGeographicMapCellTypeFactory(GeographicMapCellTypeFactory):
         if "maxTileId" not in vars(self): self.maxTileId = 0
     
 
+    @java_hints(tileTypeToTileIdsMap="ABHashtable[object, object]", maxTileId="int")
     def __init__(self, tileTypeToTileIdsMap, maxTileId):
         BasicPlatormGeographicMapCellTypeFactory._java_defaults(self)
         from ab.org.allbinary.media.graphics.geography.map.platform.BasicPlatormGeographicMapCellType import BasicPlatormGeographicMapCellType
@@ -78,22 +81,23 @@ class BasicPlatormGeographicMapCellTypeFactory(GeographicMapCellTypeFactory):
         self.BLOCK_CELL_TYPE = BLOCK_CELL_TYPE
         self.JUMP_THRU_CELL_TYPE = JUMP_THRU_CELL_TYPE
         self.LADDER_CELL_TYPE = LADDER_CELL_TYPE
-        GeographicMapCellType(self.maxTileId - 1, 0)
-        GeographicMapCellType(self.maxTileId - 2, 0)
+        GeographicMapCellType((_jw if [_jw for _jw in (self.maxTileId - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+        GeographicMapCellType((_jw if [_jw for _jw in (self.maxTileId - 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
     
 
     def getStartType(self):
-        return self.maxTileId - 1
+        return (_jw if [_jw for _jw in (self.maxTileId - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
     def getEndType(self):
-        return self.maxTileId - 2
+        return (_jw if [_jw for _jw in (self.maxTileId - 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
     def getEmptyType(self):
         return 0
     
 
+    @java_hints(cellType="GeographicMapCellType")
     def isPath(self, cellType):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
         if cellType.getType() == 0:

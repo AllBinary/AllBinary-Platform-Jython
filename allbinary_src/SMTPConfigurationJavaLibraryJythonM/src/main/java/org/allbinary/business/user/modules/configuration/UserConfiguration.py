@@ -15,7 +15,9 @@
 # package org.allbinary.business.user.modules.configuration
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.business.user.modules.configuration.UserConfigurationInterface import UserConfigurationInterface
 
 
@@ -44,6 +46,7 @@ class UserConfiguration(UserConfigurationInterface):
         self.timeLastModified = TimeLastModified(0)
     
 
+    @java_hints(hashMap="HashMap")
     def _constructor1(self, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.entry.EntryData import EntryData
@@ -62,6 +65,7 @@ class UserConfiguration(UserConfigurationInterface):
         return self.userEmailConfigurationInterface
     
 
+    @java_hints(userEmailConfigurationInterface="UserEmailConfigurationInterface")
     def setUserEmailConfigurationInterface(self, userEmailConfigurationInterface):
         from ab.org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface import UserEmailConfigurationInterface
         self.userEmailConfigurationInterface = userEmailConfigurationInterface
@@ -77,11 +81,13 @@ class UserConfiguration(UserConfigurationInterface):
         return self.timeLastModified
     
 
+    @java_hints(timeCreated="TimeCreated")
     def setTimeCreated(self, timeCreated):
         from ab.org.allbinary.business.time.created.TimeCreated import TimeCreated
         self.timeCreated = timeCreated
     
 
+    @java_hints(timeLastModified="TimeLastModified")
     def setTimeLastModified(self, timeLastModified):
         from ab.org.allbinary.business.time.modified.TimeLastModified import TimeLastModified
         self.timeLastModified = timeLastModified

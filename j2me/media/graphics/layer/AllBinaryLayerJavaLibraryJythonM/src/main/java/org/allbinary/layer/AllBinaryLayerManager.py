@@ -15,9 +15,11 @@
 # package org.allbinary.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.org.allbinary.layer.LayerManager import LayerManager
 
@@ -51,6 +53,7 @@ class AllBinaryLayerManager(LayerManager):
         return self.basicLayerProcessorArray
     
 
+    @java_hints(layerProcessorArray="list[LayerProcessor]")
     def setLayerProcessorArray(self, layerProcessorArray):
         self.basicLayerProcessorArray = layerProcessorArray
     
@@ -62,6 +65,7 @@ class AllBinaryLayerManager(LayerManager):
     
 
     # throws Exception
+    @java_hints(layerInterface="AllBinaryLayer")
     def append(self, layerInterface):
         if not (self.contains(layerInterface)):
             self.appendProcessors(layerInterface)
@@ -69,6 +73,7 @@ class AllBinaryLayerManager(LayerManager):
     
 
     # throws Exception
+    @java_hints(layerInterface="AllBinaryLayer", index="int")
     def appendAt(self, layerInterface, index):
         if not (self.contains(layerInterface)):
             self.appendProcessors(layerInterface)
@@ -76,32 +81,31 @@ class AllBinaryLayerManager(LayerManager):
     
 
     # throws Exception
+    @java_hints(layerInterface="AllBinaryLayer")
     def appendProcessors(self, layerInterface):
         self.createLayerManagerEvent.setLayerInterface(layerInterface)
         self.layerManagerEventHandler.fireEvent(self.createLayerManagerEvent)
         layerProcessorInterface = None
         index = len(self.basicLayerProcessorArray)
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             layerProcessorInterface = self.basicLayerProcessorArray[index]
             if layerProcessorInterface.isProcessorLayer(layerInterface):
                 layerProcessorInterface.getLayerManager().append(layerInterface)
     
 
     # throws Exception
+    @java_hints(layerInterface="AllBinaryLayer")
     def remove(self, layerInterface):
         with self._lock:
             return AllBinaryLayerManager.__dict__["_remove_unlocked"].__get__(self, AllBinaryLayerManager)(layerInterface)
 
+    @java_hints(layerInterface="AllBinaryLayer")
     def _remove_unlocked(self, layerInterface):
         self.deleteLayerManagerEvent.setLayerInterface(layerInterface)
         self.layerManagerEventHandler.fireDeleteEvent(self.deleteLayerManagerEvent)
         layerProcessorInterface = None
         index = len(self.basicLayerProcessorArray)
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             layerProcessorInterface = self.basicLayerProcessorArray[index]
             layerProcessorInterface.getLayerManager().remove(layerInterface)
         java_super_call(super(AllBinaryLayerManager, self), "remove", layerInterface)

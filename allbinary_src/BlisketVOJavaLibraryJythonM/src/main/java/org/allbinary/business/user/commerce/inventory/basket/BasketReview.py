@@ -15,7 +15,10 @@
 # package org.allbinary.business.user.commerce.inventory.basket
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class BasketReview(object):
@@ -33,6 +36,7 @@ class BasketReview(object):
         return True
     
 
+    @java_hints(item="Item")
     def addItem(self, item):
         from ab.org.allbinary.business.user.commerce.inventory.item.Item import Item
         self.items.add(item)
@@ -43,23 +47,25 @@ class BasketReview(object):
         return self.items
     
 
+    @java_hints(id="str")
     def removeItem(self, id):
         from ab.org.allbinary.business.user.commerce.inventory.item.Item import Item
         itemArray = self.items.toArray()
         size = len(itemArray)
         for index in range(0, size):
             item = itemArray[index]
-            if item.getId().compareTo(id) == 0:
+            if java_compare_to(item.getId(), id) == 0:
                 self.items.remove(item)
     
 
+    @java_hints(id="str", num="str")
     def adjustItem(self, id, num):
         from ab.org.allbinary.business.user.commerce.inventory.item.Item import Item
         itemArray = self.items.toArray()
         size = len(itemArray)
         for index in range(0, size):
             item = itemArray[index]
-            if item.getId().compareTo(id) == 0:
+            if java_compare_to(item.getId(), id) == 0:
                 item.setNumber(num)
     
 
@@ -91,18 +97,20 @@ class BasketReview(object):
         return idSet
     
 
+    @java_hints(id="str")
     def getNumberOf(self, id):
         from ab.org.allbinary.business.user.commerce.inventory.item.Item import Item
         itemArray = self.items.toArray()
         size = len(itemArray)
         for index in range(0, size):
             item = itemArray[index]
-            if item.getId().compareTo(id) == 0:
+            if java_compare_to(item.getId(), id) == 0:
                 return int(item.getNumber())
         return int(0)
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.business.user.commerce.inventory.basket.BasketData import BasketData
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD

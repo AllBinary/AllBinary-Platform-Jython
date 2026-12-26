@@ -15,7 +15,10 @@
 # package org.allbinary.game.input.event
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -46,6 +49,7 @@ class RawKeyEventHandler(object):
         self.eventListenerInterfaceList = BasicArrayListD()
     
 
+    @java_hints(vector="BasicArrayList")
     def addListeners(self, vector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         eventListenerInterface = None
@@ -55,25 +59,30 @@ class RawKeyEventHandler(object):
             self.addListener(eventListenerInterface)
     
 
+    @java_hints(eventListenerInterface="RawKeyEventListener")
     def addListenerSingleThreaded(self, eventListenerInterface):
         if not (self.eventListenerInterfaceList.contains(eventListenerInterface)):
             self.eventListenerInterfaceList.add(eventListenerInterface)
     
 
+    @java_hints(eventListenerInterface="RawKeyEventListener")
     def addListener(self, eventListenerInterface):
         if not (self.eventListenerInterfaceList.contains(eventListenerInterface)):
             self.eventListenerInterfaceList.add(eventListenerInterface)
     
 
+    @java_hints(eventListenerInterface="RawKeyEventListener")
     def removeListenerSingleThreaded(self, eventListenerInterface):
         self.eventListenerInterfaceList.remove(eventListenerInterface)
     
 
+    @java_hints(eventListenerInterface="RawKeyEventListener")
     def removeListener(self, eventListenerInterface):
         self.eventListenerInterfaceList.remove(eventListenerInterface)
     
 
     # throws Exception
+    @java_hints(keyCode="int", deviceId="int", repeated="bool")
     def fireEvent(self, keyCode, deviceId, repeated):
         from ab.org.allbinary.logic.util.event.EventStrings import EventStrings
         from ab.org.allbinary.string.CommonStrings import CommonStrings
@@ -86,10 +95,11 @@ class RawKeyEventHandler(object):
             except Exception as e:
                 commonStrings = CommonStrings.getInstance()
                 self.logUtil.put(commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
-            index += 1
+            index = index + 1 if index != 2147483647 else -2147483648
     
 
     # throws Exception
+    @java_hints(keyCode="int", deviceId="int", repeated="bool", eventListenerInterface="RawKeyEventListener")
     def process(self, keyCode, deviceId, repeated, eventListenerInterface):
         eventListenerInterface.onEventRaw(keyCode, deviceId, repeated)
     
@@ -115,7 +125,7 @@ class RawKeyEventHandler(object):
             except Exception as e:
                 commonStrings = CommonStrings.getInstance()
                 self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.TOSTRING, e)
-            index += 1
+            index = index + 1 if index != 2147483647 else -2147483648
         return unicode(stringBuffer)
 
     def __str__(self):

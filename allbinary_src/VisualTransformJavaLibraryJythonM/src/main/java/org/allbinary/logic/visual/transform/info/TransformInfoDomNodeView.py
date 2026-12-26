@@ -15,8 +15,10 @@
 # package org.allbinary.logic.visual.transform.info
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 from ab.org.allbinary.logic.visual.transform.info.TransformInfoDomNode import TransformInfoDomNode
@@ -45,23 +47,28 @@ class TransformInfoDomNodeView(object):
             TransformInfoDomNodeView._constructor1_2(self, *args)
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", mapping="str")
     def _constructor2_1(self, transformInfoInterface, mapping):
         super(TransformInfoDomNodeView, self).__init__(transformInfoInterface, mapping)
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def _constructor1_1(self, transformInfoInterface):
         super(TransformInfoDomNodeView, self).__init__(transformInfoInterface)
     
 
+    @java_hints(name="str", mappedName="str")
     def _constructor2_2(self, name, mappedName):
         super(TransformInfoDomNodeView, self).__init__(name, mappedName)
     
 
+    @java_hints(name="str")
     def _constructor1_2(self, name):
         super(TransformInfoDomNodeView, self).__init__(name, None)
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
         from ab.org.w3c.dom.Attr import Attr

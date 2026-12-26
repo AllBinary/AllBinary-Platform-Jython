@@ -15,7 +15,10 @@
 # package org.allbinary.business.time.created
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -35,11 +38,13 @@ class TimeCreatedView(DomNodeInterface):
             TimeCreatedView._constructor1_2(self, *args)
     
 
+    @java_hints(timeCreated="TimeCreated")
     def _constructor1_1(self, timeCreated):
         TimeCreatedView._init_fields(self)
         self.setTimeCreated(timeCreated)
     
 
+    @java_hints(node="Node")
     def _constructor1_2(self, node):
         from ab.org.allbinary.business.time.created.TimeCreated import TimeCreated
         from ab.org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
@@ -49,6 +54,7 @@ class TimeCreatedView(DomNodeInterface):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.business.entry.EntryData import EntryData
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
@@ -61,6 +67,7 @@ class TimeCreatedView(DomNodeInterface):
         return self.timeCreated
     
 
+    @java_hints(timeCreated="TimeCreated")
     def setTimeCreated(self, timeCreated):
         self.timeCreated = timeCreated
 # from org.allbinary.business.entry.EntryData import EntryData

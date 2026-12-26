@@ -15,41 +15,51 @@
 # package org.allbinary.business.user.commerce.inventory.order
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 # Java interface
 class OrderInterface(object):
     
 
+    @java_hints(shippingType="str")
     def setShippingMethod(self, shippingType):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setPaymentMethod(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(special="str")
     def setSpecial(self, special):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setStoreName(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setUserComments(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setUserCancelComments(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setStoreComments(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setStoreCancelComments(self, value):
         raise NotImplementedError()
     

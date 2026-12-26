@@ -15,12 +15,14 @@
 # package org.allbinary.data.tables.user.commerce.money.payment.gateway
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import datetime
 from ab.java.util.Calendar import Calendar
-from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 from ab.org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityInterface import PaymentGatewayEntityInterface
@@ -51,6 +53,7 @@ class PaymentGatewayEntity(object):
             self.logUtil.putF(self.commonStrings.CONSTRUCTOR, self, self.commonStrings.CONSTRUCTOR)
     
 
+    @java_hints(paymentGatewayInterface="PaymentGatewayInterface")
     def add(self, paymentGatewayInterface):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -66,7 +69,7 @@ class PaymentGatewayEntity(object):
             vector.add(PaymentGatewayIdGenerator().getNext())
             vector.addAllList(PaymentGatewayEncryptedMapping(paymentGatewayInterface).toVector())
             calendar = Calendar.getInstance()
-            time = unicode(unicode(int(calendar.getTimeInMillis())))
+            time = java_new_string(unicode(int(calendar.getTimeInMillis())))
             vector.add(time)
             vector.add(time)
             java_super_call(super(PaymentGatewayEntity, self), "insert", vector)
@@ -77,6 +80,7 @@ class PaymentGatewayEntity(object):
                 self.logUtil.put(self.commonStrings.FAILURE, self, "add", e)
     
 
+    @java_hints(paymentGatewayInterface="PaymentGatewayInterface")
     def update(self, paymentGatewayInterface):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
@@ -89,10 +93,10 @@ class PaymentGatewayEntity(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             calendar = Calendar.getInstance()
-            time = unicode(unicode(int(calendar.getTimeInMillis())))
+            time = java_new_string(unicode(int(calendar.getTimeInMillis())))
             paymentGatewayInterface.setLastModified(time)
             whereKeyValuePairs = StdUtil.getInstance().createHashMap()
-            whereKeyValuePairs.put(unicode(StoreFrontData.getInstance().NAME), paymentGatewayInterface.getStoreName())
+            whereKeyValuePairs.put(StoreFrontData.getInstance().NAME, paymentGatewayInterface.getStoreName())
             whereKeyValuePairs.put(unicode(PaymentGatewayData.NAME), paymentGatewayInterface.getName())
             if whereKeyValuePairs.get(EntryData.getInstance().TIMECREATED) is not None:
                 raise Exception("Don't update TimeCreated for update")
@@ -105,6 +109,7 @@ class PaymentGatewayEntity(object):
                 self.logUtil.put(self.commonStrings.FAILURE, self, "update", e)
     
 
+    @java_hints(storeName="str", paymentType="BasicPaymentType")
     def getPaymentGatewayInterface(self, storeName, paymentType):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
@@ -120,12 +125,12 @@ class PaymentGatewayEntity(object):
         try:
             paymentGatewayHashMap = StdUtil.getInstance().createHashMap()
             whereKeyAndValue = StdUtil.getInstance().createHashMap()
-            whereKeyAndValue.put(unicode(StoreFrontData.getInstance().NAME), storeName)
+            whereKeyAndValue.put(StoreFrontData.getInstance().NAME, storeName)
             whereKeyAndValue.put(unicode(PaymentGatewayData.NAME), paymentType.getName())
             paymentGatewayHashMap = java_super_call(super(PaymentGatewayEntity, self), "getRow", whereKeyAndValue)
             if paymentGatewayHashMap is not None:
-                userName = paymentGatewayHashMap.get(unicode(UserData.USERNAME))
-                password = paymentGatewayHashMap.get(unicode(UserData.PASSWORD))
+                userName = paymentGatewayHashMap.get(UserData.USERNAME)
+                password = paymentGatewayHashMap.get(UserData.PASSWORD)
                 special1 = paymentGatewayHashMap.get(unicode(PaymentGatewayData.SPECIAL1))
                 special2 = paymentGatewayHashMap.get(unicode(PaymentGatewayData.SPECIAL2))
                 special3 = paymentGatewayHashMap.get(unicode(PaymentGatewayData.SPECIAL3))
@@ -136,8 +141,8 @@ class PaymentGatewayEntity(object):
                 special8 = paymentGatewayHashMap.get(unicode(PaymentGatewayData.SPECIAL8))
                 special9 = paymentGatewayHashMap.get(unicode(PaymentGatewayData.SPECIAL9))
                 superCrypt = SuperCrypt(PaymentGatewayData.CRYPTNUM)
-                paymentGatewayHashMap.put(unicode(UserData.USERNAME), superCrypt.decrypt(userName))
-                paymentGatewayHashMap.put(unicode(UserData.PASSWORD), superCrypt.decrypt(password))
+                paymentGatewayHashMap.put(UserData.USERNAME, superCrypt.decrypt(userName))
+                paymentGatewayHashMap.put(UserData.PASSWORD, superCrypt.decrypt(password))
                 paymentGatewayHashMap.put(unicode(PaymentGatewayData.SPECIAL1), superCrypt.decrypt(special1))
                 paymentGatewayHashMap.put(unicode(PaymentGatewayData.SPECIAL2), superCrypt.decrypt(special2))
                 paymentGatewayHashMap.put(unicode(PaymentGatewayData.SPECIAL3), superCrypt.decrypt(special3))
@@ -155,10 +160,11 @@ class PaymentGatewayEntity(object):
                 return PaymentGatewayInterfaceFactory().getInstance(paymentType)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put("Command Failed for paymentType: " + paymentType.getName(), self, "getPaymentGatewayInterface", e)
+                self.logUtil.put("Command Failed for paymentType: " + (_js if [_js for _js in (paymentType.getName(),)][0] is not None else "null"), self, "getPaymentGatewayInterface", e)
             return None
     
 
+    @java_hints(storeName="str")
     def findPaymentTypeVectorByStore(self, storeName):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -170,7 +176,7 @@ class PaymentGatewayEntity(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             paymentGatewayNameVector = BasicArrayListD()
-            paymentGatewayNameVector = java_super_call(super(PaymentGatewayEntity, self), "getColumnWhere", unicode(PaymentGatewayData.NAME), unicode(StoreFrontData.getInstance().NAME), storeName)
+            paymentGatewayNameVector = java_super_call(super(PaymentGatewayEntity, self), "getColumnWhere", unicode(PaymentGatewayData.NAME), StoreFrontData.getInstance().NAME, storeName)
             if paymentGatewayNameVector is not None:
                 paymentGatewayVector = BasicArrayListD()
                 size = paymentGatewayNameVector.size()
@@ -189,6 +195,7 @@ class PaymentGatewayEntity(object):
             return None
     
 
+    @java_hints(storeName="str", paymentType="BasicPaymentType")
     def remove(self, storeName, paymentType):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
@@ -199,7 +206,7 @@ class PaymentGatewayEntity(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             whereHashMap = StdUtil.getInstance().createHashMap()
-            whereHashMap.put(unicode(StoreFrontData.getInstance().NAME), storeName)
+            whereHashMap.put(StoreFrontData.getInstance().NAME, storeName)
             whereHashMap.put(unicode(PaymentGatewayData.NAME), paymentType.getName())
             java_super_call(super(PaymentGatewayEntity, self), "deleteWhere", whereHashMap)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):

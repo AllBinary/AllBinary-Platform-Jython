@@ -15,8 +15,10 @@
 # package org.allbinary.media.graphics.geography.map.drop
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.media.graphics.geography.map.drop.BaseDropCellPositionGenerator import BaseDropCellPositionGenerator
 
 
@@ -39,6 +41,7 @@ class AnyRandomDropCellPositionGenerator(BaseDropCellPositionGenerator):
     
 
     # throws Exception
+    @java_hints(allBinaryGameLayerManager="AllBinaryGameLayerManager", geographicMapInterface="BasicGeographicMap")
     def update(self, allBinaryGameLayerManager, geographicMapInterface):
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
         from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
@@ -55,9 +58,7 @@ class AnyRandomDropCellPositionGenerator(BaseDropCellPositionGenerator):
         randomRow = 0
         geographicMapCellPosition = None
         index = total
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             randomColumn = randomFactory.getAbsoluteNextInt(tiledLayer.getColumns())
             randomRow = randomFactory.getAbsoluteNextInt(tiledLayer.getRows())
             geographicMapCellPosition = basicGeographicMapCellPositionFactory.getAt(randomColumn, randomRow)
@@ -66,6 +67,7 @@ class AnyRandomDropCellPositionGenerator(BaseDropCellPositionGenerator):
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processTick(self, allBinaryLayerManager):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         pass

@@ -15,7 +15,9 @@
 # package org.allbinary.content
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -35,11 +37,13 @@ class CommandUriAction(object):
         return CommandUriAction.instance
     
 
+    @java_hints(command="Command", url="str")
     def add(self, command, url):
         from ab.javax.microedition.lcdui.Command import Command
         pass
     
 
+    @java_hints(command="Command")
     def process(self, command):
         from ab.javax.microedition.lcdui.Command import Command
         pass

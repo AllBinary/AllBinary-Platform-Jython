@@ -15,8 +15,10 @@
 # package org.allbinary.business.user
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
 from ab.org.allbinary.logic.control.validate.ValidationInterface import ValidationInterface
@@ -28,87 +30,108 @@ class UserInterface(object):
     __metaclass__ = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_with_bases"]).java_class_with_bases(java_bases(TableMappingInterface, ValidationInterface))
     
 
+    @java_hints(value="str")
     def setUserName(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setPrefixName(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setFirstName(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setLastName(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setMiddleName(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setSuffixName(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setCompany(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setPositionAtCompany(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setMainEmail(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setSecondaryEmail(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setHomePhone(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setCellPhone(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setWorkPhone(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setOtherContact(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setElectronicContact(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setFax(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(aRole="UserRole")
     def setRole(self, aRole):
         from ab.org.allbinary.business.user.role.UserRole import UserRole
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setEncryption(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setSecret(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setPassword(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setPermissions(self, value):
         raise NotImplementedError()
     
@@ -117,6 +140,7 @@ class UserInterface(object):
         raise NotImplementedError()
     
 
+    @java_hints(enable="str")
     def setEnable(self, enable):
         raise NotImplementedError()
     
@@ -211,6 +235,7 @@ class UserInterface(object):
         raise NotImplementedError()
     
 
+    @java_hints(userConfigurationInterface="UserConfigurationInterface")
     def setUserConfigurationInterface(self, userConfigurationInterface):
         from ab.org.allbinary.business.user.modules.configuration.UserConfigurationInterface import UserConfigurationInterface
         raise NotImplementedError()
@@ -221,11 +246,13 @@ class UserInterface(object):
         raise NotImplementedError()
     
 
+    @java_hints(weblisketSession="WeblisketSessionInterface")
     def validateSession(self, weblisketSession):
         from ab.org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
         raise NotImplementedError()
     
 
+    @java_hints(weblisketSession="WeblisketSessionInterface")
     def updateSession(self, weblisketSession):
         from ab.org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
         raise NotImplementedError()

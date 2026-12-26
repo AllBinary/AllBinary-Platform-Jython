@@ -15,7 +15,9 @@
 # package org.allbinary.logic.communication.log
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 #ActualPlatform
@@ -28,34 +30,41 @@ class PreLogUtil(object):
     
 
     @staticmethod
+    @java_hints(specialMessage="str", anyType="object", functionName="str")
     def put(specialMessage, anyType, functionName):
         from ab.org.allbinary.logic.NullUtil import NullUtil
         PreLogUtil.putOE(specialMessage, anyType, functionName, NullUtil.getInstance().NULL_OBJECT)
     
 
     @staticmethod
+    @java_hints(specialMessage="str", anyType="object", functionName="str", exception="object")
     def putOE(specialMessage, anyType, functionName, exception):
         from ab.org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
+        from ab.android.util.Log import Log
         className = PreLogUtil.LABEL
         actualClassName = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType))
         if actualClassName is not None:
             className = actualClassName
         message = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-        android.util.Log.i(PreLogUtil.LABEL, message)
+        Log.i(PreLogUtil.LABEL, message)
     
 
     @staticmethod
+    @java_hints(specialMessage="str", className="str", functionName="str")
     def putS(specialMessage, className, functionName):
         from ab.org.allbinary.logic.NullUtil import NullUtil
         PreLogUtil.putSE(specialMessage, className, functionName, NullUtil.getInstance().NULL_OBJECT)
     
 
     @staticmethod
+    @java_hints(specialMessage="str", className="str", functionName="str", exception="object")
     def putSE(specialMessage, className, functionName, exception):
         from ab.org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
+        from ab.android.util.Log import Log
         message = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-        android.util.Log.i(className, message)
+        Log.i(className, message)
 # from org.allbinary.logic.NullUtil import NullUtil
 # from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
+# from android.util.Log import Log
 
 

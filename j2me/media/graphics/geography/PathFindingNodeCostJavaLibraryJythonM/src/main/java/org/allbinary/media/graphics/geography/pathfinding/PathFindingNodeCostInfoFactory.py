@@ -15,8 +15,10 @@
 # package org.allbinary.media.graphics.geography.pathfinding
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase import PathFindingNodeCostInfoFactoryBase
 
 
@@ -29,6 +31,7 @@ class PathFindingNodeCostInfoFactory(PathFindingNodeCostInfoFactoryBase):
         if "pathFindingNodeCostInfoAdjacencyList" not in vars(self): self.pathFindingNodeCostInfoAdjacencyList = None
     
 
+    @java_hints(max="int")
     def __init__(self, max):
         PathFindingNodeCostInfoFactory._java_defaults(self)
         super(PathFindingNodeCostInfoFactory, self).__init__()
@@ -37,6 +40,7 @@ class PathFindingNodeCostInfoFactory(PathFindingNodeCostInfoFactoryBase):
     
 
     # throws Exception
+    @java_hints(geographicMapInterface="BasicGeographicMap", goingToGeographicMapCellPosition="GeographicMapCellPosition", geographicMapCellPosition="GeographicMapCellPosition", costFromStart="long", costToEnd="long")
     def create(self, geographicMapInterface, goingToGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd):
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
@@ -44,6 +48,7 @@ class PathFindingNodeCostInfoFactory(PathFindingNodeCostInfoFactoryBase):
     
 
     # throws Exception
+    @java_hints(goingToGeographicMapCellPosition="GeographicMapCellPosition", geographicMapCellPosition="GeographicMapCellPosition", costFromStart="long", costToEnd="long")
     def getInstance_j4(self, goingToGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd):
         from ab.org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfo import PathFindingNodeCostInfo
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
@@ -59,6 +64,7 @@ class PathFindingNodeCostInfoFactory(PathFindingNodeCostInfoFactoryBase):
         return pathFindingNodeCostInfo
     
 
+    @java_hints(goingToFromGeographicMapCellPosition="GeographicMapCellPosition", geographicMapCellPosition="GeographicMapCellPosition")
     def getInstance_j2(self, goingToFromGeographicMapCellPosition, geographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         return self.pathFindingNodeCostInfoAdjacencyList[geographicMapCellPosition.getId()][goingToFromGeographicMapCellPosition.getId()]
@@ -69,6 +75,7 @@ class PathFindingNodeCostInfoFactory(PathFindingNodeCostInfoFactoryBase):
         return super(PathFindingNodeCostInfoFactory, self).getInstance(*args)
     
 
+    @java_hints(geographicMapInterface="BasicGeographicMap", comingFromGeographicMapCellPosition="GeographicMapCellPosition", geographicMapCellPosition="GeographicMapCellPosition")
     def getTotalCost(self, geographicMapInterface, comingFromGeographicMapCellPosition, geographicMapCellPosition):
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition

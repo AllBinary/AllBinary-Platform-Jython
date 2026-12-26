@@ -15,7 +15,10 @@
 # package org.allbinary.logic.visual.transform.data
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
 
 
@@ -38,6 +41,7 @@ class TransformHttpRequestDocument(TransformDocumentInterface):
             TransformHttpRequestDocument._constructor1(self, *args)
     
 
+    @java_hints(pageContext="PageContext", weblisketSession="WeblisketSession")
     def _constructor2(self, pageContext, weblisketSession):
         from ab.org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
         from ab.org.allbinary.logic.communication.http.AcceptableResponseGenerator import AcceptableResponseGenerator
@@ -64,6 +68,7 @@ class TransformHttpRequestDocument(TransformDocumentInterface):
             raise e
     
 
+    @java_hints(searchRequest="SearchRequest")
     def _constructor1(self, searchRequest):
         from ab.org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
         from ab.org.allbinary.logic.control.search.SearchRequest import SearchRequest

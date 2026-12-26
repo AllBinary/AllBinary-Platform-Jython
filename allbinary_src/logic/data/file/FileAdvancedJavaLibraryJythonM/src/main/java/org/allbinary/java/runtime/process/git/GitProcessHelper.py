@@ -15,7 +15,10 @@
 # package org.allbinary.java.runtime.process.git
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -44,12 +47,14 @@ class GitProcessHelper(object):
     
 
     # throws IOException, InterruptedException
+    @java_hints(rootAsString="str", pathspec="str")
     def trackedFiles_j2(self, rootAsString, pathspec):
         from ab.java.util.List import List
         return self.trackedFiles(rootAsString, pathspec, ".java")
     
 
     # throws IOException, InterruptedException
+    @java_hints(rootAsString="str", pathspec="str", suffix="str")
     def trackedFiles_j3(self, rootAsString, pathspec, suffix):
         from ab.java.util.ArrayList import ArrayList
         from ab.java.util.List import List
@@ -64,10 +69,10 @@ class GitProcessHelper(object):
         relativePath = None
         for index in range(0, len(output)):
             if output[index] == 0:
-                relativePath = bytes(output, start, index - start, StandardCharsets.UTF_8).decode()
+                relativePath = bytes(output, start, (_jw if [_jw for _jw in (index - start,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), StandardCharsets.UTF_8).decode()
                 if relativePath.endswith(suffix):
                     files.add(relativePath)
-                start = index + 1
+                start = (_jw if [_jw for _jw in (index + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         return files
 
     def trackedFiles(self, *args):
@@ -76,6 +81,7 @@ class GitProcessHelper(object):
         return super(GitProcessHelper, self).trackedFiles(*args)
     
 
+    @java_hints(file="AbFile")
     def isTracked(self, file):
         from ab.java.io.File import File
         from ab.org.allbinary.logic.io.file.AbFile import AbFile

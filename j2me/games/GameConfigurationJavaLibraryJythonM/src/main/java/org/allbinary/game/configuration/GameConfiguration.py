@@ -15,8 +15,11 @@
 # package org.allbinary.game.configuration
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -35,6 +38,7 @@ class GameConfiguration(object):
         self.modifiable = BooleanFactory.getInstance().TRUE
     
 
+    @java_hints(name="str", defaultValue="int", minValue="int", maxValue="int")
     def __init__(self, name, defaultValue, minValue, maxValue):
         from ab.org.allbinary.game.configuration.GameConfigurationSingleton import GameConfigurationSingleton
         GameConfiguration._init_fields(self)
@@ -47,20 +51,22 @@ class GameConfiguration(object):
     
 
     # throws Exception
+    @java_hints(value="int")
     def setValue(self, value):
         from ab.org.allbinary.game.configuration.event.GameFeatureEvent import GameFeatureEvent
         from ab.org.allbinary.game.configuration.event.GameFeatureEventHandler import GameFeatureEventHandler
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
-        if self.value != value:
+        if not java_box_same(self.value, value):
             oldValue = self.value
             self.value = value
-            GameFeatureEventHandler.getInstance().fireEvent(GameFeatureEvent(self, unicode(StringMaker().append(self.name).append(" value: from: ").appendint(int(int(oldValue))).append(" to ").appendint(int(int(self.value))))))
+            GameFeatureEventHandler.getInstance().fireEvent(GameFeatureEvent(self, unicode(StringMaker().append(self.name).append(" value: from: ").appendint(int(oldValue)).append(" to ").appendint(int(self.value)))))
     
 
     def getValue(self):
         return self.value
     
 
+    @java_hints(maxValue="int")
     def setMaxValue(self, maxValue):
         self.maxValue = maxValue
     
@@ -69,6 +75,7 @@ class GameConfiguration(object):
         return self.maxValue
     
 
+    @java_hints(minValue="int")
     def setMinValue(self, minValue):
         self.minValue = minValue
     
@@ -77,6 +84,7 @@ class GameConfiguration(object):
         return self.minValue
     
 
+    @java_hints(name="str")
     def setName(self, name):
         self.name = name
     
@@ -85,6 +93,7 @@ class GameConfiguration(object):
         return self.name
     
 
+    @java_hints(defaultValue="int")
     def setDefaultValue(self, defaultValue):
         self.defaultValue = defaultValue
     
@@ -104,13 +113,13 @@ class GameConfiguration(object):
         stringBuffer.append("Name: ")
         stringBuffer.append(self.name)
         stringBuffer.append(" Min: ")
-        stringBuffer.appendint(int(int(self.getMinValue())))
+        stringBuffer.appendint(int(self.getMinValue()))
         stringBuffer.append(" Max: ")
-        stringBuffer.appendint(int(int(self.getMaxValue())))
+        stringBuffer.appendint(int(self.getMaxValue()))
         stringBuffer.append(" Value: ")
-        stringBuffer.appendint(int(int(self.getValue())))
+        stringBuffer.appendint(int(self.getValue()))
         stringBuffer.append(" Default: ")
-        stringBuffer.appendint(int(int(self.getDefaultValue())))
+        stringBuffer.appendint(int(self.getDefaultValue()))
         stringBuffer.append(" Modifiable: ")
         stringBuffer.appendboolean(java_predicate(self, "isModifiable"))
         return unicode(stringBuffer)
@@ -119,6 +128,7 @@ class GameConfiguration(object):
         return self.toString()
     
 
+    @java_hints(modifiable="bool")
     def setModifiable(self, modifiable):
         self.modifiable = modifiable
     

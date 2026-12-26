@@ -15,8 +15,10 @@
 # package org.allbinary.gui.dialog
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 # from javax.swing.JDialog import JDialog
 
 
@@ -39,6 +41,7 @@ class BasicTextJDialog(JDialog):
             BasicTextJDialog._constructor1(self, *args)
     
 
+    @java_hints(parent="Frame", modal="bool", text="str")
     def _constructor3(self, parent, modal, text):
         BasicTextJDialog._java_defaults(self)
         super(BasicTextJDialog, self).__init__(parent, modal)
@@ -47,14 +50,17 @@ class BasicTextJDialog(JDialog):
         self.setText(text)
     
 
+    @java_hints(text="str")
     def setText(self, text):
         self.textJLabel.setText(text)
     
 
+    @java_hints(closeListenerInterface="CloseJDialogListenerInterface")
     def addCloseListener(self, closeListenerInterface):
         self.closeListenerInterface = closeListenerInterface
     
 
+    @java_hints(text="str")
     def _constructor1(self, text):
         BasicTextJDialog._java_defaults(self)
         super(BasicTextJDialog, self).__init__()
@@ -73,6 +79,7 @@ class BasicTextJDialog(JDialog):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "jButton1ActionPerformed") else _java_listener_owner).jButton1ActionPerformed(evt)
         self.jButton1.addActionListener(_JavaListenerN66400()
@@ -80,11 +87,12 @@ class BasicTextJDialog(JDialog):
         self.textJLabel.setText("No Text Set")
         layout = GroupLayout(self.getContentPane())
         self.getContentPane().setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGap(80, 80, 80).addComponent(self.jButton1)).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(self.textJLabel, GroupLayout.DEFAULT_SIZE, 184, Short.MAX_VALUE))).addContainerGap()))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGap(80, 80, 80).addComponent(self.jButton1)).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(self.textJLabel, GroupLayout.DEFAULT_SIZE, 184, 32767))).addContainerGap()))
         layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGap(20, 20, 20).addComponent(self.textJLabel, GroupLayout.PREFERRED_SIZE, 20, GroupLayout.PREFERRED_SIZE).addGap(30, 30, 30).addComponent(self.jButton1)))
         self.pack()
     
 
+    @java_hints(evt="ActionEvent")
     def jButton1ActionPerformed(self, evt):
         self.setVisible(False)
         if self.closeListenerInterface is not None:
@@ -92,6 +100,7 @@ class BasicTextJDialog(JDialog):
     
 
     @staticmethod
+    @java_hints(args="list[str]")
     def main(args):
         from ab.org.allbinary.thread.ARunnable import ARunnable
         class _JavaListenerN67327(ARunnable):

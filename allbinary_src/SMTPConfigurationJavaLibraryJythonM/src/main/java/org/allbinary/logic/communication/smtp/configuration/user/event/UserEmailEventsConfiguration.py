@@ -15,7 +15,10 @@
 # package org.allbinary.logic.communication.smtp.configuration.user.event
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationInterface import UserEmailEventsConfigurationInterface
 
 
@@ -40,6 +43,7 @@ class UserEmailEventsConfiguration(UserEmailEventsConfigurationInterface):
         self.init()
     
 
+    @java_hints(hashMap="HashMap")
     def _constructor1(self, hashMap):
         from ab.java.util.HashMap import HashMap
         UserEmailEventsConfiguration._init_fields(self)
@@ -60,15 +64,17 @@ class UserEmailEventsConfiguration(UserEmailEventsConfigurationInterface):
         return self.emailEventHashMap
     
 
+    @java_hints(userEmailEventConfigurationInterface="UserEmailEventConfigurationInterface")
     def addUserEmailEventConfiguration(self, userEmailEventConfigurationInterface):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            self.logUtil.putF("Adding: " + unicode(userEmailEventConfigurationInterface.log()), self, "addUserEmailEventConfiguration")
+            self.logUtil.putF("Adding: " + (_js if [_js for _js in (userEmailEventConfigurationInterface.log(),)][0] is not None else "null"), self, "addUserEmailEventConfiguration")
         self.emailEventHashMap.put(userEmailEventConfigurationInterface.getName(), userEmailEventConfigurationInterface)
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface", userEmailEventNameData="UserEmailEventNameData", userInterface="UserInterface")
     def getEventListener(self, abeClientInformation, userEmailEventNameData, userInterface):
         from ab.org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventListenerFactory import UserEmailEventListenerFactory
         from ab.org.allbinary.business.user.UserInterface import UserInterface

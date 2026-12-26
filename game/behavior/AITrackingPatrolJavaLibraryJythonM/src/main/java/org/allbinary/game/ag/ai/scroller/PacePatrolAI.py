@@ -15,11 +15,13 @@
 # package org.allbinary.game.ag.ai.scroller
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import math
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.tracking.TrackingEventListenerInterface import TrackingEventListenerInterface
 from ab.org.allbinary.game.ag.ai.scroller.BasePatrolAI import BasePatrolAI
@@ -39,6 +41,7 @@ class PacePatrolAI(object):
         self.isFollowLimitedByTerrain = False
     
 
+    @java_hints(hashtable="ABHashtable[object, object]", ownerLayerInterface="AllBinaryLayer", gameInput="GameInput")
     def __init__(self, hashtable, ownerLayerInterface, gameInput):
         PacePatrolAI._java_defaults(self)
         from ab.org.allbinary.game.input.GameInput import GameInput
@@ -53,6 +56,7 @@ class PacePatrolAI(object):
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processAI(self, allBinaryLayerManager):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         from ab.org.allbinary.direction.Direction import Direction
@@ -61,14 +65,14 @@ class PacePatrolAI(object):
         self.update()
         direction = self.setFiringDirectionForTargetIfInRange()
         directionFactory = DirectionFactory.getInstance()
-        if direction == directionFactory.LEFT:
+        if direction is directionFactory.LEFT:
             if self.lastKeyDirection != self.keyDirection or not (self.isFollowLimitedByTerrain):
                 java_super_call(super(PacePatrolAI, self), "processKeyAI", Canvas.LEFT)
             self.keyDirection = Canvas.LEFT
             self.lastKeyDirection = self.keyDirection
             self.xTotalDistance = 0
             java_super_call(super(PacePatrolAI, self), "processKeyAI", Canvas.KEY_NUM1)
-        elif direction == directionFactory.RIGHT:
+        elif direction is directionFactory.RIGHT:
             if self.lastKeyDirection != self.keyDirection or not (self.isFollowLimitedByTerrain):
                 java_super_call(super(PacePatrolAI, self), "processKeyAI", Canvas.RIGHT)
             self.keyDirection = Canvas.RIGHT
@@ -103,11 +107,11 @@ class PacePatrolAI(object):
             absXDistance = abs(xDistance)
             absYDistance = abs(yDistance)
             if absYDistance <= 100:
-                if absXDistance < int(self.getFiringDistance() / 2):
+                if absXDistance < java_idiv(self.getFiringDistance(), 2):
                     directionCompositeInterface = self.getOwnerLayerInterface()
-                    if xDistance < 0 and directionCompositeInterface.getDirection() == directionFactory.RIGHT:
+                    if xDistance < 0 and directionCompositeInterface.getDirection() is directionFactory.RIGHT:
                         direction = directionFactory.RIGHT
-                    elif xDistance > 0 and directionCompositeInterface.getDirection() == directionFactory.LEFT:
+                    elif xDistance > 0 and directionCompositeInterface.getDirection() is directionFactory.LEFT:
                         direction = directionFactory.LEFT
         return direction
     
@@ -116,6 +120,7 @@ class PacePatrolAI(object):
         pass
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -123,6 +128,7 @@ class PacePatrolAI(object):
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     
 
+    @java_hints(trackingEvent="TrackingEvent")
     def onMovement(self, trackingEvent):
         from ab.org.allbinary.game.tracking.TrackingEvent import TrackingEvent
         self.trackingList.clear()
@@ -133,6 +139,7 @@ class PacePatrolAI(object):
         return self.firingDistance
     
 
+    @java_hints(firingDistance="int")
     def setFiringDistance(self, firingDistance):
         self.firingDistance = firingDistance
 # from javax.microedition.lcdui.Canvas import Canvas

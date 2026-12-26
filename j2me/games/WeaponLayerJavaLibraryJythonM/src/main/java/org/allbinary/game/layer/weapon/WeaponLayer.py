@@ -15,10 +15,12 @@
 # package org.allbinary.game.layer.weapon
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer import MultiPlayerGameLayer
 from ab.org.allbinary.game.tick.TickableInterface import TickableInterface
@@ -60,6 +62,7 @@ class WeaponLayer(object):
         self.collidableWeaponBehavior = CollidableWeaponBehavior.getNullInstance()
     
 
+    @java_hints(name="str", remoteInfo="RemoteInfo", multiPlayerType="int", movement="Movement", animationInterface="Animation", destroyedAnimationInterface="Animation", rectangle="Rectangle", viewPosition="ViewPositionBase")
     def __init__(self, name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition):
         WeaponLayer._java_defaults(self)
         from ab.org.allbinary.animation.Animation import Animation
@@ -77,6 +80,7 @@ class WeaponLayer(object):
         self.multiPlayerType = multiPlayerType
     
 
+    @java_hints(collidableInferface="CollidableBaseBehavior")
     def setCollidableInferface(self, collidableInferface):
         from ab.org.allbinary.game.collision.CollidableBaseBehavior import CollidableBaseBehavior
         java_super_call(super(WeaponLayer, self), "setCollidableInferface", collidableInferface)
@@ -84,6 +88,7 @@ class WeaponLayer(object):
     
 
     # throws Exception
+    @java_hints(x="int", y="int", z="int")
     def initXYZ(self, x, y, z):
         self.x = x
         self.y = y
@@ -91,6 +96,7 @@ class WeaponLayer(object):
     
 
     # throws Exception
+    @java_hints(sourceLayerInterface="AllBinaryLayer", angle="int", otherAngle="int", weaponProperties="WeaponProperties", scoreable="ScoreableInterface")
     def init(self, sourceLayerInterface, angle, otherAngle, weaponProperties, scoreable):
         from ab.org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
         from ab.org.allbinary.game.score.ScoreableInterface import ScoreableInterface
@@ -119,6 +125,7 @@ class WeaponLayer(object):
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processTick(self, allBinaryLayerManager):
         from ab.org.allbinary.animation.IndexedAnimation import IndexedAnimation
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
@@ -146,10 +153,12 @@ class WeaponLayer(object):
         return self.destroyed
     
 
+    @java_hints(damage="int", damageType="int")
     def damage(self, damage, damageType):
-        self.totalDamage += damage * damage
+        self.totalDamage = (_jw if [_jw for _jw in (self.totalDamage + damage * damage,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
+    @java_hints(total="int")
     def givePoints(self, total):
         from ab.org.allbinary.game.configuration.GameConfigurationUtil import GameConfigurationUtil
         self.scoreableInterface.addPoints(GameConfigurationUtil.getInstance().getCompetitionValue() * total)
@@ -162,14 +171,16 @@ class WeaponLayer(object):
             return False
     
 
+    @java_hints(damageType="int")
     def getDamage(self, damageType):
         if not (java_predicate(self, "isExhausted")):
-            total = self.getInitDamage() - self.totalDamage
+            total = (_jw if [_jw for _jw in (self.getInitDamage() - self.totalDamage,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             self.givePoints(total)
             return total
         return 0
     
 
+    @java_hints(destroyed="bool")
     def setDestroyed(self, destroyed):
         from ab.org.allbinary.game.combat.destroy.DestroyedLayerProcessor import DestroyedLayerProcessor
         from ab.org.allbinary.game.score.NoScoreable import NoScoreable
@@ -183,6 +194,7 @@ class WeaponLayer(object):
         return self.initDamage
     
 
+    @java_hints(animationInterface="Animation")
     def setAnimationInterface(self, animationInterface):
         from ab.org.allbinary.animation.Animation import Animation
         self.animationInterface = animationInterface
@@ -198,6 +210,7 @@ class WeaponLayer(object):
         return self.initAnimationInterface
     
 
+    @java_hints(initAnimationInterface="Animation")
     def setInitAnimationInterfaceP(self, initAnimationInterface):
         from ab.org.allbinary.animation.Animation import Animation
         self.initAnimationInterface = initAnimationInterface
@@ -213,11 +226,13 @@ class WeaponLayer(object):
         return self.sourceLayerInterface
     
 
+    @java_hints(sourceLayerInterface="AllBinaryLayer")
     def setOwnerLayerInterface(self, sourceLayerInterface):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         self.sourceLayerInterface = sourceLayerInterface
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.view.ViewPositionBase import ViewPositionBase
@@ -225,6 +240,7 @@ class WeaponLayer(object):
         self.animationInterface.paintXY(graphics, viewPosition.getX() - self.getHalfWidth(), viewPosition.getY() - self.getHalfHeight())
     
 
+    @java_hints(graphics="Graphics")
     def paintThreed(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.view.ViewPositionBase import ViewPositionBase
@@ -237,6 +253,7 @@ class WeaponLayer(object):
         return self.movement
     
 
+    @java_hints(movement="Movement")
     def setMovement(self, movement):
         from ab.org.allbinary.physics.movement.Movement import Movement
         self.movement = movement
@@ -255,6 +272,7 @@ class WeaponLayer(object):
         return self.multiPlayerType
     
 
+    @java_hints(weaponProperties="WeaponProperties")
     def setWeaponPropertiesP(self, weaponProperties):
         from ab.org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
         self.weaponProperties = weaponProperties
@@ -270,6 +288,7 @@ class WeaponLayer(object):
     
 
     # throws Exception
+    @java_hints(gl="GL")
     def set(self, gl):
         from ab.javax.microedition.khronos.opengles.GL import GL
         self.initAnimationInterface.set(gl)

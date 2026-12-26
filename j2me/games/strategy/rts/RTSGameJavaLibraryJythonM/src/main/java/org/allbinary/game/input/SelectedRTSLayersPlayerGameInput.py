@@ -15,9 +15,12 @@
 # package org.allbinary.game.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.game.input.PlayerGameInput import PlayerGameInput
 
 
@@ -54,6 +57,7 @@ class SelectedRTSLayersPlayerGameInput(PlayerGameInput):
         if "downgradeGameNotificationEvent" not in vars(self): self.downgradeGameNotificationEvent = None
     
 
+    @java_hints(towerInfoPaintable="RTSLayerInfoPaintable", rtsPlayerLayerInterface="RTSPlayerLayerInterface", list_="BasicArrayList", playerInputId="int", selectRTSLayerVisitorFactoryInterface="SelectRTSLayerVisitorFactoryInterface")
     def __init__(self, towerInfoPaintable, rtsPlayerLayerInterface, list_, playerInputId, selectRTSLayerVisitorFactoryInterface):
         SelectedRTSLayersPlayerGameInput._java_defaults(self)
         from ab.org.allbinary.game.layer.RTSGameStrings import RTSGameStrings
@@ -79,6 +83,7 @@ class SelectedRTSLayersPlayerGameInput(PlayerGameInput):
     
 
     # throws Exception
+    @java_hints(allBinaryGameLayerManager="AllBinaryGameLayerManager")
     def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager):
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
@@ -90,6 +95,7 @@ class SelectedRTSLayersPlayerGameInput(PlayerGameInput):
         self.downgradeGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
     
 
+    @java_hints(rtsLayer="RTSLayer")
     def isSelected(self, rtsLayer):
         from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
         if self.selectedRTSLayersList.contains(rtsLayer):
@@ -106,7 +112,7 @@ class SelectedRTSLayersPlayerGameInput(PlayerGameInput):
         from ab.org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
         from ab.org.allbinary.media.audio.ErrorSound import ErrorSound
         anyChanged = False
-        for index in range(self.selectedRTSLayersList.size() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (self.selectedRTSLayersList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             rtsLayer = self.selectedRTSLayersList.get(index)
             if java_predicate(rtsLayer, "isUpgradeable"):
                 capital = self.rtsPlayerLayerInterface.getCapital()
@@ -135,9 +141,7 @@ class SelectedRTSLayersPlayerGameInput(PlayerGameInput):
         from ab.org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
         anyChanged = False
         index = self.selectedRTSLayersList.size()
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             rtsLayer = self.selectedRTSLayersList.get(index)
             if java_predicate(rtsLayer, "isDowngradeable"):
                 anyChanged = True
@@ -158,12 +162,13 @@ class SelectedRTSLayersPlayerGameInput(PlayerGameInput):
         from ab.org.allbinary.game.input.SelectedRTSLayersPlayerDowngradeGameInputProcessor import SelectedRTSLayersPlayerDowngradeGameInputProcessor
         from ab.org.allbinary.game.input.GameInputProcessorUtil import GameInputProcessorUtil
         from ab.javax.microedition.lcdui.Canvas import Canvas
-        self.inputProcessorArray[Canvas.KEY_NUM1] = SelectedRTSLayersPlayerUpgradeGameInputProcessor(self)
-        self.inputProcessorArray[Canvas.KEY_NUM3] = SelectedRTSLayersPlayerDowngradeGameInputProcessor(self)
+        self.inputProcessorArray.__setitem__(Canvas.KEY_NUM1, SelectedRTSLayersPlayerUpgradeGameInputProcessor(self))
+        self.inputProcessorArray.__setitem__(Canvas.KEY_NUM3, SelectedRTSLayersPlayerDowngradeGameInputProcessor(self))
         GameInputProcessorUtil.init(self.inputProcessorArray)
     
 
     # throws Exception
+    @java_hints(key="int")
     def processInputKey(self, key):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
@@ -172,6 +177,7 @@ class SelectedRTSLayersPlayerGameInput(PlayerGameInput):
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager")
     def processInput(self, layerManager):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
@@ -195,12 +201,13 @@ class SelectedRTSLayersPlayerGameInput(PlayerGameInput):
         return self.selectedRTSLayersList
     
 
+    @java_hints(selectedLayer="RTSLayer")
     def addSelectedRTSLayer(self, selectedLayer):
         from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
         from ab.org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
         from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
         self.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance().getImmutableInstance()
-        if selectedLayer == CollidableDestroyableDamageableLayer.getNullInstance():
+        if selectedLayer is CollidableDestroyableDamageableLayer.getNullInstance():
             self.deselectAll()
             self.selectedRTSLayersList.clear()
         else:
@@ -209,6 +216,7 @@ class SelectedRTSLayersPlayerGameInput(PlayerGameInput):
         self.paintSelectedRTSLayersList = self.selectedRTSLayersList
     
 
+    @java_hints(selectedLayer="CollidableDestroyableDamageableLayer")
     def setSelectedRTSLayer(self, selectedLayer):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
@@ -228,7 +236,7 @@ class SelectedRTSLayersPlayerGameInput(PlayerGameInput):
             self.preSelectedRTSLayersList = self.selectedRTSLayersList
             self.selectedRTSLayersList = tempList
             self.logUtil.putF(unicode(StringMaker().append("Preselected: ").append(unicode(self.preSelectedRTSLayersList))), self, "setSelectedRTSLayer")
-        if selectedLayer != CollidableDestroyableDamageableLayer.getNullInstance():
+        if selectedLayer is not CollidableDestroyableDamageableLayer.getNullInstance():
             self.selectedRTSLayersList.add(selectedLayer)
         self.paintSelectedRTSLayersList = self.selectedRTSLayersList
     
@@ -236,7 +244,7 @@ class SelectedRTSLayersPlayerGameInput(PlayerGameInput):
     def getLastSelectedRtsLayer(self):
         from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
         if java_predicate(self, "isAnyRTSLayerSelected"):
-            return self.selectedRTSLayersList.get(self.selectedRTSLayersList.size() - 1)
+            return self.selectedRTSLayersList.get((_jw if [_jw for _jw in (self.selectedRTSLayersList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         else:
             return CollidableDestroyableDamageableLayer.getNullInstance()
     
@@ -248,7 +256,7 @@ class SelectedRTSLayersPlayerGameInput(PlayerGameInput):
         stringBuffer.append("Select all Preselected: ")
         stringBuffer.append(unicode(self.preSelectedRTSLayersList))
         self.logUtil.putF(unicode(stringBuffer), self, "selectAllPreselected")
-        for index in range(self.preSelectedRTSLayersList.size() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (self.preSelectedRTSLayersList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             rtsLayer = self.preSelectedRTSLayersList.get(index)
             rtsLayer.select()
     
@@ -260,7 +268,7 @@ class SelectedRTSLayersPlayerGameInput(PlayerGameInput):
         stringBuffer.append("Deselect all Preselected: ")
         stringBuffer.append(unicode(self.preSelectedRTSLayersList))
         self.logUtil.putF(unicode(stringBuffer), self, "deselectAllPreselected")
-        for index in range(self.preSelectedRTSLayersList.size() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (self.preSelectedRTSLayersList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             rtsLayer = self.preSelectedRTSLayersList.get(index)
             rtsLayer.deselect()
         self.preSelectedRTSLayersList.clear()
@@ -268,7 +276,7 @@ class SelectedRTSLayersPlayerGameInput(PlayerGameInput):
 
     def deselectAll(self):
         from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
-        for index in range(self.selectedRTSLayersList.size() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (self.selectedRTSLayersList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             rtsLayer = self.selectedRTSLayersList.get(index)
             rtsLayer.deselect()
     

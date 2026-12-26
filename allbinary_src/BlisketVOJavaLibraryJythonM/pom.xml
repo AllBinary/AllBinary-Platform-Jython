@@ -223,6 +223,8 @@
                                 <argument>${jython.import.check}</argument>
                                 <argument>${jython.fail.on.error}</argument>
                                 <argument>${jython.jsinterop.source.path}</argument>
+                                <argument>--maven-classpath</argument>
+                                <classpath/>
                             </arguments>
                         </configuration>
                     </execution>

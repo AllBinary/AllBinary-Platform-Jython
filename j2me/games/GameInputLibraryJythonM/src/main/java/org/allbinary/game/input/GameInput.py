@@ -15,7 +15,9 @@
 # package org.allbinary.game.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 
 
@@ -32,6 +34,7 @@ class GameInput(object):
         if "isRemoveDuplicateKeyPresses" not in vars(self): self.isRemoveDuplicateKeyPresses = False
     
 
+    @java_hints(gameKeyEventList="BasicArrayList", removalGameKeyEventList="BasicArrayList")
     def __init__(self, gameKeyEventList, removalGameKeyEventList):
         from ab.org.allbinary.game.configuration.feature.Features import Features
         from ab.org.allbinary.game.configuration.feature.InputFeatureFactory import InputFeatureFactory
@@ -42,10 +45,12 @@ class GameInput(object):
         self.isRemoveDuplicateKeyPresses = Features.getInstance().isFeature(InputFeatureFactory.getInstance().REMOVE_DUPLICATE_KEY_PRESSES)
     
 
+    @java_hints(gameKeyEvent="GameKeyEvent")
     def add(self, gameKeyEvent):
         with self._lock:
             return GameInput.__dict__["_add_unlocked"].__get__(self, GameInput)(gameKeyEvent)
 
+    @java_hints(gameKeyEvent="GameKeyEvent")
     def _add_unlocked(self, gameKeyEvent):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         if self.isRemoveDuplicateKeyPresses and self.gameKeyEventList.contains(gameKeyEvent):
@@ -56,19 +61,23 @@ class GameInput(object):
             self.logUtil.putF("Danger Passed Null GameKeyEvent", self, self.commonStrings.ADD)
     
 
+    @java_hints(gameKeyEvent="GameKeyEvent")
     def addForRemoval(self, gameKeyEvent):
         with self._lock:
             return GameInput.__dict__["_addForRemoval_unlocked"].__get__(self, GameInput)(gameKeyEvent)
 
+    @java_hints(gameKeyEvent="GameKeyEvent")
     def _addForRemoval_unlocked(self, gameKeyEvent):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         self.removalGameKeyEventList.add(gameKeyEvent)
     
 
+    @java_hints(gameKeyEvent="GameKeyEvent")
     def isForRemoval(self, gameKeyEvent):
         with self._lock:
             return GameInput.__dict__["_isForRemoval_unlocked"].__get__(self, GameInput)(gameKeyEvent)
 
+    @java_hints(gameKeyEvent="GameKeyEvent")
     def _isForRemoval_unlocked(self, gameKeyEvent):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         return self.removalGameKeyEventList.contains(gameKeyEvent)
@@ -92,9 +101,7 @@ class GameInput(object):
         list_ = self.gameKeyEventList
         gameKeyEvent = None
         index = list_.size()
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             gameKeyEvent = list_.objectArray[index]
             if gameKeyEvent.getSourceId() != 1:
                 list_.removeAt(index)
@@ -112,10 +119,8 @@ class GameInput(object):
         for index in range(0, size):
             anyType = removeList.objectArray[index]
             index2 = list_.size()
-            while True:
-                index2 = index2 - 1
-                if not (index2 >= 0): break
-                if list_.objectArray[index2] == anyType:
+            while [index2 for index2 in (index2 - 1 if index2 > -1073741823 else (index2 - 1 if index2 != -2147483648 else 2147483647),)][0] >= 0:
+                if list_.objectArray[index2] is anyType:
                     list_.removeAt(index2)
         removeList.clear()
     

@@ -3,10 +3,13 @@
 # package org.allbinary.graphics.form
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
 from ab.org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
@@ -37,6 +40,7 @@ class MultipleScrollSelectionHorizontalForm(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(title="str", items="list[ABCustomItem]", rectangle="Rectangle", formType="FormType", border="int", backgroundBasicColor="BasicColor", foregroundBasicColor="BasicColor")
     def createForm(title, items, rectangle, formType, border, backgroundBasicColor, foregroundBasicColor):
         from ab.org.allbinary.graphics.form.ItemPaintableFactory import ItemPaintableFactory
         from ab.org.allbinary.graphics.Rectangle import Rectangle
@@ -47,6 +51,7 @@ class MultipleScrollSelectionHorizontalForm(object):
         return scrollSelectionForm
     
 
+    @java_hints(title="str", items="list[ABCustomItem]", formPaintableFactory="ItemPaintableFactory", border="int", backgroundBasicColor="BasicColor", foregroundBasicColor="BasicColor")
     def __init__(self, title, items, formPaintableFactory, border, backgroundBasicColor, foregroundBasicColor):
         MultipleScrollSelectionHorizontalForm._java_defaults(self)
         from ab.org.allbinary.graphics.form.MultipleScrollSelectionFormRectPaintable import MultipleScrollSelectionFormRectPaintable
@@ -61,6 +66,7 @@ class MultipleScrollSelectionHorizontalForm(object):
             self.rectPaintable = MultipleScrollSelectionFormRectPaintable(self)
     
 
+    @java_hints(graphics="Graphics")
     def fillRect(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         graphics.setColor(self.backgroundColor)
@@ -68,6 +74,7 @@ class MultipleScrollSelectionHorizontalForm(object):
     
 
     # throws Exception
+    @java_hints(rectangle="Rectangle", formType="FormType")
     def init(self, rectangle, formType):
         from ab.org.allbinary.graphics.form.FormTypeFactory import FormTypeFactory
         from ab.org.allbinary.graphics.form.MultipleScrollSelectionFormVerticalPaintable import MultipleScrollSelectionFormVerticalPaintable
@@ -75,16 +82,17 @@ class MultipleScrollSelectionHorizontalForm(object):
         from ab.org.allbinary.graphics.Rectangle import Rectangle
         java_super_call(super(MultipleScrollSelectionHorizontalForm, self), "init", rectangle, formType)
         formTypeFactory = FormTypeFactory.getInstance()
-        if formType == formTypeFactory.HORIZONTAL_FORM:
+        if formType is formTypeFactory.HORIZONTAL_FORM:
             self.multipleScrollSelectionHorizontalFormTypeItemIndexPaintable = MultipleScrollSelectionFormHorizontalPaintable(self)
-        elif formType == formTypeFactory.VERTICAL_CENTER_FORM:
+        elif formType is formTypeFactory.VERTICAL_CENTER_FORM:
             self.multipleScrollSelectionHorizontalFormTypeItemIndexPaintable = MultipleScrollSelectionFormVerticalPaintable(self)
-        elif formType == formTypeFactory.NULL_FORM_TYPE:
+        elif formType is formTypeFactory.NULL_FORM_TYPE:
             pass
         else:
             raise Exception(formTypeFactory.UNK)
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -95,6 +103,7 @@ class MultipleScrollSelectionHorizontalForm(object):
     
 
     # throws Exception
+    @java_hints(graphics="Graphics", index="int", item="ABCustomItem", dx="int", dy="int")
     def paintHorizontal(self, graphics, index, item, dx, dy):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
@@ -105,6 +114,7 @@ class MultipleScrollSelectionHorizontalForm(object):
     
 
     # throws Exception
+    @java_hints(graphics="Graphics", index="int", item="ABCustomItem", dx="int", dy="int")
     def paintVertical(self, graphics, index, item, dx, dy):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
@@ -117,6 +127,7 @@ class MultipleScrollSelectionHorizontalForm(object):
         return self.getSelectedIndex()
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
@@ -129,7 +140,7 @@ class MultipleScrollSelectionHorizontalForm(object):
             dx = self.x
             dy = self.y
             self.rectPaintable.paint(graphics)
-            graphics.drawString(self.getTitle(), self.x, self.y - self.fontHeight, 0)
+            graphics.drawString(self.getTitle(), self.x, (_jw if [_jw for _jw in (self.y - self.fontHeight,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
             item = None
             for index in range(start, size):
                 item = self.get(index)

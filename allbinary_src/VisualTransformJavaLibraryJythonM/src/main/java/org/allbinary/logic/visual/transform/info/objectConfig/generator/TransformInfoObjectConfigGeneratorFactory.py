@@ -15,8 +15,10 @@
 # package org.allbinary.logic.visual.transform.info.objectConfig.generator
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface import TransformInfoObjectConfigGeneratorFactoryInterface
 
@@ -39,6 +41,7 @@ class TransformInfoObjectConfigGeneratorFactory(TransformInfoObjectConfigGenerat
     
 
     # throws Exception
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def getInstance_j1(self, transformInfoInterface):
         from ab.org.allbinary.logic.visual.transform.info.objectConfig.generator.StoreFileGenerator import StoreFileGenerator
         from ab.org.allbinary.logic.visual.transform.info.objectConfig.generator.BasicGenerator import BasicGenerator
@@ -50,10 +53,10 @@ class TransformInfoObjectConfigGeneratorFactory(TransformInfoObjectConfigGenerat
         type_ = transformInfoInterface.getObjectConfigInterface().getOutputTypeName()
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             commonStrings = CommonStrings.getInstance()
-            self.logUtil.putF("Generating Instance for type: " + type_, self, commonStrings.GET_INSTANCE)
-        if type_ is None or ((type_ > InputOutputTypeData.getInstance().RESPONSE) - (type_ < InputOutputTypeData.getInstance().RESPONSE)) == 0 or java_predicate(transformInfoInterface, "isChild"):
+            self.logUtil.putF("Generating Instance for type: " + (type_ if type_ is not None else "null"), self, commonStrings.GET_INSTANCE)
+        if type_ is None or java_compare_to(type_, InputOutputTypeData.getInstance().RESPONSE) == 0 or java_predicate(transformInfoInterface, "isChild"):
             return BasicGenerator()
-        elif ((type_ > InputOutputTypeData.getInstance().FILE) - (type_ < InputOutputTypeData.getInstance().FILE)) == 0:
+        elif java_compare_to(type_, InputOutputTypeData.getInstance().FILE) == 0:
             return StoreFileGenerator(transformInfoInterface)
         else:
             raise Exception("No Such TransformInfoObjectConfigGenerator Type")

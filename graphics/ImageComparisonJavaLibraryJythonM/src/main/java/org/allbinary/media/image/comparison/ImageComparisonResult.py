@@ -15,8 +15,11 @@
 # package org.allbinary.media.image.comparison
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class ImageComparisonResult(object):
@@ -41,6 +44,7 @@ class ImageComparisonResult(object):
         self.matchingPercent = float(-1)
     
 
+    @java_hints(name="str", bufferedImage="BufferedImage", bufferedImage2="BufferedImage", frameOne="int", frameTwo="int", tolerance="int")
     def __init__(self, name, bufferedImage, bufferedImage2, frameOne, frameTwo, tolerance):
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
         from ab.org.allbinary.media.image.ImageUtil import ImageUtil
@@ -71,16 +75,17 @@ class ImageComparisonResult(object):
         if not (self.isSameWidth) or not (self.isSameHeight):
             imageUtil = ImageUtil.getInstance()
             self.logUtil.putF("Images were not the same size? Most likely a resolution change.", self, self.commonStrings.CONSTRUCTOR)
-            self.logUtil.putF("1: " + imageUtil.toString(bufferedImage), self, self.commonStrings.CONSTRUCTOR)
-            self.logUtil.putF("2: " + imageUtil.toString(bufferedImage2), self, self.commonStrings.CONSTRUCTOR)
+            self.logUtil.putF("1: " + (_js if [_js for _js in (imageUtil.toString(bufferedImage),)][0] is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
+            self.logUtil.putF("2: " + (_js if [_js for _js in (imageUtil.toString(bufferedImage2),)][0] is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
     
 
     def getMatchingPercent(self):
         if self.matchingPercent == float(-1):
-            self.matchingPercent = float(self.pixelsThatMatch) / float((self.imageWidth * self.imageHeight))
+            self.matchingPercent = java_fdiv(float(self.pixelsThatMatch), float(((_jw if [_jw for _jw in (self.imageWidth * self.imageHeight,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))))
         return self.matchingPercent
     
 
+    @java_hints(pixel="PixelDelta")
     def add(self, pixel):
         from ab.org.allbinary.media.image.comparison.pixel.PixelDelta import PixelDelta
         self.nonMatchingPixelVector.add(pixel)
@@ -107,6 +112,7 @@ class ImageComparisonResult(object):
         return self.tolerance
     
 
+    @java_hints(tolerance="int")
     def setTolerance(self, tolerance):
         self.tolerance = tolerance
     

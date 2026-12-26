@@ -15,7 +15,9 @@
 # package org.allbinary.graphics.opengles.shader
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class ShaderComposite(object):
@@ -47,6 +49,7 @@ class ShaderComposite(object):
         if "programHandle" not in vars(self): self.programHandle = 0
     
 
+    @java_hints(requiresOpenGLVersion="str", shaderArray="list[Shader]", compositeShaderUpdater="CompositeShaderUpdater", shaderInitializer="ShaderInitializer", modelViewProjection="ModelViewProjection", colorOpenGLProcessor="OpenGLProcessor", vertexOpenGLProcessor="OpenGLProcessor", disableProgramShaderOpenGLProcessor="OpenGLProcessor")
     def __init__(self, requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor):
         from ab.org.allbinary.graphics.opengles.OpenGLProcessor import OpenGLProcessor
         ShaderComposite._init_fields(self)
@@ -60,6 +63,7 @@ class ShaderComposite(object):
         self.disableProgramShaderOpenGLProcessor = disableProgramShaderOpenGLProcessor
     
 
+    @java_hints(gl="GL10")
     def init(self, gl):
         from ab.javax.microedition.khronos.opengles.GL10 import GL10
         self.programHandle = self.shaderInitializer.init(gl, self.shaderArray, self.compositeShaderUpdater.attributeArray)

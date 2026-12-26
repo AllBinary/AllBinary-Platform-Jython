@@ -15,8 +15,10 @@
 # package org.allbinary.graphics.form
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.graphics.form.ItemPaintableFactory import ItemPaintableFactory
 
 
@@ -29,6 +31,7 @@ class LockableFormPaintableFactory(ItemPaintableFactory):
         if "lockedIndex" not in vars(self): self.lockedIndex = 0
     
 
+    @java_hints(lockedIndex="int")
     def __init__(self, lockedIndex):
         LockableFormPaintableFactory._java_defaults(self)
         super(LockableFormPaintableFactory, self).__init__()
@@ -37,6 +40,7 @@ class LockableFormPaintableFactory(ItemPaintableFactory):
     
 
     # throws Exception
+    @java_hints(paintableForm="PaintableForm")
     def getInstanceItemPaintable(self, paintableForm):
         from ab.org.allbinary.graphics.form.LockablePaintable import LockablePaintable
         return LockablePaintable(self.lockedIndex)

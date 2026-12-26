@@ -15,8 +15,10 @@
 # package org.allbinary.layer.event
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
 
 
@@ -31,12 +33,14 @@ class ScrollMapEvent(AllBinaryEventObject):
         if "dy" not in vars(self): self.dy = 0
     
 
+    @java_hints(anyType="object")
     def __init__(self, anyType):
         ScrollMapEvent._java_defaults(self)
         super(ScrollMapEvent, self).__init__(anyType)
         ScrollMapEvent._init_fields(self)
     
 
+    @java_hints(dx="int")
     def setDx(self, dx):
         self.dx = dx
     
@@ -45,6 +49,7 @@ class ScrollMapEvent(AllBinaryEventObject):
         return self.dx
     
 
+    @java_hints(dy="int")
     def setDy(self, dy):
         self.dy = dy
     
@@ -53,6 +58,7 @@ class ScrollMapEvent(AllBinaryEventObject):
         return self.dy
     
 
+    @java_hints(dx="int", dy="int")
     def setDxDy(self, dx, dy):
         self.dx = dx
         self.dy = dy

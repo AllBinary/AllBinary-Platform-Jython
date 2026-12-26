@@ -15,7 +15,10 @@
 # package bundle.input.automation
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.util.Map import Map
 
 
@@ -25,6 +28,7 @@ class ServiceReferenceMap(Map):
         if "serviceReference" not in vars(self): self.serviceReference = None
     
 
+    @java_hints(serviceReference="ServiceReference")
     def __init__(self, serviceReference):
         from ab.org.osgi.framework.ServiceReference import ServiceReference
         ServiceReferenceMap._init_fields(self)
@@ -39,26 +43,32 @@ class ServiceReferenceMap(Map):
         return False
     
 
+    @java_hints(key="object")
     def containsKey(self, key):
         return False
     
 
+    @java_hints(value="object")
     def containsValue(self, value):
         return False
     
 
+    @java_hints(key="object")
     def get(self, key):
         return self.serviceReference.getProperty(key)
     
 
+    @java_hints(key="object", value="object")
     def put(self, key, value):
         return None
     
 
+    @java_hints(key="object")
     def remove(self, key):
         return None
     
 
+    @java_hints(m="Map[object, object]")
     def putAll(self, m):
         pass
     
@@ -84,6 +94,7 @@ class ServiceReferenceMap(Map):
     
 
     @staticmethod
+    @java_hints(map="Map[object, object]")
     def toString(map):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         stringBuffer = StringMaker()

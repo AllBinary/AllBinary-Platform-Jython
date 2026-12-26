@@ -15,10 +15,13 @@
 # package org.allbinary.graphics.form.item
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.displayable.canvas.GameCommandCanvas import GameCommandCanvas
 from ab.org.allbinary.game.input.event.RawKeyEventListener import RawKeyEventListener
@@ -37,6 +40,7 @@ class CustomTextBox(object):
         self.inputFactory = InputFactory.getInstance()
     
 
+    @java_hints(cmdListener="CommandListener", label="str", text="str", maxSize="int", constraints="int", font="Font", backgroundBasicColor="BasicColor", foregroundBasicColor="BasicColor")
     def __init__(self, cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor):
         CustomTextBox._java_defaults(self)
         from ab.org.allbinary.graphics.form.item.ABTextFieldItem import ABTextFieldItem
@@ -58,24 +62,29 @@ class CustomTextBox(object):
         pass
     
 
+    @java_hints(keyCode="int", deviceId="int", repeated="bool")
     def onEventRaw(self, keyCode, deviceId, repeated):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.logUtil.putF(unicode(StringMaker().append(self.commonStrings.START).appendint(keyCode)), self, "onEvent")
         self.keyPressedByDevice(keyCode, deviceId)
     
 
+    @java_hints(keyCode="int")
     def keyPressed(self, keyCode):
         self.keyPressedByDevice(keyCode, 0)
     
 
+    @java_hints(keyCode="int")
     def keyReleased(self, keyCode):
         self.keyReleasedByDevice(keyCode, 0)
     
 
+    @java_hints(keyCode="int")
     def keyRepeated(self, keyCode):
         self.keyRepeatedByDevice(keyCode, 0)
     
 
+    @java_hints(keyCode="int", deviceId="int")
     def keyPressedByDevice(self, keyCode, deviceId):
         from ab.org.allbinary.game.input.Input import Input
         from ab.org.allbinary.game.input.PlatformKeyFactory import PlatformKeyFactory
@@ -93,10 +102,12 @@ class CustomTextBox(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.KEY_PRESSED, e)
     
 
+    @java_hints(keyCode="int", deviceId="int")
     def keyReleasedByDevice(self, keyCode, deviceId):
         pass
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.J2MEUtil import J2MEUtil
@@ -109,6 +120,7 @@ class CustomTextBox(object):
         java_super_call(super(CustomTextBox, self), "paint", graphics)
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.textFieldItem.paintXY(graphics, x, y)

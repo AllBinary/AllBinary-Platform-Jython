@@ -3,8 +3,11 @@
 # package org.allbinary.configuration
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -23,7 +26,7 @@ class ApplicationConfiguration(object):
     @staticmethod
     def getInstance():
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if ApplicationConfiguration.instance == NullUtil.getInstance().NULL_OBJECT:
+        if ApplicationConfiguration.instance is NullUtil.getInstance().NULL_OBJECT:
             ApplicationConfiguration.instance = ApplicationConfiguration()
         return ApplicationConfiguration.instance
     
@@ -72,7 +75,7 @@ class ApplicationConfiguration(object):
             self.setShowTitleBar(True)
         else:
             raise Exception("Invalid ShowTitleBar ActivityConfiguration")
-        self.logUtil.putF("Read Configuration: " + unicode(self), self, "read")
+        self.logUtil.putF("Read Configuration: " + (_js if [_js for _js in (unicode(self),)][0] is not None else "null"), self, "read")
     
 
     # throws Exception
@@ -86,7 +89,7 @@ class ApplicationConfiguration(object):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         closeable = NullCloseable.NULL_CLOSEABLE
         try:
-            self.logUtil.putF("Write Configuration: " + unicode(self), self, "write")
+            self.logUtil.putF("Write Configuration: " + (_js if [_js for _js in (unicode(self),)][0] is not None else "null"), self, "write")
             fileInputStreamFactory = FileStreamFactory.getInstance()
             fileOutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, self.FILE)
             dataOutputStream = AbDataOutputStream(fileOutputStream)
@@ -111,11 +114,12 @@ class ApplicationConfiguration(object):
     
 
     # throws Exception
+    @java_hints(gameFeature="Feature")
     def update(self, gameFeature):
         from ab.org.allbinary.game.configuration.feature.Feature import Feature
         from ab.org.allbinary.game.configuration.feature.Features import Features
         from ab.org.allbinary.game.configuration.feature.MainFeatureFactory import MainFeatureFactory
-        if gameFeature == MainFeatureFactory.getInstance().FULL_SCREEN:
+        if gameFeature is MainFeatureFactory.getInstance().FULL_SCREEN:
             features = Features.getInstance()
             if features.isFeature(gameFeature):
                 if not (java_predicate(self, "isFullscreen")):
@@ -127,6 +131,7 @@ class ApplicationConfiguration(object):
                     self.write()
     
 
+    @java_hints(fullscreen="bool")
     def setFullscreen(self, fullscreen):
         self.fullscreen = fullscreen
     
@@ -135,6 +140,7 @@ class ApplicationConfiguration(object):
         return self.fullscreen
     
 
+    @java_hints(showTitleBar="bool")
     def setShowTitleBar(self, showTitleBar):
         self.showTitleBar = showTitleBar
     
@@ -143,6 +149,7 @@ class ApplicationConfiguration(object):
         return self.showTitleBar
     
 
+    @java_hints(progressBarView="bool")
     def setProgressBarView(self, progressBarView):
         self.progressBarView = progressBarView
     

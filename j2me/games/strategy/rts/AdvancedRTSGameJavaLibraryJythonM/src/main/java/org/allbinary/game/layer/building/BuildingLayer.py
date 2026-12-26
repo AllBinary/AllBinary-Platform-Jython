@@ -15,11 +15,13 @@
 # package org.allbinary.game.layer.building
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
 from ab.org.allbinary.animation.RotationAnimationInterfaceCompositeInterface import RotationAnimationInterfaceCompositeInterface
@@ -76,6 +78,7 @@ class BuildingLayer(object):
         return BuildingLayer(RemoteInfo.REMOTE_INFO, SimulatedBuildingPropertiesFactory.getInstance(), AdvancedRTSProperties.createPropertiesSimulated(), GroupFactory.getInstance().NULL_GROUP_ARRAY, StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, Health.NULL_HEALTH, NullRTSFormInputFactory.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance(), RectangleFactory.SINGLETON, 0, 0)
     
 
+    @java_hints(remoteInfo="RemoteInfo", buildingPropertiesFactory="BuildingPropertiesFactory", advancedRTSProperties="AdvancedRTSProperties", groupInterface="list[Group]", rootName="str", name="str", healthInterface="Health", rtsFormInput="RTSFormInput", animationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", emptyAnimationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", baseAnimationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", buildAnimationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", verticleBuildAnimationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", proceduralAnimationInterfaceFactoryInterface="ProceduralAnimationInterfaceFactoryInterface", rectangle="Rectangle", x="int", y="int")
     def __init__(self, remoteInfo, buildingPropertiesFactory, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y):
         BuildingLayer._java_defaults(self)
         from ab.org.allbinary.game.input.form.RTSFormInput import RTSFormInput
@@ -108,6 +111,7 @@ class BuildingLayer(object):
         self.trackingEvent = buildingPropertiesFactory.getTrackingEvent(self)
     
 
+    @java_hints(rtsPlayerLayerInterface="RTSPlayerLayerInterface")
     def initVisibility(self, rtsPlayerLayerInterface):
         from ab.org.allbinary.game.layer.AdvancedRTSPlayerLayerInterface import AdvancedRTSPlayerLayerInterface
         from ab.org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
@@ -121,6 +125,7 @@ class BuildingLayer(object):
     
 
     # throws Exception
+    @java_hints(rtsPlayerLayerInterface="RTSPlayerLayerInterface")
     def construct(self, rtsPlayerLayerInterface):
         from ab.org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
         from ab.org.allbinary.game.tracking.TrackingEventHandler import TrackingEventHandler
@@ -128,6 +133,7 @@ class BuildingLayer(object):
         TrackingEventHandler.getInstance().addListenerInterface(self)
     
 
+    @java_hints(trackingEvent="TrackingEvent")
     def onMovement(self, trackingEvent):
         from ab.org.allbinary.game.tracking.TrackingEvent import TrackingEvent
         try:
@@ -139,6 +145,7 @@ class BuildingLayer(object):
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processBuiltTick(self, allBinaryLayerManager):
         from ab.org.allbinary.ag.weapon.media.audio.ExplosionBasicSound import ExplosionBasicSound
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
@@ -173,33 +180,33 @@ class BuildingLayer(object):
     def getCost(self):
         from ab.org.allbinary.game.layer.RTSLayerUtil import RTSLayerUtil
         total = RTSLayerUtil.getInstance().getCostExponential(int((self.getLevel() * self.getBuildingLevelCost())))
-        return total
+        return (_jw if [_jw for _jw in (total,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
     def getDowngradeCost(self):
         from ab.org.allbinary.game.layer.RTSLayerUtil import RTSLayerUtil
         downgradeCost = RTSLayerUtil.getInstance().getCostExponential(int(((self.getLevel() - 1) * self.getBuildingLevelCost())))
         self.logUtil.putF("Cost: " + unicode(downgradeCost), self, "getDowngradeCost")
-        return int(downgradeCost * 9 / 10)
+        return java_idiv((_jw if [_jw for _jw in ((_jw if [_jw for _jw in (downgradeCost,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) * 9,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 10)
     
 
     def getUpgradeCost(self):
         from ab.org.allbinary.game.layer.RTSLayerUtil import RTSLayerUtil
         upgradeCost = RTSLayerUtil.getInstance().getCostExponential(int(((self.getLevel() + 1) * self.getBuildingLevelCost())))
-        return upgradeCost
+        return (_jw if [_jw for _jw in (upgradeCost,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
     def downgrade(self):
         java_super_call(super(BuildingLayer, self), "downgrade")
-        self.setProductivity(self.getProductivity() - 1)
-        self.setEfficiency(self.getEfficiency() - self.calculateEfficiency())
+        self.setProductivity((_jw if [_jw for _jw in (self.getProductivity() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        self.setEfficiency((_jw if [_jw for _jw in (self.getEfficiency() - self.calculateEfficiency(),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         self.getHealthInterface().setMaxHealth(self.getHealthInterface().getMaxHealth() - ((self.getLevel() + 1) * 100))
     
 
     def upgrade(self):
         java_super_call(super(BuildingLayer, self), "upgrade")
-        self.setProductivity(self.getProductivity() + 1)
-        self.setEfficiency(self.getEfficiency() + self.calculateEfficiency())
+        self.setProductivity((_jw if [_jw for _jw in (self.getProductivity() + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        self.setEfficiency((_jw if [_jw for _jw in (self.getEfficiency() + self.calculateEfficiency(),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         self.getHealthInterface().setMaxHealth(self.getHealthInterface().getMaxHealth() + (self.getLevel() * 100))
     
 
@@ -207,6 +214,7 @@ class BuildingLayer(object):
         return self.buildingLevelCost
     
 
+    @java_hints(buildingLevelCost="int")
     def setBuildingLevelCost(self, buildingLevelCost):
         self.buildingLevelCost = buildingLevelCost
     
@@ -215,6 +223,7 @@ class BuildingLayer(object):
         return self.productivity
     
 
+    @java_hints(productivity="int")
     def setProductivity(self, productivity):
         self.productivity = productivity
     
@@ -223,6 +232,7 @@ class BuildingLayer(object):
         return self.efficiency
     
 
+    @java_hints(efficiency="int")
     def setEfficiency(self, efficiency):
         self.efficiency = efficiency
     
@@ -244,18 +254,19 @@ class BuildingLayer(object):
         occupyGeographicMapCellPosition = None
         surroundGeographicMapCellPosition = None
         list_ = None
-        for index2 in range(occupyList.size() - 1, 0 - 1, -1):
+        for index2 in range((_jw if [_jw for _jw in (occupyList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             pathsList = BasicArrayListD()
             occupyGeographicMapCellPosition = occupyList.get(index2)
-            for index in range(surroundList.size() - 1, 0 - 1, -1):
+            for index in range((_jw if [_jw for _jw in (surroundList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                 surroundGeographicMapCellPosition = surroundList.get(index)
-                if geographicMapDirectionUtil.getEightDirectionFromCellPositionToAdjacentCellPosition(surroundGeographicMapCellPosition, occupyGeographicMapCellPosition) != NO_DIRECTION:
+                if geographicMapDirectionUtil.getEightDirectionFromCellPositionToAdjacentCellPosition(surroundGeographicMapCellPosition, occupyGeographicMapCellPosition) is not NO_DIRECTION:
                     list_ = BasicArrayListS(1)
                     list_.add(surroundGeographicMapCellPosition)
                     pathsList.add(list_)
             self.pathsHashtable.put(occupyGeographicMapCellPosition, pathsList)
     
 
+    @java_hints(geographicMapCellPosition="GeographicMapCellPosition")
     def getMoveOutOfBuildAreaPath(self, geographicMapCellPosition):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
@@ -272,6 +283,7 @@ class BuildingLayer(object):
         return False
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         if java_predicate(self, "isVisible"):
@@ -281,6 +293,7 @@ class BuildingLayer(object):
     
 
     # throws Exception
+    @java_hints(damage="int", damageType="int")
     def damage(self, damage, damageType):
         java_super_call(super(BuildingLayer, self), "damage", damage, damageType)
         self.damageFloaters.add(damage)
@@ -289,6 +302,7 @@ class BuildingLayer(object):
     
 
     # throws Exception
+    @java_hints(damageType="int")
     def getDamage(self, damageType):
         return 0
     
@@ -314,6 +328,7 @@ class BuildingLayer(object):
     
 
     # throws Exception
+    @java_hints(destroyed="bool")
     def setDestroyed(self, destroyed):
         from ab.org.allbinary.ag.weapon.media.audio.ExplosionBasicSound import ExplosionBasicSound
         from ab.org.allbinary.game.tracking.TrackingEventHandler import TrackingEventHandler
@@ -334,10 +349,10 @@ class BuildingLayer(object):
                         self.vibration.vibrate(self.duration, 0, 0)
                     elif damage < 1000:
                         self.shakeListener.onMediumShakeEvent()
-                        self.vibration.vibrate(self.duration * 2, 0, 0)
+                        self.vibration.vibrate((_jw if [_jw for _jw in (self.duration * 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0, 0)
                     elif damage < 3000:
                         self.shakeListener.onLargeShakeEvent()
-                        self.vibration.vibrate(self.duration * 4, 0, 0)
+                        self.vibration.vibrate((_jw if [_jw for _jw in (self.duration * 4,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0, 0)
     
 
     def createHudPaintable(self):
@@ -370,6 +385,7 @@ class BuildingLayer(object):
         return java_super_call(super(BuildingLayer, self), "getRotationAnimationInterface")
     
 
+    @java_hints(index="int")
     def setFrame(self, index):
         java_super_call(super(BuildingLayer, self), "setFrame", index)
 # from javax.microedition.lcdui.Graphics import Graphics

@@ -15,7 +15,9 @@
 # package org.allbinary.media.audio
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 
 
@@ -35,6 +37,7 @@ class AllBinaryMediaManager(object):
     
 
     @staticmethod
+    @java_hints(aMuted="bool")
     def setMuted(aMuted):
         pass
     
@@ -46,6 +49,7 @@ class AllBinaryMediaManager(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(soundsFactoryInterface="SoundsFactoryInterface")
     def init(soundsFactoryInterface):
         from ab.org.allbinary.media.audio.Sounds import Sounds
         from ab.org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
@@ -60,6 +64,7 @@ class AllBinaryMediaManager(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(soundsFactoryInterface="SoundsFactoryInterface")
     def shutdown(soundsFactoryInterface):
         from ab.org.allbinary.media.audio.Sounds import Sounds
         from ab.org.allbinary.media.audio.Sounds import Sounds
@@ -70,6 +75,7 @@ class AllBinaryMediaManager(object):
     
 
     @staticmethod
+    @java_hints(stream="InputStream", type_="str")
     def createPlayerFromInputStream(stream, type_):
         from ab.org.allbinary.media.audio.NoPlayer import NoPlayer
         from ab.java.io.InputStream import InputStream
@@ -83,6 +89,7 @@ class AllBinaryMediaManager(object):
     
 
     @staticmethod
+    @java_hints(locator="str")
     def createPlayer(locator):
         from ab.org.allbinary.media.audio.NoPlayer import NoPlayer
         from ab.javax.microedition.media.Player import Player
@@ -95,22 +102,26 @@ class AllBinaryMediaManager(object):
     
 
     @staticmethod
+    @java_hints(frequency="int", time="int", volume="int")
     def playTone(frequency, time, volume):
         with AllBinaryMediaManager._lock:
             return AllBinaryMediaManager._playTone_unlocked(frequency, time, volume)
 
     @staticmethod
+    @java_hints(frequency="int", time="int", volume="int")
     def _playTone_unlocked(frequency, time, volume):
         pass
     
 
     @staticmethod
+    @java_hints(protocol="str")
     def getSupportedContentTypes(protocol):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         return StringUtil.getInstance().getArrayInstance()
     
 
     @staticmethod
+    @java_hints(content_type="str")
     def getSupportedProtocols(content_type):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         return StringUtil.getInstance().getArrayInstance()

@@ -15,8 +15,10 @@
 # package org.allbinary.media.image.comparison.motion
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
 
 
@@ -31,6 +33,7 @@ class MotionRectanglesResultsEvent(AllBinaryEventObject):
         if "motionRectangles" not in vars(self): self.motionRectangles = None
     
 
+    @java_hints(anyType="object", frame="int", motionRectangles="MotionRectangles")
     def __init__(self, anyType, frame, motionRectangles):
         MotionRectanglesResultsEvent._java_defaults(self)
         super(MotionRectanglesResultsEvent, self).__init__(anyType)
@@ -43,6 +46,7 @@ class MotionRectanglesResultsEvent(AllBinaryEventObject):
         return self.motionRectangles
     
 
+    @java_hints(motionRectangles="MotionRectangles")
     def setMotionRectangles(self, motionRectangles):
         self.motionRectangles = motionRectangles
     

@@ -15,7 +15,9 @@
 # package org.allbinary.graphics.color
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -64,6 +66,7 @@ class BasicColorFactory(object):
         return BasicColorFactory.instance
     
 
+    @java_hints(value="int")
     def createInstance(self, value):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         from ab.org.allbinary.graphics.color.BasicColorUtil import BasicColorUtil
@@ -72,6 +75,7 @@ class BasicColorFactory(object):
         return BasicColor(BasicColorUtil.getInstance().ALPHA, value, StringUtil.getInstance().EMPTY_STRING)
     
 
+    @java_hints(alphaValue="int", value="int")
     def createInstanceA(self, alphaValue, value):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
@@ -79,18 +83,20 @@ class BasicColorFactory(object):
         return BasicColor(alphaValue, value, StringUtil.getInstance().EMPTY_STRING)
     
 
+    @java_hints(alphaValue="int", value="int", name="str")
     def createInstanceAN(self, alphaValue, value, name):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         from ab.jsinterop.annotations.JsMethod import JsMethod
         return BasicColor(alphaValue, value, name)
     
 
+    @java_hints(alphaValue="int", r="int", g="int", b="int", name="str")
     def createInstanceARGB(self, alphaValue, r, g, b, name):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         from ab.jsinterop.annotations.JsMethod import JsMethod
-        ALPHA_MASK = 0xFF000000
-        return BasicColor(alphaValue, ((((((alphaValue) << ((24) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & ALPHA_MASK) + ((((((r) << ((16) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & 0x00FF0000) + ((((((g) << ((8) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & 0x0000FF00) + (b & 0x000000FF), StringUtil.getInstance().EMPTY_STRING)
+        ALPHA_MASK = (0xFF000000 - 0x100000000)
+        return BasicColor(alphaValue, (_jw if [_jw for _jw in (((((((alphaValue) << ((24) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & ALPHA_MASK) + ((((((r) << ((16) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & 0x00FF0000) + ((((((g) << ((8) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & 0x0000FF00) + (b & 0x000000FF),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), StringUtil.getInstance().EMPTY_STRING)
 # from jsinterop.annotations.JsType import JsType
 # from org.allbinary.logic.string.StringUtil import StringUtil
 # from jsinterop.annotations.JsMethod import JsMethod

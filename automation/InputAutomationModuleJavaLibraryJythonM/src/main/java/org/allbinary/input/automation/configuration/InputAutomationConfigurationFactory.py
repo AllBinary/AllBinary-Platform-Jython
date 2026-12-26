@@ -15,8 +15,10 @@
 # package org.allbinary.input.automation.configuration
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -39,6 +41,7 @@ class InputAutomationConfigurationFactory(object):
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface")
     def init(self, abeClientInformation):
         from ab.org.allbinary.input.automation.configuration.InputAutomationConfiguration import InputAutomationConfiguration
         from ab.org.allbinary.input.automation.configuration.InputAutomationConfiguration import InputAutomationConfiguration
@@ -60,7 +63,7 @@ class InputAutomationConfigurationFactory(object):
             root = unmarshaller.unmarshal(StreamSource(FileInputStream(file)), InputAutomationConfiguration)
             self.inputAutomationConfiguration = root.getValue()
             inputAutomationModuleConfigurationList = self.inputAutomationConfiguration.getInputAutomationModuleConfigurationList()
-            logUtil.putF("isInstalled: " + unicode(java_predicate(self.inputAutomationConfiguration, "isInstalled")) + " inputAutomationModuleConfigurationList: " + unicode(inputAutomationModuleConfigurationList), INPUT_AUTOMATION_CONFIGURATION, commonStrings.INIT)
+            logUtil.putF("isInstalled: " + java_str(java_predicate(self.inputAutomationConfiguration, "isInstalled")) + " inputAutomationModuleConfigurationList: " + java_str(inputAutomationModuleConfigurationList), INPUT_AUTOMATION_CONFIGURATION, commonStrings.INIT)
             if inputAutomationModuleConfigurationList is not None:
                 size = inputAutomationModuleConfigurationList.size()
                 inputAutomationModuleConfiguration = None

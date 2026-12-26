@@ -15,8 +15,10 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.Animation import Animation
 
 
@@ -43,6 +45,7 @@ class PathAnimation(Animation):
         self.endColor = BasicColorFactory.getInstance().GREEN
     
 
+    @java_hints(pathFindingLayer="PathFindingLayerInterface", linePathAnimation="LinePathAnimation")
     def __init__(self, pathFindingLayer, linePathAnimation):
         PathAnimation._java_defaults(self)
         super(PathAnimation, self).__init__()
@@ -52,6 +55,7 @@ class PathAnimation(Animation):
     
 
     # throws Exception
+    @java_hints(allBinaryGameLayerManager="AllBinaryGameLayerManager")
     def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager):
         self.allBinaryGameLayerManagerP = allBinaryGameLayerManager
     
@@ -61,6 +65,7 @@ class PathAnimation(Animation):
         pass
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.graphics.GPoint import GPoint
@@ -84,8 +89,8 @@ class PathAnimation(Animation):
                     geographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
                     nextPoint = None
                     point = None
-                    start = size - 2
-                    for index in range(0, size - 1):
+                    start = (_jw if [_jw for _jw in (size - 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    for index in range(0, (_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
                         if index == start:
                             self.setBasicColorP(self.startColor)
                             self.basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
@@ -97,7 +102,7 @@ class PathAnimation(Animation):
                             self.basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
                         geographicMapCellPosition = list_.get(index)
                         point = geographicMapCellPosition.getMidPoint()
-                        geographicMapCellPosition = list_.get(index + 1)
+                        geographicMapCellPosition = list_.get((_jw if [_jw for _jw in (index + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                         nextPoint = geographicMapCellPosition.getMidPoint()
                         self.linePathAnimation.paint(graphics, point, nextPoint, tiledLayer)
         except Exception as e:

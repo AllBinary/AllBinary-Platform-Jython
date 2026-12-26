@@ -15,10 +15,13 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.game.displayable.canvas.BasicMenuInputProcessor import BasicMenuInputProcessor
 
 
@@ -53,6 +56,7 @@ class CommandFormInputProcessor(BasicMenuInputProcessor):
         self.NAME_LABEL = " ScrollSelectionForm: "
     
 
+    @java_hints(gameKeyEventList="BasicArrayList", playerInputId="int", gameCanvas="MyCanvas", form="ScrollSelectionForm")
     def __init__(self, gameKeyEventList, playerInputId, gameCanvas, form):
         CommandFormInputProcessor._java_defaults(self)
         from ab.org.allbinary.graphics.displayable.MyCanvas import MyCanvas
@@ -64,6 +68,7 @@ class CommandFormInputProcessor(BasicMenuInputProcessor):
     
 
     # throws Exception
+    @java_hints(key="int")
     def processInput(self, key):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         from ab.org.allbinary.media.audio.PrimaryPlayerQueueFactory import PrimaryPlayerQueueFactory
@@ -93,11 +98,11 @@ class CommandFormInputProcessor(BasicMenuInputProcessor):
         self.logUtil.putF(unicode(command), self, self.PROCESS_COMMAND)
         features = Features.getInstance()
         openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-        if SWTUtil.isSWT and features.isFeature(openGLFeatureFactory.OPENGL) and command != GameCommandsFactory.getInstance().EXIT_COMMAND:
+        if SWTUtil.isSWT and features.isFeature(openGLFeatureFactory.OPENGL) and command is not GameCommandsFactory.getInstance().EXIT_COMMAND:
             CommandRunnable(self, command).run()
         else:
             PrimaryThreadPool.getInstance().runTask(CommandRunnable(self, command))
-        if command == GameCommandsFactory.getInstance().QUIT_COMMAND:
+        if command is GameCommandsFactory.getInstance().QUIT_COMMAND:
             return -1
         else:
             return 1
@@ -132,7 +137,7 @@ class CommandFormInputProcessor(BasicMenuInputProcessor):
     # throws Exception
     def processMotionInputs(self):
         from ab.org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
-        lastIndex = self.motionGestureEventList.size() - 1
+        lastIndex = (_jw if [_jw for _jw in (self.motionGestureEventList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if lastIndex >= 0:
             motionGestureEvent = self.motionGestureEventList.objectArray[lastIndex]
             self.processMotionInput(motionGestureEvent)
@@ -141,6 +146,7 @@ class CommandFormInputProcessor(BasicMenuInputProcessor):
     
 
     # throws Exception
+    @java_hints(motionGestureEvent="MotionGestureEvent")
     def processMotionInput(self, motionGestureEvent):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.input.motion.gesture.MotionGestureInput import MotionGestureInput
@@ -150,7 +156,7 @@ class CommandFormInputProcessor(BasicMenuInputProcessor):
         from ab.org.allbinary.media.audio.SelectSound import SelectSound
         touchMotionGestureFactory = TouchMotionGestureFactory.getInstance()
         motionGestureInput = motionGestureEvent.getMotionGesture()
-        if motionGestureInput == touchMotionGestureFactory.RELEASED:
+        if motionGestureInput is touchMotionGestureFactory.RELEASED:
             point = motionGestureEvent.getCurrentPoint()
             if self.form.isInForm(point):
                 index = self.form.getSelectedIndexForPoint(point)
@@ -170,7 +176,7 @@ class CommandFormInputProcessor(BasicMenuInputProcessor):
                 self.doubleClickTimeHelper.delay = self.DOUBLE_CLICK_DELAY
                 self.doubleClickTimeHelper.setStartTimeTNT()
             self.hasPressed = False
-        elif motionGestureInput == touchMotionGestureFactory.PRESSED:
+        elif motionGestureInput is touchMotionGestureFactory.PRESSED:
             self.doubleClickTimeHelper.delay = 0
             self.hasPressed = True
     

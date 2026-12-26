@@ -15,7 +15,9 @@
 # package org.allbinary.logic.string.tokens
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class UniqueTokens(object):
@@ -57,6 +59,7 @@ class UniqueTokens(object):
     
 
     # throws Exception
+    @java_hints(stringVector="BasicArrayList")
     def getWhithoutDashesAndSkipNumberOnlyTokens(self, stringVector):
         from ab.org.allbinary.logic.string.tokens.Tokenizer import Tokenizer
         from ab.org.allbinary.logic.string.tokens.Tokenizer import Tokenizer
@@ -73,7 +76,8 @@ class UniqueTokens(object):
                 keywords = stringVector.get(index)
                 tokenizer = Tokenizer(commonSeps.COMMA)
                 keywordVector = tokenizer.getTokensFromString(keywords, BasicArrayListD())
-                for forIndex in range(0, keywordVector.size()):
+                forIndex = 0
+                while forIndex < keywordVector.size():
                     cleanString = keywordVector.get(forIndex)
                     cleanString = cleanString.strip()
                     if cleanString.find('-') != -1:
@@ -82,16 +86,20 @@ class UniqueTokens(object):
                     if cleanString.find(' ') != -1:
                         spaceTokenizer = Tokenizer(commonSeps.SPACE)
                         subKeywordVector = spaceTokenizer.getTokensFromString(cleanString, BasicArrayListD())
-                        for spaceIndex in range(0, subKeywordVector.size()):
+                        spaceIndex = 0
+                        while spaceIndex < subKeywordVector.size():
                             subCleanString = subKeywordVector.get(spaceIndex)
                             if not (self.isSpecialCharacter(subCleanString)) and not (self.numberOnly(subCleanString)):
                                 hashSet.add(subCleanString)
-                index += 1
+                            spaceIndex += 1
+                    forIndex += 1
+                index = index + 1 if index != 2147483647 else -2147483648
             return hashSet
         except Exception as e:
             raise e
     
 
+    @java_hints(subCleaningString="str")
     def numberOnly(self, subCleaningString):
         try:
             int(subCleaningString)
@@ -100,9 +108,10 @@ class UniqueTokens(object):
             return False
     
 
+    @java_hints(subCleaningString="str")
     def isSpecialCharacter(self, subCleaningString):
         for index in range(0, self.specialCharacters.size()):
-            if ((subCleaningString > self.specialCharacters.get(index)) - (subCleaningString < self.specialCharacters.get(index))) == 0:
+            if java_compare_to(subCleaningString, self.specialCharacters.get(index)) == 0:
                 return True
         return False
 # from java.util.HashSet import HashSet

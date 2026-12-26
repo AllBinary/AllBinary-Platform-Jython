@@ -15,8 +15,10 @@
 # package org.allbinary.game.part.weapon
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.part.weapon.BasicWeaponPart import BasicWeaponPart
 
 
@@ -30,6 +32,7 @@ class BasicProjectileWeaponPart(BasicWeaponPart):
     
 
     @staticmethod
+    @java_hints(animationInterface="Animation", weaponLayerCircularStaticPool="WeaponLayerCircularPool")
     def createBasicProjectileWeaponPart(animationInterface, weaponLayerCircularStaticPool):
         from ab.org.allbinary.animation.Animation import Animation
         from ab.org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
@@ -40,6 +43,7 @@ class BasicProjectileWeaponPart(BasicWeaponPart):
         return BasicProjectileWeaponPart(animationInterface, AllBinaryLayer.NULL_ALLBINARY_LAYER, weaponLayerCircularStaticPool, WeaponProperties.NULL_WEAPON_PROPERTIES, NoScoreable.getInstance(), RelativeRelationship.NULL_RELATIVE_RELATIONSHIP)
     
 
+    @java_hints(animationInterface="Animation", sourceLayerInterface="AllBinaryLayer", weaponLayerCircularStaticPool="WeaponLayerCircularPool", weaponProperties="WeaponProperties", scoreableInterface="ScoreableInterface", relativeRelationship="RelativeRelationship")
     def __init__(self, animationInterface, sourceLayerInterface, weaponLayerCircularStaticPool, weaponProperties, scoreableInterface, relativeRelationship):
         BasicProjectileWeaponPart._java_defaults(self)
         from ab.org.allbinary.animation.Animation import Animation
@@ -54,6 +58,7 @@ class BasicProjectileWeaponPart(BasicWeaponPart):
     
 
     # throws Exception
+    @java_hints(allbinaryLayerManager="AllBinaryLayerManager", angle="int", otherAngle="int", weaponProperties="WeaponProperties", scoreableInterface="ScoreableInterface")
     def processScore(self, allbinaryLayerManager, angle, otherAngle, weaponProperties, scoreableInterface):
         from ab.org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
         from ab.org.allbinary.game.layer.weapon.WeaponLayer import WeaponLayer

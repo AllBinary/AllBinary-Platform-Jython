@@ -15,10 +15,12 @@
 # package org.allbinary.graphics.form
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
 from ab.org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
@@ -50,6 +52,7 @@ class ScrollCurrentSelectionForm(object):
         self.maxWidth = 0
     
 
+    @java_hints(title="str", items="list[ABCustomItem]", formPaintableFactory="ItemPaintableFactory", border="int", adjustedExtraBorder="int", moveForSmallScreen="bool", backgroundBasicColor="BasicColor", foregroundBasicColor="BasicColor")
     def __init__(self, title, items, formPaintableFactory, border, adjustedExtraBorder, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor):
         ScrollCurrentSelectionForm._java_defaults(self)
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
@@ -60,6 +63,7 @@ class ScrollCurrentSelectionForm(object):
     
 
     # throws Exception
+    @java_hints(rectangle="Rectangle", formType="FormType")
     def init(self, rectangle, formType):
         from ab.org.allbinary.graphics.form.FormTypeFactory import FormTypeFactory
         from ab.org.allbinary.graphics.form.VerticalFormProcessor import VerticalFormProcessor
@@ -71,22 +75,23 @@ class ScrollCurrentSelectionForm(object):
         from ab.org.allbinary.graphics.Rectangle import Rectangle
         java_super_call(super(ScrollCurrentSelectionForm, self), "init", rectangle, formType)
         formTypeFactory = FormTypeFactory.getInstance()
-        if formType == formTypeFactory.TEMP_HORIZONTAL_FORM:
+        if formType is formTypeFactory.TEMP_HORIZONTAL_FORM:
             self.processor = TempHorizontalFormProcessor(self)
             self.preItemIndexDx = TempHorizontalItemIndexDx(self)
-        elif formType == formTypeFactory.HORIZONTAL_FORM:
+        elif formType is formTypeFactory.HORIZONTAL_FORM:
             self.processor = HorizontalFormProcessor(self)
             self.preItemIndexDx = HorizontalItemIndexDx(self)
-        elif formType == formTypeFactory.VERTICAL_CENTER_FORM:
+        elif formType is formTypeFactory.VERTICAL_CENTER_FORM:
             self.processor = VerticalFormProcessor(self)
             self.preItemIndexDx = VerticalItemIndexDx(self)
-        elif formType == formTypeFactory.NULL_FORM_TYPE:
+        elif formType is formTypeFactory.NULL_FORM_TYPE:
             pass
         else:
             self.logUtil.putF(formTypeFactory.UNK, self, self.commonStrings.INIT)
         self.myFontProcessor = self.updateMyFontProcessor
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
@@ -94,7 +99,7 @@ class ScrollCurrentSelectionForm(object):
     
 
     def processTempHorizontalForm(self):
-        self.dx = self.x - 30 + (self.rectangle.getWidth() >> 1)
+        self.dx = (_jw if [_jw for _jw in (self.x - 30,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + (self.rectangle.getWidth() >> 1)
         self.dy = self.y
     
 
@@ -135,21 +140,25 @@ class ScrollCurrentSelectionForm(object):
             self.dy = self.y
     
 
+    @java_hints(index="int", item="ABCustomItem", dx="int", dy="int")
     def getXTempHorizontalForm(self, index, item, dx, dy):
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
         return self.getDiffX(item)
     
 
+    @java_hints(index="int", item="ABCustomItem", dx="int", dy="int")
     def getXHorizontalForm(self, index, item, dx, dy):
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
         return 0
     
 
+    @java_hints(index="int", item="ABCustomItem", dx="int", dy="int")
     def getXVerticalForm(self, index, item, dx, dy):
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        return self.getDiffX(item) + self.halfBorder
+        return (_jw if [_jw for _jw in (self.getDiffX(item) + self.halfBorder,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
+    @java_hints(item="ABCustomItem")
     def getDiffX(self, item):
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
         return ((self.maxWidth - item.getMinimumWidth()) >> 1)
@@ -163,6 +172,7 @@ class ScrollCurrentSelectionForm(object):
         return self.dy
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.org.allbinary.graphics.form.FormTypeFactory import FormTypeFactory
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -179,16 +189,16 @@ class ScrollCurrentSelectionForm(object):
                 item = self.get(index)
                 diffX = self.preItemIndexDx.getDx(index, item, self.dx, self.dy)
                 if index == self.getSelectedIndex():
-                    delta = self.paintItem(graphics, index, item, deltaX + diffX, deltaY)
-                    self.paintable.paint(graphics, index, deltaX + diffX, deltaY)
+                    delta = self.paintItem(graphics, index, item, (_jw if [_jw for _jw in (deltaX + diffX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), deltaY)
+                    self.paintable.paint(graphics, index, (_jw if [_jw for _jw in (deltaX + diffX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), deltaY)
                 else:
-                    delta = self.paintUnselectedItem(graphics, index, item, deltaX + diffX, deltaY)
-                    self.paintable.paint(graphics, index, deltaX + diffX, deltaY)
-                if self.formType == formTypeFactory.TEMP_HORIZONTAL_FORM:
+                    delta = self.paintUnselectedItem(graphics, index, item, (_jw if [_jw for _jw in (deltaX + diffX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), deltaY)
+                    self.paintable.paint(graphics, index, (_jw if [_jw for _jw in (deltaX + diffX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), deltaY)
+                if self.formType is formTypeFactory.TEMP_HORIZONTAL_FORM:
                     pass
-                elif self.formType == formTypeFactory.HORIZONTAL_FORM:
+                elif self.formType is formTypeFactory.HORIZONTAL_FORM:
                     deltaX = delta
-                elif self.formType == formTypeFactory.VERTICAL_CENTER_FORM:
+                elif self.formType is formTypeFactory.VERTICAL_CENTER_FORM:
                     deltaY = delta
                 else:
                     raise Exception(formTypeFactory.UNK)

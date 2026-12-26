@@ -15,7 +15,9 @@
 # package org.allbinary.graphics.opengles.renderer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class AllBinaryRendererBase3(object):
@@ -29,6 +31,7 @@ class AllBinaryRendererBase3(object):
     
 
     # throws Exception
+    @java_hints(gl="GL10")
     def update(self, gl):
         from ab.javax.microedition.khronos.opengles.GL10 import GL10
         from ab.org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
@@ -38,6 +41,7 @@ class AllBinaryRendererBase3(object):
                 openGLESImage.set(gl)
     
 
+    @java_hints(image="Image")
     def add(self, image):
         from ab.javax.microedition.lcdui.Image import Image
         self.list_.add(image)

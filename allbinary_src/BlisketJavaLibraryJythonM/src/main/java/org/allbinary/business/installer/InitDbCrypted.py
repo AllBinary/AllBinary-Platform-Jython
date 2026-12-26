@@ -15,8 +15,11 @@
 # package org.allbinary.business.installer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.communication.sql.AbDatabaseManagement import AbDatabaseManagement
 
 
@@ -43,6 +46,7 @@ class InitDbCrypted(AbDatabaseManagement):
         self.SQL_FILE = "initWeblisket.sql"
     
 
+    @java_hints(databaseConnectionInfoInterface="DatabaseConnectionInfoInterface")
     def __init__(self, databaseConnectionInfoInterface):
         InitDbCrypted._java_defaults(self)
         from ab.org.allbinary.business.init.db.DatabaseConnectionInfoInterface import DatabaseConnectionInfoInterface
@@ -68,31 +72,31 @@ class InitDbCrypted(AbDatabaseManagement):
             CUSTOMERDBUSER = self.userDbInitInfo.getUserName()
             CUSTOMERDBPASSWORD = self.userDbInitInfo.getPassword()
             if not (self.addDbUser(CUSTOMERDB, CUSTOMERDBUSER, CUSTOMERDBPASSWORD)):
-                self.logUtil.putF(unicode(self.UNABLE_TO_CREATE_USER) + CUSTOMERDBUSER, self, self.METHOD_ADD_USERS)
+                self.logUtil.putF((self.UNABLE_TO_CREATE_USER if self.UNABLE_TO_CREATE_USER is not None else "null") + (CUSTOMERDBUSER if CUSTOMERDBUSER is not None else "null"), self, self.METHOD_ADD_USERS)
                 return False
             INVENTORYDB = self.inventoryDbInitInfo.getName()
             INVENTORYDBUSER = self.inventoryDbInitInfo.getUserName()
             INVENTORYDBPASSWORD = self.inventoryDbInitInfo.getPassword()
             if not (self.addDbUser(INVENTORYDB, INVENTORYDBUSER, INVENTORYDBPASSWORD)):
-                self.logUtil.putF(unicode(self.UNABLE_TO_CREATE_USER) + INVENTORYDBUSER, self, self.METHOD_ADD_USERS)
+                self.logUtil.putF((self.UNABLE_TO_CREATE_USER if self.UNABLE_TO_CREATE_USER is not None else "null") + (INVENTORYDBUSER if INVENTORYDBUSER is not None else "null"), self, self.METHOD_ADD_USERS)
                 return False
             HISTORYDB = self.historyDbInitInfo.getName()
             HISTORYDBUSER = self.historyDbInitInfo.getUserName()
             HISTORYDBPASSWORD = self.historyDbInitInfo.getPassword()
             if not (self.addDbUser(HISTORYDB, HISTORYDBUSER, HISTORYDBPASSWORD)):
-                self.logUtil.putF(unicode(self.UNABLE_TO_CREATE_USER) + HISTORYDBUSER, self, self.METHOD_ADD_USERS)
+                self.logUtil.putF((self.UNABLE_TO_CREATE_USER if self.UNABLE_TO_CREATE_USER is not None else "null") + (HISTORYDBUSER if HISTORYDBUSER is not None else "null"), self, self.METHOD_ADD_USERS)
                 return False
             STATICPAGESDB = self.staticpagesDbInitInfo.getName()
             STATICPAGESDBUSER = self.staticpagesDbInitInfo.getUserName()
             STATICPAGESDBPASSWORD = self.staticpagesDbInitInfo.getPassword()
             if not (self.addDbUser(STATICPAGESDB, STATICPAGESDBUSER, STATICPAGESDBPASSWORD)):
-                self.logUtil.putF(unicode(self.UNABLE_TO_CREATE_USER) + STATICPAGESDBUSER, self, self.METHOD_ADD_USERS)
+                self.logUtil.putF((self.UNABLE_TO_CREATE_USER if self.UNABLE_TO_CREATE_USER is not None else "null") + (STATICPAGESDBUSER if STATICPAGESDBUSER is not None else "null"), self, self.METHOD_ADD_USERS)
                 return False
             LOGDB = self.logDbInitInfo.getName()
             LOGDBUSER = self.logDbInitInfo.getUserName()
             LOGDBPASSWORD = self.logDbInitInfo.getPassword()
             if not (self.addDbUser(LOGDB, LOGDBUSER, LOGDBPASSWORD)):
-                self.logUtil.putF(unicode(self.UNABLE_TO_CREATE_USER) + LOGDBUSER, self, self.METHOD_ADD_USERS)
+                self.logUtil.putF((self.UNABLE_TO_CREATE_USER if self.UNABLE_TO_CREATE_USER is not None else "null") + (LOGDBUSER if LOGDBUSER is not None else "null"), self, self.METHOD_ADD_USERS)
                 return False
             self.logUtil.putF(self.commonStrings.END, self, self.METHOD_ADD_USERS)
             return True
@@ -120,23 +124,23 @@ class InitDbCrypted(AbDatabaseManagement):
             self.logDbInitInfo = LogDbInitInfo()
             CUSTOMERDB = self.userDbInitInfo.getName()
             if not (self.addDb(CUSTOMERDB)):
-                self.logUtil.putF(unicode(self.UNABLE_TO_CREATE_DATABASE) + CUSTOMERDB, self, self.METHOD_ADD_DATABASES)
+                self.logUtil.putF((self.UNABLE_TO_CREATE_DATABASE if self.UNABLE_TO_CREATE_DATABASE is not None else "null") + (CUSTOMERDB if CUSTOMERDB is not None else "null"), self, self.METHOD_ADD_DATABASES)
                 return False
             INVENTORYDB = self.inventoryDbInitInfo.getName()
             if not (self.addDb(INVENTORYDB)):
-                self.logUtil.putF(unicode(self.UNABLE_TO_CREATE_DATABASE) + INVENTORYDB, self, self.METHOD_ADD_DATABASES)
+                self.logUtil.putF((self.UNABLE_TO_CREATE_DATABASE if self.UNABLE_TO_CREATE_DATABASE is not None else "null") + (INVENTORYDB if INVENTORYDB is not None else "null"), self, self.METHOD_ADD_DATABASES)
                 return False
             HISTORYDB = self.historyDbInitInfo.getName()
             if not (self.addDb(HISTORYDB)):
-                self.logUtil.putF(unicode(self.UNABLE_TO_CREATE_DATABASE) + HISTORYDB, self, self.METHOD_ADD_DATABASES)
+                self.logUtil.putF((self.UNABLE_TO_CREATE_DATABASE if self.UNABLE_TO_CREATE_DATABASE is not None else "null") + (HISTORYDB if HISTORYDB is not None else "null"), self, self.METHOD_ADD_DATABASES)
                 return False
             STATICPAGESDB = self.staticpagesDbInitInfo.getName()
             if not (self.addDb(STATICPAGESDB)):
-                self.logUtil.putF(unicode(self.UNABLE_TO_CREATE_DATABASE) + STATICPAGESDB, self, self.METHOD_ADD_DATABASES)
+                self.logUtil.putF((self.UNABLE_TO_CREATE_DATABASE if self.UNABLE_TO_CREATE_DATABASE is not None else "null") + (STATICPAGESDB if STATICPAGESDB is not None else "null"), self, self.METHOD_ADD_DATABASES)
                 return False
             LOGDB = self.logDbInitInfo.getName()
             if not (self.addDb(LOGDB)):
-                self.logUtil.putF(unicode(self.UNABLE_TO_CREATE_DATABASE) + LOGDB, self, self.METHOD_ADD_DATABASES)
+                self.logUtil.putF((self.UNABLE_TO_CREATE_DATABASE if self.UNABLE_TO_CREATE_DATABASE is not None else "null") + (LOGDB if LOGDB is not None else "null"), self, self.METHOD_ADD_DATABASES)
                 return False
             file = FileFactory.getInstance().getInstance(self.SQL_FILE)
             file.createNewFile()
@@ -185,7 +189,7 @@ class InitDbCrypted(AbDatabaseManagement):
             stringBuffer.append(LogTableEntityFactory.getInstance().getLogTableEntityInstance().createTable())
             stringBuffer.append(StaticPagesEntityFactory.getInstance().getStaticPagesEntityInstance().createTable())
             stringBuffer.append(TransformInfoEntityBuilder.getInstance().createTable())
-            self.logUtil.putF(unicode(self.ADD_TABLES_RESULTS_LABEL) + unicode(stringBuffer), self, self.METHOD_ADD_TABLES)
+            self.logUtil.putF((self.ADD_TABLES_RESULTS_LABEL if self.ADD_TABLES_RESULTS_LABEL is not None else "null") + (_js if [_js for _js in (unicode(stringBuffer),)][0] is not None else "null"), self, self.METHOD_ADD_TABLES)
             return True
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.METHOD_ADD_TABLES, e)

@@ -15,9 +15,11 @@
 # package org.allbinary.physics.movement
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.physics.movement.Movement import Movement
 
 
@@ -45,6 +47,7 @@ class ConstantVelocityNotifyViewChangeMovement(Movement):
         self.basicVelocityProperties = BasicVelocityProperties()
     
 
+    @java_hints(speedBasicDecimal="BasicDecimal", angle="int", otherAngle="int")
     def init(self, speedBasicDecimal, angle, otherAngle):
         from ab.org.allbinary.logic.math.BasicDecimal import BasicDecimal
         from ab.org.allbinary.math.AngleFactory import AngleFactory
@@ -53,6 +56,7 @@ class ConstantVelocityNotifyViewChangeMovement(Movement):
         self.basicVelocityProperties.setVelocityWithBigDecimal(speedBasicDecimal, angleFactory.getAt(angle), angleFactory.getAt(otherAngle))
     
 
+    @java_hints(layer="AllBinaryLayer", radius="long", angle="int", otherAngle="int")
     def moveOutsideRadius(self, layer, radius, angle, otherAngle):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         scaleFactorValue = self.speedBasicDecimal.getScaledFactorValue()
@@ -63,6 +67,7 @@ class ConstantVelocityNotifyViewChangeMovement(Movement):
     
 
     # throws Exception
+    @java_hints(layer="AllBinaryGameLayer")
     def process(self, layer):
         from ab.org.allbinary.game.layer.AllBinaryGameLayer import AllBinaryGameLayer
         x = self.basicVelocityProperties.getVelocityXBasicDecimalP().getScaled()

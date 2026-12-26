@@ -15,8 +15,10 @@
 # package org.allbinary.media.graphics.geography.map
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.graphics.CellPosition import CellPosition
 
 
@@ -31,6 +33,7 @@ class GeographicMapCellPosition(CellPosition):
         if "midPoint" not in vars(self): self.midPoint = None
     
 
+    @java_hints(column="int", row="int", columns="int", rows="int", width="int", height="int")
     def __init__(self, column, row, columns, rows, width, height):
         GeographicMapCellPosition._java_defaults(self)
         from ab.org.allbinary.graphics.PointFactory import PointFactory
@@ -40,7 +43,7 @@ class GeographicMapCellPosition(CellPosition):
         y = self.getRow() * height
         pointFactory = PointFactory.getInstance()
         self.point = pointFactory.createXY(x, y)
-        self.midPoint = pointFactory.createXY(x + (int(width) >> (int(1) & 31)), y + (int(height) >> (int(1) & 31)))
+        self.midPoint = pointFactory.createXY((_jw if [_jw for _jw in (x + (int(width) >> (int(1) & 31)),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + (int(height) >> (int(1) & 31)),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
     def getPoint(self):
@@ -53,6 +56,7 @@ class GeographicMapCellPosition(CellPosition):
         return self.midPoint
     
 
+    @java_hints(midPoint="GPoint")
     def setMidPoint(self, midPoint):
         from ab.org.allbinary.graphics.GPoint import GPoint
         self.midPoint = midPoint

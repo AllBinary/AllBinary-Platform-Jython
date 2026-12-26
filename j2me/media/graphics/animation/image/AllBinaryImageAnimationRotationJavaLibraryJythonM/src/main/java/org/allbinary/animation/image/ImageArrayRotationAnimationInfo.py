@@ -15,7 +15,9 @@
 # package org.allbinary.animation.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class ImageArrayRotationAnimationInfo(object):
@@ -28,6 +30,7 @@ class ImageArrayRotationAnimationInfo(object):
         if "dy" not in vars(self): self.dy = 0
     
 
+    @java_hints(imageArray="list[Image]", angleIncrement="int", totalAngle="int", dx="int", dy="int")
     def __init__(self, imageArray, angleIncrement, totalAngle, dx, dy):
         from ab.javax.microedition.lcdui.Image import Image
         ImageArrayRotationAnimationInfo._init_fields(self)
@@ -38,6 +41,7 @@ class ImageArrayRotationAnimationInfo(object):
         self.dy = dy
     
 
+    @java_hints(imageArray="list[Image]")
     def setImageArray(self, imageArray):
         from ab.javax.microedition.lcdui.Image import Image
         self.imageArray = imageArray
@@ -53,6 +57,7 @@ class ImageArrayRotationAnimationInfo(object):
         return AngleInfo.getInstance(((int(self.angleIncrement) + 32768) % 65536 - 32768))
     
 
+    @java_hints(totalAngle="int")
     def setTotalAngle(self, totalAngle):
         self.totalAngle = totalAngle
     
@@ -61,6 +66,7 @@ class ImageArrayRotationAnimationInfo(object):
         return self.totalAngle
     
 
+    @java_hints(dx="int")
     def setDx(self, dx):
         self.dx = dx
     
@@ -69,6 +75,7 @@ class ImageArrayRotationAnimationInfo(object):
         return self.dx
     
 
+    @java_hints(dy="int")
     def setDy(self, dy):
         self.dy = dy
     

@@ -15,7 +15,9 @@
 # package org.allbinary.logic.visual.transform.template
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -37,6 +39,7 @@ class TransformTemplateFactory(object):
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface", templateName="str", propertiesHashMap="HashMap", pageContext="PageContext")
     def getInstance_j4(self, abeClientInformation, templateName, propertiesHashMap, pageContext):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.data.tables.transform.info.TransformInfoEntity import TransformInfoEntity
@@ -53,7 +56,7 @@ class TransformTemplateFactory(object):
         except Exception as e:
             error = "Failed To Get Instance"
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                self.logUtil.put(error + templateName + "->TemplateFactory", self, "getInstance(viewName, HashMap, PageContext)", e)
+                self.logUtil.put((error if error is not None else "null") + (templateName if templateName is not None else "null") + "->TemplateFactory", self, "getInstance(viewName, HashMap, PageContext)", e)
             raise e
 
     def getInstance(self=None, *args):

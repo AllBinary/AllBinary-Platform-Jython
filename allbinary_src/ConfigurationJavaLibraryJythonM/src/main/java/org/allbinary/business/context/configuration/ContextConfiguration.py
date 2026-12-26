@@ -15,7 +15,9 @@
 # package org.allbinary.business.context.configuration
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.business.context.configuration.ContextConfigurationInterface import ContextConfigurationInterface
 
 
@@ -43,6 +45,7 @@ class ContextConfiguration(ContextConfigurationInterface):
         self.setEmailServerConfigurationInterface(EmailServerConfiguration())
     
 
+    @java_hints(hashMap="HashMap")
     def _constructor1(self, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfiguration import EmailServerConfiguration
@@ -57,6 +60,7 @@ class ContextConfiguration(ContextConfigurationInterface):
         return self.emailServerConfigurationInterface
     
 
+    @java_hints(emailServerConfigurationInterface="EmailServerConfigurationInterface")
     def setEmailServerConfigurationInterface(self, emailServerConfigurationInterface):
         from ab.org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface import EmailServerConfigurationInterface
         self.emailServerConfigurationInterface = emailServerConfigurationInterface

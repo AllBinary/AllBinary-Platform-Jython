@@ -15,8 +15,10 @@
 # package org.allbinary.animation.compound
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.animation.IndexedAnimation import IndexedAnimation
 from ab.org.allbinary.animation.compound.CompoundAnimationInterface import CompoundAnimationInterface
@@ -34,6 +36,7 @@ class CompoundIndexedAnimation(object):
         if "animationInterfaceArray" not in vars(self): self.animationInterfaceArray = None
     
 
+    @java_hints(animationInterfaceArray="list[Animation]", animationBehavior="AnimationBehavior")
     def __init__(self, animationInterfaceArray, animationBehavior):
         CompoundIndexedAnimation._java_defaults(self)
         from ab.org.allbinary.animation.Animation import Animation
@@ -45,6 +48,7 @@ class CompoundIndexedAnimation(object):
         self.circularIndexUtil = CircularIndexUtil.createInstance(len(self.animationInterfaceArray))
     
 
+    @java_hints(index="int")
     def setFrame(self, index):
         indexedAnimation = self.animationInterfaceArray[self.circularIndexUtil.getIndex()]
         indexedAnimation.setFrame(index)
@@ -65,6 +69,7 @@ class CompoundIndexedAnimation(object):
         indexedAnimation.previousFrame()
     
 
+    @java_hints(sequence="list[int]")
     def setSequence(self, sequence):
         pass
     
@@ -79,11 +84,13 @@ class CompoundIndexedAnimation(object):
         self.animationInterfaceArray[self.circularIndexUtil.getIndex()].nextFrame()
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.animationInterfaceArray[self.circularIndexUtil.getIndex()].paintXY(graphics, x, y)
     
 
+    @java_hints(graphics="Graphics", x="int", y="int", z="int")
     def paintThreedXYZ(self, graphics, x, y, z):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.animationInterfaceArray[self.circularIndexUtil.getIndex()].paintThreedXYZ(graphics, x, y, z)
@@ -105,6 +112,7 @@ class CompoundIndexedAnimation(object):
         self.setFrame(frame)
     
 
+    @java_hints(index="int")
     def setAnimation(self, index):
         frame = self.getFrame()
         self.circularIndexUtil.setIndex(index)
@@ -116,18 +124,18 @@ class CompoundIndexedAnimation(object):
         return self.animationInterfaceArray
     
 
+    @java_hints(animationInterfaceArray="list[Animation]")
     def setAnimationInterfaceArray(self, animationInterfaceArray):
         from ab.org.allbinary.animation.Animation import Animation
         self.animationInterfaceArray = animationInterfaceArray
     
 
     # throws Exception
+    @java_hints(gl="GL")
     def set(self, gl):
         from ab.javax.microedition.khronos.opengles.GL import GL
         index = len(self.animationInterfaceArray)
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             self.animationInterfaceArray[index].set(gl)
 # from javax.microedition.khronos.opengles.GL import GL
 # from javax.microedition.lcdui.Graphics import Graphics

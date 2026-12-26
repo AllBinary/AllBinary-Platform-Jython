@@ -15,7 +15,10 @@
 # package org.allbinary.media.image.comparison
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.util.cache.CacheableInterface import CacheableInterface
 
 
@@ -26,6 +29,7 @@ class ImageComparisonResultFrameCacheable(CacheableInterface):
         if "imageComparisonResult" not in vars(self): self.imageComparisonResult = None
     
 
+    @java_hints(imageComparisonResult="ImageComparisonResult", frame="int")
     def __init__(self, imageComparisonResult, frame):
         ImageComparisonResultFrameCacheable._init_fields(self)
         self.setImageComparisonResult(imageComparisonResult)
@@ -40,6 +44,7 @@ class ImageComparisonResultFrameCacheable(CacheableInterface):
         return self.frame
     
 
+    @java_hints(frame="int")
     def setFrame(self, frame):
         self.frame = frame
     
@@ -48,6 +53,7 @@ class ImageComparisonResultFrameCacheable(CacheableInterface):
         return self.imageComparisonResult
     
 
+    @java_hints(imageComparisonResult="ImageComparisonResult")
     def setImageComparisonResult(self, imageComparisonResult):
         self.imageComparisonResult = imageComparisonResult
     

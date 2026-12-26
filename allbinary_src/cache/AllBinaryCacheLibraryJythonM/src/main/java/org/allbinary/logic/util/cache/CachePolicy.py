@@ -15,7 +15,9 @@
 # package org.allbinary.logic.util.cache
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class CachePolicy(object):
@@ -26,6 +28,7 @@ class CachePolicy(object):
         if "maxSize" not in vars(self): self.maxSize = 0
     
 
+    @java_hints(name="str", maxTime="long", maxSize="long")
     def __init__(self, name, maxTime, maxSize):
         CachePolicy._init_fields(self)
         self.name = name
@@ -37,6 +40,7 @@ class CachePolicy(object):
         return self.maxTime
     
 
+    @java_hints(maxTime="long")
     def setMaxTime(self, maxTime):
         self.maxTime = maxTime
     
@@ -45,6 +49,7 @@ class CachePolicy(object):
         return self.maxSize
     
 
+    @java_hints(maxSize="long")
     def setMaxSize(self, maxSize):
         self.maxSize = maxSize
     

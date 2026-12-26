@@ -15,8 +15,10 @@
 # package org.allbinary.media.image.comparison
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import math
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class ImageComparator(object):
@@ -25,12 +27,14 @@ class ImageComparator(object):
         if "imageComparatorConstraintsInterface" not in vars(self): self.imageComparatorConstraintsInterface = None
     
 
+    @java_hints(imageComparatorConstraintsInterface="ImageComparatorConstraintsInterface")
     def __init__(self, imageComparatorConstraintsInterface):
         ImageComparator._init_fields(self)
         self.imageComparatorConstraintsInterface = imageComparatorConstraintsInterface
     
 
     # throws Exception
+    @java_hints(imageComparisonInfo="ImageComparisonResult", point="GPoint")
     def process(self, imageComparisonInfo, point):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.graphics.color.ColorCacheFactory import ColorCacheFactory
@@ -42,28 +46,30 @@ class ImageComparator(object):
             rgb1 = imageComparisonInfo.getBufferedImages()[0].getRGB(point.getX(), point.getY())
             rgb2 = imageComparisonInfo.getBufferedImages()[1].getRGB(point.getX(), point.getY())
             automaticCacheInterface = ColorCacheFactory.getInstance()
-            colorInteger = unicode(rgb1)
+            colorInteger = (rgb1)
             colorCacheable = automaticCacheInterface.get(colorInteger)
             color = colorCacheable.getColor()
-            colorInteger2 = unicode(rgb2)
+            colorInteger2 = (rgb2)
             colorCacheable2 = automaticCacheInterface.get(colorInteger)
             color2 = colorCacheable.getColor()
             if self.imageComparatorConstraintsInterface.isColorAllowed(0, point, color) or self.imageComparatorConstraintsInterface.isColorAllowed(1, point, color2):
-                if abs(rgb1 - rgb2) <= imageComparisonInfo.getTolerance():
-                    imageComparisonInfo.pixelsThatMatch += 1
+                if abs((_jw if [_jw for _jw in (rgb1 - rgb2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) <= imageComparisonInfo.getTolerance():
+                    imageComparisonInfo.pixelsThatMatch = imageComparisonInfo.pixelsThatMatch + 1 if imageComparisonInfo.pixelsThatMatch != 2147483647 else -2147483648
                 else:
                     imageComparisonInfo.add(PixelDeltaFactory.getInstance(point.getX(), point.getY(), rgb1, rgb2))
         else:
-            imageComparisonInfo.pixelsIgnored += 1
+            imageComparisonInfo.pixelsIgnored = imageComparisonInfo.pixelsIgnored + 1 if imageComparisonInfo.pixelsIgnored != 2147483647 else -2147483648
     
 
     # throws Exception
+    @java_hints(bufferedImage1="BufferedImage", bufferedImage2="BufferedImage", frameOne="int", frameTwo="int", tolerance="int")
     def compare_j5(self, bufferedImage1, bufferedImage2, frameOne, frameTwo, tolerance):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         return self.compare(bufferedImage1, bufferedImage2, frameOne, frameTwo, tolerance, StringUtil.getInstance().EMPTY_STRING)
     
 
     # throws Exception
+    @java_hints(bufferedImage1="BufferedImage", bufferedImage2="BufferedImage", frameOne="int", frameTwo="int", tolerance="int", name="str")
     def compare_j6(self, bufferedImage1, bufferedImage2, frameOne, frameTwo, tolerance, name):
         from ab.org.allbinary.media.image.comparison.ImageComparisonResult import ImageComparisonResult
         from ab.org.allbinary.graphics.PointFactory import PointFactory

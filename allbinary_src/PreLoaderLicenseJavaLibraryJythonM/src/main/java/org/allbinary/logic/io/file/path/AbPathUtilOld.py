@@ -15,7 +15,10 @@
 # package org.allbinary.logic.io.file.path
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -46,6 +49,7 @@ class AbPathUtilOld(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(abFilePath="AbFilePath")
     def getExtension_j1_1(self, abFilePath):
         from ab.org.allbinary.logic.io.path.AbFilePath import AbFilePath
         return self.getExtension(unicode(abFilePath))
@@ -53,6 +57,7 @@ class AbPathUtilOld(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(abPath="AbPath")
     def getExtension_j1_2(self, abPath):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         return self.getExtension(unicode(abPath))
@@ -60,15 +65,16 @@ class AbPathUtilOld(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(filePath="str")
     def getExtension_j1_3(self, filePath):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if len(filePath) < AbPathUtilOld.MIN:
             raise Exception("Could not be a file path since its less that 4 characters")
-        beginIndex = len(filePath) - AbPathUtilOld.MIN
-        extension = filePath[beginIndex + 1:]
+        beginIndex = (_jw if [_jw for _jw in (len(filePath) - AbPathUtilOld.MIN,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        extension = java_substring(filePath, (_jw if [_jw for _jw in (beginIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("FileExtension: " + extension, self, "getExtension()")
+            self.logUtil.putF("FileExtension: " + (extension if extension is not None else "null"), self, "getExtension()")
         return extension
 
     def getExtension(self, *args):
@@ -85,6 +91,7 @@ class AbPathUtilOld(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(abFilePath="AbFilePath")
     def getWithoutExtension_j1_1(self, abFilePath):
         from ab.org.allbinary.logic.io.path.AbFilePath import AbFilePath
         return self.getWithoutExtension(unicode(abFilePath))
@@ -92,6 +99,7 @@ class AbPathUtilOld(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(abPath="AbPath")
     def getWithoutExtension_j1_2(self, abPath):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         return self.getWithoutExtension(unicode(abPath))
@@ -99,15 +107,16 @@ class AbPathUtilOld(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(filePath="str")
     def getWithoutExtension_j1_3(self, filePath):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if len(filePath) < AbPathUtilOld.MIN:
             raise Exception("Could not be a file path since its less that 4 characters")
-        endIndex = len(filePath) - AbPathUtilOld.MIN
-        pathWithoutExtension = filePath[0:endIndex]
+        endIndex = (_jw if [_jw for _jw in (len(filePath) - AbPathUtilOld.MIN,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        pathWithoutExtension = java_substring(filePath, 0, endIndex)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("FileWithoutExtension: " + pathWithoutExtension, self, "getWithoutExtension()")
+            self.logUtil.putF("FileWithoutExtension: " + (pathWithoutExtension if pathWithoutExtension is not None else "null"), self, "getWithoutExtension()")
         return pathWithoutExtension
 
     def getWithoutExtension(self, *args):
@@ -122,6 +131,7 @@ class AbPathUtilOld(object):
         return super(AbPathUtilOld, self).getWithoutExtension(*args)
     
 
+    @java_hints(path="str")
     def isValid(self, path):
         if self.isValidStart(path):
             if self.isValidEnd(path):
@@ -129,6 +139,7 @@ class AbPathUtilOld(object):
         return False
     
 
+    @java_hints(path="str")
     def isValidStart(self, path):
         if path[0] == self.abPathData.SEPARATORCHAR:
             return True
@@ -136,28 +147,32 @@ class AbPathUtilOld(object):
             return False
     
 
+    @java_hints(path="str")
     def isValidEnd(self, path):
         from ab.org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
         if StringValidationUtil.getInstance().isEmpty(path):
             return False
-        if path[len(path) - 1] == self.abPathData.SEPARATORCHAR:
+        if path[(_jw if [_jw for _jw in (len(path) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] == self.abPathData.SEPARATORCHAR:
             return True
         else:
             return False
     
 
+    @java_hints(path="str")
     def adjustStart(self, path):
         if not (self.isValidStart(path)):
-            path = unicode(self.abPathData.SEPARATOR) + path
+            path = (self.abPathData.SEPARATOR if self.abPathData.SEPARATOR is not None else "null") + (path if path is not None else "null")
         return path
     
 
+    @java_hints(path="str")
     def adjustEnd(self, path):
         if not (self.isValidEnd(path)):
-            path = path + unicode(self.abPathData.SEPARATOR)
+            path = (path if path is not None else "null") + (self.abPathData.SEPARATOR if self.abPathData.SEPARATOR is not None else "null")
         return path
     
 
+    @java_hints(path="str")
     def adjust(self, path):
         from ab.org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
         if StringValidationUtil.getInstance().isEmpty(path):
@@ -167,29 +182,33 @@ class AbPathUtilOld(object):
         return path
     
 
+    @java_hints(categoryPath="str")
     def getNameFromPath(self, categoryPath):
         with self._lock:
             return AbPathUtilOld.__dict__["_getNameFromPath_unlocked"].__get__(self, AbPathUtilOld)(categoryPath)
 
+    @java_hints(categoryPath="str")
     def _getNameFromPath_unlocked(self, categoryPath):
         endIndex = categoryPath.rfind(self.abPathData.SEPARATOR)
         if endIndex < 0:
             endIndex = categoryPath.rfind(self.filePathData.SEPARATORCHAR)
         if endIndex < 0:
             return categoryPath
-        if len(categoryPath) == endIndex + 1:
-            categoryName = categoryPath[0:endIndex]
+        if len(categoryPath) == (_jw if [_jw for _jw in (endIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
+            categoryName = java_substring(categoryPath, 0, endIndex)
             return self.getNameFromPath(categoryName)
         else:
-            categoryName = categoryPath[endIndex + 1:]
+            categoryName = java_substring(categoryPath, (_jw if [_jw for _jw in (endIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             return categoryName
     
 
     # throws Exception
+    @java_hints(categoryPath="str")
     def removeNameFromPath(self, categoryPath):
         with self._lock:
             return AbPathUtilOld.__dict__["_removeNameFromPath_unlocked"].__get__(self, AbPathUtilOld)(categoryPath)
 
+    @java_hints(categoryPath="str")
     def _removeNameFromPath_unlocked(self, categoryPath):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
@@ -198,10 +217,10 @@ class AbPathUtilOld(object):
             endIndex = categoryPath.rfind(self.filePathData.SEPARATORCHAR)
         if endIndex < 0:
             return AbPath.createAbPath()
-        if len(categoryPath) == endIndex + 1:
-            return self.removeNameFromPath(categoryPath[0:endIndex - 1])
+        if len(categoryPath) == (_jw if [_jw for _jw in (endIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
+            return self.removeNameFromPath(java_substring(categoryPath, 0, (_jw if [_jw for _jw in (endIndex - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
         else:
-            categoryName = categoryPath[0:endIndex]
+            categoryName = java_substring(categoryPath, 0, endIndex)
             return AbPath(categoryName, StringUtil.getInstance().EMPTY_STRING)
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil
 # from org.allbinary.logic.io.file.FilePathData import FilePathData

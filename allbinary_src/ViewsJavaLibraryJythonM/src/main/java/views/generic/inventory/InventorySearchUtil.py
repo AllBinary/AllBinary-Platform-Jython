@@ -15,8 +15,11 @@
 # package views.generic.inventory
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -43,6 +46,7 @@ class InventorySearchUtil(object):
     
 
     # throws Exception
+    @java_hints(searchRequest="SearchRequest")
     def getBasicItemIdColumn(self, searchRequest):
         from ab.views.generic.inventory.InventoryColumnUtil import InventoryColumnUtil
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
@@ -70,6 +74,7 @@ class InventorySearchUtil(object):
     
 
     # throws Exception
+    @java_hints(viewDocumentInterface="TransformDocumentInterface", inventoryNode="Node")
     def getNoResults(self, viewDocumentInterface, inventoryNode):
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
         from ab.org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
@@ -82,10 +87,11 @@ class InventorySearchUtil(object):
         inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.TOTAL_NUMBER_ITEMS, self.commonPhoneStrings.ZERO))
         success = XmlDocumentHelper.toString(viewDocumentInterface.getDoc())
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING):
-            self.logUtil.putF("No Results Xml: " + success, self, "search")
+            self.logUtil.putF("No Results Xml: " + (success if success is not None else "null"), self, "search")
         return success
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", searchRequest="SearchRequest", column="BasicArrayList")
     def search(self, abeClientInformation, searchRequest, column):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -147,57 +153,57 @@ class InventorySearchUtil(object):
                 currentPage = -1
                 size = column.size()
                 for index in range(0, size):
-                    product = unicode(column.get(index))
+                    product = java_new_string(column.get(index))
                     itemInterface = inventoryEntityInterface.getItem(product)
                     keywords = itemInterface.getKeywords()
                     keywords = keywords.upper()
                     if keywords.find(keyword) != -1:
-                        if currentPage + 1 >= startPage and currentPage + 1 <= endPage:
+                        if (_jw if [_jw for _jw in (currentPage + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) >= startPage and (_jw if [_jw for _jw in (currentPage + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) <= endPage:
                             itemNode = BasicItemView(itemInterface, BasicArrayListD()).toXmlNode(viewDocumentInterface.getDoc())
                             itemNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), BasketData.ITEMTOTALINBASKET, self.commonPhoneStrings.ONE))
                             inventoryNode.appendChild(itemNode.cloneNode(True))
-                        currentPage = (int((numberOfResults + 1) / pageLength)) - 1
-                        numberOfResultsOnCurrentPage += 1
+                        currentPage = (_jw if [_jw for _jw in ((java_idiv(((_jw if [_jw for _jw in (numberOfResults + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), pageLength)) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                        numberOfResultsOnCurrentPage = numberOfResultsOnCurrentPage + 1 if numberOfResultsOnCurrentPage != 2147483647 else -2147483648
                         if lastPage < currentPage:
                             if currentPage >= startPage and currentPage <= endPage:
                                 inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, unicode(int(numberOfResultsOnCurrentPage))))
                                 documents[currentPage] = viewDocumentInterface.getDoc()
                                 inventoryNodes[currentPage] = inventoryNode
-                                savedPagesInRange += 1
+                                savedPagesInRange = savedPagesInRange + 1 if savedPagesInRange != 2147483647 else -2147483648
                                 viewDocumentInterface = TransformStoreDocumentFactory.getInstance(searchRequest)
                                 inventoryNode = viewDocumentInterface.getDoc().createElement(InventoryData.INVENTORY)
                                 viewDocumentInterface.getBaseNode().appendChild(inventoryNode)
-                                inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.PAGE, unicode(int(currentPage + 1))))
+                                inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.PAGE, unicode(int((_jw if [_jw for _jw in (currentPage + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))))
                                 if searchRequest.getFileBaseName() is not None:
                                     inventoryNode.appendChild(searchRequest.getFileBaseNameNode(viewDocumentInterface.getDoc()))
                             lastPage = currentPage
                             numberOfResultsOnCurrentPage = 0
-                        numberOfResults += 1
-                        if lastPage >= MAXPAGES - 1:
+                        numberOfResults = numberOfResults + 1 if numberOfResults != 2147483647 else -2147483648
+                        if lastPage >= (_jw if [_jw for _jw in (MAXPAGES - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                             break
-                if numberOfResultsOnCurrentPage > 0 and (currentPage + 1 >= startPage and currentPage + 1 <= endPage):
-                    inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, unicode(int(numberOfResultsOnCurrentPage - 1))))
+                if numberOfResultsOnCurrentPage > 0 and ((_jw if [_jw for _jw in (currentPage + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) >= startPage and (_jw if [_jw for _jw in (currentPage + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) <= endPage):
+                    inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, unicode(int((_jw if [_jw for _jw in (numberOfResultsOnCurrentPage - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))))
                     documents[lastPage + 1] = viewDocumentInterface.getDoc()
                     inventoryNodes[lastPage + 1] = inventoryNode
-                    savedPagesInRange += 1
+                    savedPagesInRange = savedPagesInRange + 1 if savedPagesInRange != 2147483647 else -2147483648
                 if numberOfResultsOnCurrentPage > 0:
-                    lastPage += 1
-                if endPage > MAXPAGES - 1:
-                    endPage = MAXPAGES - 1
+                    lastPage = lastPage + 1 if lastPage != 2147483647 else -2147483648
+                if endPage > (_jw if [_jw for _jw in (MAXPAGES - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
+                    endPage = (_jw if [_jw for _jw in (MAXPAGES - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 for index in range(startPage, endPage + 1):
                     if index <= lastPage:
                         tempDocument = documents[index]
-                        inventoryNodes[index].appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.TOTAL_NUMBER_PAGES, unicode(int(lastPage + 1))))
+                        inventoryNodes[index].appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.TOTAL_NUMBER_PAGES, unicode(int((_jw if [_jw for _jw in (lastPage + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))))
                         inventoryNodes[index].appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.TOTAL_NUMBER_ITEMS, unicode(int(numberOfResults))))
                         for pageIndex in range(0, lastPage + 1):
                             stringBuffer.delete(0, stringBuffer.length())
                             stringBuffer.append(searchRequest.getFileBaseName())
                             if stringBuffer.length() > 0:
                                 if pageIndex != 0:
-                                    stringBuffer.append(unicode(pageIndex))
-                                inventoryNodes[index].appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.PAGE_INFO, unicode(pageIndex), unicode(stringBuffer)))
+                                    stringBuffer.append(java_str(pageIndex))
+                                inventoryNodes[index].appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.PAGE_INFO, java_str(pageIndex), unicode(stringBuffer)))
                             else:
-                                inventoryNodes[index].appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.PAGE_INFO, unicode(pageIndex), SearchData.SEARCH))
+                                inventoryNodes[index].appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.PAGE_INFO, java_str(pageIndex), SearchData.SEARCH))
                         success = XmlDocumentHelper.toString(tempDocument)
                         productListingPages[index] = StoreTransformer(abeClientInformation, TransformInfoHttpSearch(searchRequest)).translate(success)
                 if savedPagesInRange == 0:

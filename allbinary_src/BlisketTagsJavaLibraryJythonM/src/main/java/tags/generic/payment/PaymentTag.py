@@ -18,6 +18,7 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.tags.StoreValidationTransformTag import StoreValidationTransformTag
 
 
@@ -38,16 +39,16 @@ class PaymentTag(StoreValidationTransformTag):
             self.setName("Basic Payment View")
             self.setObjectFile("views.generic.payment.ValidationView")
             if self.getCommand() is not None:
-                if self.getCommand().compareTo(PaymentData.VIEW) == 0 or self.getCommand().compareTo(PaymentData.CHANGE) == 0 or self.getCommand().compareTo(PaymentData.ADDNEW) == 0:
+                if java_compare_to(self.getCommand(), PaymentData.VIEW) == 0 or java_compare_to(self.getCommand(), PaymentData.CHANGE) == 0 or java_compare_to(self.getCommand(), PaymentData.ADDNEW) == 0:
                     pass
-                elif self.getCommand().compareTo(self.commonStrings.INSERT) == 0:
+                elif java_compare_to(self.getCommand(), self.commonStrings.INSERT) == 0:
                     pass
-                elif self.getCommand().compareTo(self.commonStrings.DELETE) == 0:
+                elif java_compare_to(self.getCommand(), self.commonStrings.DELETE) == 0:
                     return self.EVAL_BODY_INCLUDE
-                elif self.getCommand().compareTo(PaymentData.SELECT) == 0:
+                elif java_compare_to(self.getCommand(), PaymentData.SELECT) == 0:
                     return self.EVAL_BODY_INCLUDE
                 else:
-                    raise Exception("No Such View Command: " + unicode(self.getCommand()))
+                    raise Exception("No Such View Command: " + (_js if [_js for _js in (self.getCommand(),)][0] is not None else "null"))
                 return java_super_call(super(PaymentTag, self), "doStartTag")
             raise Exception("Command Null")
         except LicensingException as e:

@@ -15,8 +15,11 @@
 # package org.allbinary.graphics.opengles
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -75,6 +78,7 @@ class OpenGLCapabilities(object):
         pass
     
 
+    @java_hints(gl="GL10")
     def initCapabilities(self, gl):
         from ab.org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
         from ab.javax.microedition.khronos.opengles.GL10 import GL10
@@ -97,14 +101,15 @@ class OpenGLCapabilities(object):
             stringBuffer = StringMaker()
             self.glVersionString = gl.glGetString(GL10.GL_VERSION)
             GL_SHADING_LANGUAGE_VERSION = 0x8b8c
-            self.glShaderVersionString = gl.glGetString(GL_SHADING_LANGUAGE_VERSION)
+            fixedES = self.glVersionString is not None and (self.glVersionString.startswith("OpenGL ES-CM 1.") or self.glVersionString.startswith("OpenGL ES-CL 1.") or self.glVersionString.startswith("OpenGL ES 1."))
+            self.glShaderVersionString = (None if fixedES else gl.glGetString(GL_SHADING_LANGUAGE_VERSION))
             if self.glShaderVersionString is None:
                 self.glShaderVersionString = self.stringUtil.EMPTY_STRING
             try:
                 if self.glShaderVersionString is not None and self.glShaderVersionString.find('.') >= 0:
                     startIndex = self.glShaderVersionString.rfind(' ')
                     if startIndex >= 0:
-                        self.glShaderVersionString = self.glShaderVersionString[startIndex + 1:]
+                        self.glShaderVersionString = java_substring(self.glShaderVersionString, (_jw if [_jw for _jw in (startIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                     self.shaderVersion = int(self.glShaderVersionString.replace(CommonSeps.getInstance().PERIOD, StringUtil.getInstance().EMPTY_STRING))
             except Exception as e:
                 commonStrings = CommonStrings.getInstance()
@@ -123,10 +128,10 @@ class OpenGLCapabilities(object):
             if self.glRenderer is None:
                 self.glRenderer = self.stringUtil.EMPTY_STRING
             if self.glRenderer.lower().find("pixelflinger") >= 0:
-                self.acceleratedString = "Probably Not for " + self.glRenderer
+                self.acceleratedString = "Probably Not for " + (self.glRenderer if self.glRenderer is not None else "null")
                 self.possiblyAccelerated = False
             else:
-                self.acceleratedString = "Probably for " + self.glRenderer
+                self.acceleratedString = "Probably for " + (self.glRenderer if self.glRenderer is not None else "null")
                 self.possiblyAccelerated = True
             self.glExtensionDrawTexture = False
             if self.glVersionString is None:
@@ -136,6 +141,14 @@ class OpenGLCapabilities(object):
                 self.glVersion = self.VERSION_1_0
             elif self.glVersionString.find(" 1.1") >= 0:
                 self.glVersion = self.VERSION_1_1
+            elif self.glVersionString.startswith("OpenGL ES 2.0"):
+                self.glVersion = self.VERSION_2_0
+            elif self.glVersionString.startswith("OpenGL ES 3.0"):
+                self.glVersion = self.VERSION_3_0
+            elif self.glVersionString.startswith("OpenGL ES 3.1"):
+                self.glVersion = self.VERSION_3_1
+            elif self.glVersionString.startswith("OpenGL ES 3.2"):
+                self.glVersion = self.VERSION_3_2
             else:
                 self.glVersion = self.VERSION_UNK
             if isinstance(gl, GL11):
@@ -177,6 +190,7 @@ class OpenGLCapabilities(object):
             self.logUtil.put(commonStrings.EXCEPTION, self, METHOD_NAME, e)
     
 
+    @java_hints(gameFeature="OpenGLFeature")
     def isExtension(self, gameFeature):
         index = self.glExtensions.find(gameFeature.getName())
         if index >= 0:
@@ -229,6 +243,7 @@ class OpenGLCapabilities(object):
         return self.vertexBufferObjectSupport
     
 
+    @java_hints(widthAndHeight="int")
     def isTextureSizeValid(self, widthAndHeight):
         self.requireInitialization()
         if self.maxTextureSize >= widthAndHeight:

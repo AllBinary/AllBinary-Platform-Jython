@@ -15,9 +15,12 @@
 # package views.admin.inventory.download
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.communication.http.request.RequestMapInterface import RequestMapInterface
 from ab.views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
@@ -54,6 +57,7 @@ class DownloadableInventoryItemView(object):
             DownloadableInventoryItemView._constructor2(self, *args)
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def _constructor1(self, transformInfoInterface):
         DownloadableInventoryItemView._java_defaults(self)
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
@@ -63,6 +67,7 @@ class DownloadableInventoryItemView(object):
         self.getFormData()
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", empty="str")
     def _constructor2(self, transformInfoInterface, empty):
         DownloadableInventoryItemView._java_defaults(self)
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
@@ -107,6 +112,7 @@ class DownloadableInventoryItemView(object):
     
 
     # throws Exception
+    @java_hints(fileItem="FileItem")
     def processFile(self, fileItem):
         from ab.java.io.ByteArrayInputStream import ByteArrayInputStream
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
@@ -120,7 +126,7 @@ class DownloadableInventoryItemView(object):
         stringBuffer = StringMaker()
         stringBuffer.append(fullPath)
         stringBuffer.append(fileName)
-        self.logUtil.putF("FileName: " + fileName, self, "processFile()")
+        self.logUtil.putF("FileName: " + (fileName if fileName is not None else "null"), self, "processFile()")
         file = AbFile.createAbFile(unicode(stringBuffer))
         self.logUtil.putF(file.getPath(), self, "processFiles()")
         file.createNewFile()
@@ -129,6 +135,7 @@ class DownloadableInventoryItemView(object):
     
 
     # throws Exception
+    @java_hints(fileItem="FileItem")
     def unzip(self, fileItem):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.file.zip.ZipFileUtil import ZipFileUtil
@@ -139,7 +146,7 @@ class DownloadableInventoryItemView(object):
         stringBuffer = StringMaker()
         stringBuffer.append(fullPath)
         stringBuffer.append(fileName)
-        self.logUtil.putF("FileName: " + fileName, self, "unzip()")
+        self.logUtil.putF("FileName: " + (fileName if fileName is not None else "null"), self, "unzip()")
         file = AbFile.createAbFile(unicode(stringBuffer))
         self.logUtil.putF(file.getPath(), self, "unzip()")
         ZipFileUtil.getInstance().unzip(fullPath, file, fileName)
@@ -165,6 +172,7 @@ class DownloadableInventoryItemView(object):
         return unicode(stringBuffer)
     
 
+    @java_hints(requestHashMap="HashMap")
     def setRequestHashMap(self, requestHashMap):
         from ab.java.util.HashMap import HashMap
         self.requestHashMap = requestHashMap

@@ -15,7 +15,9 @@
 # package org.allbinary.animation
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.image.opengles.OpenGLSurfaceChangedInterface import OpenGLSurfaceChangedInterface
 from ab.org.allbinary.animation.AnimationInterface import AnimationInterface
@@ -39,6 +41,7 @@ class Animation(object):
         Animation._init_fields(self)
     
 
+    @java_hints(alpha="int")
     def setAlpha(self, alpha):
         self.alphaP = alpha
     
@@ -48,11 +51,13 @@ class Animation(object):
         pass
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
     
 
+    @java_hints(graphics="Graphics", x="int", y="int", z="int")
     def paintThreedXYZ(self, graphics, x, y, z):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass
@@ -67,12 +72,14 @@ class Animation(object):
         return self.basicColor
     
 
+    @java_hints(basicColor="BasicColor")
     def setBasicColorP(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         self.basicColor = basicColor
         self.colorP = int(self.basicColor)
     
 
+    @java_hints(basicColor="BasicColor")
     def setBackgroundBasicColorP(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         pass
@@ -83,6 +90,7 @@ class Animation(object):
         return self.changeBasicColorP
     
 
+    @java_hints(basicColor="BasicColor")
     def changeBasicColor(self, basicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         self.changeBasicColorP = basicColor
@@ -97,20 +105,24 @@ class Animation(object):
         return self.colorP
     
 
+    @java_hints(scaleX="float", scaleY="float")
     def setScale(self, scaleX, scaleY):
         pass
     
 
+    @java_hints(maxScaleX="float", maxScaleY="float")
     def setMaxScale(self, maxScaleX, maxScaleY):
         pass
     
 
     # throws Exception
+    @java_hints(gl="GL")
     def set(self, gl):
         from ab.javax.microedition.khronos.opengles.GL import GL
         pass
     
 
+    @java_hints(dx="int")
     def setDx(self, dx):
         pass
     
@@ -119,6 +131,7 @@ class Animation(object):
         return 0
     
 
+    @java_hints(dy="int")
     def setDy(self, dy):
         pass
     

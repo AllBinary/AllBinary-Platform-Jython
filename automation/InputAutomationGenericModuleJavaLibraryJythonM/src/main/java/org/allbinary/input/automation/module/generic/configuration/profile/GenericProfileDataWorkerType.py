@@ -15,7 +15,9 @@
 # package org.allbinary.input.automation.module.generic.configuration.profile
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerTypeInterface import GenericProfileDataWorkerTypeInterface
 
@@ -31,6 +33,7 @@ class GenericProfileDataWorkerType(GenericProfileDataWorkerTypeInterface):
         if "name" not in vars(self): self.name = None
     
 
+    @java_hints(name="str")
     def __init__(self, name):
         GenericProfileDataWorkerType._init_fields(self)
         self.setName(name)
@@ -41,11 +44,13 @@ class GenericProfileDataWorkerType(GenericProfileDataWorkerTypeInterface):
         return self.name
     
 
+    @java_hints(name="str")
     def setName(self, name):
         self.name = name
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerData import GenericProfileDataWorkerData
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
@@ -56,13 +61,14 @@ class GenericProfileDataWorkerType(GenericProfileDataWorkerTypeInterface):
     
 
     def toString(self):
-        return "GenericProfileDataWorkerType: " + self.getName()
+        return "GenericProfileDataWorkerType: " + (_js if [_js for _js in (self.getName(),)][0] is not None else "null")
 
     def __str__(self):
         return self.toString()
     
 
     @staticmethod
+    @java_hints(node="Node")
     def getInstance(node):
         from ab.org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
         from ab.org.w3c.dom.Node import Node
@@ -92,7 +98,7 @@ lazy_static(GenericProfileDataWorkerType, "SAVED_CAPTURE", _GenericProfileDataWo
 
 def _GenericProfileDataWorkerType_SCREEN_CAPTURE():
     from ab.org.allbinary.input.media.image.InputImageType import InputImageType
-    return GenericProfileDataWorkerType("Screen " + InputImageType.CAPTURE.getName())
+    return GenericProfileDataWorkerType("Screen " + java_str(InputImageType.CAPTURE.getName()))
 
 lazy_static(GenericProfileDataWorkerType, "SCREEN_CAPTURE", _GenericProfileDataWorkerType_SCREEN_CAPTURE)
 

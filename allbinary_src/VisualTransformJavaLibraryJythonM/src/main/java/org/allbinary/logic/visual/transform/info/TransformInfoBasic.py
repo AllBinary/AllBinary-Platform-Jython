@@ -15,9 +15,11 @@
 # package org.allbinary.logic.visual.transform.info
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.business.context.AbContext import AbContext
 from ab.org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
@@ -34,6 +36,7 @@ class TransformInfoBasic(object):
         if "storeFrontInterface" not in vars(self): self.storeFrontInterface = None
     
 
+    @java_hints(storeFrontInterface="StoreFrontInterface", propertiesHashMap="HashMap", pageContext="PageContext")
     def __init__(self, storeFrontInterface, propertiesHashMap, pageContext):
         TransformInfoBasic._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -51,6 +54,7 @@ class TransformInfoBasic(object):
         return self.commonStrings.NOT_IMPLEMENTED
     
 
+    @java_hints(hashMap="HashMap")
     def override(self, hashMap):
         from ab.java.util.HashMap import HashMap
         pass
@@ -73,6 +77,7 @@ class TransformInfoBasic(object):
         return None
     
 
+    @java_hints(transformInfoObjectConfigInterface="TransformInfoObjectConfigInterface")
     def setObjectConfigInterface(self, transformInfoObjectConfigInterface):
         from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
         pass
@@ -106,38 +111,47 @@ class TransformInfoBasic(object):
         raise Exception(self.commonStrings.NOT_IMPLEMENTED)
     
 
+    @java_hints(value="str")
     def setName(self, value):
         pass
     
 
+    @java_hints(value="str")
     def setStoreName(self, value):
         pass
     
 
+    @java_hints(value="str")
     def setObjectFile(self, value):
         pass
     
 
+    @java_hints(anyType="object")
     def setObject(self, anyType):
         pass
     
 
+    @java_hints(value="str")
     def setObjectConfigFile(self, value):
         pass
     
 
+    @java_hints(value="str")
     def setTemplateFile(self, value):
         pass
     
 
+    @java_hints(value="str")
     def setTemplate(self, value):
         pass
     
 
+    @java_hints(value="str")
     def setDataFile(self, value):
         pass
     
 
+    @java_hints(value="str")
     def setData(self, value):
         pass
     
@@ -154,6 +168,7 @@ class TransformInfoBasic(object):
         return None
     
 
+    @java_hints(importUriPath="str")
     def setImportUriPath(self, importUriPath):
         pass
     

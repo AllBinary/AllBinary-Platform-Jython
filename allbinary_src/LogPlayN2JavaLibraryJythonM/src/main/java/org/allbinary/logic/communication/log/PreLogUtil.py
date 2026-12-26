@@ -15,7 +15,10 @@
 # package org.allbinary.logic.communication.log
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 #ActualPlatform
@@ -28,6 +31,7 @@ class PreLogUtil(object):
     
 
     @staticmethod
+    @java_hints(specialMessage="str", anyType="object", functionName="str")
     def put(specialMessage, anyType, functionName):
         from ab.org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
         from ab.org.allbinary.string.CommonSeps import CommonSeps
@@ -40,10 +44,11 @@ class PreLogUtil(object):
             className = CommonStrings.getInstance().EMPTY
         className = unicode(StringMaker().append(className).append(CommonSeps.getInstance().FORWARD_SLASH).append(StringUtil.getInstance().toString(anyType)))
         message = LogFormatUtil.getInstance().getS(className, functionName, specialMessage)
-        PlayN.getInstance().log().debug(unicode(PreLogUtil.LOG_SUCCESS) + message)
+        PlayN.getInstance().log().debug((PreLogUtil.LOG_SUCCESS if PreLogUtil.LOG_SUCCESS is not None else "null") + (message if message is not None else "null"))
     
 
     @staticmethod
+    @java_hints(specialMessage="str", anyType="object", functionName="str", exception="object")
     def putOE(specialMessage, anyType, functionName, exception):
         from ab.org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
         from ab.org.allbinary.string.CommonSeps import CommonSeps
@@ -56,26 +61,29 @@ class PreLogUtil(object):
             className = CommonStrings.getInstance().EMPTY
         className = unicode(StringMaker().append(className).append(CommonSeps.getInstance().FORWARD_SLASH).append(StringUtil.getInstance().toString(anyType)))
         message = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-        PlayN.getInstance().log().error(unicode(PreLogUtil.LOG_SUCCESS) + message, exception)
+        PlayN.getInstance().log().error((PreLogUtil.LOG_SUCCESS if PreLogUtil.LOG_SUCCESS is not None else "null") + (message if message is not None else "null"), exception)
     
 
     @staticmethod
+    @java_hints(specialMessage="str", className="str", functionName="str")
     def putS(specialMessage, className, functionName):
         from ab.org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
         from ab.playn.core.PlayN import PlayN
         message = LogFormatUtil.getInstance().getS(className, functionName, specialMessage)
-        PlayN.getInstance().log().debug(unicode(PreLogUtil.LOG_SUCCESS) + message)
+        PlayN.getInstance().log().debug((PreLogUtil.LOG_SUCCESS if PreLogUtil.LOG_SUCCESS is not None else "null") + (message if message is not None else "null"))
     
 
     @staticmethod
+    @java_hints(specialMessage="str", className="str", functionName="str", exception="object")
     def putSE(specialMessage, className, functionName, exception):
         from ab.org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
         from ab.playn.core.PlayN import PlayN
         message = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-        PlayN.getInstance().log().error(unicode(PreLogUtil.LOG_SUCCESS) + message, exception)
+        PlayN.getInstance().log().error((PreLogUtil.LOG_SUCCESS if PreLogUtil.LOG_SUCCESS is not None else "null") + (message if message is not None else "null"), exception)
     
 
     @staticmethod
+    @java_hints(anyType="object")
     def getClassName(anyType):
         raise NotImplementedError("UnsupportedOperationException: native method PreLogUtil.getClassName has a parameter or result type the Python JNI runtime does not pass")
 # from jsinterop.annotations.JsType import JsType

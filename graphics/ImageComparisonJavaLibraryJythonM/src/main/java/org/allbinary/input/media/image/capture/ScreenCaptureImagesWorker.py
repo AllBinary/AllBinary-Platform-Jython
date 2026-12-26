@@ -15,10 +15,12 @@
 # package org.allbinary.input.media.image.capture
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaThread import JavaThread
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
@@ -63,15 +65,18 @@ class ScreenCaptureImagesWorker(object):
         return self.running
     
 
+    @java_hints(running="bool")
     def setRunning(self, running):
         with self._lock:
             return ScreenCaptureImagesWorker.__dict__["_setRunning_unlocked"].__get__(self, ScreenCaptureImagesWorker)(running)
 
+    @java_hints(running="bool")
     def _setRunning_unlocked(self, running):
         self.running = running
     
 
     # throws Exception
+    @java_hints(thread="JavaThread")
     def setThread(self, thread):
         pass
     
@@ -90,11 +95,11 @@ class ScreenCaptureImagesWorker(object):
                 timeHelper.setStartTimeTNT()
                 bufferedImage = self.screenScavangerRobot.getScreenAsBufferedImages()[0]
                 frame = int(ScreenCaptureImagesWorker.index)
-                ScreenCaptureImagesWorker.index += 1
+                ScreenCaptureImagesWorker.index = ScreenCaptureImagesWorker.index + 1 if ScreenCaptureImagesWorker.index != 9223372036854775807 else -9223372036854775808
                 CapturedBufferedImagesCacheSingleton.getInstance().add(BufferedImageFrameCacheable(bufferedImage, frame))
                 capturedImageEvent = CapturedImageWorkerResultsEvent(self, frame, bufferedImage)
                 self.fireEvent(capturedImageEvent)
-                self.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, self.commonStrings.RUN)
+                self.logUtil.putF((_js if [_js for _js in (CommonLabels.getInstance().ELAPSED,)][0] is not None else "null") + java_str(timeHelper.getElapsedTNT()), self, self.commonStrings.RUN)
                 self.setRunning(False)
             self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
         except Exception as e:

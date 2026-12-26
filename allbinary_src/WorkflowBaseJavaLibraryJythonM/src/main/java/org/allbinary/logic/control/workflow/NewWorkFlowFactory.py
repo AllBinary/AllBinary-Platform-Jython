@@ -15,7 +15,9 @@
 # package org.allbinary.logic.control.workflow
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -37,6 +39,7 @@ class NewWorkFlowFactory(object):
     
 
     # throws Exception, LicensingException
+    @java_hints(abeClientInformation="AbeClientInformationInterface", hashMap="HashMap", pageContext="PageContext")
     def getInstance_j3(self, abeClientInformation, hashMap, pageContext):
         from ab.org.allbinary.logic.control.workflow.WorkFlowWrapper import WorkFlowWrapper
         from ab.java.util.HashMap import HashMap
@@ -70,6 +73,7 @@ class NewWorkFlowFactory(object):
     
 
     # throws Exception, LicensingException
+    @java_hints(abeClientInformation="AbeClientInformationInterface", className="str")
     def getInstance_j2(self, abeClientInformation, className):
         from ab.org.allbinary.logic.control.workflow.WorkFlowWrapper import WorkFlowWrapper
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
@@ -81,7 +85,7 @@ class NewWorkFlowFactory(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             stringUtil = StringUtil.getInstance()
-            if className is not None and ((className > stringUtil.EMPTY_STRING) - (className < stringUtil.EMPTY_STRING)) != 0:
+            if className is not None and java_compare_to(className, stringUtil.EMPTY_STRING) != 0:
                 anyType = AbeFactory.getInstance().getInstance(abeClientInformation, className, None, None)
                 return WorkFlowWrapper(anyType)
             else:

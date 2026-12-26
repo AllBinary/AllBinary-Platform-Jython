@@ -15,8 +15,10 @@
 # package org.allbinary.logic.communication.sql
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import time
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.ClassLoader import ClassLoader
 
@@ -57,6 +59,7 @@ class AbSqlBasic(object):
         self.LOAD_JDBC_DRIVER_FAILED_LABEL = "Load JDBC Driver Failed: "
     
 
+    @java_hints(databaseConnectionInfoInterface="DbConnectionInfo")
     def __init__(self, databaseConnectionInfoInterface):
         from ab.org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
         AbSqlBasic._init_fields(self)
@@ -66,6 +69,7 @@ class AbSqlBasic(object):
     
 
     # throws SQLException
+    @java_hints(statement="str")
     def executeSQLStatement(self, statement):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
@@ -81,24 +85,25 @@ class AbSqlBasic(object):
             return rset
         except SQLException as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(self.FAILED_SQL_STATEMENT + statement, self, self.METHOD_EXECUTED_SQL_STATEMENT, e)
+                self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + (statement if statement is not None else "null"), self, self.METHOD_EXECUTED_SQL_STATEMENT, e)
             self.conn.close()
             self.conn = None
             raise e
     
 
+    @java_hints(databaseName="str")
     def create(self, databaseName):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
-            self.executeSQLStatement(unicode(self.sqlStrings.CREATE_DATABASE) + databaseName)
+            self.executeSQLStatement((self.sqlStrings.CREATE_DATABASE if self.sqlStrings.CREATE_DATABASE is not None else "null") + (databaseName if databaseName is not None else "null"))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.DATABASE_CREATED_LABEL + databaseName, self, self.METHOD_CREATE)
-            return databaseName + unicode(self.sqlStrings.CREATE_RETURN)
+                self.logUtil.putF((self.DATABASE_CREATED_LABEL if self.DATABASE_CREATED_LABEL is not None else "null") + (databaseName if databaseName is not None else "null"), self, self.METHOD_CREATE)
+            return (databaseName if databaseName is not None else "null") + (self.sqlStrings.CREATE_RETURN if self.sqlStrings.CREATE_RETURN is not None else "null")
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(self.DATABASE_CREATION_FAILED_LABEL + databaseName, self, self.METHOD_CREATE, e)
-            return self.DATABASE_CREATION_FAILED_LABEL + databaseName
+                self.logUtil.put((self.DATABASE_CREATION_FAILED_LABEL if self.DATABASE_CREATION_FAILED_LABEL is not None else "null") + (databaseName if databaseName is not None else "null"), self, self.METHOD_CREATE, e)
+            return (self.DATABASE_CREATION_FAILED_LABEL if self.DATABASE_CREATION_FAILED_LABEL is not None else "null") + (databaseName if databaseName is not None else "null")
     
 
     def createConnection(self):
@@ -112,11 +117,11 @@ class AbSqlBasic(object):
             try:
                 threading.current_thread().sleep(2000)
                 if self.connectAttemptCounter < 10:
-                    self.connectAttemptCounter += 1
+                    self.connectAttemptCounter = self.connectAttemptCounter + 1 if self.connectAttemptCounter != 2147483647 else -2147483648
                     self.initialize()
             except Exception as e:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                    self.logUtil.put(self.SQL_CONNECTION_RETRY + unicode(se), self, self.METHOD_CREATE_CONNECTION, e)
+                    self.logUtil.put((self.SQL_CONNECTION_RETRY if self.SQL_CONNECTION_RETRY is not None else "null") + (_js if [_js for _js in (unicode(se),)][0] is not None else "null"), self, self.METHOD_CREATE_CONNECTION, e)
     
 
     def initialize(self):
@@ -130,7 +135,7 @@ class AbSqlBasic(object):
                     jdbcDriverClass()
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                        self.logUtil.put(self.LOAD_JDBC_DRIVER_FAILED_LABEL + unicode(self.getDatabaseConnectionInfoInterface().getJdbcDriver()), self, self.METHOD_INITIALIZE, e)
+                        self.logUtil.put((self.LOAD_JDBC_DRIVER_FAILED_LABEL if self.LOAD_JDBC_DRIVER_FAILED_LABEL is not None else "null") + (_js if [_js for _js in (self.getDatabaseConnectionInfoInterface().getJdbcDriver(),)][0] is not None else "null"), self, self.METHOD_INITIALIZE, e)
             self.createConnection()
         except Exception as se:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
@@ -142,6 +147,7 @@ class AbSqlBasic(object):
         return self.databaseConnectionInfoInterface
     
 
+    @java_hints(databaseConnectionInfoInterface="DbConnectionInfo")
     def setDatabaseConnectionInfoInterface(self, databaseConnectionInfoInterface):
         from ab.org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
         self.databaseConnectionInfoInterface = databaseConnectionInfoInterface

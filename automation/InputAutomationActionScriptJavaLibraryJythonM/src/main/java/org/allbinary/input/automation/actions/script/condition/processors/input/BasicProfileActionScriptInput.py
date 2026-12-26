@@ -15,9 +15,12 @@
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.input.automation.actions.script.condition.processors.BasicProfileActionScriptProcessor import BasicProfileActionScriptProcessor
 from ab.org.allbinary.input.automation.actions.script.condition.processors.input.ProfileActionScriptInputInterface import ProfileActionScriptInputInterface
@@ -44,6 +47,7 @@ class BasicProfileActionScriptInput(object):
             BasicProfileActionScriptInput._constructor1(self, *args)
     
 
+    @java_hints(label="str", node="Node")
     def _constructor2(self, label, node):
         BasicProfileActionScriptInput._java_defaults(self)
         from ab.org.allbinary.input.automation.actions.script.condition.processors.input.GenericProfileActionScriptInputData import GenericProfileActionScriptInputData
@@ -54,18 +58,19 @@ class BasicProfileActionScriptInput(object):
         from ab.org.w3c.dom.Node import Node
         super(BasicProfileActionScriptInput, self).__init__(label, node)
         BasicProfileActionScriptInput._init_fields(self)
-        self.logUtil.putF(unicode(self.commonStrings.START) + label, self, self.commonStrings.CONSTRUCTOR)
+        self.logUtil.putF((self.commonStrings.START if self.commonStrings.START is not None else "null") + (label if label is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
         actionNode = DomSearchHelper.getNode(GenericProfileActionScriptInputData.TYPE, node.getChildNodes())
         inputTypeString = DomNodeHelper.getTextNodeValue(actionNode)
         timeNode = DomSearchHelper.getNodeNoThrow(GenericProfileActionScriptInputData.DELAY, node.getChildNodes())
         if timeNode is not None:
             delayString = DomNodeHelper.getTextNodeValue(timeNode)
-            self.setTime(int(unicode(delayString)))
+            self.setTime(int(int(delayString)))
         else:
             self.setTime(0)
         self.setInputRobotInterface(InputRobotFactory.getInstance().get(inputTypeString))
     
 
+    @java_hints(label="str")
     def _constructor1(self, label):
         BasicProfileActionScriptInput._java_defaults(self)
         from ab.java.util.Iterator import Iterator
@@ -74,7 +79,7 @@ class BasicProfileActionScriptInput(object):
         from ab.org.allbinary.util.ABHashtable import ABHashtable
         super(BasicProfileActionScriptInput, self).__init__(label)
         BasicProfileActionScriptInput._init_fields(self)
-        self.logUtil.putF(unicode(self.commonStrings.START) + label, self, self.commonStrings.CONSTRUCTOR)
+        self.logUtil.putF((self.commonStrings.START if self.commonStrings.START is not None else "null") + (label if label is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
         inputRobotFactory = InputRobotFactory.getInstance()
         hashtable = inputRobotFactory.get()
         set = hashtable.keySet()
@@ -87,6 +92,7 @@ class BasicProfileActionScriptInput(object):
         return self.time
     
 
+    @java_hints(time="int")
     def setTime(self, time):
         self.time = time
     
@@ -98,12 +104,13 @@ class BasicProfileActionScriptInput(object):
         from ab.org.allbinary.logic.StdUtil import StdUtil
         hashMap = StdUtil.getInstance().createHashMap()
         hashMap.put(GenericProfileActionScriptInputData.TYPE, self.getInputRobotInterface().getName())
-        hashMap.put(GenericProfileActionScriptInputData.DELAY, unicode(self.getTime()))
-        self.logUtil.putF("HashMap: " + unicode(hashMap), self, "toHashMap()")
+        hashMap.put(GenericProfileActionScriptInputData.DELAY, java_str(self.getTime()))
+        self.logUtil.putF("HashMap: " + (_js if [_js for _js in (unicode(hashMap),)][0] is not None else "null"), self, "toHashMap()")
         return hashMap
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.input.automation.actions.script.condition.processors.input.GenericProfileActionScriptInputData import GenericProfileActionScriptInputData
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
@@ -113,6 +120,7 @@ class BasicProfileActionScriptInput(object):
         return node
     
 
+    @java_hints(inputRobotInterface="InputRobotInterface")
     def setInputRobotInterface(self, inputRobotInterface):
         from ab.org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
         self.inputRobotInterface = inputRobotInterface

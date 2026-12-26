@@ -15,10 +15,12 @@
 # package org.allbinary.business.user.quoterequest
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import datetime
 from ab.java.util.Calendar import Calendar
-from ab.java.util.Date import Date
 
 
 class QuoteRequest(object):
@@ -43,6 +45,7 @@ class QuoteRequest(object):
             QuoteRequest._constructor1(self, *args)
     
 
+    @java_hints(userName="str", request="HttpServletRequest")
     def _constructor2(self, userName, request):
         from ab.org.allbinary.business.quoterequest.QuoteRequestData import QuoteRequestData
         from ab.org.allbinary.data.generator.QuoteRequestIdGenerator import QuoteRequestIdGenerator
@@ -58,9 +61,10 @@ class QuoteRequest(object):
         self.setTimeFrame(request.getParameter(quoteRequestData.TIMEFRAME))
         self.setComments(request.getParameter(quoteRequestData.COMMENTS))
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
-            self.logUtil.putF("Created with: " + unicode(self.toHashMap()), self, self.commonStrings.CONSTRUCTOR)
+            self.logUtil.putF("Created with: " + java_str(self.toHashMap()), self, self.commonStrings.CONSTRUCTOR)
     
 
+    @java_hints(hashMap="HashMap")
     def _constructor1(self, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.quoterequest.QuoteRequestData import QuoteRequestData
@@ -77,7 +81,7 @@ class QuoteRequest(object):
         self.setTimeFrame(hashMap.get(quoteRequestData.TIMEFRAME))
         self.setComments(hashMap.get(quoteRequestData.COMMENTS))
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
-            self.logUtil.putF("Created with: " + unicode(self.toHashMap()), self, self.commonStrings.CONSTRUCTOR)
+            self.logUtil.putF("Created with: " + java_str(self.toHashMap()), self, self.commonStrings.CONSTRUCTOR)
     
 
     def isValid(self):
@@ -143,7 +147,7 @@ class QuoteRequest(object):
         values.add(self.timeFrame)
         values.add(self.comments)
         calendar = Calendar.getInstance()
-        time = unicode(unicode(int(calendar.getTimeInMillis())))
+        time = java_new_string(unicode(int(calendar.getTimeInMillis())))
         values.add(time)
         values.add(time)
         return values
@@ -164,31 +168,37 @@ class QuoteRequest(object):
         values.put(quoteRequestData.TIMEFRAME, self.timeFrame)
         values.put(quoteRequestData.COMMENTS, self.comments)
         calendar = Calendar.getInstance()
-        time = unicode(unicode(int(calendar.getTimeInMillis())))
+        time = java_new_string(unicode(int(calendar.getTimeInMillis())))
         values.put(EntryData.getInstance().LASTMODIFIED, time)
         return values
     
 
+    @java_hints(value="str")
     def setUserName(self, value):
         self.userName = value
     
 
+    @java_hints(value="str")
     def setProjectInfo(self, value):
         self.projectInfo = value
     
 
+    @java_hints(value="str")
     def setUserComments(self, value):
         self.userComments = value
     
 
+    @java_hints(value="str")
     def setBudget(self, value):
         self.budget = value
     
 
+    @java_hints(value="str")
     def setTimeFrame(self, value):
         self.timeFrame = value
     
 
+    @java_hints(value="str")
     def setComments(self, value):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         self.comments = value

@@ -15,7 +15,10 @@
 # package admin.taghelpers
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -36,6 +39,7 @@ class AuthenticationHelperUtil(object):
     
 
     # throws Exception
+    @java_hints(authenticationHelper="AuthenticationHelper", filePath="str")
     def isAuthorized(self, authenticationHelper, filePath):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.business.user.role.BasicUserRole import BasicUserRole
@@ -49,9 +53,9 @@ class AuthenticationHelperUtil(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
-            self.logUtil.putF(unicode(CommonLabels.getInstance().START) + filePath, self, "isAuthorized()")
+            self.logUtil.putF((_js if [_js for _js in (CommonLabels.getInstance().START,)][0] is not None else "null") + (filePath if filePath is not None else "null"), self, "isAuthorized()")
         endIndex = HttpRequestUtil.getInstance().getLastSeparatorIndex(filePath)
-        fullPath = AbPath(unicode(URLGLOBALS.getWebappPath()) + filePath[0:endIndex], StringUtil.getInstance().EMPTY_STRING)
+        fullPath = AbPath((_js if [_js for _js in (URLGLOBALS.getWebappPath(),)][0] is not None else "null") + (_js if [_js for _js in (java_substring(filePath, 0, endIndex),)][0] is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
         downloadFilePermissions = HttpFilePermissions(fullPath)
         userRoles = downloadFilePermissions.getUserRoles()
         userRole = authenticationHelper.getRole()
@@ -62,7 +66,7 @@ class AuthenticationHelperUtil(object):
             return True
         else:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Not Authorized: " + unicode(basicUserRole), self, "isAuthorized()")
+                self.logUtil.putF("Not Authorized: " + (_js if [_js for _js in (unicode(basicUserRole),)][0] is not None else "null"), self, "isAuthorized()")
             return False
 # from org.allbinary.util.BasicArrayList import BasicArrayList
 # from org.allbinary.util.BasicArrayListD import BasicArrayListD

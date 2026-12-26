@@ -15,9 +15,12 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.game.layer.SelectionHudPaintable import SelectionHudPaintable
 
 
@@ -52,6 +55,7 @@ class MultiSelectPaintable(SelectionHudPaintable):
         MultiSelectPaintable._init_fields(self)
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -61,6 +65,7 @@ class MultiSelectPaintable(SelectionHudPaintable):
         self.textLine2Y = (self.y + font.getHeight())
     
 
+    @java_hints(list_="BasicArrayList")
     def update(self, list_):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.string.CommonSeps import CommonSeps
@@ -68,13 +73,13 @@ class MultiSelectPaintable(SelectionHudPaintable):
         self.clear()
         size = list_.size()
         self.totalCharArray = self.getPrimitiveLongUtil().getCharArray(size)
-        for index in range(list_.size() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (list_.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             rtsLayer = list_.get(index)
             if not (self.rootNameList.contains(rtsLayer.getRootName())):
                 self.rootNameList.add(rtsLayer.getRootName())
         COMMA_SEP = CommonSeps.getInstance().COMMA_SEP
         stringBuffer = StringMaker()
-        for index in range(self.rootNameList.size() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (self.rootNameList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             rootName = self.rootNameList.get(index)
             stringBuffer.append(rootName)
             if index != 0:
@@ -86,13 +91,14 @@ class MultiSelectPaintable(SelectionHudPaintable):
         self.rootNameList.clear()
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         graphics.setColor(self.backgroundColor)
         graphics.drawRect(self.getX(), self.y, self.getWidth(), self.getHeight())
         graphics.setColor(self.getColor())
         graphics.drawString(self.TOTAL, self.textX, self.y, 0)
-        graphics.drawChars(self.totalCharArray, 0, self.getPrimitiveLongUtil().getCurrentTotalDigits(), self.textX + self.totalWidth, self.y, 0)
+        graphics.drawChars(self.totalCharArray, 0, self.getPrimitiveLongUtil().getCurrentTotalDigits(), (_jw if [_jw for _jw in (self.textX + self.totalWidth,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.y, 0)
         graphics.drawString(self.rootNamesString, self.textX, self.textLine2Y, 0)
 # from javax.microedition.lcdui.Font import Font
 # from javax.microedition.lcdui.Graphics import Graphics

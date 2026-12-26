@@ -15,9 +15,14 @@
 # package org.allbinary
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_equals
+from ab.java.lang.JavaBoxes import Float
+from ab.java.lang.JavaBoxes import Double
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -33,24 +38,29 @@ class TsUtil(object):
         return TsUtil.instance
     
 
+    @java_hints(bits="long")
     def longBitsToDouble(self, bits):
         return Double.longBitsToDouble(bits)
     
 
+    @java_hints(bits="int")
     def intBitsToFloat(self, bits):
         return Float.intBitsToFloat(bits)
     
 
+    @java_hints(anyType="object")
     def hashCode(self, anyType):
         return hash(anyType)
     
 
     # throws InterruptedException
+    @java_hints(any="object", timeoutMillis="long")
     def waitFor(self, any, timeoutMillis):
         raise RuntimeError()
     
 
     # throws RecordStoreNotOpenException, InvalidRecordIDException, RecordStoreException
+    @java_hints(anyType="object", recordId="int")
     def getRecord(self, anyType, recordId):
         from ab.javax.microedition.rms.InvalidRecordIDException import InvalidRecordIDException
         from ab.javax.microedition.rms.RecordStore import RecordStore
@@ -65,30 +75,37 @@ class TsUtil(object):
         return (NullUtil.getInstance().NULL_BYTE_ARRAY if len(data) < 1 else data)
     
 
+    @java_hints(a="str", b="str")
     def compareTo(self, a, b):
-        return ((a > b) - (a < b))
+        return java_compare_to(a, b)
     
 
+    @java_hints(a="str", b="str")
     def equalIgnoreCase(self, a, b):
         return (a.lower() == unicode(b).lower())
     
 
+    @java_hints(anyType="object", object2="object")
     def equalsNotstring(self, anyType, object2):
         return java_equals(anyType, object2)
     
 
+    @java_hints(value="str")
     def toNumberFromChar(self, value):
         return ord(value)
     
 
+    @java_hints(value="int")
     def toNumber(self, value):
         return value
     
 
+    @java_hints(string="str")
     def getByteArray(self, string):
-        return list(string.encode())
+        return java_get_bytes(string)
     
 
+    @java_hints(owner="Displayable")
     def isItemListener(self, owner):
         from ab.javax.microedition.lcdui.Displayable import Displayable
         from ab.javax.microedition.lcdui.Form import Form

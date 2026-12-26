@@ -15,9 +15,11 @@
 # package org.allbinary.game.score
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.score.HighScoresHelperBase import HighScoresHelperBase
 
 
@@ -38,6 +40,7 @@ class HighScoresHelper(HighScoresHelperBase):
         HighScoresHelper._init_fields(self)
     
 
+    @java_hints(highScoresArrayP="list[HighScores]")
     def setHighScoresArray(self, highScoresArrayP):
         java_super_call(super(HighScoresHelper, self), "setHighScoresArray", highScoresArrayP)
         self.circularIndexUtil.setSize(len(self.highScoresArrayP))
@@ -49,7 +52,7 @@ class HighScoresHelper(HighScoresHelperBase):
         while (highScores.getTotal() < 1 or self.lastIndex == self.circularIndexUtil.getIndex()) and index < len(self.highScoresArrayP):
             self.circularIndexUtil.next()
             highScores = self.highScoresArrayP[self.circularIndexUtil.getIndex()]
-            index += 1
+            index = index + 1 if index != 2147483647 else -2147483648
         self.lastIndex = self.circularIndexUtil.getIndex()
         return highScores
     
@@ -59,7 +62,7 @@ class HighScoresHelper(HighScoresHelperBase):
             return False
         anyScores = False
         highScores = None
-        for index in range(len(self.highScoresArrayP) - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (len(self.highScoresArrayP) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             highScores = self.highScoresArrayP[index]
             if highScores.getTotal() > 0:
                 anyScores = True

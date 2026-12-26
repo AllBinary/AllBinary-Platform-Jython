@@ -15,7 +15,9 @@
 # package org.allbinary.media.audio
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 
 
@@ -36,6 +38,7 @@ class AllBinaryMediaManager(object):
     
 
     @staticmethod
+    @java_hints(aMuted="bool")
     def setMuted(aMuted):
         pass
     
@@ -47,6 +50,7 @@ class AllBinaryMediaManager(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(soundsFactoryInterface="SoundsFactoryInterface")
     def init(soundsFactoryInterface):
         from ab.org.allbinary.media.audio.Sounds import Sounds
         from ab.org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
@@ -61,6 +65,7 @@ class AllBinaryMediaManager(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(soundsFactoryInterface="SoundsFactoryInterface")
     def shutdown(soundsFactoryInterface):
         from ab.org.allbinary.media.audio.Sounds import Sounds
         from ab.org.allbinary.media.audio.Sounds import Sounds
@@ -72,6 +77,7 @@ class AllBinaryMediaManager(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(resource="str")
     def createPlayer(resource):
         from ab.org.allbinary.media.audio.NoPlayer import NoPlayer
         from ab.org.allbinary.media.audio.PCClipWavPlayer import PCClipWavPlayer
@@ -88,7 +94,7 @@ class AllBinaryMediaManager(object):
         from ab.org.allbinary.logic.NullUtil import NullUtil
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.string.CommonStrings import CommonStrings
-        if resource.startswith(Manager.TONE_DEVICE_LOCATOR):
+        if resource is not None and Manager.TONE_DEVICE_LOCATOR is not None and resource.startswith(Manager.TONE_DEVICE_LOCATOR):
             return AllBinaryMediaManager.createPlayerFromInputStream(ByteArrayInputStream(NullUtil.getInstance().NULL_BYTE_ARRAY), AudioContentTypeDataFactory.getInstance().MIME_AUDIO_TONE.getName())
         elif Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND):
             try:
@@ -106,6 +112,7 @@ class AllBinaryMediaManager(object):
 
     # throws IOException, MediaException
     @staticmethod
+    @java_hints(stream="InputStream", type_="str")
     def createPlayerFromInputStream(stream, type_):
         from ab.java.io.InputStream import InputStream
         from ab.javax.microedition.media.MediaException import MediaException
@@ -115,11 +122,13 @@ class AllBinaryMediaManager(object):
 
     # throws MediaException
     @staticmethod
+    @java_hints(frequency="int", time="int", volume="int")
     def playTone(frequency, time, volume):
         with AllBinaryMediaManager._lock:
             return AllBinaryMediaManager._playTone_unlocked(frequency, time, volume)
 
     @staticmethod
+    @java_hints(frequency="int", time="int", volume="int")
     def _playTone_unlocked(frequency, time, volume):
         from ab.javax.microedition.media.MediaException import MediaException
         raise MediaException("No Impl")

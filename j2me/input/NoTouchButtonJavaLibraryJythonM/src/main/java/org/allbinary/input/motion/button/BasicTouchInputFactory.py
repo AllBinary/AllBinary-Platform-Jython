@@ -15,7 +15,10 @@
 # package org.allbinary.input.motion.button
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -29,17 +32,17 @@ class BasicTouchInputFactory(object):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
         self.logUtil = LogUtil.getInstance()
-        self.SPECIAL_BUTTON_SIX = TouchButtonInput(InputFactory.getInstance().MAX - 30, "Button 6")
-        self.SPECIAL_BUTTON_FIVE = TouchButtonInput(InputFactory.getInstance().MAX - 31, "Button 5")
-        self.SPECIAL_BUTTON_FOUR = TouchButtonInput(InputFactory.getInstance().MAX - 32, "Button 4")
-        self.SPECIAL_BUTTON_THREE = TouchButtonInput(InputFactory.getInstance().MAX - 33, "Button 3")
-        self.SPECIAL_BUTTON_TWO = TouchButtonInput(InputFactory.getInstance().MAX - 34, "Button 2")
-        self.SPECIAL_BUTTON_ONE = TouchButtonInput(InputFactory.getInstance().MAX - 35, "Button 1")
-        self.UP = TouchButtonInput(InputFactory.getInstance().MAX - 36, "Up Button")
-        self.LEFT = TouchButtonInput(InputFactory.getInstance().MAX - 37, "Left Button")
-        self.RIGHT = TouchButtonInput(InputFactory.getInstance().MAX - 38, "Right Button")
-        self.DOWN = TouchButtonInput(InputFactory.getInstance().MAX - 39, "Down Button")
-        self.NONE = TouchButtonInput(InputFactory.getInstance().MAX - 40, "No Button")
+        self.SPECIAL_BUTTON_SIX = TouchButtonInput(((((InputFactory.getInstance().MAX - 30) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 6")
+        self.SPECIAL_BUTTON_FIVE = TouchButtonInput(((((InputFactory.getInstance().MAX - 31) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 5")
+        self.SPECIAL_BUTTON_FOUR = TouchButtonInput(((((InputFactory.getInstance().MAX - 32) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 4")
+        self.SPECIAL_BUTTON_THREE = TouchButtonInput(((((InputFactory.getInstance().MAX - 33) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 3")
+        self.SPECIAL_BUTTON_TWO = TouchButtonInput(((((InputFactory.getInstance().MAX - 34) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 2")
+        self.SPECIAL_BUTTON_ONE = TouchButtonInput(((((InputFactory.getInstance().MAX - 35) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 1")
+        self.UP = TouchButtonInput(((((InputFactory.getInstance().MAX - 36) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Up Button")
+        self.LEFT = TouchButtonInput(((((InputFactory.getInstance().MAX - 37) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Left Button")
+        self.RIGHT = TouchButtonInput(((((InputFactory.getInstance().MAX - 38) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Right Button")
+        self.DOWN = TouchButtonInput(((((InputFactory.getInstance().MAX - 39) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Down Button")
+        self.NONE = TouchButtonInput(((((InputFactory.getInstance().MAX - 40) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "No Button")
         self.initialized = False
         self.list_ = BasicArrayListD()
 
@@ -50,15 +53,17 @@ class BasicTouchInputFactory(object):
     @staticmethod
     def getInstance():
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if BasicTouchInputFactory.instance == NullUtil.getInstance().NULL_OBJECT:
+        if BasicTouchInputFactory.instance is NullUtil.getInstance().NULL_OBJECT:
             BasicTouchInputFactory.instance = BasicTouchInputFactory()
         return BasicTouchInputFactory.instance
     
 
+    @java_hints(inputToGameKeyMapping="InputToGameKeyMapping")
     def init(self, inputToGameKeyMapping):
         with self._lock:
             return BasicTouchInputFactory.__dict__["_init_unlocked"].__get__(self, BasicTouchInputFactory)(inputToGameKeyMapping)
 
+    @java_hints(inputToGameKeyMapping="InputToGameKeyMapping")
     def _init_unlocked(self, inputToGameKeyMapping):
         from ab.org.allbinary.game.input.mapping.InputToGameKeyMapping import InputToGameKeyMapping
         if not (self.initialized):
@@ -76,18 +81,20 @@ class BasicTouchInputFactory(object):
             self.updateAllList(self.list_, inputToGameKeyMapping)
     
 
+    @java_hints(inputToGameKeyMapping="InputToGameKeyMapping")
     def updateAll(self, inputToGameKeyMapping):
         from ab.org.allbinary.game.input.mapping.InputToGameKeyMapping import InputToGameKeyMapping
         self.updateAllList(self.getList(), inputToGameKeyMapping)
     
 
+    @java_hints(list_="BasicArrayList", inputToGameKeyMapping="InputToGameKeyMapping")
     def updateAllList(self, list_, inputToGameKeyMapping):
         from ab.org.allbinary.game.input.mapping.InputToGameKeyMapping import InputToGameKeyMapping
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonLabels import CommonLabels
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         self.logUtil.putF(unicode(StringMaker().append(CommonLabels.getInstance().START).appendint(list_.size())), self, "updateAll")
-        for index in range(list_.size() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (list_.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             touchButtonInput = list_.get(index)
             touchButtonInput.update(inputToGameKeyMapping)
     

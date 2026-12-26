@@ -15,7 +15,9 @@
 # package org.allbinary.animation
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface import ProceduralAnimationInterfaceFactoryInterface
 
 
@@ -30,6 +32,7 @@ class IndependentVectorExplosionRotationAnimationFactory(ProceduralAnimationInte
         self.vectorExplosionGenerator = VectorExplosionGenerator.getInstance()
     
 
+    @java_hints(vectorInfo="VectorInfo", basicColor="BasicColor", vectorAnimationFactoryInterface="VectorAnimationFactoryInterface")
     def __init__(self, vectorInfo, basicColor, vectorAnimationFactoryInterface):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         from ab.org.allbinary.vector.VectorInfo import VectorInfo
@@ -47,6 +50,7 @@ class IndependentVectorExplosionRotationAnimationFactory(ProceduralAnimationInte
     
 
     # throws Exception
+    @java_hints(animationInterface="Animation")
     def getInstanceAnimation(self, animationInterface):
         frame = 0
         if animationInterface is not None:

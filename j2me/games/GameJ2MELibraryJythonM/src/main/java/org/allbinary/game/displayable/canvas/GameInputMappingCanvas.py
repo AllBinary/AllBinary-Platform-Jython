@@ -15,9 +15,12 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.input.mapping.InputMappingInterface import InputMappingInterface
@@ -55,6 +58,7 @@ class GameInputMappingCanvas(object):
         self.inputFactory = InputFactory.getInstance()
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", commandListener="CommandListener", allBinaryGameLayerManager="AllBinaryGameLayerManager", helpPaintable="HelpPaintable")
     def __init__(self, abeClientInformation, commandListener, allBinaryGameLayerManager, helpPaintable):
         GameInputMappingCanvas._java_defaults(self)
         from ab.javax.microedition.lcdui.CommandListener import CommandListener
@@ -86,6 +90,7 @@ class GameInputMappingCanvas(object):
         self.update()
     
 
+    @java_hints(cmdListener="CommandListener")
     def initCommands(self, cmdListener):
         from ab.org.allbinary.game.displayable.canvas.GameInputMappingInstructionsCanvas import GameInputMappingInstructionsCanvas
         from ab.javax.microedition.lcdui.CommandListener import CommandListener
@@ -97,29 +102,34 @@ class GameInputMappingCanvas(object):
         self.setCommandListener(cmdListener)
     
 
+    @java_hints(keyCode="int")
     def keyPressed(self, keyCode):
         self.keyPressedByDevice(keyCode, 0)
     
 
+    @java_hints(keyCode="int")
     def keyReleased(self, keyCode):
         self.keyReleasedByDevice(keyCode, 0)
     
 
+    @java_hints(keyCode="int")
     def keyRepeated(self, keyCode):
         self.keyRepeatedByDevice(keyCode, 0)
     
 
+    @java_hints(keyCode="int", deviceId="int")
     def keyPressedByDevice(self, keyCode, deviceId):
         self.addGameKey(keyCode, False)
         java_super_call(super(GameInputMappingCanvas, self), "keyPressedByDevice", keyCode, 0)
     
 
+    @java_hints(keyCode="int", repeated="bool")
     def addGameKey(self, keyCode, repeated):
         from ab.org.allbinary.game.input.GameKey import GameKey
         from ab.org.allbinary.game.input.Input import Input
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         try:
-            self.logUtil.putF(unicode(StringMaker().append("Raw Device Key Code: ").append(format(keyCode, "x"))), self, self.gameInputStrings.ADD_KEY_EVENT)
+            self.logUtil.putF(unicode(StringMaker().append("Raw Device Key Code: ").append(format((keyCode) & 0xFFFFFFFF, "x"))), self, self.gameInputStrings.ADD_KEY_EVENT)
             gameKey = self.inputToGameKeyMapping.getInstanceForCanvas(self, keyCode)
             input = self.inputFactory.getInstanceById(keyCode)
             self.processInputMapping(gameKey, input)
@@ -128,6 +138,7 @@ class GameInputMappingCanvas(object):
     
 
     # throws Exception
+    @java_hints(gameKey="GameKey", input="Input")
     def processInputMapping(self, gameKey, input):
         from ab.org.allbinary.game.input.GameKey import GameKey
         from ab.org.allbinary.game.input.Input import Input
@@ -138,12 +149,13 @@ class GameInputMappingCanvas(object):
         stringBuffer.append(" Input: ")
         stringBuffer.append(self.stringUtil.toString(input))
         self.logUtil.putF(unicode(stringBuffer), self, self.commonStrings.PROCESS)
-        if self.selectedGameKey != self.NONE:
+        if self.selectedGameKey is not self.NONE:
             self.gameActionCrud(gameKey, input)
         else:
             self.setSelectedAction(gameKey)
     
 
+    @java_hints(gameKey="GameKey")
     def setSelectedAction(self, gameKey):
         from ab.org.allbinary.game.input.GameKey import GameKey
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -155,6 +167,7 @@ class GameInputMappingCanvas(object):
     
 
     # throws Exception
+    @java_hints(gameKey="GameKey", input="Input")
     def gameActionCrud(self, gameKey, input):
         from ab.org.allbinary.game.input.GameKey import GameKey
         from ab.org.allbinary.game.input.Input import Input
@@ -166,7 +179,7 @@ class GameInputMappingCanvas(object):
         stringBuffer.append(" Input: ")
         stringBuffer.append(self.stringUtil.toString(self.selectedInput))
         self.logUtil.putF(unicode(stringBuffer), self, "gameActionCrud")
-        if self.selectedInput == self.NONE:
+        if self.selectedInput is self.NONE:
             list_ = self.inputMapping.getInputMapping().getMappedInput(self.selectedGameKey)
             isInputAlreadyMappedToSelectedAction = list_.contains(input)
             if isInputAlreadyMappedToSelectedAction:
@@ -183,6 +196,7 @@ class GameInputMappingCanvas(object):
     
 
     # throws Exception
+    @java_hints(gameKey="GameKey", input="Input")
     def addNewMapping(self, gameKey, input):
         from ab.org.allbinary.game.input.GameKey import GameKey
         from ab.org.allbinary.game.input.Input import Input
@@ -240,6 +254,7 @@ class GameInputMappingCanvas(object):
         self.repaintBehavior.onChangeRepaint(self)
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.colorFillPaintable.paint(graphics)

@@ -15,7 +15,10 @@
 # package org.allbinary.media.graphics.geography.map
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class BasicGeographicMapCellPositionFactory(object):
@@ -31,6 +34,7 @@ class BasicGeographicMapCellPositionFactory(object):
         if "tiledLayer" not in vars(self): self.tiledLayer = None
     
 
+    @java_hints(geographicMapInterface="BasicGeographicMap")
     def __init__(self, geographicMapInterface):
         BasicGeographicMapCellPositionFactory._init_fields(self)
         self.geographicMapInterface = geographicMapInterface
@@ -56,6 +60,7 @@ class BasicGeographicMapCellPositionFactory(object):
     
 
     # throws Exception
+    @java_hints(geographicMapCelPositionFactoryInitVisitorInterface="GeographicMapCellPositionFactoryInitVisitorInterface")
     def visit(self, geographicMapCelPositionFactoryInitVisitorInterface):
         from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -76,16 +81,19 @@ class BasicGeographicMapCellPositionFactory(object):
     
 
     # throws Exception
+    @java_hints(i_column="int", i_row="int")
     def getAt(self, i_column, i_row):
         return self.geographicMapCellPositionArray[i_row][i_column]
     
 
     # throws Exception
+    @java_hints(anotherMapGeographicMapCellPosition="GeographicMapCellPosition")
     def getInstance(self, anotherMapGeographicMapCellPosition):
         return self.getAt(anotherMapGeographicMapCellPosition.getColumn(), anotherMapGeographicMapCellPosition.getRow())
     
 
     # throws Exception
+    @java_hints(i_column="int", i_row="int", width="int", height="int")
     def createInstance(self, i_column, i_row, width, height):
         cellPositionCanBeNull = self.geographicMapCellPositionArray[i_row][i_column]
         if cellPositionCanBeNull is None:

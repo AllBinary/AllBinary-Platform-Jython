@@ -15,9 +15,12 @@
 # package org.allbinary.data.tables.transform.info
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 from ab.org.allbinary.data.tables.transform.info.TransformInfoEntityInterface import TransformInfoEntityInterface
@@ -45,6 +48,7 @@ class TransformInfoEntity(object):
         if "transformInfoObjectConfigGeneratorFactoryInterface" not in vars(self): self.transformInfoObjectConfigGeneratorFactoryInterface = None
     
 
+    @java_hints(transformInfoObjectConfigGeneratorFactoryInterface="TransformInfoObjectConfigGeneratorFactoryInterface", transformInfoObjectConfigAndManipulatorFactoryInterface="TransformInfoObjectConfigAndManipulatorFactoryBase", transformInfoFactoryInterface="TransformInfoFactoryInterface")
     def __init__(self, transformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface, transformInfoFactoryInterface):
         TransformInfoEntity._java_defaults(self)
         from ab.org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
@@ -59,6 +63,7 @@ class TransformInfoEntity(object):
         self.transformInfoFactoryInterface = transformInfoFactoryInterface
     
 
+    @java_hints(values="BasicArrayList")
     def insert(self, values):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -72,6 +77,7 @@ class TransformInfoEntity(object):
                 self.logUtil.put(self.commonStrings.FAILURE, self, self.INSERT, e)
     
 
+    @java_hints(value="str")
     def delete(self, value):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -86,6 +92,7 @@ class TransformInfoEntity(object):
     
 
     # throws Exception
+    @java_hints(name="str", propertiesHashMap="HashMap", pageContext="PageContext")
     def get(self, name, propertiesHashMap, pageContext):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.StdUtil import StdUtil
@@ -100,17 +107,18 @@ class TransformInfoEntity(object):
             anyType = hashMap.get(transformInfoData.OBJECTCONFIG)
             if anyType is not None:
                 string = anyType
-                hashMap.put(transformInfoData.OBJECTCONFIG, unicode(Encoder.decode(string)))
+                hashMap.put(transformInfoData.OBJECTCONFIG, java_new_string(Encoder.decode(string)))
             objectData = hashMap.get(transformInfoData.DATA)
             if objectData is not None:
                 string = objectData
-                hashMap.put(transformInfoData.DATA, unicode(Encoder.decode(string)))
+                hashMap.put(transformInfoData.DATA, java_new_string(Encoder.decode(string)))
             return self.transformInfoFactoryInterface.getInstance(hashMap, propertiesHashMap, pageContext)
         else:
             return None
     
 
     # throws Exception
+    @java_hints(storeName="str")
     def getObjectConfigs(self, storeName):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -124,12 +132,13 @@ class TransformInfoEntity(object):
         size = objectConfigColumnVector.size()
         for i in range(0, size):
             objectConfigString = objectConfigColumnVector.get(i)
-            objectConfigString = unicode(Encoder.decode(objectConfigString))
+            objectConfigString = java_new_string(Encoder.decode(objectConfigString))
             objectConfigVector.add(self.transformInfoObjectConfigAndManipulatorFactoryInterface.getInstance(self.abeClientInformation, self, DomDocumentHelper.create(objectConfigString)))
         return objectConfigVector
     
 
     # throws Exception
+    @java_hints(storeName="str")
     def getNames(self, storeName):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -187,6 +196,7 @@ class TransformInfoEntity(object):
         return java_super_call(super(TransformInfoEntity, self), "createTable", self.createTableStatement())
     
 
+    @java_hints(updatedValues="HashMap")
     def update(self, updatedValues):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData

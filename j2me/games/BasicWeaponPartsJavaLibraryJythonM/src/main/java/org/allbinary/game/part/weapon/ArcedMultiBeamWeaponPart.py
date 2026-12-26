@@ -15,9 +15,11 @@
 # package org.allbinary.game.part.weapon
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.part.weapon.BasicWeaponPart import BasicWeaponPart
 
 
@@ -32,9 +34,10 @@ class ArcedMultiBeamWeaponPart(BasicWeaponPart):
         from ab.org.allbinary.math.AngleFactory import AngleFactory
         if "weaponLayerCircularStaticPool" not in vars(self): self.weaponLayerCircularStaticPool = None
         if "total" not in vars(self): self.total = 0
-        self.TOTAL_ANGLE = int(AngleFactory.getInstance().TOTAL_ANGLE)
+        self.TOTAL_ANGLE = AngleFactory.getInstance().TOTAL_ANGLE
     
 
+    @java_hints(animationInterface="Animation", sourceLayerInterface="AllBinaryLayer", weaponLayerCircularStaticPool="WeaponLayerCircularPool", total="int", weaponProperties="WeaponProperties", scoreableInterface="ScoreableInterface", relativeRelationship="RelativeRelationship")
     def __init__(self, animationInterface, sourceLayerInterface, weaponLayerCircularStaticPool, total, weaponProperties, scoreableInterface, relativeRelationship):
         ArcedMultiBeamWeaponPart._java_defaults(self)
         from ab.org.allbinary.animation.Animation import Animation
@@ -50,19 +53,20 @@ class ArcedMultiBeamWeaponPart(BasicWeaponPart):
     
 
     # throws Exception
+    @java_hints(allbinaryLayerManager="AllBinaryLayerManager", angle="int", otherAngle="int", weaponProperties="WeaponProperties", scoreableInterface="ScoreableInterface")
     def processScore(self, allbinaryLayerManager, angle, otherAngle, weaponProperties, scoreableInterface):
         from ab.org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
         from ab.org.allbinary.game.layer.weapon.WeaponLayer import WeaponLayer
         from ab.org.allbinary.game.score.ScoreableInterface import ScoreableInterface
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        increment = ((int((int((self.total - 1) / self.TOTAL_ANGLE))) + 32768) % 65536 - 32768)
-        minAngle = ((int((angle - (int((increment * self.total)) >> (int(1) & 31)))) + 32768) % 65536 - 32768)
+        increment = ((int((java_idiv(((_jw if [_jw for _jw in (self.total - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), self.TOTAL_ANGLE))) + 32768) % 65536 - 32768)
+        minAngle = ((int((angle - (int(((_jw if [_jw for _jw in (increment * self.total,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) >> (int(1) & 31)))) + 32768) % 65536 - 32768)
         next = 0
         weaponLayer = None
         for index in range(0, self.total):
             weaponLayer = self.weaponLayerCircularStaticPool.getInstanceWeaponLayer(self.getOwnerLayerInterface(), self.relativeRelationship.getX(), self.relativeRelationship.getY(), 0, (minAngle + increment), otherAngle, weaponProperties, scoreableInterface)
             allbinaryLayerManager.append(weaponLayer)
-            next += increment
+            next = (_jw if [_jw for _jw in (next + increment,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 # from org.allbinary.animation.Animation import Animation
 # from org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
 # from org.allbinary.game.layer.weapon.WeaponLayer import WeaponLayer

@@ -15,7 +15,9 @@
 # package org.allbinary.business.init
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -36,10 +38,12 @@ class LicenseInitInfoUtil(object):
         return LicenseInitInfoUtil.instance
     
 
+    @java_hints(filePath="str")
     def setFilePath(self, filePath):
         with self._lock:
             return LicenseInitInfoUtil.__dict__["_setFilePath_unlocked"].__get__(self, LicenseInitInfoUtil)(filePath)
 
+    @java_hints(filePath="str")
     def _setFilePath_unlocked(self, filePath):
         pass
     
@@ -49,10 +53,12 @@ class LicenseInitInfoUtil(object):
     
 
     # throws Exception
+    @java_hints(initData="LicenseInitInfo")
     def write(self, initData):
         with self._lock:
             return LicenseInitInfoUtil.__dict__["_write_unlocked"].__get__(self, LicenseInitInfoUtil)(initData)
 
+    @java_hints(initData="LicenseInitInfo")
     def _write_unlocked(self, initData):
         pass
     
@@ -67,10 +73,12 @@ class LicenseInitInfoUtil(object):
     
 
     # throws Exception
+    @java_hints(initializeCounter="int")
     def readAgain(self, initializeCounter):
         with self._lock:
             return LicenseInitInfoUtil.__dict__["_readAgain_unlocked"].__get__(self, LicenseInitInfoUtil)(initializeCounter)
 
+    @java_hints(initializeCounter="int")
     def _readAgain_unlocked(self, initializeCounter):
         from ab.org.allbinary.business.init.LicenseInitInfo import LicenseInitInfo
         licenseInitInfo = LicenseInitInfo()

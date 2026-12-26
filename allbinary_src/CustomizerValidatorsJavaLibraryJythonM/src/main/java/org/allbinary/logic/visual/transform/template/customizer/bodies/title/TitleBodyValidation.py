@@ -15,9 +15,12 @@
 # package org.allbinary.logic.visual.transform.template.customizer.bodies.title
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 from ab.org.allbinary.logic.control.validate.Validation import Validation
@@ -65,6 +68,7 @@ class TitleBodyValidation(object):
         self.titleValidation = TitleNotRequiredValidation()
     
 
+    @java_hints(document="Document")
     def _constructor1_1(self, document):
         TitleBodyValidation._java_defaults(self)
         from ab.org.allbinary.data.tree.dom.DomData import DomData
@@ -83,7 +87,8 @@ class TitleBodyValidation(object):
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             self.logUtil.putF(self.commonStrings.CONSTRUCTOR, self, "Constructor(document)")
         nodeList = document.getElementsByTagName(BodyData.getInstance().NAME)
-        for index in range(0, nodeList.getLength()):
+        index = 0
+        while index < nodeList.getLength():
             aBodyNode = nodeList.item(index)
             aBodyValueNode = DomSearchHelper.getNode(DomData.VALUE, aBodyNode.getChildNodes())
             self.body = DomNodeHelper.getTextNodeValue(aBodyValueNode)
@@ -92,8 +97,10 @@ class TitleBodyValidation(object):
             if index > 1:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                     self.logUtil.putF("To Many Body Nodes", self, self.commonStrings.CONSTRUCTOR)
+            index += 1
     
 
+    @java_hints(hashMap="HashMap")
     def _constructor1_2(self, hashMap):
         TitleBodyValidation._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -107,6 +114,7 @@ class TitleBodyValidation(object):
     
 
     # throws Exception
+    @java_hints(hashMap="HashMap")
     def getFormData(self, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
@@ -130,7 +138,7 @@ class TitleBodyValidation(object):
             if not (java_predicate(self.titleValidation, "isValid")):
                 isValid = False
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("TitleBodyValidation: " + unicode(isValid), self, self.commonStrings.IS_VALID)
+                self.logUtil.putF("TitleBodyValidation: " + java_str(isValid), self, self.commonStrings.IS_VALID)
             return isValid
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
@@ -148,9 +156,9 @@ class TitleBodyValidation(object):
             stringBuffer = StringMaker()
             if True:
                 stringBuffer.append("Error: Data submitted is < ")
-                stringBuffer.appendint(int(BodyData.getInstance().MIN))
+                stringBuffer.appendint(BodyData.getInstance().MIN)
                 stringBuffer.append(" or > ")
-                stringBuffer.appendint(int(AbSqlData.MAXBLOB))
+                stringBuffer.appendint(AbSqlData.MAXBLOB)
             return unicode(stringBuffer)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
@@ -163,6 +171,7 @@ class TitleBodyValidation(object):
         return None
     
 
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
@@ -170,6 +179,7 @@ class TitleBodyValidation(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
         from ab.org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
@@ -178,7 +188,7 @@ class TitleBodyValidation(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Title Body: " + self.body, self, "toXmlNode(document)")
+            self.logUtil.putF("Title Body: " + (self.body if self.body is not None else "null"), self, "toXmlNode(document)")
         node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance().NAME, self.body)
         node.appendChild(self.titleValidation.toXmlNode(document))
         return node

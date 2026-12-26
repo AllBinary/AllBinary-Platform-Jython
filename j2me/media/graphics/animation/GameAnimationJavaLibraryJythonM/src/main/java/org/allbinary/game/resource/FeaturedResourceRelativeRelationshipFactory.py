@@ -15,9 +15,12 @@
 # package org.allbinary.game.resource
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.resource.FeaturedResourceFactory import FeaturedResourceFactory
 
@@ -45,6 +48,7 @@ class FeaturedResourceRelativeRelationshipFactory(FeaturedResourceFactory):
     
 
     # throws Exception
+    @java_hints(resource="str", layer="AllBinaryLayer")
     def getRelativeRelationshipList(self, resource, layer):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -55,12 +59,13 @@ class FeaturedResourceRelativeRelationshipFactory(FeaturedResourceFactory):
             featureInterface = featureReleaseList.objectArray[index]
             if java_predicate(featureInterface, "isFeature"):
                 list_ = featureInterface.getResourceRelativeRelationshipList(resource)
-                if list_ != self.basicArrayListUtil.getImmutableInstance():
+                if list_ is not self.basicArrayListUtil.getImmutableInstance():
                     return self.duplicate(list_, layer)
         raise Exception(unicode(StringMaker().append("Not available for current feature selection or Resource: ").append(resource)))
     
 
     # throws Exception
+    @java_hints(list_="BasicArrayList", layer="AllBinaryLayer")
     def duplicate(self, list_, layer):
         from ab.org.allbinary.graphics.PointFactory import PointFactory
         from ab.org.allbinary.graphics.RelativeRelationship import RelativeRelationship

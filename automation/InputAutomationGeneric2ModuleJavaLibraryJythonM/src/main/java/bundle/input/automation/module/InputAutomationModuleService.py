@@ -15,7 +15,9 @@
 # package bundle.input.automation.module
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.bundle.input.automation.module.InputAutomationModuleServiceInterface import InputAutomationModuleServiceInterface
 
 
@@ -25,6 +27,7 @@ class InputAutomationModuleService(InputAutomationModuleServiceInterface):
         if "inputAutomationModuleInterfaceArray" not in vars(self): self.inputAutomationModuleInterfaceArray = None
     
 
+    @java_hints(inputAutomationModuleInterfaceArray="list[InputAutomationModuleFactoryInterface]")
     def __init__(self, inputAutomationModuleInterfaceArray):
         from ab.org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
         InputAutomationModuleService._init_fields(self)
@@ -36,6 +39,7 @@ class InputAutomationModuleService(InputAutomationModuleServiceInterface):
         return self.inputAutomationModuleInterfaceArray
     
 
+    @java_hints(inputAutomationModuleInterfaceArray="list[InputAutomationModuleFactoryInterface]")
     def setInputAutomationModuleInterfaceArray(self, inputAutomationModuleInterfaceArray):
         from ab.org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
         self.inputAutomationModuleInterfaceArray = inputAutomationModuleInterfaceArray

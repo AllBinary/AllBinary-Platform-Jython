@@ -15,9 +15,11 @@
 # package org.allbinary.animation.image.sprite
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.image.sprite.HackRotationSpriteIndexedAnimation import HackRotationSpriteIndexedAnimation
 
 
@@ -25,6 +27,7 @@ from ab.org.allbinary.animation.image.sprite.HackRotationSpriteIndexedAnimation 
 class AllBinarySpriteRotationAnimation(HackRotationSpriteIndexedAnimation):
     
 
+    @java_hints(sprite="Sprite", image="Image", animationBehavior="AnimationBehavior")
     def __init__(self, sprite, image, animationBehavior):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.javax.microedition.lcdui.game.Sprite import Sprite
@@ -45,6 +48,7 @@ class AllBinarySpriteRotationAnimation(HackRotationSpriteIndexedAnimation):
         self.angleInfo.adjustAngle(self.sprite.getFrame())
     
 
+    @java_hints(direction="Direction")
     def setFrameByDirection(self, direction):
         from ab.org.allbinary.direction.Direction import Direction
         from ab.org.allbinary.math.Angle import Angle
@@ -52,21 +56,25 @@ class AllBinarySpriteRotationAnimation(HackRotationSpriteIndexedAnimation):
         self.adjustFrameToAngle(angle)
     
 
+    @java_hints(angle="Angle")
     def setFrameToAngle(self, angle):
         from ab.org.allbinary.math.Angle import Angle
         self.adjustFrameToAngle(angle)
     
 
+    @java_hints(index="int")
     def setFrame(self, index):
         self.sprite.setFrame(index)
         self.angleInfo.adjustAngle(self.getFrame())
     
 
+    @java_hints(angle="Angle")
     def adjustFrameToAngle(self, angle):
         from ab.org.allbinary.math.Angle import Angle
         self.adjustFrame(angle.getValue())
     
 
+    @java_hints(angle="int")
     def adjustFrame(self, angle):
         self.setFrame(self.frameUtil.getFrameForAngle(angle, int(self.angleInfo.getAngleIncrementInfo().getAngleIncrement())))
 # from javax.microedition.lcdui.Image import Image

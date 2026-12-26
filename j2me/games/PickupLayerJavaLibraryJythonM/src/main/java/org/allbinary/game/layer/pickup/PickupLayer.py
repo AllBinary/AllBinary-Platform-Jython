@@ -15,9 +15,11 @@
 # package org.allbinary.game.layer.pickup
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer import MultiPlayerGameLayer
 from ab.org.allbinary.game.layer.pickup.PickedUpLayerInterface import PickedUpLayerInterface
@@ -39,6 +41,7 @@ class PickupLayer(object):
         self.animationInterface = NullAnimationFactory.getFactoryInstance().getInstance(0)
     
 
+    @java_hints(name="str", remoteInfo="RemoteInfo", total="int", pickedUpLayerInterfaceFactoryInterface="PickedUpLayerInterfaceFactoryInterface", animationInterface="Animation", rectangle="Rectangle", viewPosition="ViewPositionBase")
     def __init__(self, name, remoteInfo, total, pickedUpLayerInterfaceFactoryInterface, animationInterface, rectangle, viewPosition):
         PickupLayer._java_defaults(self)
         from ab.org.allbinary.animation.Animation import Animation
@@ -55,6 +58,7 @@ class PickupLayer(object):
         self.init(pickedUpLayerInterfaceFactoryInterface, animationInterface)
     
 
+    @java_hints(pickedUpLayerInterfaceFactoryInterface="PickedUpLayerInterfaceFactoryInterface", animationInterface="Animation")
     def init(self, pickedUpLayerInterfaceFactoryInterface, animationInterface):
         from ab.org.allbinary.animation.Animation import Animation
         self.pickedUpLayerInterfaceFactoryInterface = pickedUpLayerInterfaceFactoryInterface
@@ -62,10 +66,12 @@ class PickupLayer(object):
         self.setDestroyed(False)
     
 
+    @java_hints(x="int", y="int", z="int")
     def initXYZ(self, x, y, z):
         self.setPosition(x, y, z)
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.view.ViewPositionBase import ViewPositionBase
@@ -75,6 +81,7 @@ class PickupLayer(object):
         self.animationInterface.paintXY(graphics, viewX, viewY)
     
 
+    @java_hints(graphics="Graphics")
     def paintThreed(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.view.ViewPositionBase import ViewPositionBase
@@ -96,6 +103,7 @@ class PickupLayer(object):
         return self.destroyed
     
 
+    @java_hints(destroyed="bool")
     def setDestroyed(self, destroyed):
         from ab.org.allbinary.game.combat.destroy.DestroyedLayerProcessor import DestroyedLayerProcessor
         self.destroyed = destroyed
@@ -103,15 +111,18 @@ class PickupLayer(object):
             DestroyedLayerProcessor.getInstance().add(self)
     
 
+    @java_hints(damage="int", damageType="int")
     def damage(self, damage, damageType):
         pass
     
 
+    @java_hints(damageType="int")
     def getDamage(self, damageType):
         return 0
     
 
     # throws Exception
+    @java_hints(gl="GL")
     def set(self, gl):
         from ab.javax.microedition.khronos.opengles.GL import GL
         from ab.org.allbinary.image.opengles.OpenGLSurfaceChangedInterface import OpenGLSurfaceChangedInterface

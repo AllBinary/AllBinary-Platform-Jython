@@ -15,7 +15,10 @@
 # package org.allbinary.logic.visual.dhtml.style
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -38,6 +41,7 @@ class StylesValidationFactory(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(document="Document")
     def getInstance_j1_1(self, document):
         from ab.org.allbinary.logic.visual.dhtml.style.StylesData import StylesData
         from ab.org.allbinary.logic.visual.dhtml.style.StyleData import StyleData
@@ -56,20 +60,24 @@ class StylesValidationFactory(object):
         commonStrings = CommonStrings.getInstance()
         nodeList = document.getElementsByTagName(StylesData.getInstance().NAME)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Style Present: " + XmlDocumentHelper.toString(document), self, commonStrings.GET_INSTANCE)
+            self.logUtil.putF("Style Present: " + (_js if [_js for _js in (XmlDocumentHelper.toString(document),)][0] is not None else "null"), self, commonStrings.GET_INSTANCE)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Styles Present: " + unicode(nodeList.getLength()), self, commonStrings.GET_INSTANCE)
-        for index in range(0, nodeList.getLength()):
+            self.logUtil.putF("Styles Present: " + java_str(nodeList.getLength()), self, commonStrings.GET_INSTANCE)
+        index = 0
+        while index < nodeList.getLength():
             stylesNode = nodeList.item(index)
             styleNodeList = DomSearchHelper.getAllNodes(StyleData.getInstance().NAME, stylesNode.getChildNodes())
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                 self.logUtil.putF("Number Of Style Nodes Present: " + unicode(styleNodeList.size()), self, commonStrings.GET_INSTANCE)
-            for styleNodesIndex in range(0, styleNodeList.size()):
+            styleNodesIndex = 0
+            while styleNodesIndex < styleNodeList.size():
                 styleNode = styleNodeList.get(styleNodesIndex)
                 cssElementStyleNodeList = DomSearchHelper.getAllNodes(CssElementData.getInstance().NAME, styleNode.getChildNodes())
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                     self.logUtil.putF("Number Of Element Nodes Present: " + unicode(cssElementStyleNodeList.size()), self, commonStrings.GET_INSTANCE)
                 return CssElementsValidationFactory.getInstance(cssElementStyleNodeList)
+                styleNodesIndex += 1
+            index += 1
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             self.logUtil.putF("No Style Present", self, commonStrings.GET_INSTANCE)
         return BasicArrayListD()
@@ -78,6 +86,7 @@ class StylesValidationFactory(object):
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(hashMap="HashMap")
     def getInstance_j1_2(hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList

@@ -15,7 +15,9 @@
 # package org.allbinary.media.audio
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.javax.microedition.media.Player import Player
@@ -48,6 +50,7 @@ class BasicPlayer(object):
         return StringUtil.getInstance().EMPTY_STRING
     
 
+    @java_hints(controlType="str")
     def getControl(self, controlType):
         from ab.org.allbinary.media.audio.NullControl import NullControl
         from ab.javax.microedition.media.Control import Control
@@ -63,16 +66,19 @@ class BasicPlayer(object):
         pass
     
 
+    @java_hints(playerListener="PlayerListener")
     def addPlayerListener(self, playerListener):
         with self._lock:
             return BasicPlayer.__dict__["_addPlayerListener_unlocked"].__get__(self, BasicPlayer)(playerListener)
 
+    @java_hints(playerListener="PlayerListener")
     def _addPlayerListener_unlocked(self, playerListener):
         from ab.javax.microedition.media.PlayerListener import PlayerListener
         if not (self.listenersList.contains(playerListener)):
             self.listenersList.add(playerListener)
     
 
+    @java_hints(playerListener="PlayerListener")
     def removePlayerListener(self, playerListener):
         from ab.javax.microedition.media.PlayerListener import PlayerListener
         self.listenersList.remove(playerListener)
@@ -82,10 +88,12 @@ class BasicPlayer(object):
         return self.stateP
     
 
+    @java_hints(state="int")
     def setState(self, state):
         with self._lock:
             return BasicPlayer.__dict__["_setState_unlocked"].__get__(self, BasicPlayer)(state)
 
+    @java_hints(state="int")
     def _setState_unlocked(self, state):
         self.stateP = state
     
@@ -114,10 +122,12 @@ class BasicPlayer(object):
         pass
     
 
+    @java_hints(count="int")
     def setLoopCount(self, count):
         with self._lock:
             return BasicPlayer.__dict__["_setLoopCount_unlocked"].__get__(self, BasicPlayer)(count)
 
+    @java_hints(count="int")
     def _setLoopCount_unlocked(self, count):
         self.loopCountP = count
     
@@ -127,10 +137,12 @@ class BasicPlayer(object):
     
 
     # throws MediaException
+    @java_hints(now="long")
     def setMediaTime(self, now):
         with self._lock:
             return BasicPlayer.__dict__["_setMediaTime_unlocked"].__get__(self, BasicPlayer)(now)
 
+    @java_hints(now="long")
     def _setMediaTime_unlocked(self, now):
         from ab.javax.microedition.media.MediaException import MediaException
         return 0
@@ -156,6 +168,7 @@ class BasicPlayer(object):
         self.setState(Player.PREFETCHED)
     
 
+    @java_hints(leftVolume="int", rightVolume="int")
     def setVolume(self, leftVolume, rightVolume):
         pass
 # from javax.microedition.media.Control import Control

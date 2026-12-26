@@ -15,7 +15,9 @@
 # package org.allbinary.media.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class ImageUnifierProperties(object):
@@ -31,17 +33,18 @@ class ImageUnifierProperties(object):
     
 
     def getWidth(self):
-        return int(self.getColumns()) * int(self.getImageUnifierCell().getWidth())
+        return (_jw if [_jw for _jw in (int(self.getColumns()) * int(self.getImageUnifierCell().getWidth()),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
     def getHeight(self):
-        return int(self.getRows()) * int(self.getImageUnifierCell().getHeight())
+        return (_jw if [_jw for _jw in (int(self.getRows()) * int(self.getImageUnifierCell().getHeight()),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
     def getRows(self):
         return self.rows
     
 
+    @java_hints(rows="int")
     def setRows(self, rows):
         self.rows = rows
     
@@ -50,6 +53,7 @@ class ImageUnifierProperties(object):
         return self.columns
     
 
+    @java_hints(columns="int")
     def setColumns(self, columns):
         self.columns = columns
     
@@ -58,6 +62,7 @@ class ImageUnifierProperties(object):
         return self.imageUnifierCell
     
 
+    @java_hints(imageUnifierCell="ImageUnifierCell")
     def setImageUnifierCell(self, imageUnifierCell):
         self.imageUnifierCell = imageUnifierCell
 

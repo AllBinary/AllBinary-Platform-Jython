@@ -15,8 +15,10 @@
 # package org.allbinary.gui.dialog
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 # from javax.swing.JDialog import JDialog
 
 
@@ -48,6 +50,7 @@ class FileJDialog(JDialog):
         self.getJFileChooser1().setMultiSelectionEnabled(True)
     
 
+    @java_hints(parent="Frame", modal="bool")
     def _constructor2(self, parent, modal):
         FileJDialog._java_defaults(self)
         super(FileJDialog, self).__init__(parent, modal)
@@ -56,32 +59,36 @@ class FileJDialog(JDialog):
         self.getJFileChooser1().setMultiSelectionEnabled(True)
     
 
+    @java_hints(finishedListenerInterface="FileJDialogListenerInterface")
     def addFinishedListener(self, finishedListenerInterface):
         self.finishedListenerInterface = finishedListenerInterface
     
 
     def initComponents(self):
+        from ab.org.jdesktop.layout.GroupLayout import GroupLayout
         self.jFileChooser1 = JFileChooser()
         self.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE)
         _java_listener_owner = self
-        class _JavaListenerN66294(ActionListener):
+        class _JavaListenerN66319(ActionListener):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "jFileChooser1ActionPerformed") else _java_listener_owner).jFileChooser1ActionPerformed(evt)
-        self.jFileChooser1.addActionListener(_JavaListenerN66294()
+        self.jFileChooser1.addActionListener(_JavaListenerN66319()
             )
         layout = GroupLayout(self.getContentPane())
         self.getContentPane().setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING).add(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.TRAILING, layout.createSequentialGroup().addContainerGap(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).add(self.jFileChooser1, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE).addContainerGap()))
-        layout.setVerticalGroup(layout.createParallelGroup(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING).add(layout.createSequentialGroup().addContainerGap().add(self.jFileChooser1, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE, 357, __import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE).addContainerGap(__import__("ab.org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.LEADING).add(GroupLayout.TRAILING, layout.createSequentialGroup().addContainerGap(GroupLayout.DEFAULT_SIZE, 32767).add(self.jFileChooser1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addContainerGap()))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.LEADING).add(layout.createSequentialGroup().addContainerGap().add(self.jFileChooser1, GroupLayout.PREFERRED_SIZE, 357, GroupLayout.PREFERRED_SIZE).addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)))
         self.pack()
     
 
+    @java_hints(evt="ActionEvent")
     def jFileChooser1ActionPerformed(self, evt):
         from ab.java.io.File import File
-        self.logUtil.putF("Starting Action Command: " + unicode(evt.getActionCommand()), self, "ActionPerformed")
+        self.logUtil.putF("Starting Action Command: " + java_str(evt.getActionCommand()), self, "ActionPerformed")
         files = self.getJFileChooser1().getSelectedFiles()
         if evt.getActionCommand() == self.getJFileChooser1().CANCEL_SELECTION:
             self.setVisible(False)
@@ -91,15 +98,16 @@ class FileJDialog(JDialog):
     
 
     @staticmethod
+    @java_hints(args="list[str]")
     def main(args):
         from ab.org.allbinary.thread.ARunnable import ARunnable
-        class _JavaListenerN67615(ARunnable):
+        class _JavaListenerN67352(ARunnable):
             
             
 
             def run(self):
                 FileJDialog(JFrame(), True).setVisible(True)
-        EventQueue.invokeLater(_JavaListenerN67615()
+        EventQueue.invokeLater(_JavaListenerN67352()
             )
     
 
@@ -107,6 +115,7 @@ class FileJDialog(JDialog):
         return self.jFileChooser1
     
 
+    @java_hints(jFileChooser1="JFileChooser")
     def setJFileChooser1(self, jFileChooser1):
         self.jFileChooser1 = jFileChooser1
 # from org.allbinary.thread.ARunnable import ARunnable
@@ -119,5 +128,6 @@ class FileJDialog(JDialog):
 # from javax.swing.JFileChooser import JFileChooser
 # from javax.swing.JFrame import JFrame
 # from javax.swing.WindowConstants import WindowConstants
+# from org.jdesktop.layout.GroupLayout import GroupLayout
 
 

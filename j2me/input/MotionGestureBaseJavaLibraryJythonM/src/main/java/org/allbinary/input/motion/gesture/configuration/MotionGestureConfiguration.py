@@ -15,7 +15,9 @@
 # package org.allbinary.input.motion.gesture.configuration
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class MotionGestureConfiguration(object):
@@ -38,6 +40,7 @@ class MotionGestureConfiguration(object):
         MotionGestureConfiguration._init_fields(self)
     
 
+    @java_hints(list_="BasicArrayList", commandAction="CompleteMotionGestureInputEvent")
     def addMotionGestureAction(self, list_, commandAction):
         from ab.org.allbinary.game.input.CompleteMotionGestureInputEvent import CompleteMotionGestureInputEvent
         from ab.org.allbinary.input.motion.gesture.MotionGestureToMotionGestureActionAssociation import MotionGestureToMotionGestureActionAssociation
@@ -62,10 +65,12 @@ class MotionGestureConfiguration(object):
         return self.executingActions
     
 
+    @java_hints(executingActionAllowed="bool")
     def setExecutingActionsAllowed(self, executingActionAllowed):
         self.executingActions = executingActionAllowed
     
 
+    @java_hints(diagonalMotionGestureAllowed="bool")
     def setDiagonalMotionGestureAllowed(self, diagonalMotionGestureAllowed):
         self.diagonalMotionGestureAllowed = diagonalMotionGestureAllowed
     
@@ -74,6 +79,7 @@ class MotionGestureConfiguration(object):
         return self.diagonalTolerance
     
 
+    @java_hints(diagonalTolerance="int")
     def setDiagonalTolerance(self, diagonalTolerance):
         self.diagonalTolerance = diagonalTolerance
     
@@ -82,6 +88,7 @@ class MotionGestureConfiguration(object):
         return self.minimumMotionGesture
     
 
+    @java_hints(minimumMotionGesture="int")
     def setMinimumMotionGesture(self, minimumMotionGesture):
         self.minimumMotionGesture = minimumMotionGesture
     
@@ -90,6 +97,7 @@ class MotionGestureConfiguration(object):
         return self.button
     
 
+    @java_hints(button="str")
     def setButton(self, button):
         self.button = button
     
@@ -99,6 +107,7 @@ class MotionGestureConfiguration(object):
         return self.color
     
 
+    @java_hints(color="BasicColor")
     def setColor(self, color):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         self.color = color
@@ -108,6 +117,7 @@ class MotionGestureConfiguration(object):
         return self.mouseButtonMask
     
 
+    @java_hints(mouseButtonMask="int")
     def setMouseButtonMask(self, mouseButtonMask):
         self.mouseButtonMask = mouseButtonMask
 # from org.allbinary.game.input.CompleteMotionGestureInputEvent import CompleteMotionGestureInputEvent

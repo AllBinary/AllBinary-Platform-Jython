@@ -15,7 +15,9 @@
 # package org.allbinary.business.advertisement.area
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.business.advertisement.area.AdvertisementAreaConstraintsInterface import AdvertisementAreaConstraintsInterface
 
 
@@ -26,6 +28,7 @@ class AdvertisementAreaConstraints(AdvertisementAreaConstraintsInterface):
         if "twoDimensionConstraintsInterface" not in vars(self): self.twoDimensionConstraintsInterface = None
     
 
+    @java_hints(document="Document")
     def __init__(self, document):
         from ab.org.allbinary.business.advertisement.area.AdvertisementAreaData import AdvertisementAreaData
         from ab.org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
@@ -39,11 +42,13 @@ class AdvertisementAreaConstraints(AdvertisementAreaConstraintsInterface):
         self.twoDimensionConstraintsInterface = TwoDimensionalConstraint(node)
     
 
+    @java_hints(displayInBrowserContraintsInterface="DisplayInBrowserContraintsInterface")
     def setDisplayInBrowserContraints(self, displayInBrowserContraintsInterface):
         from ab.org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface import DisplayInBrowserContraintsInterface
         self.displayInBrowserContraintsInterface = displayInBrowserContraintsInterface
     
 
+    @java_hints(twoDimensionConstraintsInterface="TwoDimensionalConstraintInterface")
     def getTwoDimensionContraints_j1(self, twoDimensionConstraintsInterface):
         from ab.org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface import TwoDimensionalConstraintInterface
         self.twoDimensionConstraintsInterface = twoDimensionConstraintsInterface

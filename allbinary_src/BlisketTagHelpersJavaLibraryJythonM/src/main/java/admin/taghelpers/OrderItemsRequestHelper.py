@@ -15,8 +15,10 @@
 # package admin.taghelpers
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.admin.taghelpers.TagHelper import TagHelper
 
 
@@ -38,6 +40,7 @@ class OrderItemsRequestHelper(TagHelper):
         if "status" not in vars(self): self.status = None
     
 
+    @java_hints(hashMap="HashMap", pageContext="PageContext")
     def __init__(self, hashMap, pageContext):
         OrderItemsRequestHelper._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -56,6 +59,7 @@ class OrderItemsRequestHelper(TagHelper):
         self.status = self.request.getParameter(OrderHistoryData.STATUS)
     
 
+    @java_hints(newStatus="str")
     def setOrderStatus_j1(self, newStatus):
         from ab.org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntityFactory import OrderItemsEntityFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -63,7 +67,7 @@ class OrderItemsRequestHelper(TagHelper):
         try:
             if newStatus is None:
                 newStatus = self.status
-            success = "Status successfully set to: " + newStatus
+            success = "Status successfully set to: " + (newStatus if newStatus is not None else "null")
             OrderItemsEntityFactory.getInstance().setStatus(self.id, self.groupId, newStatus)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
                 self.logUtil.putF(success, self, "setOrderStatus(newStatus)")
@@ -80,7 +84,7 @@ class OrderItemsRequestHelper(TagHelper):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
-            success = "Status successfully set to: " + self.status
+            success = "Status successfully set to: " + (self.status if self.status is not None else "null")
             OrderItemsEntityFactory.getInstance().setStatus(self.id, self.groupId, self.status)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
                 self.logUtil.putF(success, self, "setOrderStatus(newStatus)")

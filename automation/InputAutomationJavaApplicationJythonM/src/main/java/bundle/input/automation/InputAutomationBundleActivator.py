@@ -15,8 +15,10 @@
 # package bundle.input.automation
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaThread import JavaThread
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.osgi.framework.BundleActivator import BundleActivator
@@ -45,6 +47,7 @@ class InputAutomationBundleActivator(object):
     
 
     # throws Exception
+    @java_hints(bundleContext="BundleContext")
     def start(self, bundleContext):
         from ab.org.osgi.framework.BundleContext import BundleContext
         from ab.org.allbinary.input.automation.InputAutomationJFrame import InputAutomationJFrame
@@ -79,6 +82,7 @@ class InputAutomationBundleActivator(object):
     
 
     # throws Exception
+    @java_hints(context="BundleContext")
     def stop(self, context):
         from ab.org.osgi.framework.BundleContext import BundleContext
         from ab.org.allbinary.input.automation.InputAutomationJFrame import InputAutomationJFrame

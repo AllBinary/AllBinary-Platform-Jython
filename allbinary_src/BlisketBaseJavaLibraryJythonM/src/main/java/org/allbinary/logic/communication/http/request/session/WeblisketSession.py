@@ -15,7 +15,10 @@
 # package org.allbinary.logic.communication.http.request.session
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
 
 
@@ -35,11 +38,13 @@ class WeblisketSession(WeblisketSessionInterface):
             WeblisketSession._constructor2_2(self, *args)
     
 
+    @java_hints(hashMap="HashMap", pageContext="PageContext")
     def _constructor2_1(self, hashMap, pageContext):
         from ab.java.util.HashMap import HashMap
         WeblisketSession.__jconstructor2(self, hashMap, pageContext.getRequest())
     
 
+    @java_hints(hashMap="HashMap", httpServletRequest="HttpServletRequest")
     def _constructor2_2(self, hashMap, httpServletRequest):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
@@ -55,16 +60,19 @@ class WeblisketSession(WeblisketSessionInterface):
         return self.session.getId()
     
 
+    @java_hints(password="str")
     def setPassword(self, password):
         from ab.org.allbinary.business.user.UserData import UserData
         self.session.setAttribute(UserData.PASSWORD, password)
     
 
+    @java_hints(userName="str")
     def setUserName(self, userName):
         from ab.org.allbinary.business.user.UserData import UserData
         self.session.setAttribute(UserData.USERNAME, userName)
     
 
+    @java_hints(value="str")
     def setPaymentMethod(self, value):
         from ab.org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
         self.session.setAttribute(unicode(PaymentGatewayData.NAME), value)
@@ -76,22 +84,26 @@ class WeblisketSession(WeblisketSessionInterface):
         self.session.setAttribute(WeblisketSessionData.AUTHENTICATED, BooleanFactory.getInstance().TRUE_STRING)
     
 
+    @java_hints(aRole="UserRole")
     def setRole(self, aRole):
         from ab.org.allbinary.business.user.role.UserRole import UserRole
         from ab.org.allbinary.business.user.role.UserRoleData import UserRoleData
-        self.session.setAttribute(unicode(UserRoleData.NAME), aRole)
+        self.session.setAttribute(UserRoleData.NAME, aRole)
     
 
+    @java_hints(value="int")
     def setAttempts(self, value):
         from ab.org.allbinary.logic.communication.http.request.session.WeblisketSessionData import WeblisketSessionData
         self.session.setAttribute(WeblisketSessionData.ATTEMPTS, value)
     
 
+    @java_hints(value="str")
     def setTimeout(self, value):
         from ab.org.allbinary.logic.communication.http.request.session.WeblisketSessionData import WeblisketSessionData
         self.session.setAttribute(WeblisketSessionData.TIMEOUT, value)
     
 
+    @java_hints(value="str")
     def setStoreName(self, value):
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
         self.session.setAttribute(StoreFrontData.getInstance().NAME, value)
@@ -142,7 +154,7 @@ class WeblisketSession(WeblisketSessionInterface):
         from ab.org.allbinary.business.user.role.UserRole import UserRole
         from ab.org.allbinary.business.user.role.UserRoleB import UserRoleB
         from ab.org.allbinary.business.user.role.UserRoleData import UserRoleData
-        userRole = self.session.getAttribute(unicode(UserRoleData.NAME))
+        userRole = self.session.getAttribute(UserRoleData.NAME)
         if userRole is not None:
             return UserRoleB.getRole(userRole.getBasicUserRole().getRole())
         else:
@@ -169,6 +181,7 @@ class WeblisketSession(WeblisketSessionInterface):
             raise Exception("Basket Name Not Found")
     
 
+    @java_hints(value="bool")
     def setAuthenticated_j1(self, value):
         from ab.org.allbinary.logic.communication.http.request.session.WeblisketSessionData import WeblisketSessionData
         from ab.org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
@@ -187,7 +200,7 @@ class WeblisketSession(WeblisketSessionInterface):
         from ab.org.allbinary.business.user.role.UserRoleData import UserRoleData
         self.session.removeAttribute(WeblisketSessionData.AUTHENTICATED)
         self.session.removeAttribute(WeblisketSessionData.TIMEOUT)
-        self.session.removeAttribute(unicode(UserRoleData.NAME))
+        self.session.removeAttribute(UserRoleData.NAME)
         self.session.removeAttribute(UserData.USERNAME)
     
 

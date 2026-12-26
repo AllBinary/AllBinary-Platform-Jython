@@ -15,8 +15,11 @@
 # package org.allbinary.game.combat.destroy.event
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
 
 
@@ -33,6 +36,7 @@ class DestroyedEvent(AllBinaryEventObject):
         self.allBinaryLayerInterface = AllBinaryLayer.NULL_ALLBINARY_LAYER
     
 
+    @java_hints(combatGameCanvas="AllBinaryGameCanvas")
     def __init__(self, combatGameCanvas):
         DestroyedEvent._java_defaults(self)
         from ab.org.allbinary.game.combat.destroy.event.DestroyedEventHandler import DestroyedEventHandler
@@ -52,11 +56,13 @@ class DestroyedEvent(AllBinaryEventObject):
         return self.allBinaryLayerInterface
     
 
+    @java_hints(allBinaryGameCanvas="AllBinaryGameCanvas")
     def setAllBinaryGameCanvas(self, allBinaryGameCanvas):
         from ab.org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
         self.allBinaryGameCanvas = allBinaryGameCanvas
     
 
+    @java_hints(allBinaryLayerInterface="AllBinaryLayer")
     def setLayerInterfaceForCircularStaticPool(self, allBinaryLayerInterface):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         self.allBinaryLayerInterface = allBinaryLayerInterface

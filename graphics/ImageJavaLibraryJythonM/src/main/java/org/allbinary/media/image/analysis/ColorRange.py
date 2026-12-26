@@ -15,7 +15,10 @@
 # package org.allbinary.media.image.analysis
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.media.image.analysis.ColorRangeInterface import ColorRangeInterface
 
 
@@ -44,6 +47,7 @@ class ColorRange(ColorRangeInterface):
         return self.minRed
     
 
+    @java_hints(minRed="int")
     def setMinRed(self, minRed):
         self.minRed = minRed
     
@@ -52,6 +56,7 @@ class ColorRange(ColorRangeInterface):
         return self.maxRed
     
 
+    @java_hints(maxRed="int")
     def setMaxRed(self, maxRed):
         self.maxRed = maxRed
     
@@ -60,6 +65,7 @@ class ColorRange(ColorRangeInterface):
         return self.minGreen
     
 
+    @java_hints(minGreen="int")
     def setMinGreen(self, minGreen):
         self.minGreen = minGreen
     
@@ -68,6 +74,7 @@ class ColorRange(ColorRangeInterface):
         return self.maxGreen
     
 
+    @java_hints(maxGreen="int")
     def setMaxGreen(self, maxGreen):
         self.maxGreen = maxGreen
     
@@ -76,6 +83,7 @@ class ColorRange(ColorRangeInterface):
         return self.minBlue
     
 
+    @java_hints(minBlue="int")
     def setMinBlue(self, minBlue):
         self.minBlue = minBlue
     
@@ -84,10 +92,12 @@ class ColorRange(ColorRangeInterface):
         return self.maxBlue
     
 
+    @java_hints(maxBlue="int")
     def setMaxBlue(self, maxBlue):
         self.maxBlue = maxBlue
     
 
+    @java_hints(color="Color")
     def isInRange(self, color):
         if color.getRed() >= self.getMinRed() and color.getRed() <= self.getMaxRed() and color.getGreen() >= self.getMinGreen() and color.getGreen() <= self.getMaxGreen() and color.getBlue() >= self.getMinBlue() and color.getBlue() <= self.getMaxBlue():
             return True

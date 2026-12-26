@@ -15,8 +15,10 @@
 # package org.allbinary.animation.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.image.BaseImageAnimationFactory import BaseImageAnimationFactory
 
 
@@ -30,6 +32,7 @@ class AllBinaryScreenRelationalImageAnimationInterfaceFactory(BaseImageAnimation
         self.lastImage = NullImage.NULL_IMAGE
     
 
+    @java_hints(image="Image", animationBehaviorFactory="AnimationBehaviorFactory")
     def __init__(self, image, animationBehaviorFactory):
         AllBinaryScreenRelationalImageAnimationInterfaceFactory._java_defaults(self)
         from ab.javax.microedition.lcdui.Image import Image
@@ -42,7 +45,7 @@ class AllBinaryScreenRelationalImageAnimationInterfaceFactory(BaseImageAnimation
         from ab.org.microemu.android.device.AndroidImageInterface import AndroidImageInterface
         super(AllBinaryScreenRelationalImageAnimationInterfaceFactory, self).__init__(image, PrimitiveIntUtil.getArrayInstance(), 0, 0, 0, 0, animationBehaviorFactory)
         AllBinaryScreenRelationalImageAnimationInterfaceFactory._init_fields(self)
-        if self.lastImage != NullImage.NULL_IMAGE:
+        if self.lastImage is not NullImage.NULL_IMAGE:
             androidImageInterface = self.lastImage
             androidImageInterface.getBitmap().recycle()
         scale = ScreenRelationalUtil.getInstance().getScaleImage(image)
@@ -50,6 +53,7 @@ class AllBinaryScreenRelationalImageAnimationInterfaceFactory(BaseImageAnimation
     
 
     # throws Exception
+    @java_hints(instanceId="int")
     def getInstance(self, instanceId):
         from ab.org.allbinary.animation.image.ImageAnimation import ImageAnimation
         from ab.org.allbinary.animation.Animation import Animation

@@ -15,8 +15,10 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class LayerPlacer(object):
@@ -28,6 +30,7 @@ class LayerPlacer(object):
         if "dimension" not in vars(self): self.dimension = None
     
 
+    @java_hints(layerInterfaceVisitor="LayerInterfaceVisitor", dimension="GPoint")
     def __init__(self, layerInterfaceVisitor, dimension):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.layer.LayerInterfaceVisitor import LayerInterfaceVisitor
@@ -37,6 +40,7 @@ class LayerPlacer(object):
     
 
     # throws Exception
+    @java_hints(list_="BasicArrayList")
     def processList(self, list_):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         size = list_.size()
@@ -47,6 +51,7 @@ class LayerPlacer(object):
     
 
     # throws Exception
+    @java_hints(layerPlacementInterface="LayerPlacementInterface")
     def process(self, layerPlacementInterface):
         from ab.java.util.Enumeration import Enumeration
         from ab.org.allbinary.graphics.GPoint import GPoint
@@ -74,6 +79,7 @@ class LayerPlacer(object):
     
 
     # throws Exception
+    @java_hints(layerPlacementInterface="LayerPlacementInterface")
     def getPoint(self, layerPlacementInterface):
         from ab.org.allbinary.game.layer.LayerPlacementTypeFactory import LayerPlacementTypeFactory
         from ab.org.allbinary.game.layer.LayerPlacementTypeFactory import LayerPlacementTypeFactory
@@ -81,17 +87,17 @@ class LayerPlacer(object):
         from ab.org.allbinary.graphics.PointFactory import PointFactory
         pointFactory = PointFactory.getInstance()
         layerPlacementType = layerPlacementInterface.getLayerType()
-        if layerPlacementType == LayerPlacementTypeFactory.getInstance().MAP:
+        if layerPlacementType is LayerPlacementTypeFactory.getInstance().MAP:
             width = layerPlacementInterface.getWidth()
             height = layerPlacementInterface.getHeight()
             x = (java_divide((self.dimension.getX() - width), 2))
             y = (java_divide((self.dimension.getY() - height), 2))
             return pointFactory.createXY(x, y)
-        elif layerPlacementType == LayerPlacementTypeFactory.getInstance().UP:
+        elif layerPlacementType is LayerPlacementTypeFactory.getInstance().UP:
             width = layerPlacementInterface.getWidth()
             height = layerPlacementInterface.getHeight()
             x = (java_divide((self.dimension.getX() - width), 2))
-            y = -height
+            y = (_jw if [_jw for _jw in (-height,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             return pointFactory.createXY(x, y)
         else:
             raise Exception("PlacementType Not Recognized")

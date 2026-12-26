@@ -16,6 +16,8 @@
 
 from __future__ import absolute_import, division, print_function, unicode_literals
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -26,11 +28,11 @@ class FREEBLISKET_PATH_GLOBALS(object):
         from ab.org.allbinary.logic.io.path.AbPathData import AbPathData
         if "INSTALLPATH" not in vars(self): self.INSTALLPATH = None
         if "XSLPATH" not in vars(self): self.XSLPATH = None
-        self.TEMPLATEPATH = "template" + unicode(AbPathData.getInstance().SEPARATOR)
-        self.STYLEPATH = self.TEMPLATEPATH + "style" + unicode(AbPathData.getInstance().SEPARATOR)
-        self.THEMEPATH = self.STYLEPATH + "theme" + unicode(AbPathData.getInstance().SEPARATOR)
-        self.DBINITPATH = unicode(PATH_GLOBALS.getInstance().INIT_PATH) + "db" + unicode(AbPathData.getInstance().SEPARATOR)
-        self.LINEDATAPATH = unicode(PATH_GLOBALS.getInstance().INIT_PATH) + "lineData" + unicode(AbPathData.getInstance().SEPARATOR)
+        self.TEMPLATEPATH = "template" + java_str(AbPathData.getInstance().SEPARATOR)
+        self.STYLEPATH = (self.TEMPLATEPATH if self.TEMPLATEPATH is not None else "null") + "style" + java_str(AbPathData.getInstance().SEPARATOR)
+        self.THEMEPATH = (self.STYLEPATH if self.STYLEPATH is not None else "null") + "theme" + java_str(AbPathData.getInstance().SEPARATOR)
+        self.DBINITPATH = java_str(PATH_GLOBALS.getInstance().INIT_PATH) + "db" + java_str(AbPathData.getInstance().SEPARATOR)
+        self.LINEDATAPATH = java_str(PATH_GLOBALS.getInstance().INIT_PATH) + "lineData" + java_str(AbPathData.getInstance().SEPARATOR)
         if "CONFIGURATIONPATH" not in vars(self): self.CONFIGURATIONPATH = None
         if "USERCONFIGURATIONPATH" not in vars(self): self.USERCONFIGURATIONPATH = None
         if "CONTEXTCONFIGURATIONPATH" not in vars(self): self.CONTEXTCONFIGURATIONPATH = None

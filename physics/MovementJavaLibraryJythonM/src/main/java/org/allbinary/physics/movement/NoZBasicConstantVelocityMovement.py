@@ -15,9 +15,12 @@
 # package org.allbinary.physics.movement
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.physics.velocity.VelocityInterfaceCompositeInterface import VelocityInterfaceCompositeInterface
 from ab.org.allbinary.physics.movement.Movement import Movement
@@ -39,6 +42,7 @@ class NoZBasicConstantVelocityMovement(object):
         self.axisMathVectorUtil = AxisMathVectorUtil.getInstance()
     
 
+    @java_hints(basicDecimal="BasicDecimal", velocityProperties="BasicVelocityProperties")
     def __init__(self, basicDecimal, velocityProperties):
         NoZBasicConstantVelocityMovement._java_defaults(self)
         from ab.org.allbinary.game.physics.velocity.BasicVelocityProperties import BasicVelocityProperties
@@ -49,6 +53,7 @@ class NoZBasicConstantVelocityMovement(object):
         self.velocityProperties = velocityProperties
     
 
+    @java_hints(speedBasicDecimal="BasicDecimal", angle="int", otherAngle="int")
     def init(self, speedBasicDecimal, angle, otherAngle):
         from ab.org.allbinary.logic.math.BasicDecimal import BasicDecimal
         from ab.org.allbinary.math.AngleFactory import AngleFactory
@@ -57,6 +62,7 @@ class NoZBasicConstantVelocityMovement(object):
         self.velocityProperties.setVelocityWithBigDecimal(speedBasicDecimal, angleFactory.getAt(angle), angleFactory.getAt(otherAngle))
     
 
+    @java_hints(layer="AllBinaryLayer", radius="long", angle="int", otherAngle="int")
     def moveOutsideRadius(self, layer, radius, angle, otherAngle):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         scaleFactorValue = self.speedBasicDecimal.getScaledFactorValue()
@@ -66,6 +72,7 @@ class NoZBasicConstantVelocityMovement(object):
     
 
     # throws Exception
+    @java_hints(layer="AllBinaryGameLayer")
     def process(self, layer):
         from ab.org.allbinary.game.layer.AllBinaryGameLayer import AllBinaryGameLayer
         layer.moveDXYZ(self.velocityProperties.getVelocityXBasicDecimalP().getScaled(), self.velocityProperties.getVelocityYBasicDecimalP().getScaled(), 0)
@@ -87,11 +94,13 @@ class NoZBasicConstantVelocityMovement(object):
         return self.velocityProperties
     
 
+    @java_hints(velocityProperties="BasicVelocityProperties")
     def setVelocityProperties(self, velocityProperties):
         from ab.org.allbinary.game.physics.velocity.BasicVelocityProperties import BasicVelocityProperties
         self.velocityProperties = velocityProperties
     
 
+    @java_hints(speedBasicDecimal="BasicDecimal")
     def setSpeedBasicDecimal(self, speedBasicDecimal):
         from ab.org.allbinary.logic.math.BasicDecimal import BasicDecimal
         self.speedBasicDecimal = speedBasicDecimal

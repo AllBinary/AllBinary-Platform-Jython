@@ -15,7 +15,9 @@
 # package org.allbinary.game.ag.life
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.ag.life.LifeInterface import LifeInterface
 
@@ -37,6 +39,7 @@ class Life(LifeInterface):
             raise RuntimeError()
     
 
+    @java_hints(lives="int", maxlives="int")
     def __init__(self, lives, maxlives):
         Life._init_fields(self)
         self.maxlives = maxlives
@@ -50,6 +53,7 @@ class Life(LifeInterface):
         return self.lives
     
 
+    @java_hints(lives="int")
     def set(self, lives):
         self.lives = lives
     
@@ -58,6 +62,7 @@ class Life(LifeInterface):
         self.lives = self.startLives
     
 
+    @java_hints(lives="int")
     def add(self, lives):
         if not (self.reachedLimit()):
             if self.lives + lives <= self.getMaxlives():
@@ -84,6 +89,7 @@ class Life(LifeInterface):
             return False
     
 
+    @java_hints(lives="int")
     def deaths(self, lives):
         if not (self.reachedLimit()):
             if self.lives - lives >= 0:
@@ -96,6 +102,7 @@ class Life(LifeInterface):
         return self.startLives
     
 
+    @java_hints(startLives="int")
     def setStartLives(self, startLives):
         self.startLives = startLives
 

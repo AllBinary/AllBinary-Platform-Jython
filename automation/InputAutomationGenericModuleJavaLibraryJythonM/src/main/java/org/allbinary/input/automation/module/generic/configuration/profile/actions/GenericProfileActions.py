@@ -15,8 +15,11 @@
 # package org.allbinary.input.automation.module.generic.configuration.profile.actions
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
@@ -50,6 +53,7 @@ class GenericProfileActions(object):
             GenericProfileActions._constructor3_2(self, *args)
     
 
+    @java_hints(genericProfileActionsJPanel="GenericProfileActionsJPanel", name="str")
     def _constructor2(self, genericProfileActionsJPanel, name):
         GenericProfileActions._init_fields(self)
         self.setName(name)
@@ -57,6 +61,7 @@ class GenericProfileActions(object):
         self.load()
     
 
+    @java_hints(genericProfileActionsJPanel="GenericProfileActionsJPanel", abPath="AbPath", name="str")
     def _constructor3_1(self, genericProfileActionsJPanel, abPath, name):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         GenericProfileActions._init_fields(self)
@@ -65,6 +70,7 @@ class GenericProfileActions(object):
         self.load()
     
 
+    @java_hints(genericProfileActionsJPanel="GenericProfileActionsJPanel", fileInputStream="FileInputStream", name="str")
     def _constructor3_2(self, genericProfileActionsJPanel, fileInputStream, name):
         from ab.java.io.FileInputStream import FileInputStream
         GenericProfileActions._init_fields(self)
@@ -74,6 +80,7 @@ class GenericProfileActions(object):
     
 
     # throws Exception
+    @java_hints(genericProfileActionsJPanel="GenericProfileActionsJPanel")
     def init(self, genericProfileActionsJPanel):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.input.automation.module.DefaultListModelHelper import DefaultListModelHelper
@@ -87,14 +94,15 @@ class GenericProfileActions(object):
         from ab.java.io.DataOutputStream import DataOutputStream
         from ab.java.io.FileOutputStream import FileOutputStream
         from ab.org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-        idFile = FileOutputStream(unicode(GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH) + self.getName() + unicode(self.commonFileStrings._XML))
+        idFile = FileOutputStream((GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH if GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH is not None else "null") + (_js if [_js for _js in (self.getName(),)][0] is not None else "null") + (self.commonFileStrings._XML if self.commonFileStrings._XML is not None else "null"))
         idOutData = DataOutputStream(idFile)
         idOutData.writeBytes(XmlDocumentHelper.toString(self.toXmlDoc()))
     
 
+    @java_hints(name="str")
     def getFile(self, name):
         from ab.java.io.File import File
-        fileName = GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH + name + unicode(self.commonFileStrings._XML)
+        fileName = (GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH if GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH is not None else "null") + (name if name is not None else "null") + (self.commonFileStrings._XML if self.commonFileStrings._XML is not None else "null")
         return File(fileName)
     
 
@@ -107,10 +115,11 @@ class GenericProfileActions(object):
             idFile = FileInputStream(file)
             self.fileInit(idFile)
         else:
-            self.logUtil.putF("No Profile: " + unicode(file.getAbsolutePath()), self, "Contructor")
+            self.logUtil.putF("No Profile: " + java_str(file.getAbsolutePath()), self, "Contructor")
     
 
     # throws Exception
+    @java_hints(fileInputStream="FileInputStream")
     def fileInit(self, fileInputStream):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionsData import GenericProfileActionsData
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionData import GenericProfileActionData
@@ -121,36 +130,39 @@ class GenericProfileActions(object):
         from ab.org.w3c.dom.NodeList import NodeList
         bytes = [0] * (100000)
         length = fileInputStream.read(bytes)
-        data = bytes(bytes).decode()
+        data = java_new_string(bytes)
         endIndex = data.rfind('>')
-        document = DomDocumentHelper.create(data[0:endIndex + 1])
+        document = DomDocumentHelper.create(java_substring(data, 0, (_jw if [_jw for _jw in (endIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
         nameNodeList = document.getElementsByTagName(GenericProfileActionsData.NAME)
-        self.logUtil.putF("Number Of Profiles Specified: " + unicode(nameNodeList.getLength()), self, "Contructor")
+        self.logUtil.putF("Number Of Profiles Specified: " + java_str(nameNodeList.getLength()), self, "Contructor")
         for index in range(0, nameNodeList.getLength()):
             node = nameNodeList.item(index)
             nodeList = node.getChildNodes()
             if nodeList is not None:
                 self.initActions(nodeList)
             else:
-                raise Exception(unicode(GenericProfileActionData.NAME) + " Name Node Node Children")
+                raise Exception((GenericProfileActionData.NAME if GenericProfileActionData.NAME is not None else "null") + " Name Node Node Children")
         self.logUtil.putF("Loaded: " + unicode(self.getHashMap().size()) + " Configuration Profile Action(s)", self, "Contructor")
         self.getDefaultListModelHelper().initDefaultModelList()
     
 
     # throws Exception
+    @java_hints(nodeList="NodeList")
     def initActions(self, nodeList):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionData import GenericProfileActionData
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction import GenericProfileAction
         from ab.org.w3c.dom.Node import Node
         from ab.org.w3c.dom.NodeList import NodeList
-        for index in range(0, nodeList.getLength()):
+        index = 0
+        while index < nodeList.getLength():
             actionNode = nodeList.item(index)
             if actionNode is not None:
                 genericConfigurationProfileAction = GenericProfileAction(self.getGenericProfileActionsJPanel().getGenericProfileActionJPanel(), actionNode)
                 self.getHashMap().put(genericConfigurationProfileAction.getName(), genericConfigurationProfileAction)
                 self.getDefaultListModelHelper().add(genericConfigurationProfileAction.getName())
             else:
-                raise Exception(unicode(GenericProfileActionData.NAME) + " Node Null")
+                raise Exception((GenericProfileActionData.NAME if GenericProfileActionData.NAME is not None else "null") + " Node Null")
+            index += 1
     
 
     def getDefaultListModelHelper(self):
@@ -158,11 +170,13 @@ class GenericProfileActions(object):
         return self.actionsDefaultListModelHelper
     
 
+    @java_hints(string="str")
     def getAction(self, string):
         return self.getHashMap().get(string)
     
 
     # throws Exception
+    @java_hints(name="str")
     def add(self, name):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction import GenericProfileAction
         genericProfileAction = GenericProfileAction(name)
@@ -173,6 +187,7 @@ class GenericProfileActions(object):
     
 
     # throws Exception
+    @java_hints(name="str")
     def remove(self, name):
         self.getHashMap().remove(name)
         self.getDefaultListModelHelper().remove(name)
@@ -184,11 +199,12 @@ class GenericProfileActions(object):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.StdUtil import StdUtil
         hashMap = StdUtil.getInstance().createHashMap()
-        self.logUtil.putF("HashMap: " + unicode(hashMap), self, "toHashMap()")
+        self.logUtil.putF("HashMap: " + (_js if [_js for _js in (unicode(hashMap),)][0] is not None else "null"), self, "toHashMap()")
         return hashMap
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionsData import GenericProfileActionsData
         from ab.java.util.Set import Set
@@ -220,6 +236,7 @@ class GenericProfileActions(object):
         return self.genericProfileActionsJPanel
     
 
+    @java_hints(genericProfileActionsJPanel="GenericProfileActionsJPanel")
     def setGenericProfileActionsJPanel(self, genericProfileActionsJPanel):
         self.genericProfileActionsJPanel = genericProfileActionsJPanel
     
@@ -229,6 +246,7 @@ class GenericProfileActions(object):
         return self.hashMap
     
 
+    @java_hints(hashMap="HashMap")
     def setHashMap(self, hashMap):
         from ab.java.util.HashMap import HashMap
         self.hashMap = hashMap
@@ -238,6 +256,7 @@ class GenericProfileActions(object):
         return self.name
     
 
+    @java_hints(name="str")
     def setName(self, name):
         self.name = name
 # from java.io.DataOutputStream import DataOutputStream
@@ -261,7 +280,7 @@ class GenericProfileActions(object):
 
 def _GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATH():
     from ab.org.allbinary.input.automation.module.generic.configuration.profile.GenericProfiles import GenericProfiles
-    return unicode(GenericProfiles.DEFAULT_PROFILES_PATH) + "actions/"
+    return (GenericProfiles.DEFAULT_PROFILES_PATH if GenericProfiles.DEFAULT_PROFILES_PATH is not None else "null") + "actions/"
 
 lazy_static(GenericProfileActions, "DEFAULT_PROFILE_ACTIONS_PATH", _GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATH)
 

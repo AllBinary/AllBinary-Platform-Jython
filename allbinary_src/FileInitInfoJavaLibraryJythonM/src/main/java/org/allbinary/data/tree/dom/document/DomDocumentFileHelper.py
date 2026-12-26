@@ -15,8 +15,10 @@
 # package org.allbinary.data.tree.dom.document
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class DomDocumentFileHelper(object):
@@ -28,6 +30,7 @@ class DomDocumentFileHelper(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(xmlFile="AbFile")
     def createDocument(xmlFile):
         from ab.org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
         from ab.org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
@@ -41,6 +44,7 @@ class DomDocumentFileHelper(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(file="AbFile", document="Document")
     def save(file, document):
         from ab.org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
         from ab.org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory

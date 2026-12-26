@@ -15,8 +15,10 @@
 # package org.allbinary.business.user.commerce.money.payment.gateway
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
 
 
@@ -161,148 +163,184 @@ class PaymentGatewayInterface(TableMappingInterface):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setEnable(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setStoreName(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setName(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setPaymentMethod(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setMode(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setTestProtocol(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setTestServer(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setTestPort(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setTestPath(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setServerProtocol(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setServer(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setServerPort(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setServerPath(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setUserName(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setPassword(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setProxyProtocol(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setProxyServer(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setProxyPath(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setProxyPort(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setProxyUserName(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setProxyPassword(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setTimeout(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setProxyTimeout(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setSpecial1(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setSpecial2(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setSpecial3(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setSpecial4(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setSpecial5(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setSpecial6(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setSpecial7(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setSpecial8(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setSpecial9(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setLastModified(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setTimeEntered(self, value):
         raise NotImplementedError()
     
 
     # throws Exception
+    @java_hints(isEncrypted="bool")
     def toHashMap(self, isEncrypted):
         from ab.java.util.HashMap import HashMap
         raise NotImplementedError()
     
 
+    @java_hints(isEncrypted="bool")
     def toVector(self, isEncrypted):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         raise NotImplementedError()

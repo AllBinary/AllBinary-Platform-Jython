@@ -15,7 +15,9 @@
 # package org.allbinary.logic.visual.dhtml.style.css.property
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -39,12 +41,14 @@ class CssPropertyView(DomNodeInterface):
             CssPropertyView._constructor1_3(self, *args)
     
 
+    @java_hints(name="str")
     def _constructor1_1(self, name):
         from ab.org.allbinary.logic.visual.dhtml.style.css.property.CssProperty import CssProperty
         CssPropertyView._init_fields(self)
         self.cssProperty = CssProperty(name)
     
 
+    @java_hints(node="Node")
     def _constructor1_2(self, node):
         from ab.org.allbinary.logic.visual.dhtml.style.css.property.CssProperty import CssProperty
         from ab.org.w3c.dom.Node import Node
@@ -52,6 +56,7 @@ class CssPropertyView(DomNodeInterface):
         self.cssProperty = CssProperty(node)
     
 
+    @java_hints(cssProperty="CssProperty")
     def _constructor1_3(self, cssProperty):
         CssPropertyView._init_fields(self)
         self.cssProperty = cssProperty
@@ -62,6 +67,7 @@ class CssPropertyView(DomNodeInterface):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node

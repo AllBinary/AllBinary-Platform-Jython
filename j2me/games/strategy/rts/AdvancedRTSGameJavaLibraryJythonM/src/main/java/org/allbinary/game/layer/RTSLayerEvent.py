@@ -14,8 +14,11 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
 
 
@@ -28,6 +31,7 @@ class RTSLayerEvent(AllBinaryEventObject):
         self.rtsLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
     
 
+    @java_hints(rtsLayer="PathFindingLayerInterface")
     def __init__(self, rtsLayer):
         RTSLayerEvent._java_defaults(self)
         super(RTSLayerEvent, self).__init__(rtsLayer)
@@ -50,6 +54,7 @@ class RTSLayerEvent(AllBinaryEventObject):
         return self.rtsLayer
     
 
+    @java_hints(rtsLayer="PathFindingLayerInterface")
     def setRtsLayer(self, rtsLayer):
         self.rtsLayer = rtsLayer
 # from org.allbinary.logic.string.StringMaker import StringMaker

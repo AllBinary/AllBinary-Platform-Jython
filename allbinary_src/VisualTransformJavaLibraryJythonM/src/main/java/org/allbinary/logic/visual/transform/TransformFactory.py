@@ -15,7 +15,10 @@
 # package org.allbinary.logic.visual.transform
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -40,6 +43,7 @@ class TransformFactory(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(abeClientInformation="AbeClientInformationInterface", viewName="str", ownerTransformInfoInterface="TransformInfoInterface")
     def getInstance_j3_1(self, abeClientInformation, viewName, ownerTransformInfoInterface):
         from ab.org.allbinary.data.tables.transform.info.TransformInfoEntity import TransformInfoEntity
         from ab.org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder import TransformInfoEntityBuilder
@@ -51,16 +55,16 @@ class TransformFactory(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                self.logUtil.putF("Creating Transform: " + viewName, self, self.commonStrings.GET_INSTANCE)
+                self.logUtil.putF("Creating Transform: " + (viewName if viewName is not None else "null"), self, self.commonStrings.GET_INSTANCE)
             ownerTransformInfoHttpInterface = ownerTransformInfoInterface
             transformInfoEntity = TransformInfoEntityBuilder.getInstance()
             transformInfoInterface = transformInfoEntity.get(viewName, ownerTransformInfoHttpInterface.getPropertiesHashMap(), ownerTransformInfoHttpInterface.getPageContext())
             if transformInfoInterface is None:
-                raise Exception("No Such View In DB: " + viewName)
+                raise Exception("No Such View In DB: " + (viewName if viewName is not None else "null"))
             transformInfoInterface.setChild()
             anyType = TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                self.logUtil.putF("Created Transform: " + viewName, self, self.commonStrings.GET_INSTANCE)
+                self.logUtil.putF("Created Transform: " + (viewName if viewName is not None else "null"), self, self.commonStrings.GET_INSTANCE)
             return anyType
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
@@ -70,6 +74,7 @@ class TransformFactory(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(abeClientInformation="AbeClientInformationInterface", propertiesHashMap="HashMap", pageContext="PageContext")
     def getInstance_j3_2(self, abeClientInformation, propertiesHashMap, pageContext):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.data.tables.transform.info.TransformInfoEntity import TransformInfoEntity
@@ -85,7 +90,7 @@ class TransformFactory(object):
         try:
             transformInfoData = TransformInfoData.getInstance()
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                self.logUtil.putF("Creating Transform: " + unicode(propertiesHashMap.get(transformInfoData.NAME)), self, self.commonStrings.GET_INSTANCE)
+                self.logUtil.putF("Creating Transform: " + java_str(propertiesHashMap.get(transformInfoData.NAME)), self, self.commonStrings.GET_INSTANCE)
             transformInfoEntity = TransformInfoEntityBuilder.getInstance()
             transformInfoInterface = transformInfoEntity.get(propertiesHashMap.get(transformInfoData.NAME), propertiesHashMap, pageContext)
             if transformInfoInterface is not None:
@@ -94,7 +99,7 @@ class TransformFactory(object):
                 transformInfoInterface = TransformInfoHttpFactory.getInstance(propertiesHashMap, pageContext)
             anyType = TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                self.logUtil.putF("Created Transform: " + unicode(propertiesHashMap.get(transformInfoData.NAME)), self, self.commonStrings.GET_INSTANCE)
+                self.logUtil.putF("Created Transform: " + java_str(propertiesHashMap.get(transformInfoData.NAME)), self, self.commonStrings.GET_INSTANCE)
             return anyType
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
@@ -107,6 +112,7 @@ class TransformFactory(object):
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoInterface="TransformInfoInterface")
     def getInstance_j2(self, abeClientInformation, transformInfoInterface):
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
@@ -115,10 +121,10 @@ class TransformFactory(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                self.logUtil.putF("Creating Transform: " + transformInfoInterface.getName(), self, "getInstance(TransformInfoInterface)")
+                self.logUtil.putF("Creating Transform: " + (_js if [_js for _js in (transformInfoInterface.getName(),)][0] is not None else "null"), self, "getInstance(TransformInfoInterface)")
             anyType = TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                self.logUtil.putF("Created Transform: " + transformInfoInterface.getName(), self, "getInstance(TransformInfoInterface)")
+                self.logUtil.putF("Created Transform: " + (_js if [_js for _js in (transformInfoInterface.getName(),)][0] is not None else "null"), self, "getInstance(TransformInfoInterface)")
             return anyType
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):

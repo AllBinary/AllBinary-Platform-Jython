@@ -15,8 +15,10 @@
 # package org.allbinary.graphics.form
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.graphics.form.ItemIndexPaintable import ItemIndexPaintable
 
 
@@ -29,6 +31,7 @@ class MultipleScrollSelectionFormVerticalPaintable(ItemIndexPaintable):
         if "multipleScrollSelectionForm" not in vars(self): self.multipleScrollSelectionForm = None
     
 
+    @java_hints(multipleScrollSelectionForm="MultipleScrollSelectionHorizontalForm")
     def __init__(self, multipleScrollSelectionForm):
         MultipleScrollSelectionFormVerticalPaintable._java_defaults(self)
         super(MultipleScrollSelectionFormVerticalPaintable, self).__init__()
@@ -37,6 +40,7 @@ class MultipleScrollSelectionFormVerticalPaintable(ItemIndexPaintable):
     
 
     # throws Exception
+    @java_hints(graphics="Graphics", index="int", item="ABCustomItem", dx="int", dy="int")
     def paint(self, graphics, index, item, dx, dy):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem

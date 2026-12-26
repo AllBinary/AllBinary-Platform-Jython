@@ -15,8 +15,11 @@
 # package org.allbinary.business.category.properties.root.store.theme
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.business.category.properties.root.store.RootStoreCategoryProperties import RootStoreCategoryProperties
 
 
@@ -38,23 +41,27 @@ class RootStoreThemeCategoryProperties(RootStoreCategoryProperties):
             RootStoreThemeCategoryProperties._constructor2_3(self, *args)
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def _constructor1(self, transformInfoInterface):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
         super(RootStoreThemeCategoryProperties, self).__init__(transformInfoInterface)
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", abPath="AbPath")
     def _constructor2_1(self, transformInfoInterface, abPath):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
         super(RootStoreThemeCategoryProperties, self).__init__(transformInfoInterface, abPath)
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", node="Node")
     def _constructor2_2(self, transformInfoInterface, node):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
         from ab.org.w3c.dom.Node import Node
         super(RootStoreThemeCategoryProperties, self).__init__(transformInfoInterface, node)
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", categoryPropertiesHashMap="HashMap")
     def _constructor2_3(self, transformInfoInterface, categoryPropertiesHashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
@@ -82,8 +89,8 @@ class RootStoreThemeCategoryProperties(RootStoreCategoryProperties):
         stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().THEMEPATH)
         abPath = AbPath(unicode(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
         httpServletRequest = transformInfoHttpStoreInterface.getPageContext().getRequest()
-        self.webAppAbPath = AbPath(unicode(httpServletRequest.getContextPath()) + unicode(abPath), StringUtil.getInstance().EMPTY_STRING)
-        self.setRootFilePath(AbPath(unicode(URLGLOBALS.getMainPath()) + unicode(abPath), StringUtil.getInstance().EMPTY_STRING))
+        self.webAppAbPath = AbPath(java_str(httpServletRequest.getContextPath()) + (_js if [_js for _js in (unicode(abPath),)][0] is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
+        self.setRootFilePath(AbPath((_js if [_js for _js in (URLGLOBALS.getMainPath(),)][0] is not None else "null") + (_js if [_js for _js in (unicode(abPath),)][0] is not None else "null"), StringUtil.getInstance().EMPTY_STRING))
 # from java.util.HashMap import HashMap
 # from javax.servlet.http.HttpServletRequest import HttpServletRequest
 # from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory

@@ -15,9 +15,12 @@
 # package org.allbinary.logic.communication.http.request
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.communication.http.request.RequestParams import RequestParams
 
 
@@ -43,6 +46,7 @@ class MultipartRequestParams(RequestParams):
             MultipartRequestParams._constructor1_2(self, *args)
     
 
+    @java_hints(request="HttpServletRequest")
     def _constructor1_1(self, request):
         MultipartRequestParams._java_defaults(self)
         super(MultipartRequestParams, self).__init__()
@@ -50,6 +54,7 @@ class MultipartRequestParams(RequestParams):
         self.processMultipartRequest(request)
     
 
+    @java_hints(pageContext="PageContext")
     def _constructor1_2(self, pageContext):
         MultipartRequestParams._java_defaults(self)
         super(MultipartRequestParams, self).__init__()
@@ -61,6 +66,7 @@ class MultipartRequestParams(RequestParams):
         self.special = True
     
 
+    @java_hints(request="HttpServletRequest")
     def processMultipartRequest(self, request):
         from ab.java.util.HashMap import HashMap
         from ab.java.util.List import List
@@ -87,7 +93,7 @@ class MultipartRequestParams(RequestParams):
                     else:
                         specialRequest.put(fileItem.getFieldName(), fileItem)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
-                    self.logUtil.putF("Special Request Data: " + unicode(specialRequest), self, "processMultipartRequest()")
+                    self.logUtil.putF("Special Request Data: " + (_js if [_js for _js in (unicode(specialRequest),)][0] is not None else "null"), self, "processMultipartRequest()")
                 self.setSpecial()
                 self.setMap(specialRequest)
         except InvalidContentTypeException as e:

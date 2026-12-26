@@ -15,7 +15,9 @@
 # package org.allbinary.game.rts.technology
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.layer.RTSInterface import RTSInterface
 
 
@@ -26,6 +28,7 @@ class RepairTechnology(RTSInterface):
         if "maxLevel" not in vars(self): self.maxLevel = 0
     
 
+    @java_hints(maxLevel="int")
     def __init__(self, maxLevel):
         RepairTechnology._init_fields(self)
         self.maxLevel = maxLevel
@@ -64,7 +67,7 @@ class RepairTechnology(RTSInterface):
     
 
     def getUpgradeCost(self):
-        return (self.getLevel() * self.getLevel()) * 1000
+        return (_jw if [_jw for _jw in ((self.getLevel() * self.getLevel()) * 1000,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
     def isUpgradeable(self):
@@ -76,9 +79,9 @@ class RepairTechnology(RTSInterface):
 
     def upgrade(self):
         from ab.org.allbinary.game.rts.technology.UnitTechnologySingletonFactory import UnitTechnologySingletonFactory
-        self.level += 1
+        self.level = self.level + 1 if self.level != 2147483647 else -2147483648
         unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance()
-        unitTechnologySingletonFactory.setRepair(unitTechnologySingletonFactory.getRepair() + (self.getLevel() * 10))
+        unitTechnologySingletonFactory.setRepair(unitTechnologySingletonFactory.getRepair() + ((_jw if [_jw for _jw in (self.getLevel() * 10,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
     
 
     def isSelfUpgradeable(self):

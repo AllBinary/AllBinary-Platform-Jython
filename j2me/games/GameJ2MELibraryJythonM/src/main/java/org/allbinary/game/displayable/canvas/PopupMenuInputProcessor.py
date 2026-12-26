@@ -15,9 +15,11 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.displayable.canvas.BasicMenuInputProcessor import BasicMenuInputProcessor
 
 
@@ -38,6 +40,7 @@ class PopupMenuInputProcessor(BasicMenuInputProcessor):
         if "rectangle" not in vars(self): self.rectangle = None
     
 
+    @java_hints(gameKeyEventList="BasicArrayList", playerInputId="int", gameCanvas="MyCanvas", rectangle="Rectangle")
     def __init__(self, gameKeyEventList, playerInputId, gameCanvas, rectangle):
         PopupMenuInputProcessor._java_defaults(self)
         from ab.org.allbinary.graphics.Rectangle import Rectangle
@@ -48,12 +51,14 @@ class PopupMenuInputProcessor(BasicMenuInputProcessor):
         self.rectangle = rectangle
     
 
+    @java_hints(rectangle="Rectangle")
     def init(self, rectangle):
         from ab.org.allbinary.graphics.Rectangle import Rectangle
         self.rectangle = rectangle
     
 
     # throws Exception
+    @java_hints(key="int")
     def processInput(self, key):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         if key == Canvas.KEY_STAR:
@@ -93,7 +98,7 @@ class PopupMenuInputProcessor(BasicMenuInputProcessor):
     # throws Exception
     def processMotionInputs(self):
         from ab.org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
-        lastIndex = self.motionGestureEventList.size() - 1
+        lastIndex = (_jw if [_jw for _jw in (self.motionGestureEventList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if lastIndex >= 0:
             motionGestureEvent = self.motionGestureEventList.objectArray[lastIndex]
             self.processMotionInput(motionGestureEvent)
@@ -102,6 +107,7 @@ class PopupMenuInputProcessor(BasicMenuInputProcessor):
     
 
     # throws Exception
+    @java_hints(motionGestureEvent="MotionGestureEvent")
     def processMotionInput(self, motionGestureEvent):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.input.motion.gesture.MotionGestureInput import MotionGestureInput
@@ -112,7 +118,7 @@ class PopupMenuInputProcessor(BasicMenuInputProcessor):
             return
         touchMotionGestureFactory = TouchMotionGestureFactory.getInstance()
         motionGestureInput = motionGestureEvent.getMotionGesture()
-        if motionGestureInput == touchMotionGestureFactory.RELEASED:
+        if motionGestureInput is touchMotionGestureFactory.RELEASED:
             point = motionGestureEvent.getCurrentPoint()
             rectPoint = self.rectangle.getPoint()
             if self.rectangleCollisionUtil.isInside(rectPoint.getX(), rectPoint.getY(), self.rectangle.getMaxX() + 20, self.rectangle.getMaxY(), point.getX(), point.getY()):

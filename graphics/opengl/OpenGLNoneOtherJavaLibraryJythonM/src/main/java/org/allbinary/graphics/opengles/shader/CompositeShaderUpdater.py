@@ -15,8 +15,10 @@
 # package org.allbinary.graphics.opengles.shader
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.graphics.opengles.shader.ShaderUpdater import ShaderUpdater
 
@@ -37,18 +39,21 @@ class CompositeShaderUpdater(ShaderUpdater):
         return CompositeShaderUpdater.instanceC
     
 
+    @java_hints(uniformBlockArray="list[str]", uniformArray="list[str]", attributeArray="list[str]", attributeHandleArray="list[int]")
     def __init__(self, uniformBlockArray, uniformArray, attributeArray, attributeHandleArray):
         CompositeShaderUpdater._java_defaults(self)
         super(CompositeShaderUpdater, self).__init__()
         CompositeShaderUpdater._init_fields(self)
     
 
+    @java_hints(gl="GL10", eglConfig="EGLConfig", programHandle="int")
     def onSurfaceCreated(self, gl, eglConfig, programHandle):
         from ab.javax.microedition.khronos.egl.EGLConfig import EGLConfig
         from ab.javax.microedition.khronos.opengles.GL10 import GL10
         pass
     
 
+    @java_hints(gl="GL10")
     def onSurfaceDestroyed(self, gl):
         from ab.javax.microedition.khronos.opengles.GL10 import GL10
         pass

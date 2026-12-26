@@ -15,7 +15,9 @@
 # package org.allbinary.game.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -26,51 +28,60 @@ class PlatformKeyFactory(object):
     @staticmethod
     def getInstance():
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if PlatformKeyFactory.instance == NullUtil.getInstance().NULL_OBJECT:
+        if PlatformKeyFactory.instance is NullUtil.getInstance().NULL_OBJECT:
             PlatformKeyFactory.instance = PlatformKeyFactory()
         return PlatformKeyFactory.instance
     
 
+    @java_hints(keyCode="int")
     def getString(self, keyCode):
         from ab.org.allbinary.game.input.PCGameKey import PCGameKey
         return PCGameKey.getString(keyCode)
     
 
+    @java_hints(input="Input")
     def isSubmission(self, input):
         from ab.org.allbinary.game.input.PCKeyFactory import PCKeyFactory
         return PCKeyFactory.getInstance().isSubmission(input)
     
 
+    @java_hints(input="Input")
     def isDelete(self, input):
         from ab.org.allbinary.game.input.PCKeyFactory import PCKeyFactory
         return PCKeyFactory.getInstance().isDelete(input)
     
 
+    @java_hints(input="Input")
     def isBackSpace(self, input):
         from ab.org.allbinary.game.input.PCKeyFactory import PCKeyFactory
         return PCKeyFactory.getInstance().isBackSpace(input)
     
 
+    @java_hints(input="Input")
     def isUp(self, input):
         from ab.org.allbinary.game.input.PCKeyFactory import PCKeyFactory
         return PCKeyFactory.getInstance().isUp(input)
     
 
+    @java_hints(input="Input")
     def isDown(self, input):
         from ab.org.allbinary.game.input.PCKeyFactory import PCKeyFactory
         return PCKeyFactory.getInstance().isDown(input)
     
 
+    @java_hints(input="Input")
     def isEnter(self, input):
         from ab.org.allbinary.game.input.PCKeyFactory import PCKeyFactory
         return PCKeyFactory.getInstance().isEnter(input)
     
 
+    @java_hints(input="Input")
     def isLeft(self, input):
         from ab.org.allbinary.game.input.PCKeyFactory import PCKeyFactory
         return PCKeyFactory.getInstance().isLeft(input)
     
 
+    @java_hints(input="Input")
     def isRight(self, input):
         from ab.org.allbinary.game.input.PCKeyFactory import PCKeyFactory
         return PCKeyFactory.getInstance().isRight(input)

@@ -15,7 +15,10 @@
 # package org.allbinary.input.automation.module.generic.configuration.profile.actions
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -35,6 +38,7 @@ class GenericProfileAction(DomNodeInterface):
             GenericProfileAction._constructor1(self, *args)
     
 
+    @java_hints(genericProfileActionJPanel="GenericProfileActionJPanel", node="Node")
     def _constructor2(self, genericProfileActionJPanel, node):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionData import GenericProfileActionData
         from ab.org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
@@ -50,6 +54,7 @@ class GenericProfileAction(DomNodeInterface):
         self.setGenericProfileActionScript(GenericProfileActionScript(self.genericProfileActionJPanel, node))
     
 
+    @java_hints(name="str")
     def _constructor1(self, name):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScript import GenericProfileActionScript
         GenericProfileAction._init_fields(self)
@@ -61,6 +66,7 @@ class GenericProfileAction(DomNodeInterface):
         return self.name
     
 
+    @java_hints(name="str")
     def setName(self, name):
         self.name = name
     
@@ -71,11 +77,12 @@ class GenericProfileAction(DomNodeInterface):
         from ab.org.allbinary.logic.StdUtil import StdUtil
         hashMap = StdUtil.getInstance().createHashMap()
         hashMap.put(GenericProfileActionData.NAME, self.name)
-        self.logUtil.putF("HashMap: " + unicode(hashMap), self, "toHashMap()")
+        self.logUtil.putF("HashMap: " + (_js if [_js for _js in (unicode(hashMap),)][0] is not None else "null"), self, "toHashMap()")
         return hashMap
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionData import GenericProfileActionData
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
@@ -91,6 +98,7 @@ class GenericProfileAction(DomNodeInterface):
         return self.genericProfileActionScript
     
 
+    @java_hints(genericProfileActionScript="GenericProfileActionScript")
     def setGenericProfileActionScript(self, genericProfileActionScript):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScript import GenericProfileActionScript
         self.genericProfileActionScript = genericProfileActionScript

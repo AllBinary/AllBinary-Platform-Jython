@@ -15,7 +15,9 @@
 # package org.allbinary.media.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -28,6 +30,7 @@ class AndroidImageUtil(object):
         return AndroidImageUtil.instance
     
 
+    @java_hints(bitmap="Bitmap", originalBitmap="Bitmap", paint="Paint")
     def paintBitmap(self, bitmap, originalBitmap, paint):
         from ab.android.graphics.Bitmap import Bitmap
         from ab.android.graphics.Canvas import Canvas
@@ -39,6 +42,7 @@ class AndroidImageUtil(object):
         canvas.drawBitmap(originalBitmap, 0.0, 0.0, paint)
     
 
+    @java_hints(image="Image", originalImage="Image", paint="Paint")
     def paint(self, image, originalImage, paint):
         from ab.android.graphics.Canvas import Canvas
         from ab.android.graphics.Color import Color
@@ -52,6 +56,7 @@ class AndroidImageUtil(object):
         canvas.drawBitmap(originalAndroidImage.getBitmap(), 0.0, 0.0, paint)
     
 
+    @java_hints(image="Image", originalImage="Image", matrix="Matrix", paint="Paint")
     def rotate(self, image, originalImage, matrix, paint):
         from ab.android.graphics.Canvas import Canvas
         from ab.android.graphics.Color import Color

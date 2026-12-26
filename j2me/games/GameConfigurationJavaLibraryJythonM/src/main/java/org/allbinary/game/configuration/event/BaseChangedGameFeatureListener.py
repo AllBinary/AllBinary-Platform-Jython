@@ -15,8 +15,11 @@
 # package org.allbinary.game.configuration.event
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.game.configuration.event.GameFeatureListenerInterface import GameFeatureListenerInterface
 
 
@@ -35,6 +38,7 @@ class BaseChangedGameFeatureListener(GameFeatureListenerInterface):
         BaseChangedGameFeatureListener._init_fields(self)
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -42,6 +46,7 @@ class BaseChangedGameFeatureListener(GameFeatureListenerInterface):
         ForcedLogUtil.log(CommonStrings.getInstance().NOT_IMPLEMENTED, self)
     
 
+    @java_hints(gameFeatureEvent="GameFeatureEvent")
     def onGameFeatureChange(self, gameFeatureEvent):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.logUtil.putF(unicode(StringMaker().append(self.gameFeatureUtil.GAME_FEATURE_CHANGED).append(gameFeatureEvent.getWhatChanged())), self, self.gameFeatureUtil.ON_GAME_FEATURE_CHANGE)
@@ -49,22 +54,26 @@ class BaseChangedGameFeatureListener(GameFeatureListenerInterface):
         self.setChanged(True)
     
 
+    @java_hints(gameFeature="Feature")
     def add(self, gameFeature):
         from ab.org.allbinary.game.configuration.feature.Feature import Feature
         self.list_.add(gameFeature)
     
 
+    @java_hints(gameFeature="Feature")
     def remove(self, gameFeature):
         from ab.org.allbinary.game.configuration.feature.Feature import Feature
         self.list_.remove(gameFeature)
     
 
+    @java_hints(initialized="bool")
     def setChanged(self, initialized):
         self.changed = initialized
         if not (java_predicate(self, "isChanged")):
             self.list_.clear()
     
 
+    @java_hints(gameFeature="Feature")
     def isChangedFeature(self, gameFeature):
         from ab.org.allbinary.game.configuration.feature.Feature import Feature
         from ab.org.allbinary.game.configuration.feature.Features import Features

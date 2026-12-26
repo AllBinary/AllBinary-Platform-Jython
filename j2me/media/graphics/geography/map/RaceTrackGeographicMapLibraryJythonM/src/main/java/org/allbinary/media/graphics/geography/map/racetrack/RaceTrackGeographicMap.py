@@ -15,8 +15,11 @@
 # package org.allbinary.media.graphics.geography.map.racetrack
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap import BaseRaceTrackGeographicMap
 
 
@@ -29,6 +32,7 @@ class RaceTrackGeographicMap(BaseRaceTrackGeographicMap):
         if "customMapGenerator" not in vars(self): self.customMapGenerator = None
     
 
+    @java_hints(raceTrackInfo="RaceTrackInfo", raceTrackData="RaceTrackData", tiledLayerFactoryInterface="AllBinaryTiledLayerFactoryInterface", geographicMapCellPositionFactoryInterface="GeographicMapCellPositionFactoryInterface", geographicMapCellPositionBaseFactory="GeographicMapCellPositionBaseFactory", geographicMapCellTypeFactory="GeographicMapCellTypeFactory", customMapGeneratorBaseFactory="CustomMapGeneratorBaseFactory")
     def __init__(self, raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory, customMapGeneratorBaseFactory):
         RaceTrackGeographicMap._java_defaults(self)
         from ab.org.allbinary.media.graphics.geography.map.racetrack.BasicGeographicMapFactory import BasicGeographicMapFactory
@@ -45,6 +49,7 @@ class RaceTrackGeographicMap(BaseRaceTrackGeographicMap):
     
 
     # throws Exception
+    @java_hints(geographicMapCellPosition="GeographicMapCellPosition")
     def isValid(self, geographicMapCellPosition):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition

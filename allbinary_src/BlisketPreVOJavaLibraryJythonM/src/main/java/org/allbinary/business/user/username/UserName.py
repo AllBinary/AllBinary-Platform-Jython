@@ -15,7 +15,9 @@
 # package org.allbinary.business.user.username
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -43,6 +45,7 @@ class UserName(object):
         UserName._init_fields(self)
     
 
+    @java_hints(hashMap="HashMap")
     def _constructor1(self, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.user.UserData import UserData
@@ -65,6 +68,7 @@ class UserName(object):
         return self.userName
     
 
+    @java_hints(aUserName="str")
     def isValid_j1(self, aUserName):
         from ab.org.allbinary.business.user.UserData import UserData
         from ab.org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
@@ -77,7 +81,7 @@ class UserName(object):
             booleanFactory = BooleanFactory.getInstance()
             valid = booleanFactory.TRUE
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VALIDATION):
-                self.logUtil.putF("UserName: " + aUserName, self, commonStrings.IS_VALID)
+                self.logUtil.putF("UserName: " + (aUserName if aUserName is not None else "null"), self, commonStrings.IS_VALID)
             if not (StringValidationUtil.getInstance().isValidRequired(aUserName, 5, UserData.MAXLEN)):
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VALIDATION):
                     self.logUtil.putF("UserName is invalid", self, commonStrings.IS_VALID)
@@ -95,6 +99,7 @@ class UserName(object):
     
 
     @staticmethod
+    @java_hints(aUserName="str")
     def getValidationInfo(aUserName):
         from ab.org.allbinary.business.user.UserData import UserData
         from ab.org.allbinary.logic.string.StringUtil import StringUtil

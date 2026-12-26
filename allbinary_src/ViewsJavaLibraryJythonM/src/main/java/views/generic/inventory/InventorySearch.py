@@ -15,7 +15,10 @@
 # package views.generic.inventory
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.views.admin.inventory.listings.InventoryViewSearchInterface import InventoryViewSearchInterface
 
 
@@ -31,6 +34,7 @@ class InventorySearch(InventoryViewSearchInterface):
         if "searchRequest" not in vars(self): self.searchRequest = None
     
 
+    @java_hints(searchRequest="SearchRequest")
     def __init__(self, searchRequest):
         from ab.org.allbinary.logic.control.search.SearchRequest import SearchRequest
         super(InventorySearch, self).__init__()
@@ -102,6 +106,7 @@ class InventorySearch(InventoryViewSearchInterface):
     
 
     # throws Exception
+    @java_hints(product="str")
     def getProduct(self, product):
         from ab.views.generic.inventory.InventorySearchProductUtil import InventorySearchProductUtil
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface

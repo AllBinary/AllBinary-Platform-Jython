@@ -15,7 +15,9 @@
 # package org.allbinary.data.tree.dom
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class DomSearchHelper(object):
@@ -26,19 +28,21 @@ class DomSearchHelper(object):
     
 
     @staticmethod
+    @java_hints(nodeName="str", nodeList="NodeList")
     def getNodeNoThrow(nodeName, nodeList):
         from ab.org.w3c.dom.Node import Node
         from ab.org.w3c.dom.NodeList import NodeList
         numberOfNodes = nodeList.getLength()
         for index in range(0, numberOfNodes):
             node = nodeList.item(index)
-            if node.getNodeName().compareTo(nodeName) == 0:
+            if java_compare_to(node.getNodeName(), nodeName) == 0:
                 return node
         return None
     
 
     # throws Exception
     @staticmethod
+    @java_hints(nodeName="str", nodeList="NodeList")
     def getNode(nodeName, nodeList):
         from ab.org.w3c.dom.Node import Node
         from ab.org.w3c.dom.NodeList import NodeList
@@ -46,11 +50,12 @@ class DomSearchHelper(object):
         if node is not None:
             return node
         else:
-            raise Exception(nodeName + " Node Not Found in search")
+            raise Exception((nodeName if nodeName is not None else "null") + " Node Not Found in search")
     
 
     # throws Exception
     @staticmethod
+    @java_hints(nodeName="str", nodeList="NodeList")
     def getChildNodeList(nodeName, nodeList):
         from ab.org.w3c.dom.Node import Node
         from ab.org.w3c.dom.NodeList import NodeList
@@ -60,17 +65,19 @@ class DomSearchHelper(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(nodeName="str", nodeList="NodeList")
     def getAllNodes(nodeName, nodeList):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.w3c.dom.NodeList import NodeList
         vector = DomSearchHelper.getAllNodesNoThrow(nodeName, nodeList)
         if vector is None:
-            raise Exception(nodeName + " Node Not Found in search")
+            raise Exception((nodeName if nodeName is not None else "null") + " Node Not Found in search")
         else:
             return vector
     
 
     @staticmethod
+    @java_hints(nodeName="str", nodeList="NodeList")
     def getAllNodesNoThrow(nodeName, nodeList):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -80,7 +87,7 @@ class DomSearchHelper(object):
         numberOfNodes = nodeList.getLength()
         for index in range(0, numberOfNodes):
             node = nodeList.item(index)
-            if node.getNodeName().compareTo(nodeName) == 0:
+            if java_compare_to(node.getNodeName(), nodeName) == 0:
                 nodeVector.add(node)
         return nodeVector
 # from org.allbinary.util.BasicArrayList import BasicArrayList

@@ -15,9 +15,12 @@
 # package org.allbinary.data.tables.category
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 from ab.org.allbinary.data.tables.category.CategoryEntityInterface import CategoryEntityInterface
@@ -42,6 +45,7 @@ class CategoryEntity(object):
             CategoryEntity._constructor0(self, *args)
     
 
+    @java_hints(categoryFactoryInterface="CategoryFactoryInterface")
     def _constructor1(self, categoryFactoryInterface):
         CategoryEntity._java_defaults(self)
         from ab.org.allbinary.business.category.CategoryFactoryInterface import CategoryFactoryInterface
@@ -60,6 +64,7 @@ class CategoryEntity(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(category="Category")
     def insert_j1_1(self, category):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -79,6 +84,7 @@ class CategoryEntity(object):
                 self.logUtil.put(self.commonStrings.FAILURE, self, self.INSERT, e)
     
 
+    @java_hints(value="str")
     def delete(self, value):
         from ab.org.allbinary.business.category.CategoryData import CategoryData
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -113,6 +119,7 @@ class CategoryEntity(object):
         return java_super_call(super(CategoryEntity, self), "createTable", self.createTableStatement())
     
 
+    @java_hints(updatedValues="HashMap")
     def update(self, updatedValues):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.category.CategoryData import CategoryData
@@ -124,6 +131,7 @@ class CategoryEntity(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(values="BasicArrayList")
     def insert_j1_2(self, values):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         java_super_call(super(CategoryEntity, self), "insert", values)

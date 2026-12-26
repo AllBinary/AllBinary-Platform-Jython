@@ -15,7 +15,9 @@
 # package org.allbinary.bundle.logic.preloader
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.osgi.framework.BundleActivator import BundleActivator
 
 
@@ -41,6 +43,7 @@ class AllBinaryPreloaderActivator(BundleActivator):
     
 
     # throws Exception
+    @java_hints(context="BundleContext")
     def start(self, context):
         from ab.org.osgi.framework.BundleContext import BundleContext
         try:
@@ -68,6 +71,7 @@ class AllBinaryPreloaderActivator(BundleActivator):
     
 
     # throws Exception
+    @java_hints(context="BundleContext")
     def stop(self, context):
         from ab.org.osgi.framework.BundleContext import BundleContext
         self.logUtil.putF(self.commonStrings.START, self, "stop")

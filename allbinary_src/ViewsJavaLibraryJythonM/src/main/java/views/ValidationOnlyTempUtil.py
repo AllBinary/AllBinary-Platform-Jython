@@ -15,7 +15,9 @@
 # package views
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -38,6 +40,7 @@ class ValidationOnlyTempUtil(object):
     
 
     # throws Exception
+    @java_hints(validationComponentInterface="ValidationComponentInterface")
     def view(self, validationComponentInterface):
         from ab.org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
@@ -47,7 +50,7 @@ class ValidationOnlyTempUtil(object):
         commonStrings = CommonStrings.getInstance()
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("View Name: " + validationComponentInterface.getTransformInfoInterface().getName(), self, "view()")
+                self.logUtil.putF("View Name: " + (_js if [_js for _js in (validationComponentInterface.getTransformInfoInterface().getName(),)][0] is not None else "null"), self, "view()")
             return StringUtil.getInstance().EMPTY_STRING
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):

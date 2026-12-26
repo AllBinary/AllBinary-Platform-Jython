@@ -15,8 +15,11 @@
 # package tags
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.tags.transform.info.TransformInfoTag import TransformInfoTag
 
 
@@ -47,6 +50,7 @@ class TransformTag(TransformInfoTag):
             self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
     
 
+    @java_hints(tagHelperFactoryInterface="TagHelperFactoryInterface")
     def _constructor1(self, tagHelperFactoryInterface):
         TransformTag._java_defaults(self)
         from ab.admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
@@ -80,7 +84,7 @@ class TransformTag(TransformInfoTag):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
-                self.logUtil.putF("Creating with: \n" + unicode(self.getPropertiesHashMap()), self, self.tagStrings.DO_START_TAG)
+                self.logUtil.putF("Creating with: \n" + (_js if [_js for _js in (unicode(self.getPropertiesHashMap()),)][0] is not None else "null"), self, self.tagStrings.DO_START_TAG)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
                 stringBuffer = StringMaker()
                 stringBuffer.append("ViewTag Start For: ")

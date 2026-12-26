@@ -15,9 +15,12 @@
 # package org.allbinary.graphics.displayable
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -106,15 +109,18 @@ class DisplayInfoSingleton(object):
         return self.scaleLargestTo
     
 
+    @java_hints(scaleLargestTo="int")
     def setScaleLargestTo(self, scaleLargestTo):
         self.scaleLargestTo = float(scaleLargestTo)
     
 
+    @java_hints(aLastWidth="int", aLastHeight="int", reason="str")
     def setLastSize(self, aLastWidth, aLastHeight, reason):
         if self.full[self.WIDTH] != aLastWidth or self.full[self.HEIGHT] != aLastHeight:
             self.setLastSizeForce(aLastWidth, aLastHeight, reason)
     
 
+    @java_hints(aLastWidth="int", aLastHeight="int", reason="str")
     def setLastSizeForce(self, aLastWidth, aLastHeight, reason):
         from ab.org.allbinary.graphics.threed.SWTJOGLProcessor import SWTJOGLProcessor
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -134,32 +140,32 @@ class DisplayInfoSingleton(object):
         if java_predicate(operatingSystemInterface, "isScalable"):
             if self.isPortraitWH(aLastWidth, aLastHeight):
                 if float(aLastHeight) > self.scaleLargestTo:
-                    self.displayRatio = self.scaleLargestTo / float(aLastHeight)
-                    self.ratio = float(aLastHeight) / self.scaleLargestTo
+                    self.displayRatio = (self.scaleLargestTo / float(aLastHeight) if float(aLastHeight) else java_fdiv(self.scaleLargestTo, float(aLastHeight)))
+                    self.ratio = (float(aLastHeight) / self.scaleLargestTo if self.scaleLargestTo else java_fdiv(float(aLastHeight), self.scaleLargestTo))
                     stringMaker.delete(0, stringMaker.length())
                     self.logUtil.putF(unicode(stringMaker.append(self.ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat(self.displayRatio)), self, self.SET_LAST_SIZE_METHOD_NAME)
-                    aLastWidth = int((float(aLastWidth) * self.displayRatio))
-                    aLastHeight = int((float(aLastHeight) * self.displayRatio))
+                    aLastWidth = java_d2i((float(aLastWidth) * self.displayRatio))
+                    aLastHeight = java_d2i((float(aLastHeight) * self.displayRatio))
                     self.scalableListener.scale(self.ratio)
                 else:
                     self.ratio = 1.0
                     self.scalableListener.scale(self.ratio)
             else:
                 if float(aLastWidth) > self.scaleLargestTo:
-                    self.displayRatio = self.scaleLargestTo / float(aLastWidth)
-                    self.ratio = float(aLastWidth) / self.scaleLargestTo
+                    self.displayRatio = (self.scaleLargestTo / float(aLastWidth) if float(aLastWidth) else java_fdiv(self.scaleLargestTo, float(aLastWidth)))
+                    self.ratio = (float(aLastWidth) / self.scaleLargestTo if self.scaleLargestTo else java_fdiv(float(aLastWidth), self.scaleLargestTo))
                     stringMaker.delete(0, stringMaker.length())
                     self.logUtil.putF(unicode(stringMaker.append(self.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat(self.displayRatio)), self, self.SET_LAST_SIZE_METHOD_NAME)
-                    aLastWidth = int((float(aLastWidth) * self.displayRatio))
-                    aLastHeight = int((float(aLastHeight) * self.displayRatio))
+                    aLastWidth = java_d2i((float(aLastWidth) * self.displayRatio))
+                    aLastHeight = java_d2i((float(aLastHeight) * self.displayRatio))
                     self.scalableListener.scale(self.ratio)
                 else:
                     self.ratio = 1.0
                     self.scalableListener.scale(self.ratio)
         stringMaker.delete(0, stringMaker.length())
         self.logUtil.putF(unicode(stringMaker.append(self.LAST_WIDTH).appendint(aLastWidth).append(self.LAST_HEIGHT).appendint(aLastHeight)), self, self.SET_LAST_SIZE_METHOD_NAME)
-        self.xOffset = aFullWidth - aLastWidth
-        self.yOffset = aFullHeight - aLastHeight
+        self.xOffset = (_jw if [_jw for _jw in (aFullWidth - aLastWidth,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        self.yOffset = (_jw if [_jw for _jw in (aFullHeight - aLastHeight,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         self.left = self.scalableListener.getLeft(self.xOffset)
         self.top = self.scalableListener.getTop(self.yOffset)
         self.full[self.WIDTH] = aFullWidth
@@ -172,6 +178,7 @@ class DisplayInfoSingleton(object):
         self.add(self.SET_LAST_SIZE_METHOD_NAME)
     
 
+    @java_hints(lastWidth="int", lastHeight="int")
     def isPortraitWH(self, lastWidth, lastHeight):
         if lastHeight > lastWidth:
             return True
@@ -183,6 +190,7 @@ class DisplayInfoSingleton(object):
         return self.isPortraitWH(self.last[self.WIDTH], self.last[self.HEIGHT])
     
 
+    @java_hints(reason="str")
     def add(self, reason):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         stringMaker = StringMaker()
@@ -217,6 +225,7 @@ class DisplayInfoSingleton(object):
             PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.FIRE_METHOD_NAME, e)
     
 
+    @java_hints(displayable="Displayable", reason="str")
     def update(self, displayable, reason):
         from ab.javax.microedition.lcdui.Displayable import Displayable
         from ab.org.allbinary.game.configuration.feature.Features import Features
@@ -245,32 +254,32 @@ class DisplayInfoSingleton(object):
                 if java_predicate(operatingSystemInterface, "isScalable"):
                     if self.isPortraitWH(aLastWidth, aLastHeight):
                         if float(aLastHeight) > self.scaleLargestTo:
-                            self.displayRatio = self.scaleLargestTo / float(aLastHeight)
-                            self.ratio = float(aLastHeight) / self.scaleLargestTo
+                            self.displayRatio = (self.scaleLargestTo / float(aLastHeight) if float(aLastHeight) else java_fdiv(self.scaleLargestTo, float(aLastHeight)))
+                            self.ratio = (float(aLastHeight) / self.scaleLargestTo if self.scaleLargestTo else java_fdiv(float(aLastHeight), self.scaleLargestTo))
                             stringMaker.delete(0, stringMaker.length())
                             self.logUtil.putF(unicode(stringMaker.append(self.ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat(self.displayRatio)), self, self.commonStrings.UPDATE)
-                            aLastWidth = int((float(aLastWidth) * self.displayRatio))
-                            aLastHeight = int((float(aLastHeight) * self.displayRatio))
+                            aLastWidth = java_d2i((float(aLastWidth) * self.displayRatio))
+                            aLastHeight = java_d2i((float(aLastHeight) * self.displayRatio))
                             self.scalableListener.scale(self.ratio)
                         else:
                             self.ratio = 1.0
                             self.scalableListener.scale(self.ratio)
                     else:
                         if float(aLastWidth) > self.scaleLargestTo:
-                            self.displayRatio = self.scaleLargestTo / float(aLastWidth)
-                            self.ratio = float(aLastWidth) / self.scaleLargestTo
+                            self.displayRatio = (self.scaleLargestTo / float(aLastWidth) if float(aLastWidth) else java_fdiv(self.scaleLargestTo, float(aLastWidth)))
+                            self.ratio = (float(aLastWidth) / self.scaleLargestTo if self.scaleLargestTo else java_fdiv(float(aLastWidth), self.scaleLargestTo))
                             stringMaker.delete(0, stringMaker.length())
                             self.logUtil.putF(unicode(stringMaker.append(self.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat(self.displayRatio)), self, self.commonStrings.UPDATE)
-                            aLastWidth = int((float(aLastWidth) * self.displayRatio))
-                            aLastHeight = int((float(aLastHeight) * self.displayRatio))
+                            aLastWidth = java_d2i((float(aLastWidth) * self.displayRatio))
+                            aLastHeight = java_d2i((float(aLastHeight) * self.displayRatio))
                             self.scalableListener.scale(self.ratio)
                         else:
                             self.ratio = 1.0
                             self.scalableListener.scale(self.ratio)
                 stringMaker.delete(0, stringMaker.length())
                 self.logUtil.putF(unicode(stringMaker.append(self.UPDATE_FROM_ORIENTATION_CHANGE).append(self.LAST_WIDTH).appendint(aLastWidth).append(self.LAST_HEIGHT).appendint(aLastHeight)), self, self.commonStrings.UPDATE)
-                self.xOffset = aFullWidth - aLastWidth
-                self.yOffset = aFullHeight - aLastHeight
+                self.xOffset = (_jw if [_jw for _jw in (aFullWidth - aLastWidth,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                self.yOffset = (_jw if [_jw for _jw in (aFullHeight - aLastHeight,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 self.left = self.scalableListener.getLeft(self.xOffset)
                 self.top = self.scalableListener.getTop(self.yOffset)
                 self.full[self.WIDTH] = aFullWidth
@@ -292,6 +301,7 @@ class DisplayInfoSingleton(object):
         return self.toString()
     
 
+    @java_hints(stringBuffer="StringMaker")
     def toStringAppend(self, stringBuffer):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         stringBuffer.append(self.DISPLAY_INFO)
@@ -363,6 +373,7 @@ class DisplayInfoSingleton(object):
         return self.last[self.HEIGHT]
     
 
+    @java_hints(width="int", height="int")
     def setCustom(self, width, height):
         self.last[self.CUSTOM_WIDTH] = width
         self.lastHalf[self.CUSTOM_WIDTH] = (int(self.last[self.CUSTOM_WIDTH]) >> (int(1) & 31))
@@ -370,6 +381,7 @@ class DisplayInfoSingleton(object):
         self.lastHalf[self.CUSTOM_HEIGHT] = (int(self.last[self.CUSTOM_HEIGHT]) >> (int(1) & 31))
     
 
+    @java_hints(scalableListener="BaseScalable")
     def setScalableListener(self, scalableListener):
         self.scalableListener = scalableListener
     
@@ -386,6 +398,7 @@ class DisplayInfoSingleton(object):
         return self.displayRatio
     
 
+    @java_hints(left="int", top="int")
     def setOffset(self, left, top):
         self.left = left
     

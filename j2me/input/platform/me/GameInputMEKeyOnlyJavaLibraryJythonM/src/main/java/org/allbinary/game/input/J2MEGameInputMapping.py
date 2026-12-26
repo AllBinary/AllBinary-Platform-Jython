@@ -15,10 +15,12 @@
 # package org.allbinary.game.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.input.mapping.PersistentInputMapping import PersistentInputMapping
 
 
@@ -32,6 +34,7 @@ class J2MEGameInputMapping(PersistentInputMapping):
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface")
     def init(self, abeClientInformation):
         from ab.org.allbinary.game.input.J2MEKeyFactory import J2MEKeyFactory
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
@@ -43,14 +46,16 @@ class J2MEGameInputMapping(PersistentInputMapping):
             self.save(abeClientInformation)
     
 
+    @java_hints(input="Input")
     def isDelete(self, input):
         from ab.org.allbinary.game.input.GameKeyFactory import GameKeyFactory
-        if input == GameKeyFactory.getInstance().GAME_D:
+        if input is GameKeyFactory.getInstance().GAME_D:
             return True
         else:
             return False
     
 
+    @java_hints(input="Input")
     def isSystemInput(self, input):
         return False
 # from org.allbinary.game.configuration.persistance.GamePersistanceStrings import GamePersistanceStrings

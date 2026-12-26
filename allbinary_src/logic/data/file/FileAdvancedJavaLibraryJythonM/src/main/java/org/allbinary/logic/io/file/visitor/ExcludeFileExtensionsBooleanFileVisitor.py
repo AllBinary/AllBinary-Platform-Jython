@@ -15,9 +15,12 @@
 # package org.allbinary.logic.io.file.visitor
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.io.file.visitor.BooleanFileVisitor import BooleanFileVisitor
 
 
@@ -25,11 +28,13 @@ from ab.org.allbinary.logic.io.file.visitor.BooleanFileVisitor import BooleanFil
 class ExcludeFileExtensionsBooleanFileVisitor(BooleanFileVisitor):
     
 
+    @java_hints(filterStringBasicArrayList="BasicArrayList")
     def __init__(self, filterStringBasicArrayList):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         super(ExcludeFileExtensionsBooleanFileVisitor, self).__init__(filterStringBasicArrayList)
     
 
+    @java_hints(file="AbFile")
     def visit_j1(self, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         if self.getFilterStringBasicArrayList().size() == 0:
@@ -37,13 +42,14 @@ class ExcludeFileExtensionsBooleanFileVisitor(BooleanFileVisitor):
         return java_super_call(super(ExcludeFileExtensionsBooleanFileVisitor, self), "visit", file)
     
 
+    @java_hints(file="AbFile", fileNameString="str")
     def visit_j2(self, file, fileNameString):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         fileNameAndExtension = file.getPath()
         if len(fileNameAndExtension) > len(fileNameString):
-            startIndex = len(fileNameAndExtension) - len(fileNameString)
-            fileName = fileNameAndExtension[startIndex:]
-            if ((fileName > fileNameString) - (fileName < fileNameString)) == 0:
+            startIndex = (_jw if [_jw for _jw in (len(fileNameAndExtension) - len(fileNameString),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            fileName = java_substring(fileNameAndExtension, startIndex)
+            if java_compare_to(fileName, fileNameString) == 0:
                 return False
         return True
 

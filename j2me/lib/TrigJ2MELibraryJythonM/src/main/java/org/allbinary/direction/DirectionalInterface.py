@@ -15,27 +15,33 @@
 # package org.allbinary.direction
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 # Java interface
 class DirectionalInterface(object):
     
 
+    @java_hints(direction="Direction")
     def setFrameByDirection(self, direction):
         raise NotImplementedError()
     
 
+    @java_hints(angle="Angle")
     def setFrameToAngle(self, angle):
         from ab.org.allbinary.math.Angle import Angle
         raise NotImplementedError()
     
 
+    @java_hints(newAngle="Angle")
     def adjustFrameToAngle(self, newAngle):
         from ab.org.allbinary.math.Angle import Angle
         raise NotImplementedError()
     
 
+    @java_hints(angle="int")
     def adjustFrame(self, angle):
         raise NotImplementedError()
 # from org.allbinary.math.Angle import Angle

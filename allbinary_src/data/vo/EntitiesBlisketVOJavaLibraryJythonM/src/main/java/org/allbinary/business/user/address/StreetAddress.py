@@ -15,8 +15,11 @@
 # package org.allbinary.business.user.address
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class StreetAddress(object):
@@ -56,6 +59,7 @@ class StreetAddress(object):
         StreetAddress._init_fields(self)
     
 
+    @java_hints(node="Node")
     def _constructor1_1(self, node):
         from ab.org.allbinary.business.user.address.StreetAddressData import StreetAddressData
         from ab.org.allbinary.business.user.address.StreetAddressData import StreetAddressData
@@ -82,6 +86,7 @@ class StreetAddress(object):
         self.log()
     
 
+    @java_hints(streetAddress="StreetAddress")
     def _constructor1_2(self, streetAddress):
         StreetAddress._init_fields(self)
         self.id = streetAddress.getId()
@@ -95,6 +100,7 @@ class StreetAddress(object):
         self.log()
     
 
+    @java_hints(request="HttpServletRequest")
     def _constructor1_3(self, request):
         from ab.org.allbinary.business.user.address.StreetAddressData import StreetAddressData
         from ab.org.allbinary.business.user.address.StreetAddressData import StreetAddressData
@@ -114,6 +120,7 @@ class StreetAddress(object):
         self.log()
     
 
+    @java_hints(name="str", street="str", city="str", state="str", code="str", country="str")
     def _constructor6(self, name, street, city, state, code, country):
         StreetAddress._init_fields(self)
         self.name = name
@@ -125,6 +132,7 @@ class StreetAddress(object):
         self.log()
     
 
+    @java_hints(address="HashMap")
     def _constructor1_4(self, address):
         from ab.org.allbinary.business.user.address.StreetAddressData import StreetAddressData
         from ab.org.allbinary.business.user.address.StreetAddressData import StreetAddressData
@@ -145,7 +153,7 @@ class StreetAddress(object):
         self.code = address.get(StreetAddressData.CODE)
         self.country = address.get(StreetAddressData.COUNTRY)
         def_ = address.get(StreetAddressData.DEFAULT)
-        if def_ is not None and ((def_ > StreetAddressData.DEFAULT) - (def_ < StreetAddressData.DEFAULT)) == 0:
+        if def_ is not None and java_compare_to(def_, StreetAddressData.DEFAULT) == 0:
             self.isDefault_field = True
         else:
             self.isDefault_field = False
@@ -156,33 +164,40 @@ class StreetAddress(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-            self.logUtil.putF("Created Address: \n" + unicode(self.toHashMap()), self, "log")
+            self.logUtil.putF("Created Address: \n" + java_str(self.toHashMap()), self, "log")
     
 
+    @java_hints(id="str")
     def setId(self, id):
         self.id = id
     
 
+    @java_hints(name="str")
     def setName(self, name):
         self.name = name
     
 
+    @java_hints(value="str")
     def setStreet(self, value):
         self.street = value
     
 
+    @java_hints(value="str")
     def setCity(self, value):
         self.city = value
     
 
+    @java_hints(value="str")
     def setState(self, value):
         self.state = value
     
 
+    @java_hints(value="str")
     def setCode(self, value):
         self.code = value
     
 
+    @java_hints(value="str")
     def setCountry(self, value):
         self.country = value
     
@@ -222,7 +237,7 @@ class StreetAddress(object):
     def isEmpty(self):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING
-        if self.getName() is None and self.getName().compareTo(EMPTY_STRING) == 0 and self.getStreet() is None and self.getStreet().compareTo(EMPTY_STRING) == 0 and self.getCity() is None and self.getCity().compareTo(EMPTY_STRING) == 0 and self.getState() is None and self.getState().compareTo(EMPTY_STRING) == 0 and self.getCode() is None and self.getCode().compareTo(EMPTY_STRING) == 0 and self.getCountry() is None and self.getCountry().compareTo(EMPTY_STRING) == 0:
+        if self.getName() is None and java_compare_to(self.getName(), EMPTY_STRING) == 0 and self.getStreet() is None and java_compare_to(self.getStreet(), EMPTY_STRING) == 0 and self.getCity() is None and java_compare_to(self.getCity(), EMPTY_STRING) == 0 and self.getState() is None and java_compare_to(self.getState(), EMPTY_STRING) == 0 and self.getCode() is None and java_compare_to(self.getCode(), EMPTY_STRING) == 0 and self.getCountry() is None and java_compare_to(self.getCountry(), EMPTY_STRING) == 0:
             return True
         return False
     
@@ -230,7 +245,7 @@ class StreetAddress(object):
     def isValid(self):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING
-        if self.getName() is None or self.getName().compareTo(EMPTY_STRING) == 0 or self.getStreet() is None or self.getStreet().compareTo(EMPTY_STRING) == 0 or self.getCity() is None or self.getCity().compareTo(EMPTY_STRING) == 0 or self.getState() is None or self.getState().compareTo(EMPTY_STRING) == 0 or self.getCode() is None or self.getCode().compareTo(EMPTY_STRING) == 0 or self.getCountry() is None or self.getCountry().compareTo(EMPTY_STRING) == 0:
+        if self.getName() is None or java_compare_to(self.getName(), EMPTY_STRING) == 0 or self.getStreet() is None or java_compare_to(self.getStreet(), EMPTY_STRING) == 0 or self.getCity() is None or java_compare_to(self.getCity(), EMPTY_STRING) == 0 or self.getState() is None or java_compare_to(self.getState(), EMPTY_STRING) == 0 or self.getCode() is None or java_compare_to(self.getCode(), EMPTY_STRING) == 0 or self.getCountry() is None or java_compare_to(self.getCountry(), EMPTY_STRING) == 0:
             return False
         return True
     
@@ -279,6 +294,7 @@ class StreetAddress(object):
         return None
     
 
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.allbinary.business.user.address.StreetAddressData import StreetAddressData
         from ab.org.allbinary.string.CommonStrings import CommonStrings
@@ -319,6 +335,7 @@ class StreetAddress(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.business.user.address.StreetAddressData import StreetAddressData
         from ab.java.util.HashMap import HashMap

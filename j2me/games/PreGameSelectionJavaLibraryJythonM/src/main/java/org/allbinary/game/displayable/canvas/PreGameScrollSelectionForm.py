@@ -15,9 +15,11 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.graphics.form.ScrollCurrentSelectionForm import ScrollCurrentSelectionForm
 
 
@@ -25,6 +27,7 @@ from ab.org.allbinary.graphics.form.ScrollCurrentSelectionForm import ScrollCurr
 class PreGameScrollSelectionForm(ScrollCurrentSelectionForm):
     
 
+    @java_hints(title="str", items="list[ABCustomItem]", formPaintableFactory="ItemPaintableFactory", backgroundBasicColor="BasicColor", foregroundBasicColor="BasicColor")
     def __init__(self, title, items, formPaintableFactory, backgroundBasicColor, foregroundBasicColor):
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
@@ -33,6 +36,7 @@ class PreGameScrollSelectionForm(ScrollCurrentSelectionForm):
     
 
     # throws Exception
+    @java_hints(rectangle="Rectangle")
     def init(self, rectangle):
         from ab.org.allbinary.graphics.Rectangle import Rectangle
         from ab.org.allbinary.graphics.form.FormTypeFactory import FormTypeFactory

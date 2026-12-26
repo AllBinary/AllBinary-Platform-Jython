@@ -15,12 +15,14 @@
 # package org.allbinary.business.context.modules.storefront
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import datetime
 from ab.java.util.Calendar import Calendar
-from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
 
@@ -92,6 +94,7 @@ class StoreFront(StoreFrontInterface):
         self.contextConfigurationInterface = ContextConfiguration()
     
 
+    @java_hints(request="HttpServletRequest")
     def _constructor1_1(self, request):
         from ab.org.allbinary.business.context.configuration.ContextConfigurationInterfaceFactory import ContextConfigurationInterfaceFactory
         from ab.org.allbinary.logic.communication.http.request.RequestParams import RequestParams
@@ -104,6 +107,7 @@ class StoreFront(StoreFrontInterface):
         self.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance().getInstance("Admin"))
     
 
+    @java_hints(hashMap="HashMap")
     def _constructor1_2(self, hashMap):
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
         from ab.java.util.HashMap import HashMap
@@ -118,16 +122,18 @@ class StoreFront(StoreFrontInterface):
             self.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance().getInstance(document))
     
 
+    @java_hints(columnName="str")
     def isColumn(self, columnName):
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
         from ab.org.allbinary.business.user.UserData import UserData
-        if ((columnName > StoreFrontData.getInstance().NAME) - (columnName < StoreFrontData.getInstance().NAME)) == 0 or ((columnName > UserData.MAINEMAIL) - (columnName < UserData.MAINEMAIL)) == 0:
+        if java_compare_to(columnName, StoreFrontData.getInstance().NAME) == 0 or java_compare_to(columnName, UserData.MAINEMAIL) == 0:
             return True
         else:
             return False
     
 
     # throws Exception
+    @java_hints(key="str", hashMap="HashMap")
     def createPath_j2(self, key, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
@@ -136,6 +142,7 @@ class StoreFront(StoreFrontInterface):
     
 
     # throws Exception
+    @java_hints(append="str", key="str", hashMap="HashMap")
     def createPath_j3(self, append, key, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
@@ -148,11 +155,13 @@ class StoreFront(StoreFrontInterface):
         return super(StoreFront, self).createPath(*args)
     
 
+    @java_hints(key="str", hashMap="HashMap")
     def get(self, key, hashMap):
         from ab.java.util.HashMap import HashMap
         return self.create(self.EMPTY_STRING, key, hashMap)
     
 
+    @java_hints(append="str", key="str", hashMap="HashMap")
     def create(self, append, key, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
@@ -161,12 +170,13 @@ class StoreFront(StoreFrontInterface):
             return self.EMPTY_STRING
         else:
             if self.isColumn(path):
-                return unicode(hashMap.get(path)) + append
+                return (_js if [_js for _js in (hashMap.get(path),)][0] is not None else "null") + (append if append is not None else "null")
             else:
                 return path
     
 
     # throws Exception
+    @java_hints(storeHashMap="HashMap")
     def getFormData(self, storeHashMap):
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
         from ab.java.util.HashMap import HashMap
@@ -184,7 +194,7 @@ class StoreFront(StoreFrontInterface):
         self.testHostName = storeHashMap.get(storeFrontData.TESTHOSTNAME)
         self.testHostNamePath = self.createPath(storeFrontData.TESTHOSTNAMEPATH, storeHashMap)
         self.imagePath = self.createPath(StoreFront.RESOURCES, storeFrontData.IMAGEPATH, storeHashMap)
-        self.staticPath = self.createPath(" Products" + unicode(AbPathData.getInstance().SEPARATOR), storeFrontData.STATICPATH, storeHashMap)
+        self.staticPath = self.createPath(" Products" + (_js if [_js for _js in (AbPathData.getInstance().SEPARATOR,)][0] is not None else "null"), storeFrontData.STATICPATH, storeHashMap)
         self.categoryPath = self.createPath(StoreFront.RESOURCES, storeFrontData.CATEGORYPATH, storeHashMap)
         self.inventoryControl = storeHashMap.get(storeFrontData.INVENTORYCONTROL)
         self.subStores = storeHashMap.get(storeFrontData.SUBSTORES)
@@ -214,7 +224,7 @@ class StoreFront(StoreFrontInterface):
         else:
             isEscapedCharactersContained = False
             storeNameEscaped = StringEscapeUtils.escapeHtml3(self.name)
-            if ((self.name > storeNameEscaped) - (self.name < storeNameEscaped)) != 0:
+            if java_compare_to(self.name, storeNameEscaped) != 0:
                 isEscapedCharactersContained = True
             stringValidationUtil = StringValidationUtil.getInstance()
             isSpacesContained = False
@@ -375,7 +385,7 @@ class StoreFront(StoreFrontInterface):
 
     def getTestHtmlPath(self):
         from ab.org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        return URLGLOBALS.getTestHtmlPath() + self.getCurrentHostNamePath()
+        return (_js if [_js for _js in (URLGLOBALS.getTestHtmlPath(),)][0] is not None else "null") + (_js if [_js for _js in (self.getCurrentHostNamePath(),)][0] is not None else "null")
     
 
     def getCurrentHostName(self):
@@ -534,52 +544,62 @@ class StoreFront(StoreFrontInterface):
         return self.lastModified
     
 
+    @java_hints(value="str")
     def setName(self, value):
         self.name = value
     
 
+    @java_hints(value="str")
     def setBasketName(self, value):
         self.basketName = value
     
 
+    @java_hints(value="str")
     def setHomeHostName(self, value):
         self.homeHostName = value
     
 
     # throws Exception
+    @java_hints(value="str")
     def setHomeHostNamePath(self, value):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         self.homeHostNamePath = AbPath(value, StringUtil.getInstance().EMPTY_STRING)
     
 
+    @java_hints(value="str")
     def setHostName(self, value):
         self.hostName = value
     
 
     # throws Exception
+    @java_hints(value="str")
     def setHostNamePath(self, value):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         self.hostNamePath = AbPath(value, StringUtil.getInstance().EMPTY_STRING)
     
 
+    @java_hints(value="str")
     def setTestHomeHostName(self, value):
         self.testHomeHostName = value
     
 
     # throws Exception
+    @java_hints(value="str")
     def setTestHomeHostNamePath(self, value):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         self.testHomeHostNamePath = AbPath(value, StringUtil.getInstance().EMPTY_STRING)
     
 
+    @java_hints(value="str")
     def setTestHostName(self, value):
         self.testHostName = value
     
 
     # throws Exception
+    @java_hints(value="str")
     def setTestHostNamePath(self, value):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
@@ -587,6 +607,7 @@ class StoreFront(StoreFrontInterface):
     
 
     # throws Exception
+    @java_hints(value="str")
     def setImagePath(self, value):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
@@ -594,6 +615,7 @@ class StoreFront(StoreFrontInterface):
     
 
     # throws Exception
+    @java_hints(value="str")
     def setStaticPath(self, value):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
@@ -601,28 +623,34 @@ class StoreFront(StoreFrontInterface):
     
 
     # throws Exception
+    @java_hints(value="str")
     def setCategoryPath(self, value):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         self.categoryPath = AbPath(value, StringUtil.getInstance().EMPTY_STRING)
     
 
+    @java_hints(value="str")
     def setSubStores(self, value):
         self.subStores = value
     
 
+    @java_hints(value="str")
     def setTagLocation(self, value):
         self.tagLocation = value
     
 
+    @java_hints(value="str")
     def setPackageLocation(self, value):
         self.packageLocation = value
     
 
+    @java_hints(value="str")
     def setInventoryControl(self, value):
         self.inventoryControl = value
     
 
+    @java_hints(value="str")
     def getPackageLocation_j1(self, value):
         self.packageLocation = value
 
@@ -632,39 +660,48 @@ class StoreFront(StoreFrontInterface):
         return super(StoreFront, self).getPackageLocation(*args)
     
 
+    @java_hints(value="str")
     def setFtp(self, value):
         self.ftp = value
     
 
+    @java_hints(value="str")
     def setFtpUserName(self, value):
         self.ftpUserName = value
     
 
+    @java_hints(value="str")
     def setFtpPassword(self, value):
         self.ftpPassword = value
     
 
+    @java_hints(value="str")
     def setTestFtp(self, value):
         self.testFtp = value
     
 
+    @java_hints(value="str")
     def setTestFtpUserName(self, value):
         self.testFtpUserName = value
     
 
+    @java_hints(value="str")
     def setTestFtpPassword(self, value):
         self.testFtpPassword = value
     
 
+    @java_hints(value="str")
     def setTimeCreated(self, value):
         self.timeCreated = value
     
 
+    @java_hints(value="str")
     def setLastModified(self, value):
         self.lastModified = value
     
 
     # throws Exception
+    @java_hints(value="str")
     def setFtpPath(self, value):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
@@ -672,6 +709,7 @@ class StoreFront(StoreFrontInterface):
     
 
     # throws Exception
+    @java_hints(value="str")
     def setTestFtpPath(self, value):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
@@ -683,17 +721,18 @@ class StoreFront(StoreFrontInterface):
         from ab.org.allbinary.globals.URLGLOBALS import URLGLOBALS
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
-        storeAbPath = AbPath(URLGLOBALS.getWebappPath() + self.getCurrentHomeHostNamePath(), StringUtil.getInstance().EMPTY_STRING)
+        storeAbPath = AbPath((_js if [_js for _js in (URLGLOBALS.getWebappPath(),)][0] is not None else "null") + (_js if [_js for _js in (self.getCurrentHomeHostNamePath(),)][0] is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
         if not (self.directory.create(storeAbPath)):
             return False
-        if not (self.directory.create(AbPath(storeAbPath + self.getCategoryPath(), StringUtil.getInstance().EMPTY_STRING))):
+        if not (self.directory.create(AbPath(java_str(storeAbPath) + (_js if [_js for _js in (self.getCategoryPath(),)][0] is not None else "null"), StringUtil.getInstance().EMPTY_STRING))):
             return False
-        if not (self.directory.create(AbPath(storeAbPath + self.getStaticPath(), StringUtil.getInstance().EMPTY_STRING))):
+        if not (self.directory.create(AbPath(java_str(storeAbPath) + (_js if [_js for _js in (self.getStaticPath(),)][0] is not None else "null"), StringUtil.getInstance().EMPTY_STRING))):
             return False
         return True
     
 
     # throws Exception
+    @java_hints(current="int", total="int")
     def install(self, current, total):
         from ab.org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
         from ab.org.allbinary.globals.URLGLOBALS import URLGLOBALS
@@ -728,23 +767,23 @@ class StoreFront(StoreFrontInterface):
             toDirectoryAbPath = AbPath(unicode(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
             if current == 0:
                 if not (self.directory.create(toDirectoryAbPath)):
-                    raise Exception("Unable to create store view directory: " + unicode(toDirectoryAbPath))
-            viewTotal = int((total * 85) / 100)
-            installTotal = int((total * 93) / 100)
+                    raise Exception("Unable to create store view directory: " + (_js if [_js for _js in (unicode(toDirectoryAbPath),)][0] is not None else "null"))
+            viewTotal = java_idiv(((_jw if [_jw for _jw in (total * 85,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), 100)
+            installTotal = java_idiv(((_jw if [_jw for _jw in (total * 93,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), 100)
             if current < viewTotal:
                 file = AbFile.createAbFileFromAbPath(fromSpecialDirectoryAbPath)
                 if java_predicate(file, "isDirectory"):
-                    halfViewTotal = int(viewTotal / 2)
+                    halfViewTotal = java_idiv(viewTotal, 2)
                     if current < halfViewTotal:
                         self.installViews(fromSpecialDirectoryAbPath, toDirectoryAbPath, current, halfViewTotal)
                     elif current < viewTotal:
-                        self.installViews(fromDirectoryAbPath, toDirectoryAbPath, current - halfViewTotal, viewTotal - halfViewTotal)
+                        self.installViews(fromDirectoryAbPath, toDirectoryAbPath, (_jw if [_jw for _jw in (current - halfViewTotal,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (viewTotal - halfViewTotal,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 else:
                     self.installViews(fromDirectoryAbPath, toDirectoryAbPath, current, viewTotal)
             elif current < installTotal:
-                self.installResources(fromDirectoryAbPath, current - viewTotal, installTotal - viewTotal)
+                self.installResources(fromDirectoryAbPath, (_jw if [_jw for _jw in (current - viewTotal,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (installTotal - viewTotal,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             else:
-                self.installMedia(fromDirectoryAbPath, current - installTotal, total - installTotal)
+                self.installMedia(fromDirectoryAbPath, (_jw if [_jw for _jw in (current - installTotal,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (total - installTotal,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, "install()", e)
@@ -752,6 +791,7 @@ class StoreFront(StoreFrontInterface):
     
 
     # throws Exception
+    @java_hints(fromDirectoryAbPath="AbPath", toDirectoryAbPath="AbPath", current="int", total="int")
     def installViews(self, fromDirectoryAbPath, toDirectoryAbPath, current, total):
         from ab.org.allbinary.logic.io.file.FileUtil import FileUtil
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
@@ -759,6 +799,7 @@ class StoreFront(StoreFrontInterface):
     
 
     # throws Exception
+    @java_hints(fromDirectoryAbPath="AbPath", current="int", total="int")
     def installResources(self, fromDirectoryAbPath, current, total):
         from ab.org.allbinary.globals.URLGLOBALS import URLGLOBALS
         from ab.org.allbinary.logic.io.file.FileUtil import FileUtil
@@ -782,6 +823,7 @@ class StoreFront(StoreFrontInterface):
     
 
     # throws Exception
+    @java_hints(fromDirectoryAbPath="AbPath", current="int", total="int")
     def installMedia(self, fromDirectoryAbPath, current, total):
         from ab.org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
         from ab.org.allbinary.globals.URLGLOBALS import URLGLOBALS
@@ -797,7 +839,7 @@ class StoreFront(StoreFrontInterface):
         stringBuffer.append("images")
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
         viewStoreImagesDirectoryAbPath = AbPath(unicode(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
-        storeAbPath = AbPath(URLGLOBALS.getWebappPath() + self.getCurrentHomeHostNamePath(), StringUtil.getInstance().EMPTY_STRING)
+        storeAbPath = AbPath((_js if [_js for _js in (URLGLOBALS.getWebappPath(),)][0] is not None else "null") + (_js if [_js for _js in (self.getCurrentHomeHostNamePath(),)][0] is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
         FileUtil.getInstance().copyDirectoryPortion(viewStoreImagesDirectoryAbPath, storeAbPath, True, False, current, total)
     
 
@@ -836,7 +878,7 @@ class StoreFront(StoreFrontInterface):
         dataVector.add(self.testFtpUserName)
         dataVector.add(self.testFtpPassword)
         calendar = Calendar.getInstance()
-        time = unicode(unicode(int(calendar.getTimeInMillis())))
+        time = java_new_string(unicode(int(calendar.getTimeInMillis())))
         dataVector.add(time)
         dataVector.add(time)
         return dataVector
@@ -878,7 +920,7 @@ class StoreFront(StoreFrontInterface):
         dataHashMap.put(storeFrontData.TESTFTPUSERNAME, self.testFtpUserName)
         dataHashMap.put(storeFrontData.TESTFTPPASSWORD, self.testFtpPassword)
         calendar = Calendar.getInstance()
-        time = unicode(unicode(int(calendar.getTimeInMillis())))
+        time = java_new_string(unicode(int(calendar.getTimeInMillis())))
         dataHashMap.put(EntryData.getInstance().LASTMODIFIED, time)
         return dataHashMap
     
@@ -892,6 +934,7 @@ class StoreFront(StoreFrontInterface):
         return self.contextConfigurationInterface
     
 
+    @java_hints(contextConfigurationInterface="ContextConfigurationInterface")
     def setContextConfigurationInterface(self, contextConfigurationInterface):
         from ab.org.allbinary.business.context.configuration.ContextConfigurationInterface import ContextConfigurationInterface
         self.contextConfigurationInterface = contextConfigurationInterface
@@ -936,7 +979,7 @@ class StoreFront(StoreFrontInterface):
 
 def _StoreFront_RESOURCES():
     from ab.org.allbinary.logic.io.path.AbPathData import AbPathData
-    return " Resources" + unicode(AbPathData.getInstance().SEPARATOR)
+    return " Resources" + java_str(AbPathData.getInstance().SEPARATOR)
 
 lazy_static(StoreFront, "RESOURCES", _StoreFront_RESOURCES)
 

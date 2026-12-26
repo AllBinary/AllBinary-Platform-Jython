@@ -15,7 +15,10 @@
 # package org.allbinary.logic.visual.transform.info
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -37,6 +40,7 @@ class TransformInfoObjectFactory(object):
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoInterface="TransformInfoInterface")
     def getInstance_j2(self, abeClientInformation, transformInfoInterface):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.logic.system.loader.AbeFactory import AbeFactory
@@ -49,7 +53,7 @@ class TransformInfoObjectFactory(object):
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
                 commonStrings = CommonStrings.getInstance()
-                self.logUtil.putF("Creating View: " + transformInfoInterface.getName(), self, commonStrings.GET_INSTANCE)
+                self.logUtil.putF("Creating View: " + (_js if [_js for _js in (transformInfoInterface.getName(),)][0] is not None else "null"), self, commonStrings.GET_INSTANCE)
             params = [None] * (1)
             classes = [None] * (1)
             classes[0] = TransformInfoInterface
@@ -69,7 +73,7 @@ class TransformInfoObjectFactory(object):
         except LicensingException as e:
             error = "Failed To Get Instance: "
             if transformInfoInterface is not None:
-                error = error + transformInfoInterface.getName()
+                error = (error if error is not None else "null") + (_js if [_js for _js in (transformInfoInterface.getName(),)][0] is not None else "null")
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
                 commonStrings = CommonStrings.getInstance()
                 self.logUtil.put(error, self, commonStrings.GET_INSTANCE, e)
@@ -77,7 +81,7 @@ class TransformInfoObjectFactory(object):
         except Exception as e:
             error = "Failed To Get Instance: "
             if transformInfoInterface is not None:
-                error = error + transformInfoInterface.getName()
+                error = (error if error is not None else "null") + (_js if [_js for _js in (transformInfoInterface.getName(),)][0] is not None else "null")
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
                 commonStrings = CommonStrings.getInstance()
                 self.logUtil.put(error, self, commonStrings.GET_INSTANCE, e)

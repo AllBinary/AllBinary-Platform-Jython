@@ -15,8 +15,10 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.layer.GeographicMapCellPositionAreaBase import GeographicMapCellPositionAreaBase
 
 
@@ -50,6 +52,7 @@ class GeographicMapCellPositionArea(GeographicMapCellPositionAreaBase):
         self.surroundingGeographicMapCellPositionList = self.LIST
     
 
+    @java_hints(layerInterface="AllBinaryLayer")
     def __init__(self, layerInterface):
         GeographicMapCellPositionArea._java_defaults(self)
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
@@ -59,6 +62,7 @@ class GeographicMapCellPositionArea(GeographicMapCellPositionAreaBase):
     
 
     # throws Exception
+    @java_hints(geographicMapInterface="BasicGeographicMap")
     def update(self, geographicMapInterface):
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
         self.occupyingGeographicMapCellPositionList = self.layerCoveringCellPositionsUtil.getAllXY(geographicMapInterface, self.layerInterface, self.layerInterface.getXP(), self.layerInterface.getYP(), self.reusableOccupyingGeographicMapCellPositionList)

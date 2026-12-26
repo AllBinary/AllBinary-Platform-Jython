@@ -15,7 +15,9 @@
 # package org.allbinary.animation.compound
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
 
 
@@ -26,6 +28,7 @@ class SimultaneousCompoundIndexAnimationInterfaceFactory(AnimationInterfaceFacto
         if "animationBehaviorFactory" not in vars(self): self.animationBehaviorFactory = None
     
 
+    @java_hints(basicAnimationInterfaceFactoryInterfaceArray="list[AnimationInterfaceFactoryInterface]", animationBehaviorFactory="AnimationBehaviorFactory")
     def __init__(self, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory):
         from ab.org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
         SimultaneousCompoundIndexAnimationInterfaceFactory._init_fields(self)
@@ -34,6 +37,7 @@ class SimultaneousCompoundIndexAnimationInterfaceFactory(AnimationInterfaceFacto
     
 
     # throws Exception
+    @java_hints(instanceId="int")
     def getInstance(self, instanceId):
         from ab.org.allbinary.animation.Animation import Animation
         from ab.org.allbinary.animation.IndexedAnimation import IndexedAnimation
@@ -44,6 +48,7 @@ class SimultaneousCompoundIndexAnimationInterfaceFactory(AnimationInterfaceFacto
         return self.getOrCreate(animationInterfaceArray)
     
 
+    @java_hints(animationInterfaceArray="list[IndexedAnimation]")
     def getOrCreate(self, animationInterfaceArray):
         from ab.org.allbinary.animation.compound.SimultaneousCompoundIndexAnimation import SimultaneousCompoundIndexAnimation
         from ab.org.allbinary.animation.Animation import Animation
@@ -55,6 +60,7 @@ class SimultaneousCompoundIndexAnimationInterfaceFactory(AnimationInterfaceFacto
         return self.basicAnimationInterfaceFactoryInterfaceArray
     
 
+    @java_hints(scaleProperties="ScaleProperties")
     def setInitialScale(self, scaleProperties):
         from ab.org.allbinary.media.ScaleProperties import ScaleProperties
         pass

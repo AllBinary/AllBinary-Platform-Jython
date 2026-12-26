@@ -15,8 +15,10 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
 from ab.org.allbinary.graphics.paint.InitUpdatePaintable import InitUpdatePaintable
@@ -38,7 +40,7 @@ class GamePerformanceInitUpdatePaintable(object):
         from ab.org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
         from ab.org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
         self.halfHeight = DisplayInfoSingleton.getInstance().getLastHalfHeight()
-        self.yArray = [self.halfHeight + 30, self.halfHeight + 30, self.halfHeight + 30 + 15, self.halfHeight + 30 + 15, self.halfHeight + 30 + 30, self.halfHeight + 30 + 30, self.halfHeight + 30 + 45, self.halfHeight + 30 + 45]
+        self.yArray = [((((self.halfHeight + 30) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((self.halfHeight + 30) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((self.halfHeight + 30 + 15) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((self.halfHeight + 30 + 15) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((self.halfHeight + 30 + 30) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((self.halfHeight + 30 + 30) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((self.halfHeight + 30 + 45) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((self.halfHeight + 30 + 45) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
         self.myFontProcessor = UpdateMyFontProcessor(self)
         self.baseRefreshHelperCharArray = [['\0'] * (0) for _ in range(0)]
         if "defaultStringWidth" not in vars(self): self.defaultStringWidth = 0
@@ -50,6 +52,7 @@ class GamePerformanceInitUpdatePaintable(object):
         GamePerformanceInitUpdatePaintable._init_fields(self)
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -68,6 +71,7 @@ class GamePerformanceInitUpdatePaintable(object):
         self.baseRefreshHelperCharArray = GameStatisticsFactory.getInstance().to2DCharArray()
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.myFontProcessor.process(graphics)
@@ -76,14 +80,14 @@ class GamePerformanceInitUpdatePaintable(object):
         charArray2 = None
         size2 = 0
         size3 = 0
-        size = len(self.baseRefreshHelperCharArray) - 2
+        size = (_jw if [_jw for _jw in (len(self.baseRefreshHelperCharArray) - 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         for index in range(size, 0 - 1, -2):
             charArray = self.baseRefreshHelperCharArray[index]
             charArray2 = self.baseRefreshHelperCharArray[index + 1]
             size2 = len(charArray)
             size3 = len(charArray2)
             graphics.drawChars(charArray, 0, size2, 0, self.yArray[index], 0)
-            graphics.drawChars(charArray2, 0, size3, size2 * self.defaultStringWidth, self.yArray[index + 1], 0)
+            graphics.drawChars(charArray2, 0, size3, (_jw if [_jw for _jw in (size2 * self.defaultStringWidth,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.yArray[index + 1], 0)
 # from javax.microedition.lcdui.Font import Font
 # from javax.microedition.lcdui.Graphics import Graphics
 # from org.allbinary.canvas.GameStatisticsFactory import GameStatisticsFactory

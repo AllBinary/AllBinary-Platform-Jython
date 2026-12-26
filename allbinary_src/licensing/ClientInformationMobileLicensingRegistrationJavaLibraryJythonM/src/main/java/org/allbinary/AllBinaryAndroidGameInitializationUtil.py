@@ -16,6 +16,7 @@
 
 from __future__ import absolute_import, division, print_function, unicode_literals
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class AllBinaryAndroidGameInitializationUtil(object):
@@ -30,9 +31,9 @@ class AllBinaryAndroidGameInitializationUtil(object):
         resourceUtil = ResourceUtil.getInstance()
         androidResources = AndroidResources.getInstance()
         licenseInitInfoUtil = LicenseInitInfoUtil.getInstance()
-        resourceUtil.addResource(licenseInitInfoUtil.INITFILENAME, unicode(androidResources.raw.licenseinitdata))
-        resourceUtil.addResource(PartnerIdentifierFileUtil.getInstance().FILE_NAME, unicode(androidResources.raw.partner))
-        resourceUtil.addResource(licenseInitInfoUtil.ABOUT, unicode(androidResources.raw.about))
+        resourceUtil.addResource(licenseInitInfoUtil.INITFILENAME, int(androidResources.raw.licenseinitdata))
+        resourceUtil.addResource(PartnerIdentifierFileUtil.getInstance().FILE_NAME, int(androidResources.raw.partner))
+        resourceUtil.addResource(licenseInitInfoUtil.ABOUT, int(androidResources.raw.about))
 # from org.allbinary.business.init.LicenseInitInfoUtil import LicenseInitInfoUtil
 # from org.allbinary.data.resource.ResourceUtil import ResourceUtil
 # from org.allbinary.logic.system.security.licensing.PartnerIdentifierFileUtil import PartnerIdentifierFileUtil

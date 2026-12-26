@@ -15,8 +15,11 @@
 # package org.allbinary.logic.system.security.licensing.client
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.communication.xmlrpc.XmlRpcAbeClient import XmlRpcAbeClient
 
 
@@ -30,6 +33,7 @@ class XmlRpcAbeLicenseRetrievalClient(XmlRpcAbeClient):
         self.logUtil = LogUtil.getInstance()
     
 
+    @java_hints(clientInfo="AbeClientInformationInterface")
     def __init__(self, clientInfo):
         XmlRpcAbeLicenseRetrievalClient._java_defaults(self)
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
@@ -38,6 +42,7 @@ class XmlRpcAbeLicenseRetrievalClient(XmlRpcAbeClient):
     
 
     # throws Exception
+    @java_hints(anyType="object", cryptInterface="CryptInterface")
     def get(self, anyType, cryptInterface):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -58,28 +63,28 @@ class XmlRpcAbeLicenseRetrievalClient(XmlRpcAbeClient):
             stringBuffer.appendint(int(self.getServer()))
             stringBuffer.append(SEP)
             stringBuffer.append(server)
-            self.logUtil.putF(unicode(CommonLabels.getInstance().START_LABEL) + unicode(stringBuffer), self, self.commonStrings.GET)
+            self.logUtil.putF((_js if [_js for _js in (CommonLabels.getInstance().START_LABEL,)][0] is not None else "null") + (_js if [_js for _js in (unicode(stringBuffer),)][0] is not None else "null"), self, self.commonStrings.GET)
             param = BasicArrayListD()
             xmlRpcClient = XmlRpcClient(server)
             self.setClient(xmlRpcClient)
             xmlRpcClient.setBasicAuthentication(StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING)
             hashtable = self.getClientInfo().toHashtable()
-            self.logUtil.putF(unicode(self.CLIENT_INFO) + unicode(hashtable), self, self.commonStrings.GET)
+            self.logUtil.putF((self.CLIENT_INFO if self.CLIENT_INFO is not None else "null") + (_js if [_js for _js in (unicode(hashtable),)][0] is not None else "null"), self, self.commonStrings.GET)
             param.add(hashtable)
             result = xmlRpcClient.executeWithCrypt(self.getRemoteMethod(), param, cryptInterface)
-            self.logUtil.putF(unicode(self.RESULT) + unicode(result), self, self.commonStrings.GET)
+            self.logUtil.putF((self.RESULT if self.RESULT is not None else "null") + (_js if [_js for _js in (unicode(result),)][0] is not None else "null"), self, self.commonStrings.GET)
             resultHashtable = result
             if not (AbeClientLicense.hasRequiredKeys(resultHashtable)):
                 self.logUtil.putF(self.INVALID, self, self.commonStrings.GET)
                 return self.tryAnother(anyType)
             abeLicenseInterface = AbeClientLicense(resultHashtable)
-            self.logUtil.putF(unicode(self.commonStrings.END) + unicode(stringBuffer), self, self.commonStrings.GET)
+            self.logUtil.putF((self.commonStrings.END if self.commonStrings.END is not None else "null") + (_js if [_js for _js in (unicode(stringBuffer),)][0] is not None else "null"), self, self.commonStrings.GET)
             self.isOnline = True
             return abeLicenseInterface
         except OSError as e:
             self.logUtil.put(self.EXCEPTION_IN_CLIENT, self, self.commonStrings.GET, e)
-            self.logUtil.putF(self.TRYING_OTHER_SERVERS + ExceptionUtil.getInstance().getStackTrace(e), self, self.commonStrings.GET)
-            if not (unicode(e).startsWith(self.HOST_NOT_RESOLVED)):
+            self.logUtil.putF((self.TRYING_OTHER_SERVERS if self.TRYING_OTHER_SERVERS is not None else "null") + (_js if [_js for _js in (ExceptionUtil.getInstance().getStackTrace(e),)][0] is not None else "null"), self, self.commonStrings.GET)
+            if not (unicode(e).startswith(self.HOST_NOT_RESOLVED)):
                 return self.tryAnother(anyType)
             else:
                 self.isOnline = False

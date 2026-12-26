@@ -15,7 +15,9 @@
 # package org.allbinary.business.user.commerce.inventory.item
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class ItemView(object):
@@ -25,6 +27,7 @@ class ItemView(object):
         if "vector" not in vars(self): self.vector = None
     
 
+    @java_hints(itemInterface="OrderItemInterface", vector="BasicArrayList")
     def __init__(self, itemInterface, vector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         ItemView._init_fields(self)
@@ -33,6 +36,7 @@ class ItemView(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.business.user.commerce.inventory.item.ItemData import ItemData
         from ab.org.allbinary.business.user.commerce.inventory.item.BasicItemView import BasicItemView

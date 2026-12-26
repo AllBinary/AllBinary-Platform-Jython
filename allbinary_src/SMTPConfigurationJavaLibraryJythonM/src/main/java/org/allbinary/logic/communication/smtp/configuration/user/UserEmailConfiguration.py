@@ -15,7 +15,9 @@
 # package org.allbinary.logic.communication.smtp.configuration.user
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface import UserEmailConfigurationInterface
 
 
@@ -45,6 +47,7 @@ class UserEmailConfiguration(UserEmailConfigurationInterface):
         self.setUserEmailEventsConfigurationInterface(UserEmailEventsConfiguration())
     
 
+    @java_hints(hashMap="HashMap")
     def _constructor1(self, hashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfiguration import UserEmailEventsConfiguration
@@ -61,6 +64,7 @@ class UserEmailConfiguration(UserEmailConfigurationInterface):
         return self.userEmailEventsConfigurationInterface
     
 
+    @java_hints(userEmailEventsConfigurationInterface="UserEmailEventsConfigurationInterface")
     def setUserEmailEventsConfigurationInterface(self, userEmailEventsConfigurationInterface):
         from ab.org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationInterface import UserEmailEventsConfigurationInterface
         self.userEmailEventsConfigurationInterface = userEmailEventsConfigurationInterface

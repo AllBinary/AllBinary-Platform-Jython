@@ -15,7 +15,10 @@
 # package org.allbinary.media.graphics.geography.map
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -38,6 +41,7 @@ class GeographicMapDirectionUtil(object):
     
 
     # throws Exception
+    @java_hints(fromGeographicMapCellPosition="GeographicMapCellPosition", toGeographicMapCellPosition="GeographicMapCellPosition")
     def getDirectionFromCellPositionToAdjacentCellPosition(self, fromGeographicMapCellPosition, toGeographicMapCellPosition):
         from ab.org.allbinary.direction.Direction import Direction
         from ab.org.allbinary.direction.DirectionFactory import DirectionFactory
@@ -46,15 +50,15 @@ class GeographicMapDirectionUtil(object):
         goColumn = toGeographicMapCellPosition.getColumn()
         goRow = toGeographicMapCellPosition.getRow()
         directionFactory = DirectionFactory.getInstance()
-        if fromColumn - 1 == goColumn:
+        if (_jw if [_jw for _jw in (fromColumn - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn:
             return directionFactory.LEFT
-        elif fromColumn + 1 == goColumn:
+        elif (_jw if [_jw for _jw in (fromColumn + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn:
             return directionFactory.RIGHT
-        elif fromRow - 1 == goRow:
+        elif (_jw if [_jw for _jw in (fromRow - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goRow:
             return directionFactory.UP
-        elif fromRow + 1 == goRow:
+        elif (_jw if [_jw for _jw in (fromRow + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goRow:
             return directionFactory.DOWN
-        elif fromGeographicMapCellPosition == toGeographicMapCellPosition:
+        elif fromGeographicMapCellPosition is toGeographicMapCellPosition:
             return directionFactory.NO_DIRECTION
         elif fromRow == goRow and fromColumn == goColumn:
             raise Exception(self.MESSAGE)
@@ -62,6 +66,7 @@ class GeographicMapDirectionUtil(object):
     
 
     # throws Exception
+    @java_hints(fromGeographicMapCellPosition="GeographicMapCellPosition", toGeographicMapCellPosition="GeographicMapCellPosition")
     def getEightDirectionFromCellPositionToAdjacentCellPosition(self, fromGeographicMapCellPosition, toGeographicMapCellPosition):
         from ab.org.allbinary.direction.Direction import Direction
         from ab.org.allbinary.direction.DirectionFactory import DirectionFactory
@@ -71,25 +76,25 @@ class GeographicMapDirectionUtil(object):
         goRow = toGeographicMapCellPosition.getRow()
         directionFactory = DirectionFactory.getInstance()
         if fromRow == goRow:
-            if fromColumn - 1 == goColumn:
+            if (_jw if [_jw for _jw in (fromColumn - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn:
                 return directionFactory.LEFT
-            elif fromColumn + 1 == goColumn:
+            elif (_jw if [_jw for _jw in (fromColumn + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn:
                 return directionFactory.RIGHT
-        elif fromRow - 1 == goRow:
+        elif (_jw if [_jw for _jw in (fromRow - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goRow:
             if fromColumn == goColumn:
                 return directionFactory.UP
-            if fromColumn - 1 == goColumn:
+            if (_jw if [_jw for _jw in (fromColumn - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn:
                 return directionFactory.UP_LEFT
-            elif fromColumn + 1 == goColumn:
+            elif (_jw if [_jw for _jw in (fromColumn + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn:
                 return directionFactory.UP_RIGHT
-        elif fromRow + 1 == goRow:
+        elif (_jw if [_jw for _jw in (fromRow + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goRow:
             if fromColumn == goColumn:
                 return directionFactory.DOWN
-            if fromColumn - 1 == goColumn:
+            if (_jw if [_jw for _jw in (fromColumn - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn:
                 return directionFactory.DOWN_LEFT
-            elif fromColumn + 1 == goColumn:
+            elif (_jw if [_jw for _jw in (fromColumn + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn:
                 return directionFactory.DOWN_RIGHT
-        elif fromGeographicMapCellPosition == toGeographicMapCellPosition:
+        elif fromGeographicMapCellPosition is toGeographicMapCellPosition:
             return directionFactory.NO_DIRECTION
         elif fromRow == goRow and fromColumn == goColumn:
             raise Exception(self.MESSAGE)
@@ -97,6 +102,7 @@ class GeographicMapDirectionUtil(object):
     
 
     # throws Exception
+    @java_hints(fromGeographicMapCellPosition="GeographicMapCellPosition", toGeographicMapCellPosition="GeographicMapCellPosition")
     def getDirectionFromCellPositionToCellPosition(self, fromGeographicMapCellPosition, toGeographicMapCellPosition):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.direction.Direction import Direction
@@ -122,6 +128,7 @@ class GeographicMapDirectionUtil(object):
     
 
     # throws Exception
+    @java_hints(fromGeographicMapCellPosition="GeographicMapCellPosition", toGeographicMapCellPosition="GeographicMapCellPosition")
     def getEightDirectionFromCellPositionToCellPosition(self, fromGeographicMapCellPosition, toGeographicMapCellPosition):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.direction.Direction import Direction
@@ -132,7 +139,7 @@ class GeographicMapDirectionUtil(object):
         goColumn = toGeographicMapCellPosition.getColumn()
         goRow = toGeographicMapCellPosition.getRow()
         directionFactory = DirectionFactory.getInstance()
-        if fromGeographicMapCellPosition == toGeographicMapCellPosition:
+        if fromGeographicMapCellPosition is toGeographicMapCellPosition:
             return directionFactory.NO_DIRECTION
         elif fromRow == goRow:
             if fromColumn > goColumn:

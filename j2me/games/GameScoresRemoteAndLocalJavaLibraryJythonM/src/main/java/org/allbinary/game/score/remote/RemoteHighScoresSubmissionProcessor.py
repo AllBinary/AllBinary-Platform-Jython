@@ -15,8 +15,11 @@
 # package org.allbinary.game.score.remote
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.org.allbinary.game.score.remote.RemoteHighScoresSubmissionProcessorInterface import RemoteHighScoresSubmissionProcessorInterface
 
@@ -37,10 +40,12 @@ class RemoteHighScoresSubmissionProcessor(RemoteHighScoresSubmissionProcessorInt
         RemoteHighScoresSubmissionProcessor._init_fields(self)
     
 
+    @java_hints(remoteHighScores="RemoteHighScores", abeClientInformation="AbeClientInformationInterface", highScore="HighScore")
     def process(self, remoteHighScores, abeClientInformation, highScore):
         with self._lock:
             return RemoteHighScoresSubmissionProcessor.__dict__["_process_unlocked"].__get__(self, RemoteHighScoresSubmissionProcessor)(remoteHighScores, abeClientInformation, highScore)
 
+    @java_hints(remoteHighScores="RemoteHighScores", abeClientInformation="AbeClientInformationInterface", highScore="HighScore")
     def _process_unlocked(self, remoteHighScores, abeClientInformation, highScore):
         from ab.org.allbinary.game.score.remote.RemoteHighScoresData import RemoteHighScoresData
         from ab.org.allbinary.game.score.remote.RemoteHighScoresData import RemoteHighScoresData

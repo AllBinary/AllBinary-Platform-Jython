@@ -15,7 +15,9 @@
 # package org.allbinary.game.combat.destroy.event
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -36,6 +38,7 @@ class DestroyEventCircularStaticPool(object):
         DestroyEventCircularStaticPool._init_fields(self)
     
 
+    @java_hints(combatGameCanvas="AllBinaryGameCanvas")
     def init(self, combatGameCanvas):
         from ab.org.allbinary.game.combat.destroy.event.DestroyEventFactory import DestroyEventFactory
         from ab.org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
@@ -43,6 +46,7 @@ class DestroyEventCircularStaticPool(object):
     
 
     # throws Exception
+    @java_hints(layerInterface="AllBinaryLayer")
     def getInstanceForLayer(self, layerInterface):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         destroyedEvent = self.EVENT_POOL.getNextInstance()

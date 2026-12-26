@@ -15,8 +15,11 @@
 # package org.allbinary.logic.system.hardware.linux
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.system.hardware.HardwareInterface import HardwareInterface
 
 
@@ -50,6 +53,7 @@ class LinuxHardware(HardwareInterface):
             LinuxHardware._constructor0(self, *args)
     
 
+    @java_hints(path="str")
     def _constructor1(self, path):
         LinuxHardware._init_fields(self)
         self.init(path)
@@ -68,10 +72,11 @@ class LinuxHardware(HardwareInterface):
             self.cpuInterfaceVector.add(cpu)
             self.componentInterfaceVector.add(cpu)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OS):
-            self.logUtil.putF("Hardware Data: " + unicode(self), self, self.commonStrings.CONSTRUCTOR)
+            self.logUtil.putF("Hardware Data: " + (_js if [_js for _js in (unicode(self),)][0] is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
     
 
     # throws Exception
+    @java_hints(filePath="str")
     def init_j1(self, filePath):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
@@ -80,11 +85,12 @@ class LinuxHardware(HardwareInterface):
             self.init(lineNumberReader, filePath)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OS):
-                self.logUtil.put("Hardware Data: " + unicode(self), self, self.commonStrings.CONSTRUCTOR, e)
+                self.logUtil.put("Hardware Data: " + (_js if [_js for _js in (unicode(self),)][0] is not None else "null"), self, self.commonStrings.CONSTRUCTOR, e)
             raise e
     
 
     # throws Exception
+    @java_hints(lineNumberReader="LineNumberReader", filePath="str")
     def init_j2(self, lineNumberReader, filePath):
         from ab.org.allbinary.logic.system.hardware.linux.PCComponentFactory import PCComponentFactory
         from ab.org.allbinary.logic.system.hardware.linux.PCComponentFactory import PCComponentFactory
@@ -159,61 +165,73 @@ class LinuxHardware(HardwareInterface):
         return super(LinuxHardware, self).init(*args)
     
 
+    @java_hints(index="int")
     def getMultimedia(self, index):
         from ab.org.allbinary.logic.system.hardware.components.interfaces.MediaInterface import MediaInterface
         return self.multimediaInterfaceVector.get(index)
     
 
+    @java_hints(index="int")
     def getBridge(self, index):
         from ab.org.allbinary.logic.system.hardware.components.interfaces.BridgeInterface import BridgeInterface
         return self.bridgeInterfaceVector.get(index)
     
 
+    @java_hints(index="int")
     def getCpu(self, index):
         from ab.org.allbinary.logic.system.hardware.components.interfaces.CpuInterface import CpuInterface
         return self.cpuInterfaceVector.get(index)
     
 
+    @java_hints(index="int")
     def getEthernet(self, index):
         from ab.org.allbinary.logic.system.hardware.components.interfaces.EthernetInterface import EthernetInterface
         return self.ethernetInterfaceVector.get(index)
     
 
+    @java_hints(index="int")
     def getFireWire(self, index):
         from ab.org.allbinary.logic.system.hardware.components.interfaces.FireWireInterface import FireWireInterface
         return self.fireWireInterfaceVector.get(index)
     
 
+    @java_hints(index="int")
     def getHardDriveController(self, index):
         from ab.org.allbinary.logic.system.hardware.components.interfaces.HardDriveControllerInterface import HardDriveControllerInterface
         return self.hardDriveControllerInterfaceVector.get(index)
     
 
+    @java_hints(index="int")
     def getHardDrive(self, index):
         from ab.org.allbinary.logic.system.hardware.components.interfaces.HardDriveInterface import HardDriveInterface
         return self.hardDriveInterfaceVector.get(index)
     
 
+    @java_hints(index="int")
     def getMachineAccessControlAddress(self, index):
         from ab.org.allbinary.logic.system.hardware.components.interfaces.MachineAccessControlAddressInterface import MachineAccessControlAddressInterface
         return self.macInterfaceVector.get(index)
     
 
+    @java_hints(index="int")
     def getMonitor(self, index):
         from ab.org.allbinary.logic.system.hardware.components.interfaces.MonitorInterface import MonitorInterface
         return self.monitorInterfaceVector.get(index)
     
 
+    @java_hints(index="int")
     def getUsb(self, index):
         from ab.org.allbinary.logic.system.hardware.components.interfaces.UsbInterface import UsbInterface
         return self.usbInterfaceVector.get(index)
     
 
+    @java_hints(index="int")
     def getVideo(self, index):
         from ab.org.allbinary.logic.system.hardware.components.interfaces.VideoInterface import VideoInterface
         return self.videoInterfaceVector.get(index)
     
 
+    @java_hints(index="int")
     def getComponent(self, index):
         from ab.org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
         return self.componentInterfaceVector.get(index)
@@ -238,16 +256,19 @@ class LinuxHardware(HardwareInterface):
         return self.toString()
     
 
+    @java_hints(hardwareInterface="HardwareInterface")
     def compareTo(self, hardwareInterface):
         return True
     
 
+    @java_hints(hardwareInterface="HardwareInterface")
     def difference(self, hardwareInterface):
         from ab.org.allbinary.logic.StdUtil import StdUtil
         from ab.org.allbinary.util.ABHashtable import ABHashtable
         return StdUtil.getInstance().NULL_TABLE
     
 
+    @java_hints(nextLine="str")
     def isNextHardware(self, nextLine):
         if nextLine is not None:
             index = nextLine.find("Bus")

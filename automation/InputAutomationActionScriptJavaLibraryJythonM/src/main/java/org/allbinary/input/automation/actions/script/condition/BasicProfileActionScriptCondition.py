@@ -15,9 +15,12 @@
 # package org.allbinary.input.automation.actions.script.condition
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.input.automation.actions.script.ProfileActionScriptItem import ProfileActionScriptItem
 from ab.org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface import ProfileActionScriptConditionInterface
@@ -44,6 +47,7 @@ class BasicProfileActionScriptCondition(object):
             BasicProfileActionScriptCondition._constructor1(self, *args)
     
 
+    @java_hints(label="str", node="Node")
     def _constructor2(self, label, node):
         BasicProfileActionScriptCondition._java_defaults(self)
         from ab.org.allbinary.input.automation.actions.script.condition.GenericProfileActionScriptConditionData import GenericProfileActionScriptConditionData
@@ -58,18 +62,21 @@ class BasicProfileActionScriptCondition(object):
         BasicProfileActionScriptCondition._init_fields(self)
         self.init()
         nodeList = node.getChildNodes()
-        for index in range(0, nodeList.getLength()):
+        index = 0
+        while index < nodeList.getLength():
             actionItemNode = nodeList.item(index)
             if actionItemNode.getNodeType() == Node.ELEMENT_NODE:
-                if actionItemNode.getNodeName().compareTo(GenericProfileActionScriptConditionData.NAME) == 0:
+                if java_compare_to(actionItemNode.getNodeName(), GenericProfileActionScriptConditionData.NAME) == 0:
                     self.addCondition(ProfileActionScriptConditionFactory.getInstance(actionItemNode))
-                elif actionItemNode.getNodeName().compareTo(GenericProfileActionScriptInputData.NAME) == 0:
+                elif java_compare_to(actionItemNode.getNodeName(), GenericProfileActionScriptInputData.NAME) == 0:
                     self.addProcessor(ProfileActionScriptInputFactory.getInstance(actionItemNode))
-                elif actionItemNode.getNodeName().compareTo(GenericProfileActionScriptOutputData.NAME) == 0:
+                elif java_compare_to(actionItemNode.getNodeName(), GenericProfileActionScriptOutputData.NAME) == 0:
                     self.addProcessor(ProfileActionScriptOutputFactory.getInstance(actionItemNode))
+            index += 1
     
 
     # throws Exception
+    @java_hints(node="Node")
     def addProcessorNodes(self, node):
         from ab.org.allbinary.input.automation.actions.script.condition.processors.input.GenericProfileActionScriptInputData import GenericProfileActionScriptInputData
         from ab.org.allbinary.input.automation.actions.script.condition.processors.input.ProfileActionScriptInputFactory import ProfileActionScriptInputFactory
@@ -78,14 +85,17 @@ class BasicProfileActionScriptCondition(object):
         from ab.org.w3c.dom.Node import Node
         from ab.org.w3c.dom.NodeList import NodeList
         nodeList = node.getChildNodes()
-        for index in range(0, nodeList.getLength()):
+        index = 0
+        while index < nodeList.getLength():
             processorActionItemNode = nodeList.item(index)
-            if processorActionItemNode.getNodeName().compareTo(GenericProfileActionScriptInputData.NAME) == 0:
+            if java_compare_to(processorActionItemNode.getNodeName(), GenericProfileActionScriptInputData.NAME) == 0:
                 self.addProcessor(ProfileActionScriptInputFactory.getInstance(processorActionItemNode))
-            elif processorActionItemNode.getNodeName().compareTo(GenericProfileActionScriptOutputData.NAME) == 0:
+            elif java_compare_to(processorActionItemNode.getNodeName(), GenericProfileActionScriptOutputData.NAME) == 0:
                 self.addProcessor(ProfileActionScriptOutputFactory.getInstance(processorActionItemNode))
+            index += 1
     
 
+    @java_hints(label="str")
     def _constructor1(self, label):
         BasicProfileActionScriptCondition._java_defaults(self)
         super(BasicProfileActionScriptCondition, self).__init__(label)
@@ -138,6 +148,7 @@ class BasicProfileActionScriptCondition(object):
         return jMenu
     
 
+    @java_hints(profileActionProcessorInterface="ProfileActionScriptProcessorInterface")
     def addProcessor(self, profileActionProcessorInterface):
         from ab.org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface import ProfileActionScriptProcessorInterface
         self.logUtil.putF(self.commonStrings.START, self, "addInput")
@@ -145,6 +156,7 @@ class BasicProfileActionScriptCondition(object):
         self.add(profileActionProcessorInterface)
     
 
+    @java_hints(profileActionProcessorInterface="ProfileActionScriptProcessorInterface")
     def removeProcessor(self, profileActionProcessorInterface):
         from ab.org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface import ProfileActionScriptProcessorInterface
         self.logUtil.putF(self.commonStrings.START, self, "removeInput")
@@ -152,6 +164,7 @@ class BasicProfileActionScriptCondition(object):
         self.remove(profileActionProcessorInterface)
     
 
+    @java_hints(profileActionScriptNodeInterface="ProfileActionScriptNodeInterface")
     def removeCondition(self, profileActionScriptNodeInterface):
         from ab.org.allbinary.input.automation.actions.script.ProfileActionScriptNodeInterface import ProfileActionScriptNodeInterface
         self.logUtil.putF(self.commonStrings.START, self, "removeCondition")
@@ -159,6 +172,7 @@ class BasicProfileActionScriptCondition(object):
         self.remove(profileActionScriptNodeInterface)
     
 
+    @java_hints(profileActionScriptNodeInterface="ProfileActionScriptNodeInterface")
     def addCondition(self, profileActionScriptNodeInterface):
         from ab.org.allbinary.input.automation.actions.script.ProfileActionScriptNodeInterface import ProfileActionScriptNodeInterface
         self.logUtil.putF(self.commonStrings.START, self, "addCondition")
@@ -167,6 +181,7 @@ class BasicProfileActionScriptCondition(object):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.input.automation.actions.script.condition.GenericProfileActionScriptConditionData import GenericProfileActionScriptConditionData
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -192,11 +207,13 @@ class BasicProfileActionScriptCondition(object):
         return self.profileActionConditionInterfaceVector
     
 
+    @java_hints(profileActionConditionInterfaceVector="BasicArrayList")
     def setProfileActionConditionInterfaceVector(self, profileActionConditionInterfaceVector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         self.profileActionConditionInterfaceVector = profileActionConditionInterfaceVector
     
 
+    @java_hints(actionEvent="ActionEvent")
     def actionPerformed(self, actionEvent):
         from ab.org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptCondition import TimeIntervalActionScriptCondition
         from ab.org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptCondition import AlwaysActionScriptCondition
@@ -208,27 +225,27 @@ class BasicProfileActionScriptCondition(object):
         from ab.org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutput import ImageActionScriptOutput
         try:
             java_super_call(super(BasicProfileActionScriptCondition, self), "actionPerformed", actionEvent)
-            if actionEvent.getActionCommand().compareTo(self.DELETE) == 0:
+            if java_compare_to(actionEvent.getActionCommand(), self.DELETE) == 0:
                 if isinstance(self.getParent(), ProfileActionScriptNodeInterface):
                     profileActionScriptNodeInterface = self.getParent()
                     profileActionScriptNodeInterface.removeCondition(self)
                     JTreeInterfaceFactory.getInstance().getJTreeInterface().updateJTree()
-            elif actionEvent.getActionCommand().compareTo(self.NEW_COLOR_AT) == 0:
+            elif java_compare_to(actionEvent.getActionCommand(), self.NEW_COLOR_AT) == 0:
                 self.addCondition(ColorAtActionScriptCondition())
                 self.updateTree()
-            elif actionEvent.getActionCommand().compareTo(self.NEW_ALWAYS) == 0:
+            elif java_compare_to(actionEvent.getActionCommand(), self.NEW_ALWAYS) == 0:
                 self.addCondition(AlwaysActionScriptCondition())
                 self.updateTree()
-            elif actionEvent.getActionCommand().compareTo(self.NEW_TIME_INTERVAL) == 0:
+            elif java_compare_to(actionEvent.getActionCommand(), self.NEW_TIME_INTERVAL) == 0:
                 self.addCondition(TimeIntervalActionScriptCondition())
                 self.updateTree()
-            elif actionEvent.getActionCommand().compareTo(self.NEW_KEY_INPUT) == 0:
+            elif java_compare_to(actionEvent.getActionCommand(), self.NEW_KEY_INPUT) == 0:
                 self.addProcessor(KeyboardActionScriptInput())
                 self.updateTree()
-            elif actionEvent.getActionCommand().compareTo(self.NEW_MOUSE_INPUT) == 0:
+            elif java_compare_to(actionEvent.getActionCommand(), self.NEW_MOUSE_INPUT) == 0:
                 self.addProcessor(MouseActionScriptInput())
                 self.updateTree()
-            elif actionEvent.getActionCommand().compareTo(self.NEW_IMAGE_OUTPUT) == 0:
+            elif java_compare_to(actionEvent.getActionCommand(), self.NEW_IMAGE_OUTPUT) == 0:
                 self.addProcessor(ImageActionScriptOutput())
                 self.updateTree()
         except Exception as e:
@@ -240,6 +257,7 @@ class BasicProfileActionScriptCondition(object):
         return self.profileActionProcessorInterfaceVector
     
 
+    @java_hints(profileActionProcessorInterfaceVector="BasicArrayList")
     def setProfileActionProcessorInterfaceVector(self, profileActionProcessorInterfaceVector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         self.profileActionProcessorInterfaceVector = profileActionProcessorInterfaceVector
@@ -253,6 +271,7 @@ class BasicProfileActionScriptCondition(object):
     
 
     # throws Exception
+    @java_hints(frame="int")
     def shouldProcess(self, frame):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         profileActionConditionInterfaceVector = self.getProfileActionConditionInterfaceVector()
@@ -265,6 +284,7 @@ class BasicProfileActionScriptCondition(object):
     
 
     # throws Exception
+    @java_hints(frame="int")
     def process(self, frame):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface import ProfileActionScriptProcessorInterface

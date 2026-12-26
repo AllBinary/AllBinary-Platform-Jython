@@ -15,7 +15,10 @@
 # package org.allbinary.media.image.comparison
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.org.allbinary.media.image.comparison.ImageComparisonResultsListener import ImageComparisonResultsListener
 
@@ -37,11 +40,13 @@ class SaveImageComparisonWorker(ImageComparisonResultsListener):
         SaveImageComparisonWorker._init_fields(self)
     
 
+    @java_hints(imageComparisonResultsEvent="ImageComparisonResultsEvent")
     def onImageComparisonResultsEvent(self, imageComparisonResultsEvent):
         self.imageComparisonInfoVector.add(imageComparisonResultsEvent)
         self.run()
     
 
+    @java_hints(allBinaryEventObject="AllBinaryEventObject")
     def onEvent(self, allBinaryEventObject):
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         self.onImageComparisonResultsEvent(allBinaryEventObject)
@@ -55,10 +60,12 @@ class SaveImageComparisonWorker(ImageComparisonResultsListener):
         return self.running
     
 
+    @java_hints(running="bool")
     def setRunning(self, running):
         with self._lock:
             return SaveImageComparisonWorker.__dict__["_setRunning_unlocked"].__get__(self, SaveImageComparisonWorker)(running)
 
+    @java_hints(running="bool")
     def _setRunning_unlocked(self, running):
         self.running = running
     
@@ -77,7 +84,7 @@ class SaveImageComparisonWorker(ImageComparisonResultsListener):
             self.logUtil.putF(unicode(imageComparisonInfo), self, self.commonStrings.RUN)
             ComparisonImageInputOutput().save(imageComparisonInfo, imageComparisonInfo.getFrameTwo())
             self.imageComparisonInfoVector.remove(imageComparisonInfo)
-            self.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, self.commonStrings.RUN)
+            self.logUtil.putF((_js if [_js for _js in (CommonLabels.getInstance().ELAPSED,)][0] is not None else "null") + java_str(timeHelper.getElapsedTNT()), self, self.commonStrings.RUN)
             self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)

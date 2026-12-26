@@ -15,8 +15,10 @@
 # package org.allbinary.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -30,21 +32,25 @@ class FullScreenUtil(object):
     
 
     # throws Exception
+    @java_hints(fullScreenInterface="Canvas", commandListener="CommandListener")
     def initOnRun(self, fullScreenInterface, commandListener):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         from ab.javax.microedition.lcdui.CommandListener import CommandListener
         pass
     
 
+    @java_hints(fullScreenInterface="Canvas")
     def init(self, fullScreenInterface):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         pass
     
 
+    @java_hints(isFullScreen="bool")
     def isScreenChange(self, isFullScreen):
         return False
     
 
+    @java_hints(fullScreenInterface="Canvas")
     def isScreenChangeCanvas(self, fullScreenInterface):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         return self.isScreenChange(java_predicate(fullScreenInterface, "isFullScreenMode"))

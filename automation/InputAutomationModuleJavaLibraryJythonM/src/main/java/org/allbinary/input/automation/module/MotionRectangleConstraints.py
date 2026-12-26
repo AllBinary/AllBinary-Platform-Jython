@@ -15,7 +15,9 @@
 # package org.allbinary.input.automation.module
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.media.image.comparison.motion.MotionRectangleConstraintsInterface import MotionRectangleConstraintsInterface
 
 
@@ -40,6 +42,7 @@ class MotionRectangleConstraints(MotionRectangleConstraintsInterface):
         return self.maxDimension
     
 
+    @java_hints(rectangle="Rectangle")
     def isTooSmall(self, rectangle):
         if rectangle.width < self.getMinDimension().width or rectangle.height < self.getMinDimension().height:
             return True
@@ -47,6 +50,7 @@ class MotionRectangleConstraints(MotionRectangleConstraintsInterface):
             return False
     
 
+    @java_hints(rectangle="Rectangle")
     def isAreaTooSmall(self, rectangle):
         if rectangle.width * rectangle.height < self.getMinArea():
             return True
@@ -54,6 +58,7 @@ class MotionRectangleConstraints(MotionRectangleConstraintsInterface):
             return False
     
 
+    @java_hints(rectangle="Rectangle")
     def isTooBig(self, rectangle):
         if rectangle.width > self.getMaxDimension().width or rectangle.height > self.getMaxDimension().height:
             return True
@@ -62,14 +67,17 @@ class MotionRectangleConstraints(MotionRectangleConstraintsInterface):
     
 
     # throws Exception
+    @java_hints(frame="int", bufferedImage="BufferedImage", rectangle="Rectangle")
     def isValid(self, frame, bufferedImage, rectangle):
         raise RuntimeError()
     
 
+    @java_hints(minDimension="Dimension")
     def setMinDimension(self, minDimension):
         self.minDimension = minDimension
     
 
+    @java_hints(maxDimension="Dimension")
     def setMaxDimension(self, maxDimension):
         self.maxDimension = maxDimension
     
@@ -78,6 +86,7 @@ class MotionRectangleConstraints(MotionRectangleConstraintsInterface):
         return self.maxMotionRectangles
     
 
+    @java_hints(maxMotionRectangles="int")
     def setMaxMotionRectangles(self, maxMotionRectangles):
         self.maxMotionRectangles = maxMotionRectangles
     
@@ -86,6 +95,7 @@ class MotionRectangleConstraints(MotionRectangleConstraintsInterface):
         return self.minArea
     
 
+    @java_hints(minArea="int")
     def setMinArea(self, minArea):
         self.minArea = minArea
 # from java.awt.Dimension import Dimension

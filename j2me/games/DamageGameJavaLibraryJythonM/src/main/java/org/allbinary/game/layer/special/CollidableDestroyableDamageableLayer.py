@@ -15,9 +15,12 @@
 # package org.allbinary.game.layer.special
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.combat.damage.DamageableInterface import DamageableInterface
@@ -72,11 +75,12 @@ class CollidableDestroyableDamageableLayer(object):
         from ab.org.allbinary.logic.NullUtil import NullUtil
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         from ab.org.allbinary.view.ViewPositionBase import ViewPositionBase
-        if CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER == NullUtil.getInstance().NULL_OBJECT:
+        if CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER is NullUtil.getInstance().NULL_OBJECT:
             CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = CollidableDestroyableDamageableLayer(BasicGroupFactory.getInstance().NONE_ARRAY, StringUtil.getInstance().EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION)
         return CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER
     
 
+    @java_hints(groupInterface="list[Group]", name="str", layerInfo="Rectangle", viewPosition="ViewPositionBase")
     def __init__(self, groupInterface, name, layerInfo, viewPosition):
         CollidableDestroyableDamageableLayer._java_defaults(self)
         from ab.org.allbinary.game.collision.CollidableNeverCollideBehaviorFactory import CollidableNeverCollideBehaviorFactory
@@ -98,23 +102,27 @@ class CollidableDestroyableDamageableLayer(object):
     
 
     # throws Exception
+    @java_hints(x="int", y="int", z="int")
     def initPositionXYZ(self, x, y, z):
         self.initX = x
         self.initY = y
         self.initZ = z
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         java_super_call(super(CollidableDestroyableDamageableLayer, self), "paint", graphics)
     
 
     # throws Exception
+    @java_hints(damage="int", damageType="int")
     def damage(self, damage, damageType):
         raise Exception(self.commonStrings.NOT_IMPLEMENTED)
     
 
     # throws Exception
+    @java_hints(damageType="int")
     def getDamage(self, damageType):
         raise Exception(self.commonStrings.NOT_IMPLEMENTED)
     
@@ -129,12 +137,14 @@ class CollidableDestroyableDamageableLayer(object):
         return self.groupInterface
     
 
+    @java_hints(teamInterface="list[Group]")
     def setGroupInterface(self, teamInterface):
         from ab.org.allbinary.game.identification.Group import Group
         self.groupInterface = teamInterface
     
 
     # throws Exception
+    @java_hints(allBinaryGameLayerManager="AllBinaryGameLayerManager")
     def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager):
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
         self.allBinaryGameLayerManagerP = allBinaryGameLayerManager
@@ -146,6 +156,7 @@ class CollidableDestroyableDamageableLayer(object):
         return self.readyForExplosion
     
 
+    @java_hints(isReadyForExplosion="bool")
     def setReadyForExplosion(self, isReadyForExplosion):
         self.readyForExplosion = isReadyForExplosion
     
@@ -197,6 +208,7 @@ class CollidableDestroyableDamageableLayer(object):
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager", gameKeyEvent="GameKeyEvent")
     def fire(self, layerManager, gameKeyEvent):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
@@ -204,6 +216,7 @@ class CollidableDestroyableDamageableLayer(object):
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager", gameKeyEvent="GameKeyEvent")
     def special1(self, layerManager, gameKeyEvent):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
@@ -211,6 +224,7 @@ class CollidableDestroyableDamageableLayer(object):
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager", gameKeyEvent="GameKeyEvent")
     def special2(self, layerManager, gameKeyEvent):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
@@ -218,6 +232,7 @@ class CollidableDestroyableDamageableLayer(object):
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager", gameKeyEvent="GameKeyEvent")
     def special3(self, layerManager, gameKeyEvent):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
@@ -225,6 +240,7 @@ class CollidableDestroyableDamageableLayer(object):
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager", gameKeyEvent="GameKeyEvent")
     def special4(self, layerManager, gameKeyEvent):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
@@ -232,6 +248,7 @@ class CollidableDestroyableDamageableLayer(object):
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager", gameKeyEvent="GameKeyEvent")
     def special5(self, layerManager, gameKeyEvent):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
@@ -239,26 +256,31 @@ class CollidableDestroyableDamageableLayer(object):
     
 
     # throws Exception
+    @java_hints(yAnalogValue="int")
     def upAnalog(self, yAnalogValue):
         pass
     
 
     # throws Exception
+    @java_hints(yAnalogValue="int")
     def downAnalog(self, yAnalogValue):
         pass
     
 
     # throws Exception
+    @java_hints(xAnalogValue="int")
     def rightAnalog(self, xAnalogValue):
         pass
     
 
     # throws Exception
+    @java_hints(xAnalogValue="int")
     def leftAnalog(self, xAnalogValue):
         pass
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager", gameKeyEvent="GameKeyEvent", xAnalogValue="int")
     def rightTrigger(self, layerManager, gameKeyEvent, xAnalogValue):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
@@ -266,12 +288,14 @@ class CollidableDestroyableDamageableLayer(object):
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager", gameKeyEvent="GameKeyEvent", xAnalogValue="int")
     def leftTrigger(self, layerManager, gameKeyEvent, xAnalogValue):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         pass
     
 
+    @java_hints(destroyedEvent="DestroyedEvent")
     def onDestroyed(self, destroyedEvent):
         from ab.org.allbinary.game.combat.destroy.event.DestroyedEvent import DestroyedEvent
         pass
@@ -282,17 +306,20 @@ class CollidableDestroyableDamageableLayer(object):
         return self.pickupBehavior
     
 
+    @java_hints(pickupBehavior="PickupBehavior")
     def setPickupBehavior(self, pickupBehavior):
         from ab.org.allbinary.game.layer.pickup.PickupBehavior import PickupBehavior
         self.pickupBehavior = pickupBehavior
     
 
     # throws Exception
+    @java_hints(pickedUpLayerInterfaceFactoryInterface="PickedUpLayerInterfaceFactoryInterface")
     def addPart(self, pickedUpLayerInterfaceFactoryInterface):
         from ab.org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface import PickedUpLayerInterfaceFactoryInterface
         pass
     
 
+    @java_hints(partInterfaceArray="list[PartInterface]")
     def setPartInterfaceArray(self, partInterfaceArray):
         from ab.org.allbinary.game.part.PartInterface import PartInterface
         self.partInterfaceArrayP = partInterfaceArray
@@ -303,6 +330,7 @@ class CollidableDestroyableDamageableLayer(object):
         return self.partInterfaceArrayP
     
 
+    @java_hints(stringBuffer="StringMaker")
     def toStringAppend(self, stringBuffer):
         from ab.org.allbinary.game.identification.Group import Group
         from ab.org.allbinary.game.layer.pickup.PickupBehavior import PickupBehavior

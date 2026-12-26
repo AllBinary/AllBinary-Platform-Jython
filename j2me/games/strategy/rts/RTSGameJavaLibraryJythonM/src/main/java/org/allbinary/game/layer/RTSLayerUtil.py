@@ -15,8 +15,11 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -28,7 +31,7 @@ class RTSLayerUtil(object):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         self.logUtil = LogUtil.getInstance()
         self.groupCommonFactory = GroupCommonFactory.getInstance()
-        self.MAX_RELOAD_TIME = int(int(2147483647) / 100000)
+        self.MAX_RELOAD_TIME = java_ldiv(2147483647, 100000)
 
     def __init__(self):
         RTSLayerUtil._init_fields(self)
@@ -39,17 +42,19 @@ class RTSLayerUtil(object):
         return RTSLayerUtil.instance
     
 
+    @java_hints(weaponProperties="WeaponProperties", currentLevel="int", lastLevel="int")
     def createWeaponProperties(self, weaponProperties, currentLevel, lastLevel):
         from ab.org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
         reloadTime = weaponProperties.getReloadTime()
         if lastLevel > currentLevel:
-            reloadTime = reloadTime + 50
+            reloadTime = (_jw if [_jw for _jw in (reloadTime + 50,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
         elif lastLevel < currentLevel:
-            reloadTime = reloadTime - 50
+            reloadTime = (_jw if [_jw for _jw in (reloadTime - 50,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
         newWeaponProperties = WeaponProperties(reloadTime, weaponProperties.getTargetingTime(), weaponProperties.getSpeed().getUnscaled(), java_divide(weaponProperties.getDamage(), lastLevel) * currentLevel, weaponProperties.getDissipation())
         return newWeaponProperties
     
 
+    @java_hints(rtsLayer="RTSLayer")
     def downgrade(self, rtsLayer):
         from ab.org.allbinary.game.part.PartInterface import PartInterface
         from ab.org.allbinary.game.part.weapon.BasicWeaponPart import BasicWeaponPart
@@ -58,14 +63,13 @@ class RTSLayerUtil(object):
         size = len(partInterfaceArray)
         partInterface = None
         index = size
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             partInterface = partInterfaceArray[index]
             partInterface.setWeaponProperties(self.createWeaponProperties(partInterface.getWeaponProperties(), rtsLayer.getLevel(), rtsLayer.getLevel() + 1))
         rtsLayer.select()
     
 
+    @java_hints(rtsLayer="RTSLayer")
     def upgrade(self, rtsLayer):
         from ab.org.allbinary.game.part.PartInterface import PartInterface
         from ab.org.allbinary.game.part.weapon.BasicWeaponPart import BasicWeaponPart
@@ -74,25 +78,26 @@ class RTSLayerUtil(object):
         size = len(partInterfaceArray)
         partInterface = None
         index = size
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             partInterface = partInterfaceArray[index]
             partInterface.setWeaponProperties(self.createWeaponProperties(partInterface.getWeaponProperties(), rtsLayer.getLevel(), rtsLayer.getLevel() - 1))
         rtsLayer.select()
     
 
+    @java_hints(cost="long")
     def getCostExponential(self, cost):
-        return (int((cost * cost * cost) / (cost * 1000)))
+        return (java_ldiv(((_jw if [_jw for _jw in (cost * cost * cost,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)), ((_jw if [_jw for _jw in (cost * 1000,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000))))
     
 
+    @java_hints(weaponProperties="WeaponProperties")
     def getWeaponPropertiesCost(self, weaponProperties):
         from ab.org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
         cost = (weaponProperties.getDamage() + weaponProperties.getRange() + ((java_divide(self.MAX_RELOAD_TIME, weaponProperties.getReloadTime())) >> 1))
         cost = self.getCostExponential(cost)
-        return cost
+        return (_jw if [_jw for _jw in (cost,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
+    @java_hints(rtsLayer="RTSLayer")
     def getCost(self, rtsLayer):
         from ab.org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
         from ab.org.allbinary.game.part.PartInterface import PartInterface
@@ -102,13 +107,14 @@ class RTSLayerUtil(object):
         size = len(partInterfaceArray)
         partInterface = None
         weaponProperties = None
-        for index in range(size - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             partInterface = partInterfaceArray[index]
             weaponProperties = partInterface.getWeaponProperties()
-            total += self.getWeaponPropertiesCost(weaponProperties)
+            total = (_jw if [_jw for _jw in (total + self.getWeaponPropertiesCost(weaponProperties),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         return total
     
 
+    @java_hints(rtsLayer="RTSLayer")
     def getDowngradeCost(self, rtsLayer):
         from ab.org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
         from ab.org.allbinary.game.part.PartInterface import PartInterface
@@ -121,17 +127,18 @@ class RTSLayerUtil(object):
         weaponProperties = None
         downgradeWeaponCost = 0
         currentWeaponCost = 0
-        for index in range(size - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             partInterface = partInterfaceArray[index]
             weaponProperties = partInterface.getWeaponProperties()
             downgradeWeaponCost = self.getWeaponPropertiesCost(self.createWeaponProperties(weaponProperties, rtsLayer.getLevel() - 1, rtsLayer.getLevel()))
             currentWeaponCost = self.getWeaponPropertiesCost(weaponProperties)
-            downgradeCost += (currentWeaponCost - downgradeWeaponCost)
-        downgradeCost = int(downgradeCost * 9 / 10)
+            downgradeCost = (_jw if [_jw for _jw in (downgradeCost + (currentWeaponCost - downgradeWeaponCost),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        downgradeCost = java_idiv((_jw if [_jw for _jw in (downgradeCost * 9,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 10)
         self.logUtil.putF(unicode(StringMaker().append("Total Cost: ").appendint(downgradeCost)), self, "getDowngradeCost")
         return downgradeCost
     
 
+    @java_hints(rtsLayer="RTSLayer")
     def getUpgradeCost(self, rtsLayer):
         from ab.org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
         from ab.org.allbinary.game.part.PartInterface import PartInterface
@@ -144,26 +151,28 @@ class RTSLayerUtil(object):
         weaponProperties = None
         upgradedWeaponCost = 0
         currentWeaponCost = 0
-        for index in range(size - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             partInterface = partInterfaceArray[index]
             weaponProperties = partInterface.getWeaponProperties()
             upgradedWeaponCost = self.getWeaponPropertiesCost(self.createWeaponProperties(weaponProperties, rtsLayer.getLevel() + 1, rtsLayer.getLevel()))
             currentWeaponCost = self.getWeaponPropertiesCost(weaponProperties)
-            upgradeCost += (upgradedWeaponCost - currentWeaponCost)
+            upgradeCost = (_jw if [_jw for _jw in (upgradeCost + (upgradedWeaponCost - currentWeaponCost),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         self.logUtil.putF(unicode(StringMaker().append("Total Cost: ").appendint(upgradeCost)), self, "getUpgradeCost")
         return upgradeCost
     
 
     # throws Exception
+    @java_hints(list_="BasicArrayList")
     def destroyAndClear(self, list_):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         rtsLayer = None
-        for index in range(list_.size() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (list_.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             rtsLayer = list_.get(index)
             rtsLayer.setDestroyed(True)
         list_.clear()
     
 
+    @java_hints(baseRaceTrackGeographicMap="BaseRaceTrackGeographicMap")
     def createFakeRTSLayerHashtable(self, baseRaceTrackGeographicMap):
         from ab.org.allbinary.game.layer.FakeLayerManager import FakeLayerManager
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager

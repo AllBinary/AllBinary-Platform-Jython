@@ -15,8 +15,10 @@
 # package org.allbinary.logic.visual.transform.info.objectConfig
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.data.tree.dom.document.mapping.DomDocumentMappingInterface import DomDocumentMappingInterface
 
 
@@ -25,6 +27,7 @@ from ab.org.allbinary.data.tree.dom.document.mapping.DomDocumentMappingInterface
 class TransformInfoObjectConfigInterface(DomDocumentMappingInterface):
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def containsView(self, transformInfoInterface):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
         raise NotImplementedError()
@@ -36,6 +39,7 @@ class TransformInfoObjectConfigInterface(DomDocumentMappingInterface):
     
 
     # throws Exception
+    @java_hints(group="str")
     def getTransformsGroup(self, group):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         raise NotImplementedError()
@@ -64,6 +68,7 @@ class TransformInfoObjectConfigInterface(DomDocumentMappingInterface):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setOutputTypeName(self, value):
         raise NotImplementedError()
     

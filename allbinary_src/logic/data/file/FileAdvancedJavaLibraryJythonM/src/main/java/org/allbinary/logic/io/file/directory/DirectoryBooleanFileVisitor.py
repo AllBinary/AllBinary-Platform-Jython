@@ -15,8 +15,10 @@
 # package org.allbinary.logic.io.file.directory
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.logic.util.visitor.VisitorInterface import VisitorInterface
 
 
@@ -28,12 +30,14 @@ class DirectoryBooleanFileVisitor(VisitorInterface):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(anyType="object")
     def visit_j1_1(self, anyType):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         return self.visit(anyType)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(file="AbFile")
     def visit_j1_2(self, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         if java_predicate(file, "isDirectory"):

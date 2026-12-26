@@ -15,11 +15,13 @@
 # package org.allbinary.graphics.canvas.transition.progress
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_new_inner
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.graphics.canvas.transition.progress.ProgressCanvas import ProgressCanvas
 
 
@@ -31,6 +33,7 @@ class AndroidTitleProgressBar(ProgressCanvas):
             if "androidTitleProgressBar" not in vars(self): self.androidTitleProgressBar = None
         
 
+        @java_hints(androidTitleProgressBar="AndroidTitleProgressBar")
         def __init__(self, androidTitleProgressBar):
             AndroidTitleProgressBar.TitleProgressBarSetProgressRunnable._init_fields(self)
             self.androidTitleProgressBar = androidTitleProgressBar
@@ -52,6 +55,7 @@ class AndroidTitleProgressBar(ProgressCanvas):
             if "androidTitleProgressBar" not in vars(self): self.androidTitleProgressBar = None
         
 
+        @java_hints(androidTitleProgressBar="AndroidTitleProgressBar")
         def __init__(self, androidTitleProgressBar):
             AndroidTitleProgressBar.TitleProgressBarPortionSetProgressRunnable._init_fields(self)
             self.androidTitleProgressBar = androidTitleProgressBar
@@ -73,6 +77,7 @@ class AndroidTitleProgressBar(ProgressCanvas):
             if "androidTitleProgressBar" not in vars(self): self.androidTitleProgressBar = None
         
 
+        @java_hints(androidTitleProgressBar="AndroidTitleProgressBar")
         def __init__(self, androidTitleProgressBar):
             AndroidTitleProgressBar.ShowTitleProgressBarRunnable._init_fields(self)
             self.androidTitleProgressBar = androidTitleProgressBar
@@ -94,6 +99,7 @@ class AndroidTitleProgressBar(ProgressCanvas):
             if "androidTitleProgressBar" not in vars(self): self.androidTitleProgressBar = None
         
 
+        @java_hints(androidTitleProgressBar="AndroidTitleProgressBar")
         def __init__(self, androidTitleProgressBar):
             AndroidTitleProgressBar.DismissTitleProgressBarRunnable._init_fields(self)
             self.androidTitleProgressBar = androidTitleProgressBar
@@ -118,14 +124,15 @@ class AndroidTitleProgressBar(ProgressCanvas):
 
     def _init_fields(self):
         from ab.org.allbinary.android.activity.NullProgressActivity import NullProgressActivity
-        self.showTitleProgressBarRunnable = java_new_inner(self, ShowTitleProgressBarRunnable, self)
-        self.dismissTitleProgressBarRunnable = java_new_inner(self, DismissTitleProgressBarRunnable, self)
-        self.progressDialogPortionSetProgressRunnable = java_new_inner(self, TitleProgressBarPortionSetProgressRunnable, self)
-        self.progressDialogSetProgressRunnable = java_new_inner(self, TitleProgressBarSetProgressRunnable, self)
+        self.showTitleProgressBarRunnable = java_new_inner(self, AndroidTitleProgressBar.ShowTitleProgressBarRunnable, self)
+        self.dismissTitleProgressBarRunnable = java_new_inner(self, AndroidTitleProgressBar.DismissTitleProgressBarRunnable, self)
+        self.progressDialogPortionSetProgressRunnable = java_new_inner(self, AndroidTitleProgressBar.TitleProgressBarPortionSetProgressRunnable, self)
+        self.progressDialogSetProgressRunnable = java_new_inner(self, AndroidTitleProgressBar.TitleProgressBarSetProgressRunnable, self)
         self.progressActivity = NullProgressActivity.NULL_PROGRESS_ACTIVITY
         self.portion = 0
     
 
+    @java_hints(title="str", backgroundBasicColor="BasicColor", foregroundBasicColor="BasicColor")
     def __init__(self, title, backgroundBasicColor, foregroundBasicColor):
         AndroidTitleProgressBar._java_defaults(self)
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
@@ -133,6 +140,7 @@ class AndroidTitleProgressBar(ProgressCanvas):
         AndroidTitleProgressBar._init_fields(self)
     
 
+    @java_hints(activity="ProgressActivityInterface")
     def init(self, activity):
         from ab.org.allbinary.android.activity.ProgressActivityInterface import ProgressActivityInterface
         self.progressActivity = activity
@@ -140,7 +148,7 @@ class AndroidTitleProgressBar(ProgressCanvas):
 
     def isInitialized(self):
         from ab.org.allbinary.android.activity.NullProgressActivity import NullProgressActivity
-        if self.progressActivity != NullProgressActivity.NULL_PROGRESS_ACTIVITY:
+        if self.progressActivity is not NullProgressActivity.NULL_PROGRESS_ACTIVITY:
             return True
         else:
             return False
@@ -164,6 +172,7 @@ class AndroidTitleProgressBar(ProgressCanvas):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.END_METHOD_NAME, e)
     
 
+    @java_hints(value="int", text="str", index="int")
     def addPortion(self, value, text, index):
         try:
             java_super_call(super(AndroidTitleProgressBar, self), "addPortion", value, text, index)
@@ -173,6 +182,7 @@ class AndroidTitleProgressBar(ProgressCanvas):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.ADD_PORTION, e)
     
 
+    @java_hints(value="int", text="str")
     def addNormalPortion(self, value, text):
         try:
             java_super_call(super(AndroidTitleProgressBar, self), "addNormalPortion", value, text)
@@ -182,6 +192,7 @@ class AndroidTitleProgressBar(ProgressCanvas):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.ADD_PORTION, e)
     
 
+    @java_hints(value="int")
     def setValue(self, value):
         try:
             java_super_call(super(AndroidTitleProgressBar, self), "setValue", value)
@@ -194,6 +205,7 @@ class AndroidTitleProgressBar(ProgressCanvas):
         pass
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass

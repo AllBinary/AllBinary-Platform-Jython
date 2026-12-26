@@ -15,9 +15,11 @@
 # package org.allbinary.thread
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.thread.ThreadPool import ThreadPool
@@ -41,24 +43,29 @@ class ImageThreadPool(ThreadPool):
         return ImageThreadPool.instance
     
 
+    @java_hints(poolName="str", numThreads="int", priority="int")
     def __init__(self, poolName, numThreads, priority):
         ImageThreadPool._java_defaults(self)
         super(ImageThreadPool, self).__init__(poolName, numThreads, priority)
         ImageThreadPool._init_fields(self)
     
 
+    @java_hints(task="object")
     def runTask(self, task):
         with self._lock:
             return ImageThreadPool.__dict__["_runTask_unlocked"].__get__(self, ImageThreadPool)(task)
 
+    @java_hints(task="object")
     def _runTask_unlocked(self, task):
         java_super_call(super(ImageThreadPool, self), "runTask", task)
     
 
+    @java_hints(task="object")
     def startTask(self, task):
         pass
     
 
+    @java_hints(task="object")
     def completedTask(self, task):
         pass
 # from org.allbinary.string.CommonLabels import CommonLabels

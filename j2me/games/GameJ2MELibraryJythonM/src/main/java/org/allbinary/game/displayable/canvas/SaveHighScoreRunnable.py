@@ -15,7 +15,9 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class SaveHighScoreRunnable(object):
@@ -27,6 +29,7 @@ class SaveHighScoreRunnable(object):
         if "textBox" not in vars(self): self.textBox = None
     
 
+    @java_hints(isLast="bool", textBox="HighScoreTextBox")
     def __init__(self, isLast, textBox):
         from ab.org.allbinary.game.score.displayable.HighScoreTextBox import HighScoreTextBox
         SaveHighScoreRunnable._init_fields(self)

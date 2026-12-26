@@ -15,8 +15,10 @@
 # package org.allbinary.business.context.modules.storefront
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
 
 
@@ -132,6 +134,7 @@ class StoreFrontInterface(TableMappingInterface):
         raise NotImplementedError()
     
 
+    @java_hints(contextConfigurationInterface="ContextConfigurationInterface")
     def setContextConfigurationInterface(self, contextConfigurationInterface):
         from ab.org.allbinary.business.context.configuration.ContextConfigurationInterface import ContextConfigurationInterface
         raise NotImplementedError()
@@ -177,116 +180,142 @@ class StoreFrontInterface(TableMappingInterface):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setName(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setBasketName(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setHomeHostName(self, value):
         raise NotImplementedError()
     
 
     # throws Exception
+    @java_hints(value="str")
     def setHomeHostNamePath(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setHostName(self, value):
         raise NotImplementedError()
     
 
     # throws Exception
+    @java_hints(value="str")
     def setHostNamePath(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setTestHomeHostName(self, value):
         raise NotImplementedError()
     
 
     # throws Exception
+    @java_hints(value="str")
     def setTestHomeHostNamePath(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setTestHostName(self, value):
         raise NotImplementedError()
     
 
     # throws Exception
+    @java_hints(value="str")
     def setTestHostNamePath(self, value):
         raise NotImplementedError()
     
 
     # throws Exception
+    @java_hints(value="str")
     def setImagePath(self, value):
         raise NotImplementedError()
     
 
     # throws Exception
+    @java_hints(value="str")
     def setStaticPath(self, value):
         raise NotImplementedError()
     
 
     # throws Exception
+    @java_hints(value="str")
     def setCategoryPath(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setPackageLocation(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setInventoryControl(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setFtp(self, value):
         raise NotImplementedError()
     
 
     # throws Exception
+    @java_hints(value="str")
     def setFtpPath(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setFtpUserName(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setFtpPassword(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setTestFtp(self, value):
         raise NotImplementedError()
     
 
     # throws Exception
+    @java_hints(value="str")
     def setTestFtpPath(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setTestFtpUserName(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setTestFtpPassword(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setTimeCreated(self, value):
         raise NotImplementedError()
     
 
+    @java_hints(value="str")
     def setLastModified(self, value):
         raise NotImplementedError()
     
 
     # throws Exception
+    @java_hints(current="int", total="int")
     def install(self, current, total):
         raise NotImplementedError()
 # from org.allbinary.business.context.configuration.ContextConfigurationInterface import ContextConfigurationInterface

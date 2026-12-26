@@ -15,8 +15,10 @@
 # package admin.taghelpers
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.admin.taghelpers.TagHelper import TagHelper
 
 
@@ -41,6 +43,7 @@ class OrderHistoryRequestHelper(TagHelper):
         if "status" not in vars(self): self.status = None
     
 
+    @java_hints(hashMap="HashMap", pageContext="PageContext")
     def __init__(self, hashMap, pageContext):
         OrderHistoryRequestHelper._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -67,12 +70,12 @@ class OrderHistoryRequestHelper(TagHelper):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
-            if ((self.groupId > CommonPhoneStrings.getInstance().ZERO) - (self.groupId < CommonPhoneStrings.getInstance().ZERO)) != 0:
+            if java_compare_to(self.groupId, CommonPhoneStrings.getInstance().ZERO) != 0:
                 if OrderItemsEntityFactory.getInstance().isEverythingShipped(self.id):
                     self.status = OrderHistoryData.SHIPPED
                 else:
                     self.status = OrderHistoryData.PARTIALLYSHIPPED
-            success = "Status successfully set to: " + self.status
+            success = "Status successfully set to: " + (self.status if self.status is not None else "null")
             OrderHistoryEntityFactory.getInstance().setStatus(self.id, self.status)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
                 self.logUtil.putF("Success", self, "setOrderStatus()")
@@ -84,6 +87,7 @@ class OrderHistoryRequestHelper(TagHelper):
             return error
     
 
+    @java_hints(newStatus="str")
     def setOrderStatus_j1(self, newStatus):
         from ab.org.allbinary.business.user.commerce.inventory.order.OrderHistory import OrderHistory
         from ab.org.allbinary.business.user.commerce.inventory.order.status.OrderStatusEmail import OrderStatusEmail
@@ -93,7 +97,7 @@ class OrderHistoryRequestHelper(TagHelper):
         try:
             if newStatus is None:
                 newStatus = self.status
-            success = "Status successfully set to: " + newStatus
+            success = "Status successfully set to: " + (newStatus if newStatus is not None else "null")
             OrderHistoryEntityFactory.getInstance().setStatus(self.id, newStatus)
             orderHistory = OrderHistoryEntityFactory.getInstance().getOrder(self.id)
             OrderStatusEmail(self.abeClientInformation, orderHistory).process()

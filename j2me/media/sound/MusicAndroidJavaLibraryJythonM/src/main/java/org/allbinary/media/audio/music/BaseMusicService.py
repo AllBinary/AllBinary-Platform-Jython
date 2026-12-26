@@ -3,12 +3,14 @@
 # package org.allbinary.media.audio.music
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import time
 from ab.java.lang.JavaThread import JavaThread
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import gc
 import threading
 from ab.android.app.Service import Service
@@ -31,6 +33,7 @@ class BaseMusicService(Service):
             if "intent" not in vars(self): self.intent = None
         
 
+        @java_hints(baseMusicService="BaseMusicService", player="MediaPlayer", intent="Intent")
         def __init__(self, baseMusicService, player, intent):
             BaseMusicService.MusicRunnable._java_defaults(self)
             from ab.android.content.Intent import Intent
@@ -88,6 +91,7 @@ class BaseMusicService(Service):
         BaseMusicService._init_fields(self)
     
 
+    @java_hints(intent="Intent")
     def onBind(self, intent):
         from ab.android.content.Intent import Intent
         from ab.android.os.IBinder import IBinder
@@ -102,7 +106,7 @@ class BaseMusicService(Service):
     def onDestroy(self):
         from ab.org.allbinary.android.NullAndroidCanvas import NullAndroidCanvas
         self.logUtil.putF(self.commonStrings.START, self, self.commonStateStrings.DESTROY)
-        if self.player != NullAndroidCanvas.NULL_MEDIA_PLAYER:
+        if self.player is not NullAndroidCanvas.NULL_MEDIA_PLAYER:
             self.logUtil.putF(self.commonStrings.START, self, self.commonStateStrings.PAUSE)
             self.player.stop()
             self.player.reset()
@@ -111,14 +115,14 @@ class BaseMusicService(Service):
 
     def pause(self):
         from ab.org.allbinary.android.NullAndroidCanvas import NullAndroidCanvas
-        if self.player != NullAndroidCanvas.NULL_MEDIA_PLAYER:
+        if self.player is not NullAndroidCanvas.NULL_MEDIA_PLAYER:
             self.logUtil.putF(self.commonStrings.START, self, self.commonStateStrings.PAUSE)
             self.player.pause()
     
 
     def resume(self):
         from ab.org.allbinary.android.NullAndroidCanvas import NullAndroidCanvas
-        if self.player != NullAndroidCanvas.NULL_MEDIA_PLAYER and not (java_predicate(self.player, "isPlaying")):
+        if self.player is not NullAndroidCanvas.NULL_MEDIA_PLAYER and not (java_predicate(self.player, "isPlaying")):
             self.logUtil.putF(self.commonStrings.START, self, self.commonStateStrings.RESUME)
             self.player.start()
     
@@ -131,18 +135,21 @@ class BaseMusicService(Service):
         self.player.start()
     
 
+    @java_hints(intent="Intent", startid="int")
     def onStart(self, intent, startid):
         from ab.android.content.Intent import Intent
         self.onStartCommandIntent(intent)
         self.logUtil.putF(self.commonStrings.START, self, self.commonStateStrings.START)
     
 
+    @java_hints(intent="Intent", flags="int", startId="int")
     def onStartCommand(self, intent, flags, startId):
         from ab.android.content.Intent import Intent
         self.onStartCommandIntent(intent)
         return Service.START_STICKY
     
 
+    @java_hints(intent="Intent")
     def onStartCommandIntent(self, intent):
         from ab.org.allbinary.media.audio.music.MusicStrings import MusicStrings
         from ab.android.content.Intent import Intent
@@ -153,7 +160,7 @@ class BaseMusicService(Service):
         musicStrings = MusicStrings.getInstance()
         if intent is not None:
             command = intent.getIntExtra(self.commonStateStrings.ON_START_COMMAND, -1)
-            self.logUtil.putF(CommonLabels.getInstance().COMMAND_LABEL + command, self, self.commonStateStrings.ON_START_COMMAND)
+            self.logUtil.putF((_js if [_js for _js in (CommonLabels.getInstance().COMMAND_LABEL,)][0] is not None else "null") + unicode(command), self, self.commonStateStrings.ON_START_COMMAND)
             if command == 1:
                 self.pause()
                 return
@@ -167,8 +174,8 @@ class BaseMusicService(Service):
         else:
             raise RuntimeError("Started service without intent")
         if self.songId != -1:
-            gc.collect()
-            if self.player != NullAndroidCanvas.NULL_MEDIA_PLAYER and java_predicate(self.player, "isPlaying"):
+            __import__("ab.java.lang.System", fromlist=["System"]).System.gc()
+            if self.player is not NullAndroidCanvas.NULL_MEDIA_PLAYER and java_predicate(self.player, "isPlaying"):
                 player = self.player
                 self.logUtil.putF(self.ALREADY_PLAYING, self, self.commonStateStrings.ON_START_COMMAND)
                 runnable = BaseMusicService.MusicRunnable(self, player, intent)

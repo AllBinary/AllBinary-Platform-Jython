@@ -15,9 +15,11 @@
 # package org.allbinary.android.input.motion.api5
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.android.input.motion.BaseGameInputMotionEventProcessor import BaseGameInputMotionEventProcessor
 
@@ -43,7 +45,7 @@ class GameInputMotionEventProcessorAPI5(BaseGameInputMotionEventProcessor):
     @staticmethod
     def getInstance():
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if GameInputMotionEventProcessorAPI5.instance == NullUtil.getInstance().NULL_OBJECT:
+        if GameInputMotionEventProcessorAPI5.instance is NullUtil.getInstance().NULL_OBJECT:
             GameInputMotionEventProcessorAPI5.instance = GameInputMotionEventProcessorAPI5()
         return GameInputMotionEventProcessorAPI5.instance
     
@@ -58,19 +60,21 @@ class GameInputMotionEventProcessorAPI5(BaseGameInputMotionEventProcessor):
         self.motionRecognizerArray = [None] * (size)
         self.TOTAL_MINUS_ONE = size
         for index in range(0, size):
-            self.motionRecognizerArray[index] = AllMotionRecognizer()
+            self.motionRecognizerArray.__setitem__(index, AllMotionRecognizer())
     
 
+    @java_hints(pointerId="int")
     def isValid(self, pointerId):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         if pointerId > self.TOTAL_MINUS_ONE:
             message = "Log that the pointer Ids are not what would be expected or Android has more than what I set my stuff to support pointerId: "
-            ForcedLogUtil.log(message + unicode(pointerId), self)
+            ForcedLogUtil.log((message if message is not None else "null") + unicode(pointerId), self)
             return False
         else:
             return True
     
 
+    @java_hints(motionEvent="MotionEvent")
     def process(self, motionEvent):
         from ab.android.view.MotionEvent import MotionEvent
         from ab.org.allbinary.graphics.displayable.ScalableListener import ScalableListener
@@ -82,8 +86,8 @@ class GameInputMotionEventProcessorAPI5(BaseGameInputMotionEventProcessor):
                 total = motionEvent.getPointerCount()
             else:
                 message = "Log that Android has more pointers than I have expected so increase it motionEvent.getPointerCount(): "
-                ForcedLogUtil.log(message + unicode(motionEvent.getPointerCount()), self)
-            totalMinusOne = total - 1
+                ForcedLogUtil.log((message if message is not None else "null") + java_str(motionEvent.getPointerCount()), self)
+            totalMinusOne = (_jw if [_jw for _jw in (total - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if action == MotionEvent.ACTION_DOWN:
                 for pointerIndex in range(totalMinusOne, 0 - 1, -1):
                     pointerId = motionEvent.getPointerId(pointerIndex)

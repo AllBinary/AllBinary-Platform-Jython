@@ -15,7 +15,9 @@
 # package org.allbinary.business.category
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.business.category.CategoryFactoryInterface import CategoryFactoryInterface
 
 
@@ -36,6 +38,7 @@ class CategoryAbstractFactory(CategoryFactoryInterface):
         raise RuntimeError()
     
 
+    @java_hints(categoryAbPath="AbPath")
     def getRootInstance_j1(self, categoryAbPath):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         raise RuntimeError()
@@ -46,12 +49,14 @@ class CategoryAbstractFactory(CategoryFactoryInterface):
         return super(CategoryAbstractFactory, self).getRootInstance(*args)
     
 
+    @java_hints(node="Node")
     def getRootInstanceFromNode(self, node):
         from ab.org.w3c.dom.Node import Node
         raise RuntimeError()
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(categoryName="str")
     def getInstance_j1_1(self, categoryName):
         from ab.org.allbinary.business.category.Category import Category
         from ab.org.allbinary.business.category.properties.CategoryPropertiesFactory import CategoryPropertiesFactory
@@ -70,6 +75,7 @@ class CategoryAbstractFactory(CategoryFactoryInterface):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(rootCategoryInterface="CategoryInterface", parentCategoryInterface="CategoryInterface", categoryName="str")
     def getInstance_j3_1(self, rootCategoryInterface, parentCategoryInterface, categoryName):
         from ab.org.allbinary.business.category.Category import Category
         from ab.org.allbinary.business.category.properties.CategoryPropertiesFactory import CategoryPropertiesFactory
@@ -88,6 +94,7 @@ class CategoryAbstractFactory(CategoryFactoryInterface):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(node="Node")
     def getInstance_j1_2(self, node):
         from ab.org.allbinary.business.category.Category import Category
         from ab.org.allbinary.business.category.properties.CategoryPropertiesFactory import CategoryPropertiesFactory
@@ -107,6 +114,7 @@ class CategoryAbstractFactory(CategoryFactoryInterface):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(rootCategoryInterface="CategoryInterface", parentCategoryInterface="CategoryInterface", node="Node")
     def getInstance_j3_2(self, rootCategoryInterface, parentCategoryInterface, node):
         from ab.org.allbinary.business.category.Category import Category
         from ab.org.allbinary.business.category.properties.CategoryPropertiesFactory import CategoryPropertiesFactory
@@ -126,6 +134,7 @@ class CategoryAbstractFactory(CategoryFactoryInterface):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(rootCategoryInterface="CategoryInterface", parentCategoryInterface="CategoryInterface", categoryPropertiesHashMap="HashMap")
     def getInstance_j3_3(self, rootCategoryInterface, parentCategoryInterface, categoryPropertiesHashMap):
         from ab.org.allbinary.business.category.Category import Category
         from ab.java.util.HashMap import HashMap

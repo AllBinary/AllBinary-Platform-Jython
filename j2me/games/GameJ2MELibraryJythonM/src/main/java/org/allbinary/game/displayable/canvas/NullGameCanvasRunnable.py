@@ -15,8 +15,10 @@
 # package org.allbinary.game.displayable.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaThread import JavaThread
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.displayable.canvas.GameCanvasRunnableInterface import GameCanvasRunnableInterface
@@ -59,6 +61,7 @@ class NullGameCanvasRunnable(GameCanvasRunnableInterface):
     
 
     # throws Exception
+    @java_hints(highScoreSubmitted="bool")
     def setHighScoreSubmitted(self, highScoreSubmitted):
         pass
     
@@ -72,6 +75,7 @@ class NullGameCanvasRunnable(GameCanvasRunnableInterface):
         return False
     
 
+    @java_hints(cmdListener="CommandListener")
     def initCommands(self, cmdListener):
         from ab.javax.microedition.lcdui.CommandListener import CommandListener
         pass
@@ -92,6 +96,7 @@ class NullGameCanvasRunnable(GameCanvasRunnableInterface):
     
 
     # throws Exception
+    @java_hints(hashtable="ABHashtable[object, object]")
     def setLoadStateHashtable(self, hashtable):
         from ab.org.allbinary.util.ABHashtable import ABHashtable
         pass
@@ -102,6 +107,7 @@ class NullGameCanvasRunnable(GameCanvasRunnableInterface):
     
 
     # throws Exception
+    @java_hints(gameState="GameState")
     def setGameState(self, gameState):
         from ab.org.allbinary.game.state.GameState import GameState
         pass
@@ -112,16 +118,19 @@ class NullGameCanvasRunnable(GameCanvasRunnableInterface):
         return self.gameStateFactory.NO_GAME_STATE
     
 
+    @java_hints(item="Item")
     def itemStateChanged(self, item):
         from ab.javax.microedition.lcdui.Item import Item
         pass
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass
     
 
+    @java_hints(graphics="Graphics")
     def paintThreed(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass
@@ -131,11 +140,13 @@ class NullGameCanvasRunnable(GameCanvasRunnableInterface):
         return False
     
 
+    @java_hints(isRunning="bool")
     def setRunning(self, isRunning):
         pass
     
 
     # throws Exception
+    @java_hints(thread="JavaThread")
     def setThread(self, thread):
         pass
     

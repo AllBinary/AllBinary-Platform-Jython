@@ -15,7 +15,9 @@
 # package org.allbinary.logic.util.cache
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.logic.util.cache.PoolInterface import PoolInterface
 
 
@@ -29,6 +31,7 @@ class AbstractArrayListPool(PoolInterface):
         if "cacheableInterfaceFactoryInterface" not in vars(self): self.cacheableInterfaceFactoryInterface = None
     
 
+    @java_hints(cacheableInterfaceFactoryInterface="CacheableInterfaceFactoryInterface")
     def __init__(self, cacheableInterfaceFactoryInterface):
         AbstractArrayListPool._init_fields(self)
         self.cacheableInterfaceFactoryInterface = cacheableInterfaceFactoryInterface
@@ -40,16 +43,19 @@ class AbstractArrayListPool(PoolInterface):
     
 
     # throws Exception
+    @java_hints(key="object")
     def remove(self, key):
         raise Exception(self.commonStrings.NOT_IMPLEMENTED)
     
 
     # throws Exception
+    @java_hints(cacheableInterface="CacheableInterface")
     def add(self, cacheableInterface):
         self.buffers.add(cacheableInterface)
     
 
     # throws Exception
+    @java_hints(cacheableInterfaces="list[CacheableInterface]")
     def addArray(self, cacheableInterfaces):
         for index in range(0, len(cacheableInterfaces)):
             self.buffers.add(cacheableInterfaces[index])

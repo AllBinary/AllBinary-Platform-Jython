@@ -15,8 +15,10 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
 
@@ -44,11 +46,12 @@ class AllBinaryGameLayerManager(AllBinaryLayerManager):
         from ab.org.allbinary.game.GameInfo import GameInfo
         from ab.org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER == NullUtil.getInstance().NULL_OBJECT:
+        if AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER is NullUtil.getInstance().NULL_OBJECT:
             AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER = AllBinaryGameLayerManager(BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE, GameInfo.NONE)
         return AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER
     
 
+    @java_hints(backgroundBasicColor="BasicColor", foregroundBasicColor="BasicColor", gameInfo="GameInfo")
     def __init__(self, backgroundBasicColor, foregroundBasicColor, gameInfo):
         AllBinaryGameLayerManager._java_defaults(self)
         from ab.org.allbinary.game.GameInfo import GameInfo
@@ -77,11 +80,12 @@ class AllBinaryGameLayerManager(AllBinaryLayerManager):
         return self.backgroundBasicColor
     
 
+    @java_hints(backgroundBasicColor="BasicColor")
     def setBackgroundBasicColor(self, backgroundBasicColor):
         from ab.org.allbinary.graphics.ItemColorFactory import ItemColorFactory
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         self.backgroundBasicColor = backgroundBasicColor
-        ItemColorFactory.getInstance().INVERT_PAINT = int(self.backgroundBasicColor)
+        setattr([_jt0 for _jt0 in (ItemColorFactory.getInstance(),)][0], "INVERT_PAINT", int(self.backgroundBasicColor))
     
 
     def getForegroundBasicColor(self):
@@ -89,11 +93,12 @@ class AllBinaryGameLayerManager(AllBinaryLayerManager):
         return self.foregroundBasicColor
     
 
+    @java_hints(foregroundBasicColor="BasicColor")
     def setForegroundBasicColor(self, foregroundBasicColor):
         from ab.org.allbinary.graphics.ItemColorFactory import ItemColorFactory
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         self.foregroundBasicColor = foregroundBasicColor
-        ItemColorFactory.getInstance().PAINT = int(self.foregroundBasicColor)
+        setattr([_jt0 for _jt0 in (ItemColorFactory.getInstance(),)][0], "PAINT", int(self.foregroundBasicColor))
     
 
     def getGameInfo(self):
@@ -101,11 +106,13 @@ class AllBinaryGameLayerManager(AllBinaryLayerManager):
         return self.gameInfo
     
 
+    @java_hints(gameInfo="GameInfo")
     def setGameInfo(self, gameInfo):
         from ab.org.allbinary.game.GameInfo import GameInfo
         self.gameInfo = gameInfo
     
 
+    @java_hints(list_="BasicArrayList")
     def setLayerProcessorList(self, list_):
         from ab.org.allbinary.layer.LayerProcessor import LayerProcessor
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -116,6 +123,7 @@ class AllBinaryGameLayerManager(AllBinaryLayerManager):
         self.setLayerProcessorArray(layerProcessorInterfaceArray)
     
 
+    @java_hints(playerGameInputCompositeInterface="PlayerGameInputCompositeInterface")
     def setPlayerGameInputCompositeInterface(self, playerGameInputCompositeInterface):
         from ab.org.allbinary.game.input.PlayerGameInputCompositeInterface import PlayerGameInputCompositeInterface
         self.playerGameInputCompositeInterface = playerGameInputCompositeInterface

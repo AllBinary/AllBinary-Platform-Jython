@@ -15,7 +15,9 @@
 # package org.allbinary.logic.visual.media
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -28,11 +30,12 @@ class MediaData(object):
         if "extension" not in vars(self): self.extension = None
     
 
+    @java_hints(a_Name="str")
     def __init__(self, a_Name):
         from ab.org.allbinary.logic.visual.media.MediaTypeData import MediaTypeData
         MediaData._init_fields(self)
         self.name = a_Name
-        self.extension = "." + self.name
+        self.extension = "." + (self.name if self.name is not None else "null")
         self.type_ = MediaTypeData.getInstance().NOT_RESIZABLE_MEDIA
         MediaData.hashMap.put(a_Name, self)
     
@@ -49,10 +52,11 @@ class MediaData(object):
         return self.extension
     
 
+    @java_hints(mediaData="MediaData")
     def isConvertableTo(self, mediaData):
         from ab.org.allbinary.logic.visual.media.MediaDataFactory import MediaDataFactory
         from ab.org.allbinary.logic.visual.media.MediaDataFactory import MediaDataFactory
-        if self is MediaDataFactory.getInstance().GIF and mediaData == MediaDataFactory.getInstance().JPG:
+        if self is MediaDataFactory.getInstance().GIF and mediaData is MediaDataFactory.getInstance().JPG:
             return True
         return False
     
@@ -66,6 +70,7 @@ class MediaData(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(a_Name="str")
     def get(a_Name):
         mediaData = MediaData.hashMap.get(a_Name)
         if mediaData is not None:

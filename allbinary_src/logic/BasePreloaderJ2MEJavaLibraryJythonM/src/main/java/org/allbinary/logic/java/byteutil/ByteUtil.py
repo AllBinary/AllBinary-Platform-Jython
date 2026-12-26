@@ -15,7 +15,9 @@
 # package org.allbinary.logic.java.byteutil
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -32,6 +34,7 @@ class ByteUtil(object):
         pass
     
 
+    @java_hints(array="list[int]", mask="int")
     def xor(self, array, mask):
         bytes = [0] * (len(array))
         size = len(array)
@@ -40,20 +43,22 @@ class ByteUtil(object):
         while index < size:
             currentByte = array[index]
             bytes[index] = ((int((currentByte ^ mask)) + 128) % 256 - 128)
-            index += 1
+            index = index + 1 if index != 2147483647 else -2147483648
         return bytes
     
 
+    @java_hints(array="list[int]")
     def not_(self, array):
         bytes = [0] * (len(array))
         size = len(array)
         index = 0
         while index < size:
             bytes[index] = ((int(~(array[index])) + 128) % 256 - 128)
-            index += 1
+            index = index + 1 if index != 2147483647 else -2147483648
         return bytes
     
 
+    @java_hints(array="list[int]", index="int")
     def xorByte(self, array, index):
         mask = 0
         if index == 0:
@@ -75,6 +80,7 @@ class ByteUtil(object):
         return self.xor(array, mask)
     
 
+    @java_hints(newByteArray="list[int]", oldByteArray="list[int]")
     def compare(self, newByteArray, oldByteArray):
         if len(newByteArray) != len(oldByteArray):
             return False
@@ -87,6 +93,7 @@ class ByteUtil(object):
         return True
     
 
+    @java_hints(newByteArray="list[int]", newSize="int", oldByteArray="list[int]", stats="list[int]")
     def compareWithStats(self, newByteArray, newSize, oldByteArray, stats):
         if newSize != len(oldByteArray):
             stats[0] = -1
@@ -100,7 +107,7 @@ class ByteUtil(object):
         for index in range(0, size):
             if newByteArray[index] != oldByteArray[index]:
                 return False
-            stats[1] += 1
+            stats[1] = stats[1] + 1 if stats[1] != 2147483647 else -2147483648
         return True
 
 

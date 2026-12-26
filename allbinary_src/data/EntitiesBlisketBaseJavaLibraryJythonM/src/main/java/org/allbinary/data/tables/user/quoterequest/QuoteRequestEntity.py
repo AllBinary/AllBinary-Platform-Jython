@@ -15,9 +15,12 @@
 # package org.allbinary.data.tables.user.quoterequest
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 from ab.org.allbinary.data.tables.user.quoterequest.QuoteRequestEntityInterface import QuoteRequestEntityInterface
@@ -44,6 +47,7 @@ class QuoteRequestEntity(object):
         self.setTableName(self.tableName)
     
 
+    @java_hints(values="BasicArrayList")
     def insert(self, values):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -58,6 +62,7 @@ class QuoteRequestEntity(object):
     
 
     # throws Exception
+    @java_hints(userName="str", id="int")
     def get(self, userName, id):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.quoterequest.QuoteRequestData import QuoteRequestData
@@ -66,7 +71,7 @@ class QuoteRequestEntity(object):
         from ab.org.allbinary.logic.StdUtil import StdUtil
         row = StdUtil.getInstance().createHashMap()
         row.put(UserData.USERNAME, userName)
-        row.put(QuoteRequestData.getInstance().ID, unicode(id))
+        row.put(QuoteRequestData.getInstance().ID, java_str(id))
         quoteRequestHashMap = java_super_call(super(QuoteRequestEntity, self), "getRow", row)
         if quoteRequestHashMap is not None:
             return QuoteRequest(quoteRequestHashMap)
@@ -74,6 +79,7 @@ class QuoteRequestEntity(object):
             return None
     
 
+    @java_hints(userName="str")
     def getIds(self, userName):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.business.quoterequest.QuoteRequestData import QuoteRequestData
@@ -81,6 +87,7 @@ class QuoteRequestEntity(object):
         return java_super_call(super(QuoteRequestEntity, self), "getColumnWhere", QuoteRequestData.getInstance().ID, UserData.USERNAME, userName)
     
 
+    @java_hints(key="str", value="str")
     def deleteWhere(self, key, value):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
@@ -129,10 +136,11 @@ class QuoteRequestEntity(object):
     
 
     def dropTable(self):
-        result = unicode(java_super_call(super(QuoteRequestEntity, self), "dropTable"))
+        result = java_new_string(java_super_call(super(QuoteRequestEntity, self), "dropTable"))
         return result
     
 
+    @java_hints(userName="str", updatedValues="HashMap")
     def update(self, userName, updatedValues):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.user.UserData import UserData

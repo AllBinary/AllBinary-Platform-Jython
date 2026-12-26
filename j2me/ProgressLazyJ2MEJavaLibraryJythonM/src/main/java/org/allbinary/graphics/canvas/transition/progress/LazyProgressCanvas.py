@@ -15,9 +15,11 @@
 # package org.allbinary.graphics.canvas.transition.progress
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.graphics.canvas.transition.progress.ProgressCanvas import ProgressCanvas
 
 
@@ -25,6 +27,7 @@ from ab.org.allbinary.graphics.canvas.transition.progress.ProgressCanvas import 
 class LazyProgressCanvas(ProgressCanvas):
     
 
+    @java_hints(title="str", backgroundBasicColor="BasicColor", foregroundBasicColor="BasicColor")
     def __init__(self, title, backgroundBasicColor, foregroundBasicColor):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         super(LazyProgressCanvas, self).__init__(title, backgroundBasicColor, foregroundBasicColor)
@@ -59,7 +62,7 @@ class LazyProgressCanvas(ProgressCanvas):
     
 
     def endIfPaintedSinceStart(self):
-        if self.paintable == self.GAUGE_PAINTABLE and self.hasPainted:
+        if self.paintable is self.GAUGE_PAINTABLE and self.hasPainted:
             self.endFromInitialLazyLoadingComplete()
 # from org.allbinary.canvas.Processor import Processor
 # from org.allbinary.graphics.color.BasicColor import BasicColor

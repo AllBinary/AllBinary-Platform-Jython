@@ -15,7 +15,9 @@
 # package org.allbinary.android.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -23,6 +25,7 @@ class VirtualKeyboard(object):
     NULL_VIRTUAL_KEYBOARD = None
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -30,6 +33,7 @@ class VirtualKeyboard(object):
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     
 
+    @java_hints(virtualKeyboardEvent="VirtualKeyboardEvent")
     def onVirtualKeyboardEvent(self, virtualKeyboardEvent):
         from ab.org.allbinary.input.event.VirtualKeyboardEvent import VirtualKeyboardEvent
         pass

@@ -15,8 +15,11 @@
 # package org.allbinary.game.score.remote
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.score.HighScores import HighScores
@@ -45,6 +48,7 @@ class RemoteHighScores(HighScores):
         self.ASCENDING = "ASCENDING"
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", softwareInformation="SoftwareInformation", gameInfo="GameInfo", heading="str", columnTwoHeading="str", ascending="bool", preload="bool")
     def __init__(self, abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, ascending, preload):
         RemoteHighScores._java_defaults(self)
         from ab.org.allbinary.game.score.remote.RemoteHighScoresProcessorFactory import RemoteHighScoresProcessorFactory
@@ -61,11 +65,13 @@ class RemoteHighScores(HighScores):
     
 
     @staticmethod
+    @java_hints(abeClientInformation="AbeClientInformationInterface", softwareInformation="SoftwareInformation", gameInfo="GameInfo", heading="str", columnTwoHeading="str", isAscending="bool")
     def getInstance(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending):
         with RemoteHighScores._lock:
             return RemoteHighScores._getInstance_unlocked(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending)
 
     @staticmethod
+    @java_hints(abeClientInformation="AbeClientInformationInterface", softwareInformation="SoftwareInformation", gameInfo="GameInfo", heading="str", columnTwoHeading="str", isAscending="bool")
     def _getInstance_unlocked(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending):
         from ab.org.allbinary.game.GameInfo import GameInfo
         from ab.org.allbinary.logic.system.SoftwareInformation import SoftwareInformation
@@ -74,11 +80,13 @@ class RemoteHighScores(HighScores):
     
 
     @staticmethod
+    @java_hints(abeClientInformation="AbeClientInformationInterface", softwareInformation="SoftwareInformation", gameInfo="GameInfo", heading="str", columnTwoHeading="str", isAscending="bool", preload="bool")
     def getInstancePreload(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, preload):
         with RemoteHighScores._lock:
             return RemoteHighScores._getInstancePreload_unlocked(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, preload)
 
     @staticmethod
+    @java_hints(abeClientInformation="AbeClientInformationInterface", softwareInformation="SoftwareInformation", gameInfo="GameInfo", heading="str", columnTwoHeading="str", isAscending="bool", preload="bool")
     def _getInstancePreload_unlocked(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, preload):
         from ab.org.allbinary.game.GameInfo import GameInfo
         from ab.org.allbinary.game.score.RemoteErrorHighScoresSingletonFactory import RemoteErrorHighScoresSingletonFactory
@@ -99,12 +107,14 @@ class RemoteHighScores(HighScores):
             return RemoteErrorHighScoresSingletonFactory.getInstance()
     
 
+    @java_hints(newHighScore="HighScore")
     def addHighScore(self, newHighScore):
         from ab.org.allbinary.game.score.remote.RemoteHighScoresSubmissionProcessorFactory import RemoteHighScoresSubmissionProcessorFactory
         from ab.org.allbinary.game.score.HighScore import HighScore
         RemoteHighScoresSubmissionProcessorFactory.getInstance().process(self, self.abeClientInformation, newHighScore)
     
 
+    @java_hints(hashtable="ABHashtable[object, object]")
     def update(self, hashtable):
         from ab.org.allbinary.game.score.remote.RemoteHighScoresData import RemoteHighScoresData
         from ab.java.util.Enumeration import Enumeration
@@ -132,9 +142,10 @@ class RemoteHighScores(HighScores):
             nextElement = None
             while self.enumerationUtil.hasMoreElements(enumeration):
                 nextElement = self.enumerationUtil.nextElement(enumeration)
-                self.logUtil.putF(NEXT_ELEMENT + unicode(nextElement), self, commonStrings.PROCESS)
+                self.logUtil.putF((NEXT_ELEMENT if NEXT_ELEMENT is not None else "null") + java_str(nextElement), self, commonStrings.PROCESS)
     
 
+    @java_hints(ascending="bool")
     def setAscending(self, ascending):
         self.ascending = ascending
     

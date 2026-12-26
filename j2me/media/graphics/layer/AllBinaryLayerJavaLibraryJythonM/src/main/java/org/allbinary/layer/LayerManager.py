@@ -3,9 +3,11 @@
 # package org.allbinary.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 
 
@@ -28,17 +30,20 @@ class LayerManager(object):
         self.anyType = SynchObject()
     
 
+    @java_hints(layerManagerLogging="LayerManagerLoggingBase")
     def __init__(self, layerManagerLogging):
         LayerManager._init_fields(self)
         self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
         self.layerManagerLogging = layerManagerLogging
     
 
+    @java_hints(layerInterface="AllBinaryLayer")
     def contains(self, layerInterface):
         return self.list_.contains(layerInterface)
     
 
     # throws Exception
+    @java_hints(layerInterface="AllBinaryLayer")
     def update(self, layerInterface):
         had = self.list_.remove(layerInterface)
         if had:
@@ -53,6 +58,7 @@ class LayerManager(object):
     
 
     # throws Exception
+    @java_hints(layerInterface="AllBinaryLayer")
     def insert(self, layerInterface):
         nextLayerInterface = None
         size = self.list_.size()
@@ -65,18 +71,21 @@ class LayerManager(object):
     
 
     # throws Exception
+    @java_hints(layerInterface="AllBinaryLayer")
     def append(self, layerInterface):
         self.layerManagerLogging.append(layerInterface)
         self.list_.add(layerInterface)
     
 
     # throws Exception
+    @java_hints(layerInterface="AllBinaryLayer", index="int")
     def appendAt(self, layerInterface, index):
         self.layerManagerLogging.appendAt(layerInterface, index)
         self.list_.addAt(index, layerInterface)
     
 
     # throws Exception
+    @java_hints(layerInterface="AllBinaryLayer")
     def remove(self, layerInterface):
         with java_monitor(self.anyType):
             self.layerManagerLogging.remove(layerInterface)
@@ -84,6 +93,7 @@ class LayerManager(object):
             self.layerManagerLogging.removeResult(self, layerInterface, result)
     
 
+    @java_hints(index="int")
     def getLayerAt(self, index):
         return self.list_.objectArray[index]
     
@@ -101,14 +111,13 @@ class LayerManager(object):
             self.tsUtil.gc()
     
 
+    @java_hints(g="Graphics", x="int", y="int")
     def paint(self, g, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         with java_monitor(self.anyType):
             comp = None
             index = self.list_.size()
-            while True:
-                index = index - 1
-                if not (index >= 0): break
+            while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
                 comp = self.list_.objectArray[index]
                 if comp is not None and java_predicate(comp, "isVisible"):
                     comp.paint(g)

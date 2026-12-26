@@ -15,7 +15,10 @@
 # package admin.taghelpers
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class MultipartRequestParamForwardHelper(object):
@@ -30,6 +33,7 @@ class MultipartRequestParamForwardHelper(object):
         if "paramVector" not in vars(self): self.paramVector = None
     
 
+    @java_hints(parentHelperTag="HelperTag", page="str", command="str", paramVector="BasicArrayList", pageContext="PageContext")
     def __init__(self, parentHelperTag, page, command, paramVector, pageContext):
         from ab.admin.taghelpers.InventoryItemViewParentTagHelper import InventoryItemViewParentTagHelper
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -91,7 +95,7 @@ class MultipartRequestParamForwardHelper(object):
         from ab.org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
         hashMap = self.requestMapInterface.getRequestHashMap()
         requestCommand = hashMap.get(GLOBALS2.ADMINCOMMAND)
-        if StringValidationUtil.getInstance().isEmpty(self.command) or (not (StringValidationUtil.getInstance().isEmpty(requestCommand)) and ((self.command > requestCommand) - (self.command < requestCommand)) == 0):
+        if StringValidationUtil.getInstance().isEmpty(self.command) or (not (StringValidationUtil.getInstance().isEmpty(requestCommand)) and java_compare_to(self.command, requestCommand) == 0):
             return True
         return False
 # from java.util.HashMap import HashMap

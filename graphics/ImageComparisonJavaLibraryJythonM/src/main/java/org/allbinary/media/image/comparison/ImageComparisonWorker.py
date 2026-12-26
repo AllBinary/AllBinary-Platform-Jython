@@ -15,8 +15,11 @@
 # package org.allbinary.media.image.comparison
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.input.media.image.capture.CapturedImageWorkerResultsListener import CapturedImageWorkerResultsListener
@@ -49,6 +52,7 @@ class ImageComparisonWorker(object):
         if "index2" not in vars(self): self.index2 = 0
     
 
+    @java_hints(imageComparatorConstraintsInterface="ImageComparatorConstraintsInterface")
     def __init__(self, imageComparatorConstraintsInterface):
         ImageComparisonWorker._java_defaults(self)
         from ab.org.allbinary.media.image.comparison.ImageComparator import ImageComparator
@@ -66,18 +70,22 @@ class ImageComparisonWorker(object):
         return self.running
     
 
+    @java_hints(running="bool")
     def setRunning(self, running):
         with self._lock:
             return ImageComparisonWorker.__dict__["_setRunning_unlocked"].__get__(self, ImageComparisonWorker)(running)
 
+    @java_hints(running="bool")
     def _setRunning_unlocked(self, running):
         self.running = running
     
 
+    @java_hints(capturedImageWorkerResultsEvent="CapturedImageWorkerResultsEvent")
     def onCaptureEvent(self, capturedImageWorkerResultsEvent):
         with self._lock:
             return ImageComparisonWorker.__dict__["_onCaptureEvent_unlocked"].__get__(self, ImageComparisonWorker)(capturedImageWorkerResultsEvent)
 
+    @java_hints(capturedImageWorkerResultsEvent="CapturedImageWorkerResultsEvent")
     def _onCaptureEvent_unlocked(self, capturedImageWorkerResultsEvent):
         from ab.org.allbinary.input.media.image.capture.CapturedImageWorkerResultsEvent import CapturedImageWorkerResultsEvent
         self.bufferedImageVector.add(capturedImageWorkerResultsEvent)
@@ -85,10 +93,12 @@ class ImageComparisonWorker(object):
             self.run()
     
 
+    @java_hints(allBinaryEventObject="AllBinaryEventObject")
     def onEvent(self, allBinaryEventObject):
         with self._lock:
             return ImageComparisonWorker.__dict__["_onEvent_unlocked"].__get__(self, ImageComparisonWorker)(allBinaryEventObject)
 
+    @java_hints(allBinaryEventObject="AllBinaryEventObject")
     def _onEvent_unlocked(self, allBinaryEventObject):
         from ab.org.allbinary.input.media.image.capture.CapturedImageWorkerResultsEvent import CapturedImageWorkerResultsEvent
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -122,7 +132,7 @@ class ImageComparisonWorker(object):
                 else:
                     self.logUtil.putF("An Image Was Not Valid: Image Worker Event Processing terminated", self, self.commonStrings.RUN)
             self.bufferedImageVector.remove(0)
-            self.index2 += 1
+            self.index2 = self.index2 + 1 if self.index2 != 2147483647 else -2147483648
             message = unicode(StringMaker().append("Frame: ").appendint(self.index2).append(CommonLabels.getInstance().ELAPSED).appendlong(int(timeHelper.getElapsedTNT())))
             self.logUtil.putF(message, self, self.commonStrings.RUN)
             self.setRunning(False)

@@ -18,6 +18,7 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.tags.StoreValidationTransformTag import StoreValidationTransformTag
 
 
@@ -56,8 +57,8 @@ class InventoryTag(StoreValidationTransformTag):
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, "search()", e)
             try:
-                self.pageContext.getOut().print_(error + "<br>")
-                self.pageContext.getOut().print_("Exception: " + unicode(e) + "<br>")
+                self.pageContext.getOut().print_((error if error is not None else "null") + "<br>")
+                self.pageContext.getOut().print_("Exception: " + java_str(e) + "<br>")
             except Exception as e2:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LICENSINGERROR):
                     self.logUtil.put("Exception in Exception Handling", self, "search()", e)
@@ -82,8 +83,8 @@ class InventoryTag(StoreValidationTransformTag):
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, "viewSummary()", e)
             try:
-                self.pageContext.getOut().print_(error + "<br>")
-                self.pageContext.getOut().print_("Exception: " + unicode(e) + "<br>")
+                self.pageContext.getOut().print_((error if error is not None else "null") + "<br>")
+                self.pageContext.getOut().print_("Exception: " + java_str(e) + "<br>")
             except Exception as e2:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LICENSINGERROR):
                     self.logUtil.put("Exception in Exception Handling", self, "viewSummary())", e)
@@ -96,22 +97,22 @@ class InventoryTag(StoreValidationTransformTag):
         from ab.org.allbinary.globals.GLOBALS2 import GLOBALS2
         try:
             if self.getCommand() is not None:
-                if self.getCommand().compareTo(GLOBALS2.SEARCH) == 0:
+                if java_compare_to(self.getCommand(), GLOBALS2.SEARCH) == 0:
                     self.setName("Basic Search Inventory View")
                     self.setObjectFile("views.generic.inventory.AutoSearchValidationInventoryView")
                     self.search()
                     return self.EVAL_BODY_INCLUDE
-                elif self.getCommand().compareTo(GLOBALS2.VIEWSUMMARY) == 0:
+                elif java_compare_to(self.getCommand(), GLOBALS2.VIEWSUMMARY) == 0:
                     self.setName("Basic Inventory View")
                     self.setObjectFile("views.generic.inventory.AutoValidationInventoryView")
                     self.viewSummary()
                     return self.EVAL_BODY_INCLUDE
-                elif self.getCommand().compareTo(GLOBALS2.VIEW) == 0:
+                elif java_compare_to(self.getCommand(), GLOBALS2.VIEW) == 0:
                     self.setName("Basic Inventory View")
                     self.setObjectFile("views.generic.inventory.AutoValidationInventoryView")
                     return java_super_call(super(InventoryTag, self), "doStartTag")
                 else:
-                    raise Exception("No Such View Command: " + unicode(self.getCommand()))
+                    raise Exception("No Such View Command: " + (_js if [_js for _js in (self.getCommand(),)][0] is not None else "null"))
             raise Exception("Command Null")
         except LicensingException as e:
             AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)

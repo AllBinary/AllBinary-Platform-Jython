@@ -15,9 +15,11 @@
 # package org.allbinary.media.graphics.geography.map.event
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
@@ -46,6 +48,7 @@ class GeographicMapCellPositionEventHandler(BasicEventHandler):
         GeographicMapCellPositionEventHandler._init_fields(self)
     
 
+    @java_hints(miniMapLayer="MiniMapLayer")
     def addListener(self, miniMapLayer):
         from ab.org.allbinary.game.layer.geographic.map.MiniMapLayer import MiniMapLayer
         if not (self.list_.contains(miniMapLayer)):
@@ -57,6 +60,7 @@ class GeographicMapCellPositionEventHandler(BasicEventHandler):
         java_super_call(super(GeographicMapCellPositionEventHandler, self), "removeAllListeners")
     
 
+    @java_hints(eventListenerInterface="EventListenerInterface")
     def removeListener(self, eventListenerInterface):
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
         self.list_.remove(eventListenerInterface)
@@ -64,14 +68,13 @@ class GeographicMapCellPositionEventHandler(BasicEventHandler):
     
 
     # throws Exception
+    @java_hints(eventObject="AllBinaryEventObject")
     def fireEvent(self, eventObject):
         from ab.org.allbinary.game.layer.geographic.map.MiniMapLayer import MiniMapLayer
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         from ab.org.allbinary.logic.util.event.EventStrings import EventStrings
         index = self.list_.size()
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             try:
                 miniMapLayer = self.list_.get(index)
                 miniMapLayer.onGeographicMapCellPositionEvent(eventObject)
@@ -81,10 +84,12 @@ class GeographicMapCellPositionEventHandler(BasicEventHandler):
     
 
     # throws Exception
+    @java_hints(eventObject="AllBinaryEventObject")
     def fireRemoveEvent(self, eventObject):
         with self._lock:
             return GeographicMapCellPositionEventHandler.__dict__["_fireRemoveEvent_unlocked"].__get__(self, GeographicMapCellPositionEventHandler)(eventObject)
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def _fireRemoveEvent_unlocked(self, eventObject):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.game.layer.geographic.map.MiniMapLayer import MiniMapLayer
@@ -93,9 +98,7 @@ class GeographicMapCellPositionEventHandler(BasicEventHandler):
         from ab.org.allbinary.logic.util.event.EventStrings import EventStrings
         list_ = self.eventListenerInterfaceList
         index = self.list_.size()
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             try:
                 miniMapLayer = self.list_.get(index)
                 miniMapLayer.onRemoveGeographicMapCellPositionEvent(eventObject)
@@ -114,6 +117,7 @@ class GeographicMapCellPositionEventHandler(BasicEventHandler):
     
 
     # throws Exception
+    @java_hints(eventObject="AllBinaryEventObject", eventListenerInterface="EventListenerInterface")
     def process(self, eventObject, eventListenerInterface):
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface

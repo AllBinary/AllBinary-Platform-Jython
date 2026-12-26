@@ -15,10 +15,12 @@
 # package org.allbinary.game.layer.hud.basic
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.graphics.hud.BasicHud import BasicHud
 
 
@@ -50,6 +52,7 @@ class VelocityWidget(BasicHud):
         self.offset2 = 0
     
 
+    @java_hints(powerOfTenVelocity="int", location="int", direction="int", basicColor="BasicColor")
     def __init__(self, powerOfTenVelocity, location, direction, basicColor):
         VelocityWidget._java_defaults(self)
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
@@ -63,6 +66,7 @@ class VelocityWidget(BasicHud):
         self.updateMaxHeight = 14
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -79,10 +83,12 @@ class VelocityWidget(BasicHud):
         return self.velocity
     
 
+    @java_hints(value="int")
     def add(self, value):
-        self.set(self.velocity + value)
+        self.set((_jw if [_jw for _jw in (self.velocity + value,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
+    @java_hints(value="int")
     def set(self, value):
         from ab.org.allbinary.graphics.opengles.OpenGLFeatureUtil import OpenGLFeatureUtil
         lastVelocity = self.velocity
@@ -90,7 +96,7 @@ class VelocityWidget(BasicHud):
         if self.velocity > self.maxVelocity:
             self.velocity = 0
         if lastVelocity != self.velocity:
-            self.string = self.primitiveLongUtil.getCharArray(self.velocity * 18)
+            self.string = self.primitiveLongUtil.getCharArray((_jw if [_jw for _jw in (self.velocity * 18,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             if java_predicate(OpenGLFeatureUtil.getInstance(), "isAnyThreed"):
                 self.totalDigits = self.primitiveLongUtil.getCurrentTotalDigits() + 1
             else:
@@ -98,10 +104,12 @@ class VelocityWidget(BasicHud):
             self.myFontProcessor = self.updateMyFontProcessor
     
 
+    @java_hints(value="int")
     def reduce(self, value):
-        self.set(self.velocity - value)
+        self.set((_jw if [_jw for _jw in (self.velocity - value,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         java_super_call(super(VelocityWidget, self), "paintDXY", graphics, self.string, 0, self.totalDigits, self.KILOMETERS_PER_HOUR_STR, 0, self.totalChars, self.offset2, self.offset)

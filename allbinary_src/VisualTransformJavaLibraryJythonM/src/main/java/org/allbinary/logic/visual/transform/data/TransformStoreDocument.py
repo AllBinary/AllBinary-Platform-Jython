@@ -15,8 +15,10 @@
 # package org.allbinary.logic.visual.transform.data
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.logic.visual.transform.data.TransformHttpRequestDocument import TransformHttpRequestDocument
 
 
@@ -36,6 +38,7 @@ class TransformStoreDocument(TransformHttpRequestDocument):
             TransformStoreDocument._constructor1(self, *args)
     
 
+    @java_hints(pageContext="PageContext", weblisketSession="WeblisketSession")
     def _constructor2(self, pageContext, weblisketSession):
         TransformStoreDocument._java_defaults(self)
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontViewFactory import StoreFrontViewFactory
@@ -48,7 +51,7 @@ class TransformStoreDocument(TransformHttpRequestDocument):
         try:
             storeName = weblisketSession.getStoreName()
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Using Session StoreName: " + storeName, self, self.commonStrings.CONSTRUCTOR)
+                self.logUtil.putF("Using Session StoreName: " + (storeName if storeName is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
             self.getBaseNode().appendChild(StoreFrontViewFactory.getInstance(storeName).toXmlNode(self.getDoc()))
             self.getBaseNode().appendChild(RequestParams(pageContext.getRequest()).toXmlNode(self.getDoc()))
         except Exception as e:
@@ -57,6 +60,7 @@ class TransformStoreDocument(TransformHttpRequestDocument):
             raise e
     
 
+    @java_hints(searchRequest="SearchRequest")
     def _constructor1(self, searchRequest):
         TransformStoreDocument._java_defaults(self)
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontViewFactory import StoreFrontViewFactory

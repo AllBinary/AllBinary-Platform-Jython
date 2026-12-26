@@ -15,7 +15,9 @@
 # package org.allbinary.graphics.color
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -24,7 +26,7 @@ class BasicColorUtil(object):
 
     def _init_fields(self):
         self.ZERO_ARRAY = [None] * (0)
-        self.ALPHA = 0xFF000000
+        self.ALPHA = (0xFF000000 - 0x100000000)
         self.isAlpha = True
         self.ffOpaque = True
 
@@ -37,6 +39,7 @@ class BasicColorUtil(object):
         return BasicColorUtil.instance
     
 
+    @java_hints(red="int", green="int", blue="int")
     def getRGB(self, red, green, blue):
         value = 0
         if self.isAlpha:
@@ -48,16 +51,19 @@ class BasicColorUtil(object):
         return value
     
 
+    @java_hints(alphaValue="int", r="int", g="int", b="int")
     def getARGB(self, alphaValue, r, g, b):
-        return ((((((alphaValue) << ((24) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & self.ALPHA) + ((((((r) << ((16) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & 0x00FF0000) + ((((((g) << ((8) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & 0x0000FF00) + (b & 0x000000FF)
+        return (_jw if [_jw for _jw in (((((((alphaValue) << ((24) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & self.ALPHA) + ((((((r) << ((16) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & 0x00FF0000) + ((((((g) << ((8) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & 0x0000FF00) + (b & 0x000000FF),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
+    @java_hints(alphaValue="int", color="int")
     def get(self, alphaValue, color):
-        return ((((((alphaValue) << ((24) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & self.ALPHA) + color
+        return (_jw if [_jw for _jw in (((((((alphaValue) << ((24) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & self.ALPHA) + color,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
+    @java_hints(color="int")
     def invert(self, color):
-        return (0xFFFFFF - color) | self.ALPHA
+        return ((_jw if [_jw for _jw in (0xFFFFFF - color,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) | self.ALPHA
 
 
 def _BasicColorUtil_instance():

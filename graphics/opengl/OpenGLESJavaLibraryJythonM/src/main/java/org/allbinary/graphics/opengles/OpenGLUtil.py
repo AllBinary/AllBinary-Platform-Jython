@@ -3,8 +3,11 @@
 # package org.allbinary.graphics.opengles
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaMonitor import java_monitor, java_wait
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -44,6 +47,7 @@ class OpenGLUtil(object):
         return OpenGLUtil.instance
     
 
+    @java_hints(gl="GL10")
     def onSurfaceCreated_j1(self, gl):
         from ab.org.allbinary.graphics.opengles.OpenGLCapabilities import OpenGLCapabilities
         from ab.javax.microedition.khronos.opengles.GL10 import GL10
@@ -52,11 +56,12 @@ class OpenGLUtil(object):
         try:
             if not (self.created):
                 self.created = True
-                PreLogUtil.put(unicode(CommonLabels.getInstance().START_LABEL) + unicode(OpenGLCapabilities.getInstance()), self, self.renderStrings.ON_SURFACE_CREATED)
+                PreLogUtil.put((_js if [_js for _js in (CommonLabels.getInstance().START_LABEL,)][0] is not None else "null") + (_js if [_js for _js in (unicode(OpenGLCapabilities.getInstance()),)][0] is not None else "null"), self, self.renderStrings.ON_SURFACE_CREATED)
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.renderStrings.ON_SURFACE_CREATED, e)
     
 
+    @java_hints(gl="GL10", loadTextures="LoadTextures")
     def onSurfaceCreated_j2(self, gl, loadTextures):
         from ab.org.allbinary.graphics.opengles.OpenGLLogUtil import OpenGLLogUtil
         from ab.javax.microedition.khronos.opengles.GL10 import GL10
@@ -74,6 +79,7 @@ class OpenGLUtil(object):
     
 
     # throws Exception
+    @java_hints(gl="GL10", graphics="OpenGLESGraphics")
     def onSurfaceChanged(self, gl, graphics):
         from ab.javax.microedition.khronos.opengles.GL10 import GL10
         from ab.org.allbinary.device.OpenGLESGraphics import OpenGLESGraphics
@@ -92,10 +98,11 @@ class OpenGLUtil(object):
         self.set(gl)
     
 
+    @java_hints(image="Image")
     def addImage(self, image):
         from ab.javax.microedition.lcdui.Image import Image
         encapsulateImage = self.preResourceImageUtil.encapsulate(image)
-        if encapsulateImage != image:
+        if encapsulateImage is not image:
             with java_monitor(self.anyType):
                 self.list_.add(encapsulateImage)
             return encapsulateImage
@@ -107,6 +114,7 @@ class OpenGLUtil(object):
             self.list_.clear()
     
 
+    @java_hints(runnable="object")
     def addRunnable(self, runnable):
         with java_monitor(self.lockObject):
             if not (self.runnableList.contains(runnable)):
@@ -125,6 +133,7 @@ class OpenGLUtil(object):
     
 
     # throws Exception
+    @java_hints(gl="GL10")
     def set(self, gl):
         from ab.javax.microedition.khronos.opengles.GL10 import GL10
         from ab.org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage

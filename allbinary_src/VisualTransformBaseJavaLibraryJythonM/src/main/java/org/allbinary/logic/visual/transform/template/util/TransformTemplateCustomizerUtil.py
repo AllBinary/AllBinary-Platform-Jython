@@ -15,7 +15,9 @@
 # package org.allbinary.logic.visual.transform.template.util
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -50,16 +52,17 @@ class TransformTemplateCustomizerUtil(object):
         TransformTemplateCustomizerUtil._init_fields(self)
         commonStrings = CommonStrings.getInstance()
         SPACE = CommonSeps.getInstance().SPACE
-        self.CUSTOMIZER_NAME = SPACE + unicode(CustomizerTransformInfoData.NAME)
-        self.BODY_VIEWNAMEKEY = SPACE + unicode(BodyData.getInstance().VIEWNAMEKEY)
-        self.TITLE_VIEWNAMEKEY = SPACE + unicode(TitleData.getInstance().VIEWNAMEKEY)
-        self.GLOBALS_NEW = unicode(GLOBALS2.NEW) + SPACE
-        self.GLOBALS_INSERT = unicode(commonStrings.INSERT) + SPACE
-        self.GLOBALS_DELETE = unicode(commonStrings.DELETE) + SPACE
-        self.GLOBALS_EDIT = unicode(GLOBALS2.EDIT) + SPACE
-        self.GLOBALS_UPDATE = unicode(commonStrings.UPDATE) + SPACE
+        self.CUSTOMIZER_NAME = (SPACE if SPACE is not None else "null") + (CustomizerTransformInfoData.NAME if CustomizerTransformInfoData.NAME is not None else "null")
+        self.BODY_VIEWNAMEKEY = (SPACE if SPACE is not None else "null") + (_js if [_js for _js in (BodyData.getInstance().VIEWNAMEKEY,)][0] is not None else "null")
+        self.TITLE_VIEWNAMEKEY = (SPACE if SPACE is not None else "null") + (_js if [_js for _js in (TitleData.getInstance().VIEWNAMEKEY,)][0] is not None else "null")
+        self.GLOBALS_NEW = (GLOBALS2.NEW if GLOBALS2.NEW is not None else "null") + (SPACE if SPACE is not None else "null")
+        self.GLOBALS_INSERT = (commonStrings.INSERT if commonStrings.INSERT is not None else "null") + (SPACE if SPACE is not None else "null")
+        self.GLOBALS_DELETE = (commonStrings.DELETE if commonStrings.DELETE is not None else "null") + (SPACE if SPACE is not None else "null")
+        self.GLOBALS_EDIT = (GLOBALS2.EDIT if GLOBALS2.EDIT is not None else "null") + (SPACE if SPACE is not None else "null")
+        self.GLOBALS_UPDATE = (commonStrings.UPDATE if commonStrings.UPDATE is not None else "null") + (SPACE if SPACE is not None else "null")
     
 
+    @java_hints(viewName="str", storeName="str")
     def getPageNameHack(self, viewName, storeName):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.StdUtil import StdUtil
@@ -71,8 +74,8 @@ class TransformTemplateCustomizerUtil(object):
         SPACE = CommonSeps.getInstance().SPACE
         ONE_EMPTY_STRING_ARRAY = StringUtil.getInstance().ONE_EMPTY_STRING_ARRAY
         hashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put([viewName + SPACE], ONE_EMPTY_STRING_ARRAY)
-        hashMap.put([storeName + SPACE], ONE_EMPTY_STRING_ARRAY)
+        hashMap.put([(viewName if viewName is not None else "null") + (SPACE if SPACE is not None else "null")], ONE_EMPTY_STRING_ARRAY)
+        hashMap.put([(storeName if storeName is not None else "null") + (SPACE if SPACE is not None else "null")], ONE_EMPTY_STRING_ARRAY)
         hashMap.put([self.CUSTOMIZER_NAME], ONE_EMPTY_STRING_ARRAY)
         hashMap.put([self.BODY_VIEWNAMEKEY], ONE_EMPTY_STRING_ARRAY)
         hashMap.put([self.TITLE_VIEWNAMEKEY], ONE_EMPTY_STRING_ARRAY)
@@ -84,7 +87,7 @@ class TransformTemplateCustomizerUtil(object):
         replace = None
         rootViewName = replace.all(viewName)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("RootViewName for ObjectConfig: " + rootViewName, self, "getPageNameHack")
+            self.logUtil.putF("RootViewName for ObjectConfig: " + (rootViewName if rootViewName is not None else "null"), self, "getPageNameHack")
         return rootViewName
 # from java.util.HashMap import HashMap
 # from org.allbinary.globals.GLOBALS2 import GLOBALS2

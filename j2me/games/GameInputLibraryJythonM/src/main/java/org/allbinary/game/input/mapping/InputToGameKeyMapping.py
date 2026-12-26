@@ -15,9 +15,12 @@
 # package org.allbinary.game.input.mapping
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.input.mapping.InputMapping import InputMapping
 
@@ -44,7 +47,7 @@ class InputToGameKeyMapping(InputMapping):
     @staticmethod
     def getNullInstance():
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if InputToGameKeyMapping.instance == NullUtil.getInstance().NULL_OBJECT:
+        if InputToGameKeyMapping.instance is NullUtil.getInstance().NULL_OBJECT:
             InputToGameKeyMapping.instance = InputToGameKeyMapping()
         return InputToGameKeyMapping.instance
     
@@ -58,7 +61,7 @@ class InputToGameKeyMapping(InputMapping):
     
 
     def clear(self):
-        for index in range(len(self.platformToGameKeyMapping) - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (len(self.platformToGameKeyMapping) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             self.platformToGameKeyMapping[index] = self.gameKeyFactory.NONE
     
 
@@ -67,28 +70,32 @@ class InputToGameKeyMapping(InputMapping):
         self.clear()
     
 
+    @java_hints(inputToGameKeyMapping="InputToGameKeyMapping")
     def addMapping(self, inputToGameKeyMapping):
         from ab.org.allbinary.game.input.Input import Input
-        for index in range(inputToGameKeyMapping.getMaxMappable() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (inputToGameKeyMapping.getMaxMappable() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             input = inputToGameKeyMapping.getInstance(index)
-            if input != self.gameKeyFactory.NONE:
+            if input is not self.gameKeyFactory.NONE:
                 self.addAll(input, inputToGameKeyMapping.getMappedInput(input))
     
 
+    @java_hints(input="Input", list_="BasicArrayList")
     def addAll(self, input, list_):
         from ab.org.allbinary.game.input.Input import Input
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
-        for index in range(list_.size() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (list_.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             mappedToInput = list_.objectArray[index]
             self.add(input, mappedToInput)
     
 
+    @java_hints(input="Input", mappedToInput="Input")
     def add(self, input, mappedToInput):
         from ab.org.allbinary.game.input.Input import Input
         java_super_call(super(InputToGameKeyMapping, self), "add", input, mappedToInput)
         self.set(input, mappedToInput)
     
 
+    @java_hints(input="Input", mappedToInput="Input")
     def remove(self, input, mappedToInput):
         from ab.org.allbinary.game.input.Input import Input
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -99,6 +106,7 @@ class InputToGameKeyMapping(InputMapping):
         self.set(input, self.gameKeyFactory.NONE)
     
 
+    @java_hints(input="Input", mappedToInput="Input")
     def set(self, input, mappedToInput):
         from ab.org.allbinary.game.input.GameKey import GameKey
         from ab.org.allbinary.game.input.Input import Input
@@ -111,6 +119,7 @@ class InputToGameKeyMapping(InputMapping):
         return len(self.platformToGameKeyMapping)
     
 
+    @java_hints(id="int")
     def getReverseInstance(self, id):
         from ab.org.allbinary.game.input.Input import Input
         from ab.org.allbinary.game.input.InputFactory import InputFactory
@@ -127,6 +136,7 @@ class InputToGameKeyMapping(InputMapping):
     
 
     # throws Exception
+    @java_hints(canvas="Canvas", gameKey="GameKey")
     def initGameKey(self, canvas, gameKey):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         from ab.org.allbinary.game.input.GameKey import GameKey
@@ -134,30 +144,30 @@ class InputToGameKeyMapping(InputMapping):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonSeps import CommonSeps
         key = canvas.getKeyCode(gameKey.getId())
-        if key < 0 and -key < len(self.negativePlatformToGameKeyMapping):
-            self.negativePlatformToGameKeyMapping[-key] = gameKey
+        if key < 0 and (_jw if [_jw for _jw in (-key,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < len(self.negativePlatformToGameKeyMapping):
+            self.negativePlatformToGameKeyMapping[(_jw if [_jw for _jw in (-key,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] = gameKey
         elif key > 0:
-            if self.platformToGameKeyMapping[key] == self.gameKeyFactory.NONE:
+            if self.platformToGameKeyMapping[key] is self.gameKeyFactory.NONE:
                 self.platformToGameKeyMapping[key] = gameKey
         else:
             PreLogUtil.putOE(unicode(StringMaker().append(unicode(gameKey)).append(CommonSeps.getInstance().COLON_SEP).appendint(key)), self, self.commonStrings.INIT, Exception())
     
 
     # throws Exception
+    @java_hints(canvas="Canvas")
     def getSmallestCanvasGameKeyCode(self, canvas):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         nextKey = 0
         smallestKey = 0
         index = len(self.mappedGameKeys)
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             nextKey = canvas.getKeyCode(self.mappedGameKeys[index].getId())
             if nextKey < smallestKey:
                 smallestKey = nextKey
         return smallestKey
     
 
+    @java_hints(canvas="Canvas")
     def init(self, canvas):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         from ab.org.allbinary.game.input.GameKey import GameKey
@@ -165,42 +175,40 @@ class InputToGameKeyMapping(InputMapping):
             negativePlatformToGameKeyMapping = [None] * (0)
             smallestKey = self.getSmallestCanvasGameKeyCode(canvas)
             if smallestKey < 0:
-                smallestKey -= 1
+                smallestKey = smallestKey - 1 if smallestKey != -2147483648 else 2147483647
                 if smallestKey < -256:
                     smallestKey = -256
-                negativePlatformToGameKeyMapping = [None] * (-smallestKey)
+                negativePlatformToGameKeyMapping = [None] * (((((-smallestKey) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 index = len(negativePlatformToGameKeyMapping)
-                while True:
-                    index = index - 1
-                    if not (index >= 0): break
+                while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
                     negativePlatformToGameKeyMapping[index] = self.gameKeyFactory.NONE
                 self.negativePlatformToGameKeyMapping = negativePlatformToGameKeyMapping
             index = len(self.mappedGameKeys)
-            while True:
-                index = index - 1
-                if not (index >= 0): break
+            while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
                 self.initGameKey(canvas, self.mappedGameKeys[index])
         except BaseException as t:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, t)
     
 
+    @java_hints(canvas="Canvas", id="int")
     def getInstanceForCanvas(self, canvas, id):
         from ab.javax.microedition.lcdui.Canvas import Canvas
         from ab.org.allbinary.game.input.GameKey import GameKey
         if id >= 0 and id < len(self.platformToGameKeyMapping):
             return self.platformToGameKeyMapping[id]
-        elif id < 0 and -id < len(self.negativePlatformToGameKeyMapping):
-            return self.negativePlatformToGameKeyMapping[-id]
+        elif id < 0 and (_jw if [_jw for _jw in (-id,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < len(self.negativePlatformToGameKeyMapping):
+            return self.negativePlatformToGameKeyMapping[(_jw if [_jw for _jw in (-id,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
         else:
             return self.gameKeyFactory.NONE
     
 
+    @java_hints(id="int")
     def getInstance(self, id):
         from ab.org.allbinary.game.input.GameKey import GameKey
         if id >= 0 and id < len(self.platformToGameKeyMapping):
             return self.platformToGameKeyMapping[id]
-        elif id < 0 and -id < len(self.negativePlatformToGameKeyMapping):
-            return self.negativePlatformToGameKeyMapping[-id]
+        elif id < 0 and (_jw if [_jw for _jw in (-id,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < len(self.negativePlatformToGameKeyMapping):
+            return self.negativePlatformToGameKeyMapping[(_jw if [_jw for _jw in (-id,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
         else:
             return self.gameKeyFactory.NONE
 # from javax.microedition.lcdui.Canvas import Canvas

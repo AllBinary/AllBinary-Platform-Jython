@@ -15,8 +15,10 @@
 # package org.allbinary.emulator.device
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.emulator.device.TrueTypeFontUtilBase import TrueTypeFontUtilBase
 
@@ -64,7 +66,7 @@ class TrueTypeFontUtil(TrueTypeFontUtilBase):
         try:
             commonStrings = CommonStrings.getInstance()
             file = ResourceUtil.getInstance().getContext().getFilesDir()
-            path = file.getAbsolutePath() + CanvasStrings.getInstance().FONT_ATLAS
+            path = java_str(file.getAbsolutePath()) + (_js if [_js for _js in (CanvasStrings.getInstance().FONT_ATLAS,)][0] is not None else "null")
             self.logUtil.putF(path, self, commonStrings.CONSTRUCTOR)
             fos = FileOutputStream(path)
             bitmap = (self.fontImage.openGLBitmap.getImage()).getBitmap()
@@ -74,6 +76,7 @@ class TrueTypeFontUtil(TrueTypeFontUtilBase):
             PreLogUtil.putOE(commonStrings.EXCEPTION, self, commonStrings.EXCEPTION, e)
     
 
+    @java_hints(gl="GL10", filename="str", cellSize="int", basicColor="BasicColor")
     def getFontBitmapGL(self, gl, filename, cellSize, basicColor):
         from ab.javax.microedition.khronos.opengles.GL10 import GL10
         from ab.javax.microedition.lcdui.Image import Image
@@ -85,52 +88,52 @@ class TrueTypeFontUtil(TrueTypeFontUtilBase):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         from ab.org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
         from ab.org.microemu.android.device.AndroidImmutableImage import AndroidImmutableImage
-        if self.fontImage == OpenGLESImage.NULL_OPENGL_IMAGE:
-            cellsPerRow2 = self.CELLS_PER_ROW * 2
-            cellsPerRow3 = self.CELLS_PER_ROW * 3
-            cellsPerRow4 = self.CELLS_PER_ROW * 4
-            cellsPerRow5 = self.CELLS_PER_ROW * 5
-            cellsPerRow6 = self.CELLS_PER_ROW * 6
-            cellsPerRow7 = self.CELLS_PER_ROW * 7
+        if self.fontImage is OpenGLESImage.NULL_OPENGL_IMAGE:
+            cellsPerRow2 = (_jw if [_jw for _jw in (self.CELLS_PER_ROW * 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            cellsPerRow3 = (_jw if [_jw for _jw in (self.CELLS_PER_ROW * 3,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            cellsPerRow4 = (_jw if [_jw for _jw in (self.CELLS_PER_ROW * 4,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            cellsPerRow5 = (_jw if [_jw for _jw in (self.CELLS_PER_ROW * 5,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            cellsPerRow6 = (_jw if [_jw for _jw in (self.CELLS_PER_ROW * 6,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            cellsPerRow7 = (_jw if [_jw for _jw in (self.CELLS_PER_ROW * 7,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             typeface = Typeface.DEFAULT
-            textureSize = self.getAsTextureSize(self.CELLS_PER_ROW * cellSize)
+            textureSize = self.getAsTextureSize((_jw if [_jw for _jw in (self.CELLS_PER_ROW * cellSize,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             bitmap = Bitmap.createBitmap(textureSize, textureSize, Bitmap.Config.ARGB_8888)
             canvas = Canvas(bitmap)
             paint = Paint()
             paint.setTypeface(typeface)
             paint.setTextSize(float(self.realFontSize))
-            paint.setAlpha(int(basicColor.alpha))
+            paint.setAlpha(basicColor.alpha)
             paint.setColor(int(basicColor))
             biggestHeight = 0
             bounds = Rect()
             x = 0
             y = 0
             for index in range(0, self.size):
-                self.characterArray[0] = self.pattern.charAt(index)
+                self.characterArray.__setitem__(0, self.pattern[index])
                 paint.getTextBounds(self.characterArray, 0, 1, bounds)
                 self._characterWidth[index] = bounds.right
                 if bounds.bottom - bounds.top > biggestHeight:
                     biggestHeight = bounds.bottom - bounds.top
-                x = (index % self.CELLS_PER_ROW) * cellSize
-                x += (int(cellSize) >> (int(1) & 31))
-                x -= (self._characterWidth[index] >> 1)
+                x = (_jw if [_jw for _jw in ((java_irem(index, self.CELLS_PER_ROW)) * cellSize,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                x = (_jw if [_jw for _jw in (x + (int(cellSize) >> (int(1) & 31)),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                x = (_jw if [_jw for _jw in (x - (int(self._characterWidth[index]) >> (int(1) & 31)),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 y = 0
                 if index >= self.CELLS_PER_ROW:
-                    y += cellSize
+                    y = (_jw if [_jw for _jw in (y + cellSize,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if index >= cellsPerRow2:
-                    y += cellSize
+                    y = (_jw if [_jw for _jw in (y + cellSize,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if index >= cellsPerRow3:
-                    y += cellSize
+                    y = (_jw if [_jw for _jw in (y + cellSize,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if index >= cellsPerRow4:
-                    y += cellSize
+                    y = (_jw if [_jw for _jw in (y + cellSize,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if index >= cellsPerRow5:
-                    y += cellSize
+                    y = (_jw if [_jw for _jw in (y + cellSize,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if index >= cellsPerRow6:
-                    y += cellSize
+                    y = (_jw if [_jw for _jw in (y + cellSize,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if index >= cellsPerRow7:
-                    y += cellSize
-                y += cellSize
-                y -= (int(cellSize) >> (int(2) & 31))
+                    y = (_jw if [_jw for _jw in (y + cellSize,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                y = (_jw if [_jw for _jw in (y + cellSize,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                y = (_jw if [_jw for _jw in (y - (int(cellSize) >> (int(2) & 31)),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 canvas.drawText(self.characterArray, 0, 1, float(x) - 3.0, float(y) - 6.0, paint)
             canvas.save()
             image = AndroidImmutableImage.create(bitmap)
@@ -140,6 +143,7 @@ class TrueTypeFontUtil(TrueTypeFontUtilBase):
             return self.fontImage
     
 
+    @java_hints(filename="str", fontSize="int")
     def getFontWidths(self, filename, fontSize):
         from ab.android.graphics.Paint import Paint
         from ab.android.graphics.Rect import Rect
@@ -151,7 +155,7 @@ class TrueTypeFontUtil(TrueTypeFontUtilBase):
         paint.setARGB(255, 255, 255, 255)
         bounds = Rect()
         for index in range(0, self.size):
-            self.characterArray[0] = self.pattern.charAt(index)
+            self.characterArray.__setitem__(0, self.pattern[index])
             paint.getTextBounds(self.characterArray, 0, 1, bounds)
             if index < self.lastCapIndex:
                 if self.characterArray[0] == '1':
@@ -187,7 +191,7 @@ class TrueTypeFontUtil(TrueTypeFontUtilBase):
                     self._characterWidth[index] = bounds.right - 7
                 else:
                     self._characterWidth[index] = bounds.right
-        self._characterWidth[0] = (int(fontSize) >> (int(1) & 31)) - 2
+        self._characterWidth[0] = (_jw if [_jw for _jw in ((int(fontSize) >> (int(1) & 31)) - 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         return self._characterWidth
 # from java.io.File import File
 # from java.io.FileOutputStream import FileOutputStream

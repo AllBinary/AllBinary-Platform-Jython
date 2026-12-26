@@ -15,8 +15,10 @@
 # package org.allbinary.util
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.util.Hashtable import Hashtable
 
 
@@ -30,6 +32,7 @@ class ABHashtable(Hashtable):
             ABHashtable._constructor0(self, *args)
     
 
+    @java_hints(initialCapacity="int")
     def _constructor1(self, initialCapacity):
         super(ABHashtable, self).__init__(initialCapacity)
     

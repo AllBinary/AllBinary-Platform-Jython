@@ -15,10 +15,14 @@
 # package org.allbinary.logic.system.security.licensing
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaBoxes import Integer
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.logic.system.security.licensing.AbeClientInformation import AbeClientInformation
 
@@ -29,6 +33,7 @@ class MobileClientInformation(AbeClientInformation):
     ANDROID_DESC = None
     
 
+    @java_hints(name="str", version="str", specialName="str", shortName="str")
     def __init__(self, name, version, specialName, shortName):
         from ab.org.allbinary.logic.system.security.licensing.PartnerIdentifierFileUtil import PartnerIdentifierFileUtil
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -36,7 +41,7 @@ class MobileClientInformation(AbeClientInformation):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         super(MobileClientInformation, self).__init__(name, version, unicode(StringMaker().append(specialName).append(CommonSeps.getInstance().SPACE).append(PartnerIdentifierFileUtil.getInstance().get())), shortName)
         string = self.getSpecialName()
-        number = string[len(string) - 1:]
+        number = java_substring(string, (_jw if [_jw for _jw in (len(string) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         if Integer.getInteger(number) is None:
             self.setHardSale(False)
         commonStrings = CommonStrings.getInstance()
@@ -61,7 +66,7 @@ class MobileClientInformation(AbeClientInformation):
 
 
 def _MobileClientInformation_ANDROID_DESC():
-    return "Android" + unicode(MobileClientInformation.DESC)
+    return "Android" + (MobileClientInformation.DESC if MobileClientInformation.DESC is not None else "null")
 
 lazy_static(MobileClientInformation, "ANDROID_DESC", _MobileClientInformation_ANDROID_DESC)
 

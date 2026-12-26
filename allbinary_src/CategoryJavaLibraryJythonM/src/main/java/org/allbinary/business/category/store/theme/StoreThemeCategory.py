@@ -15,10 +15,12 @@
 # package org.allbinary.business.category.store.theme
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.business.category.Category import Category
 from ab.org.allbinary.business.category.store.theme.StoreThemeCategoryInterface import StoreThemeCategoryInterface
@@ -50,6 +52,7 @@ class StoreThemeCategory(object):
             StoreThemeCategory._constructor4_2(self, *args)
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", categoryPropertiesFactoryInterface="CategoryPropertiesFactoryInterface", level="int")
     def _constructor3(self, transformInfoInterface, categoryPropertiesFactoryInterface, level):
         StoreThemeCategory._java_defaults(self)
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -61,6 +64,7 @@ class StoreThemeCategory(object):
         self.themeVector = BasicArrayListD()
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", rootCategoryInterface="CategoryInterface", parentCategoryInterface="CategoryInterface", categoryPropertiesFactoryInterface="CategoryPropertiesFactoryInterface")
     def _constructor4_1(self, transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface):
         StoreThemeCategory._java_defaults(self)
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -73,6 +77,7 @@ class StoreThemeCategory(object):
         self.themeVector = BasicArrayListD()
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", node="Node", categoryPropertiesFactoryInterface="CategoryPropertiesFactoryInterface", level="int")
     def _constructor4_2(self, transformInfoInterface, node, categoryPropertiesFactoryInterface, level):
         StoreThemeCategory._java_defaults(self)
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -86,6 +91,7 @@ class StoreThemeCategory(object):
         self.addThemes(node)
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface", node="Node", rootCategoryInterface="CategoryInterface", parentCategoryInterface="CategoryInterface", categoryPropertiesFactoryInterface="CategoryPropertiesFactoryInterface")
     def _constructor5(self, transformInfoInterface, node, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface):
         StoreThemeCategory._java_defaults(self)
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -106,6 +112,7 @@ class StoreThemeCategory(object):
     
 
     # throws Exception
+    @java_hints(node="Node")
     def addThemes(self, node):
         from ab.org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
         from ab.org.allbinary.logic.visual.theme.ThemeData import ThemeData
@@ -115,12 +122,15 @@ class StoreThemeCategory(object):
         from ab.org.w3c.dom.NodeList import NodeList
         themesNode = DomSearchHelper.getNode(ThemesData.getInstance().NAME, node.getChildNodes())
         nodeList = themesNode.getChildNodes()
-        for index in range(0, nodeList.getLength()):
+        index = 0
+        while index < nodeList.getLength():
             themeNode = nodeList.item(index)
-            if themeNode.getNodeName().compareTo(ThemeData.getInstance().NAME) == 0:
+            if java_compare_to(themeNode.getNodeName(), ThemeData.getInstance().NAME) == 0:
                 self.themeVector.add(ThemeValidation(self, themeNode))
+            index += 1
     
 
+    @java_hints(themeValidation="ThemeValidation")
     def addTheme(self, themeValidation):
         from ab.org.allbinary.logic.visual.theme.ThemeValidation import ThemeValidation
         self.themeVector.add(themeValidation)

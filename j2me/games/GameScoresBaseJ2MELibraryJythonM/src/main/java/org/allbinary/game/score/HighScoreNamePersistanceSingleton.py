@@ -15,8 +15,11 @@
 # package org.allbinary.game.score
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -53,6 +56,7 @@ class HighScoreNamePersistanceSingleton(object):
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface", gameInfo="GameInfo")
     def deleteAll(self, abeClientInformation, gameInfo):
         from ab.org.allbinary.game.GameInfo import GameInfo
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
@@ -63,12 +67,14 @@ class HighScoreNamePersistanceSingleton(object):
         self.clear()
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface")
     def getRecordId(self, abeClientInformation):
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         return self.platformRecordIdUtil.getRecordId(abeClientInformation, self.RECORD_ID)
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface", gameInfo="GameInfo", deleteId="int")
     def delete(self, abeClientInformation, gameInfo, deleteId):
         from ab.javax.microedition.rms.RecordStore import RecordStore
         from ab.org.allbinary.game.GameInfo import GameInfo
@@ -94,6 +100,7 @@ class HighScoreNamePersistanceSingleton(object):
         return self.nameBasicArrayList
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", gameInfo="GameInfo")
     def load(self, abeClientInformation, gameInfo):
         from ab.java.io.ByteArrayInputStream import ByteArrayInputStream
         from ab.java.io.DataInputStream import DataInputStream
@@ -142,6 +149,7 @@ class HighScoreNamePersistanceSingleton(object):
         return self.name
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", gameInfo="GameInfo", name="str")
     def save(self, abeClientInformation, gameInfo, name):
         from ab.java.io.ByteArrayOutputStream import ByteArrayOutputStream
         from ab.java.io.DataOutputStream import DataOutputStream

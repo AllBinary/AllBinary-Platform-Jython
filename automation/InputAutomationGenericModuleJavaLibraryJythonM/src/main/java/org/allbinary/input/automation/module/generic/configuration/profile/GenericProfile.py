@@ -15,7 +15,10 @@
 # package org.allbinary.input.automation.module.generic.configuration.profile
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class GenericProfile(object):
@@ -38,6 +41,7 @@ class GenericProfile(object):
             GenericProfile._constructor1_2(self, *args)
     
 
+    @java_hints(node="Node")
     def _constructor1_1(self, node):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerData import GenericProfileDataWorkerData
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerType import GenericProfileDataWorkerType
@@ -49,15 +53,18 @@ class GenericProfile(object):
         self.setName(DomNodeHelper.getTextNodeValue(node))
         self.vector = BasicArrayListD()
         nodeList = node.getChildNodes()
-        self.logUtil.putF("Name: " + self.getName() + " Child Nodes: " + unicode(nodeList.getLength()), self, "Contructor")
-        for index in range(0, nodeList.getLength()):
+        self.logUtil.putF("Name: " + (_js if [_js for _js in (self.getName(),)][0] is not None else "null") + " Child Nodes: " + java_str(nodeList.getLength()), self, "Contructor")
+        index = 0
+        while index < nodeList.getLength():
             profileNode = nodeList.item(index)
-            if profileNode.getNodeName().compareTo(GenericProfileDataWorkerData.NAME) == 0:
+            if java_compare_to(profileNode.getNodeName(), GenericProfileDataWorkerData.NAME) == 0:
                 genericProfileDataWorkerType = GenericProfileDataWorkerType.getInstance(profileNode)
-                self.logUtil.putF("Adding GenericProfileDataWorkerType: " + unicode(genericProfileDataWorkerType), self, "Contructor")
+                self.logUtil.putF("Adding GenericProfileDataWorkerType: " + (_js if [_js for _js in (unicode(genericProfileDataWorkerType),)][0] is not None else "null"), self, "Contructor")
                 self.vector.add(genericProfileDataWorkerType)
+            index += 1
     
 
+    @java_hints(name="str")
     def _constructor1_2(self, name):
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
         GenericProfile._init_fields(self)
@@ -70,16 +77,19 @@ class GenericProfile(object):
         return self.vector
     
 
+    @java_hints(genericProfileDataWorkerType="GenericProfileDataWorkerType")
     def add(self, genericProfileDataWorkerType):
         if not (self.vector.contains(genericProfileDataWorkerType)):
             self.vector.add(genericProfileDataWorkerType)
     
 
+    @java_hints(genericProfileDataWorkerType="GenericProfileDataWorkerType")
     def remove(self, genericProfileDataWorkerType):
         self.vector.remove(genericProfileDataWorkerType)
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileData import GenericProfileData
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
@@ -97,6 +107,7 @@ class GenericProfile(object):
         return self.name
     
 
+    @java_hints(name="str")
     def setName(self, name):
         self.name = name
     
@@ -106,6 +117,7 @@ class GenericProfile(object):
         return self.genericProfileActions
     
 
+    @java_hints(genericProfileActions="GenericProfileActions")
     def setGenericProfileActions(self, genericProfileActions):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions import GenericProfileActions
         self.genericProfileActions = genericProfileActions

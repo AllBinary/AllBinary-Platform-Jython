@@ -15,7 +15,9 @@
 # package org.allbinary.game.rts.technology
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -51,6 +53,7 @@ class UnitTechnologySingletonFactory(object):
         return self.damage
     
 
+    @java_hints(damage="int")
     def setDamage(self, damage):
         self.damage = damage
     
@@ -59,6 +62,7 @@ class UnitTechnologySingletonFactory(object):
         return self.health
     
 
+    @java_hints(health="int")
     def setHealth(self, health):
         self.health = health
     
@@ -67,6 +71,7 @@ class UnitTechnologySingletonFactory(object):
         return self.reload
     
 
+    @java_hints(reload="int")
     def setReload(self, reload):
         self.reload = reload
     
@@ -75,6 +80,7 @@ class UnitTechnologySingletonFactory(object):
         return self.repair
     
 
+    @java_hints(repair="int")
     def setRepair(self, repair):
         self.repair = repair
     
@@ -83,6 +89,7 @@ class UnitTechnologySingletonFactory(object):
         return self.speed
     
 
+    @java_hints(speed="int")
     def setSpeed(self, speed):
         self.speed = speed
 

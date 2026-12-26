@@ -15,7 +15,9 @@
 # package org.allbinary.logic.communication.log
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -39,6 +41,7 @@ class LogUtil(object):
         LogUtil._init_fields(self)
     
 
+    @java_hints(log="Log")
     def putL(self, log):
         from ab.jsinterop.annotations.JsMethod import JsMethod
         if log is None:
@@ -50,6 +53,7 @@ class LogUtil(object):
         self.put(specialMessage, anyType, functionName, exception)
     
 
+    @java_hints(specialMessage="str", anyType="object", functionName="str")
     def putF(self, specialMessage, anyType, functionName):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.string.CommonStrings import CommonStrings
@@ -60,17 +64,19 @@ class LogUtil(object):
             className = CommonStrings.getInstance().EMPTY
         message = self.logFormatUtil.getS(className, functionName, specialMessage)
         playN = PlayN.getInstance()
-        playN.log().debug(self.LOG_SUCCESS + message)
+        playN.log().debug((self.LOG_SUCCESS if self.LOG_SUCCESS is not None else "null") + (message if message is not None else "null"))
     
 
+    @java_hints(specialMessage="str", className="str", functionName="str")
     def putFS(self, specialMessage, className, functionName):
         from ab.playn.core.PlayN import PlayN
         from ab.jsinterop.annotations.JsMethod import JsMethod
         message = self.logFormatUtil.getS(className, functionName, specialMessage)
         playN = PlayN.getInstance()
-        playN.log().debug(self.LOG_SUCCESS + message)
+        playN.log().debug((self.LOG_SUCCESS if self.LOG_SUCCESS is not None else "null") + (message if message is not None else "null"))
     
 
+    @java_hints(specialMessage="str", anyType="object", functionName="str", exception="object")
     def put(self, specialMessage, anyType, functionName, exception):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.string.CommonStrings import CommonStrings
@@ -82,9 +88,9 @@ class LogUtil(object):
         message = self.logFormatUtil.get(className, functionName, specialMessage, exception)
         playN = PlayN.getInstance()
         if exception is not None:
-            playN.log().error(self.LOG_SUCCESS + message, exception)
+            playN.log().error((self.LOG_SUCCESS if self.LOG_SUCCESS is not None else "null") + (message if message is not None else "null"), exception)
         else:
-            playN.log().debug(self.LOG_SUCCESS + message)
+            playN.log().debug((self.LOG_SUCCESS if self.LOG_SUCCESS is not None else "null") + (message if message is not None else "null"))
 # from jsinterop.annotations.JsType import JsType
 # from org.allbinary.string.CommonStrings import CommonStrings
 # from playn.core.PlayN import PlayN

@@ -15,7 +15,10 @@
 # package org.allbinary.logic.communication.smtp.configuration.server
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface import EmailServerConfigurationInterface
 
 
@@ -49,6 +52,7 @@ class EmailServerConfiguration(EmailServerConfigurationInterface):
         self.setSmtpServer(StringUtil.getInstance().EMPTY_STRING)
     
 
+    @java_hints(hashMap="HashMap")
     def _constructor1(self, hashMap):
         from ab.org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationData import EmailServerConfigurationData
         from ab.org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationData import EmailServerConfigurationData
@@ -67,6 +71,7 @@ class EmailServerConfiguration(EmailServerConfigurationInterface):
         self.log()
     
 
+    @java_hints(account="str", password="str", server="str")
     def _constructor3(self, account, password, server):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -81,6 +86,7 @@ class EmailServerConfiguration(EmailServerConfigurationInterface):
         self.log()
     
 
+    @java_hints(value="str")
     def setSmtpServer(self, value):
         self.smtpServer = value
     
@@ -93,6 +99,7 @@ class EmailServerConfiguration(EmailServerConfigurationInterface):
         return self.accountName
     
 
+    @java_hints(accountName="str")
     def setAccountName(self, accountName):
         self.accountName = accountName
     
@@ -101,6 +108,7 @@ class EmailServerConfiguration(EmailServerConfigurationInterface):
         return self.password
     
 
+    @java_hints(password="str")
     def setPassword(self, password):
         self.password = password
     
@@ -113,7 +121,7 @@ class EmailServerConfiguration(EmailServerConfigurationInterface):
     
 
     def toString(self):
-        return "Email Server Configuration:\n" + "Smtp Server: \n" + unicode(self.getSmtpServer()) + "\nAccount Name: " + unicode(self.getAccountName()) + "\nPassword: " + unicode(self.getPassword())
+        return "Email Server Configuration:\n" + "Smtp Server: \n" + (_js if [_js for _js in (self.getSmtpServer(),)][0] is not None else "null") + "\nAccount Name: " + (_js if [_js for _js in (self.getAccountName(),)][0] is not None else "null") + "\nPassword: " + (_js if [_js for _js in (self.getPassword(),)][0] is not None else "null")
 
     def __str__(self):
         return self.toString()

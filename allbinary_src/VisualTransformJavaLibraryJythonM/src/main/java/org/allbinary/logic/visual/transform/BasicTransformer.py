@@ -15,9 +15,12 @@
 # package org.allbinary.logic.visual.transform
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.visual.transform.AbTransformer import AbTransformer
 
 
@@ -36,6 +39,7 @@ class BasicTransformer(AbTransformer):
         if "abeClientInformation" not in vars(self): self.abeClientInformation = None
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoInterface="TransformInfoInterface")
     def __init__(self, abeClientInformation, transformInfoInterface):
         BasicTransformer._java_defaults(self)
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
@@ -47,6 +51,7 @@ class BasicTransformer(AbTransformer):
     
 
     # throws Exception
+    @java_hints(file="AbFile")
     def setEncryptedTemplateFileAsInputStream(self, file):
         from ab.java.io.ByteArrayInputStream import ByteArrayInputStream
         from ab.java.io.ByteArrayOutputStream import ByteArrayOutputStream
@@ -70,7 +75,7 @@ class BasicTransformer(AbTransformer):
             abCrypt = AbCrypt(KeySpecFactory.DESEDE, AbKeys.getInstance().getKey(self.abeClientInformation, file.getAbsolutePath()))
             decrypted = abCrypt.decrypt(outputStream.toByteArray())
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                self.logUtil.putF("Decrypted Template: \n" + unicode(bytes(decrypted).decode()), self, "setEncryptedTemplateFileAsInputStream(file)")
+                self.logUtil.putF("Decrypted Template: \n" + java_str(java_new_string(decrypted)), self, "setEncryptedTemplateFileAsInputStream(file)")
             self.setInputStream(ByteArrayInputStream(decrypted))
             self.setURIResolver(BasicUriResolver(TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION))
         except Exception as e:
@@ -103,17 +108,17 @@ class BasicTransformer(AbTransformer):
         inputStream = None
         try:
             outputStream = ByteArrayOutputStream()
-            inputStream = ByteArrayInputStream(self.getTransformInfoInterface().getTemplate().getBytes())
+            inputStream = ByteArrayInputStream(java_get_bytes(self.getTransformInfoInterface().getTemplate()))
             outputStream = self.streamUtil.get(inputStream, outputStream, [0] * (16384))
             abCrypt = AbCrypt(KeySpecFactory.DESEDE, AbKeys.getInstance().getKey(self.abeClientInformation, self.getTransformInfoInterface().getName()))
             decrypted = abCrypt.decrypt(outputStream.toByteArray())
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                self.logUtil.putF("Decrypted Template: \n" + unicode(decrypted), self, "setEncryptedTemplateAsInputStream()")
+                self.logUtil.putF("Decrypted Template: \n" + (_js if [_js for _js in (unicode(decrypted),)][0] is not None else "null"), self, "setEncryptedTemplateAsInputStream()")
             self.setInputStream(ByteArrayInputStream(decrypted))
             self.setURIResolver(BasicUriResolver(TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION))
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                self.logUtil.put("Failed to set with template: " + unicode(self.getTransformInfoInterface().getTemplateFilePath()), self, "setEncryptedTemplateFileAsInputStream()", e)
+                self.logUtil.put("Failed to set with template: " + java_str(self.getTransformInfoInterface().getTemplateFilePath()), self, "setEncryptedTemplateFileAsInputStream()", e)
             raise e
         finally:
             self.streamUtil.close(outputStream)
@@ -146,7 +151,7 @@ class BasicTransformer(AbTransformer):
                 filePath = pathUtil.getWithoutExtensionWithAbPath(self.getTransformInfoInterface().getTemplateFilePath())
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
                     self.logUtil.putF(self.getTransformInfoInterface().log(), self, "setTemplateAsInputStream()")
-                if ((extension > transformInfoTemplateData.UNCRYPTED_EXTENSION) - (extension < transformInfoTemplateData.UNCRYPTED_EXTENSION)) == 0:
+                if java_compare_to(extension, transformInfoTemplateData.UNCRYPTED_EXTENSION) == 0:
                     stringBuffer = StringMaker()
                     stringBuffer.append(filePath)
                     stringBuffer.append(AbPathData.getInstance().EXTENSION_SEP)
@@ -169,17 +174,17 @@ class BasicTransformer(AbTransformer):
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
                             self.logUtil.putF(self.getTransformInfoInterface().log(), self, "setTemplateAsInputStream()")
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                            self.logUtil.putF("Template File isFile=" + unicode(java_predicate(file, "isFile")), self, "setTemplateAsInputStream()")
+                            self.logUtil.putF("Template File isFile=" + java_str(java_predicate(file, "isFile")), self, "setTemplateAsInputStream()")
                         if java_predicate(file, "isFile"):
                             inputStream = AbFileInputStream.createFromAbFile(file)
                             outputStream = ByteArrayOutputStream()
                             outputStream = self.streamUtil.get(inputStream, outputStream, [0] * (16384))
                             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                                self.logUtil.putF("Template: " + unicode(outputStream), self, "getTemplateAsInputStream()")
+                                self.logUtil.putF("Template: " + (_js if [_js for _js in (unicode(outputStream),)][0] is not None else "null"), self, "getTemplateAsInputStream()")
                             self.setInputStream(ByteArrayInputStream(outputStream.toByteArray()))
                             self.setURIResolver(BasicUriResolver(transformInfoTemplateData.UNCRYPTED_EXTENSION))
                             return
-                elif ((extension > transformInfoTemplateData.ENCRYPTED_EXTENSION) - (extension < transformInfoTemplateData.ENCRYPTED_EXTENSION)) == 0:
+                elif java_compare_to(extension, transformInfoTemplateData.ENCRYPTED_EXTENSION) == 0:
                     stringBuffer = StringMaker()
                     stringBuffer.append(filePath)
                     stringBuffer.append(AbPathData.getInstance().EXTENSION_SEP)
@@ -188,7 +193,7 @@ class BasicTransformer(AbTransformer):
                     if java_predicate(file, "isFile"):
                         self.setEncryptedTemplateFileAsInputStream(file)
                 else:
-                    raise Exception("View Template File Type Is Not Recognized: " + unicode(self.getTransformInfoInterface().getTemplateFilePath()))
+                    raise Exception("View Template File Type Is Not Recognized: " + java_str(self.getTransformInfoInterface().getTemplateFilePath()))
             else:
                 self.setEncryptedTemplateAsInputStream()
         except Exception as e:

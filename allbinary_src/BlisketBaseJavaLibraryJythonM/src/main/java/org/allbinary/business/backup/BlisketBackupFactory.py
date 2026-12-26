@@ -15,7 +15,10 @@
 # package org.allbinary.business.backup
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -42,6 +45,7 @@ class BlisketBackupFactory(object):
     
 
     # throws Exception
+    @java_hints(pathString="str")
     def getFileBasicArrayList(self, pathString):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
@@ -65,7 +69,7 @@ class BlisketBackupFactory(object):
             backupPath = unicode(stringBuffer)
             path = AbPath(backupPath, self.stringUtil.EMPTY_STRING)
             fileBasicArrayList = self.getFileBasicArrayList(backupPath)
-            self.backup(fileBasicArrayList, unicode(path.toFileSystemString()) + "backup.zip")
+            self.backup(fileBasicArrayList, (_js if [_js for _js in (path.toFileSystemString(),)][0] is not None else "null") + "backup.zip")
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "backup()", e)
     
@@ -107,7 +111,7 @@ class BlisketBackupFactory(object):
                 stringBuffer.append(viewsPath)
                 PreLogUtil.put(unicode(stringBuffer), self, "backupViews()")
                 fileBasicArrayList.addAllList(self.getFileBasicArrayList(viewsPath))
-            self.backup(fileBasicArrayList, unicode(path.toFileSystemString()) + "backupViews.zip")
+            self.backup(fileBasicArrayList, (_js if [_js for _js in (path.toFileSystemString(),)][0] is not None else "null") + "backupViews.zip")
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "backupViews()", e)
     
@@ -152,7 +156,7 @@ class BlisketBackupFactory(object):
                 stringBuffer.append(resourcesPath)
                 PreLogUtil.put(unicode(stringBuffer), self, "backupResources()")
                 fileBasicArrayList.addAllList(self.getFileBasicArrayList(resourcesPath))
-            self.backup(fileBasicArrayList, unicode(path.toFileSystemString()) + "backupResources.zip")
+            self.backup(fileBasicArrayList, (_js if [_js for _js in (path.toFileSystemString(),)][0] is not None else "null") + "backupResources.zip")
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "backupResources()", e)
     
@@ -181,16 +185,17 @@ class BlisketBackupFactory(object):
             nextStore = None
             for index in range(0, size):
                 nextStore = storeFrontNamesBasicArrayList.get(index)
-                PreLogUtil.put("Backup Store Jsps: " + nextStore, self, "backupJsps()")
+                PreLogUtil.put("Backup Store Jsps: " + (nextStore if nextStore is not None else "null"), self, "backupJsps()")
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append(URLGLOBALS.getWebappPath())
                 stringBuffer.append(nextStore)
                 fileBasicArrayList.addAllList(self.getFileBasicArrayList(unicode(stringBuffer)))
-            self.backup(fileBasicArrayList, unicode(path.toFileSystemString()) + "backupJsps.zip")
+            self.backup(fileBasicArrayList, (_js if [_js for _js in (path.toFileSystemString(),)][0] is not None else "null") + "backupJsps.zip")
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "backupJsps()", e)
     
 
+    @java_hints(fileBasicArrayList="BasicArrayList", zipFile="str")
     def backup_j2(self, fileBasicArrayList, zipFile):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.logic.io.file.zip.ZipFileUtil import ZipFileUtil
@@ -203,7 +208,7 @@ class BlisketBackupFactory(object):
             stringBuffer.append(zipFile)
             stringBuffer.append(" BasicArrayList: ")
             stringBuffer.appendint(fileBasicArrayList.size())
-            PreLogUtil.put("Creating Backup Zip File: " + unicode(stringBuffer), self, "backup()")
+            PreLogUtil.put("Creating Backup Zip File: " + (_js if [_js for _js in (unicode(stringBuffer),)][0] is not None else "null"), self, "backup()")
             ZipFileUtil.getInstance().create(zipFile, fileBasicArrayList)
             self.logUtil.putF("Created Backup Zip File", self, "backup()")
         except Exception as e:

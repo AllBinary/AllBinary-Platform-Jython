@@ -15,7 +15,9 @@
 # package org.allbinary.logic.communication.log
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -35,12 +37,14 @@ class LogFactory(object):
     
 
     @staticmethod
+    @java_hints(specialMessage="str", anyType="object", functionName="str", exception="object")
     def getInstance(specialMessage, anyType, functionName, exception):
         from ab.org.allbinary.logic.communication.log.Log import Log
         return Log(specialMessage, anyType, functionName, exception)
     
 
     @staticmethod
+    @java_hints(specialMessage="str", anyType="object", functionName="str")
     def getInstanceF(specialMessage, anyType, functionName):
         return LogFactory.LOG
 # from org.allbinary.logic.NullUtil import NullUtil

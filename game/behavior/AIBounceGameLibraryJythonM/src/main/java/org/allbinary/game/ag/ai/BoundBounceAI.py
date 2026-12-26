@@ -15,8 +15,10 @@
 # package org.allbinary.game.ag.ai
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.ai.BasicAI import BasicAI
 
 
@@ -33,6 +35,7 @@ class BoundBounceAI(BasicAI):
         if "boundsVisitorInterface" not in vars(self): self.boundsVisitorInterface = None
     
 
+    @java_hints(ownerLayerInterface="AllBinaryLayer", gameInput="GameInput", layerBounds="LayerBounds", boundsVisitorInterface="BoundsVisitorInterface")
     def __init__(self, ownerLayerInterface, gameInput, layerBounds, boundsVisitorInterface):
         BoundBounceAI._java_defaults(self)
         from ab.org.allbinary.bounds.BoundsVisitorInterface import BoundsVisitorInterface
@@ -45,6 +48,7 @@ class BoundBounceAI(BasicAI):
         self.boundsVisitorInterface = boundsVisitorInterface
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.graphics.Rectangle import Rectangle
@@ -53,6 +57,7 @@ class BoundBounceAI(BasicAI):
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processAI(self, allBinaryLayerManager):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         self.layerBounds.visit(self.boundsVisitorInterface)

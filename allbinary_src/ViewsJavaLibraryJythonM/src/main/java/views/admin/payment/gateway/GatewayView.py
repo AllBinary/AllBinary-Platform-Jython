@@ -15,9 +15,11 @@
 # package views.admin.payment.gateway
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.views.admin.payment.gateway.PaymentGatewayViewAbstract import PaymentGatewayViewAbstract
 
 
@@ -31,6 +33,7 @@ class GatewayView(PaymentGatewayViewAbstract):
         self.logUtil = LogUtil.getInstance()
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def __init__(self, transformInfoInterface):
         GatewayView._java_defaults(self)
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
@@ -38,6 +41,7 @@ class GatewayView(PaymentGatewayViewAbstract):
         GatewayView._init_fields(self)
     
 
+    @java_hints(request="HttpServletRequest")
     def getFormData(self, request):
         from ab.org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
         java_super_call(super(GatewayView, self), "getFormData", request)

@@ -15,7 +15,9 @@
 # package org.allbinary.business.category.store.theme
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.business.category.CategoryFactoryInterface import CategoryFactoryInterface
 
 
@@ -29,6 +31,7 @@ class StoreThemeCategoryFactory(CategoryFactoryInterface):
         if "transformInfoInterface" not in vars(self): self.transformInfoInterface = None
     
 
+    @java_hints(transformInfoInterface="TransformInfoInterface")
     def __init__(self, transformInfoInterface):
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -55,6 +58,7 @@ class StoreThemeCategoryFactory(CategoryFactoryInterface):
             return None
     
 
+    @java_hints(categoryAbPath="AbPath")
     def getRootInstance_j1(self, categoryAbPath):
         from ab.org.allbinary.business.category.store.theme.StoreThemeCategory import StoreThemeCategory
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
@@ -79,6 +83,7 @@ class StoreThemeCategoryFactory(CategoryFactoryInterface):
         return super(StoreThemeCategoryFactory, self).getRootInstance(*args)
     
 
+    @java_hints(node="Node")
     def getRootInstanceFromNode(self, node):
         from ab.org.allbinary.business.category.store.theme.StoreThemeCategory import StoreThemeCategory
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
@@ -102,6 +107,7 @@ class StoreThemeCategoryFactory(CategoryFactoryInterface):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(categoryPath="str", level="int")
     def getInstance_j2_1(self, categoryPath, level):
         from ab.org.allbinary.business.category.store.theme.StoreThemeCategory import StoreThemeCategory
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
@@ -119,6 +125,7 @@ class StoreThemeCategoryFactory(CategoryFactoryInterface):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(rootCategoryInterface="CategoryInterface", parentCategoryInterface="CategoryInterface", categoryPath="str")
     def getInstance_j3_1(self, rootCategoryInterface, parentCategoryInterface, categoryPath):
         from ab.org.allbinary.business.category.store.theme.StoreThemeCategory import StoreThemeCategory
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
@@ -136,6 +143,7 @@ class StoreThemeCategoryFactory(CategoryFactoryInterface):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(node="Node", level="int")
     def getInstance_j2_2(self, node, level):
         from ab.org.allbinary.business.category.store.theme.StoreThemeCategory import StoreThemeCategory
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
@@ -154,6 +162,7 @@ class StoreThemeCategoryFactory(CategoryFactoryInterface):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(rootCategoryInterface="CategoryInterface", parentCategoryInterface="CategoryInterface", node="Node")
     def getInstance_j3_2(self, rootCategoryInterface, parentCategoryInterface, node):
         from ab.org.allbinary.business.category.store.theme.StoreThemeCategory import StoreThemeCategory
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
@@ -172,6 +181,7 @@ class StoreThemeCategoryFactory(CategoryFactoryInterface):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(categoryPropertiesHashMap="HashMap", level="int")
     def getInstance_j2_3(self, categoryPropertiesHashMap, level):
         from ab.org.allbinary.business.category.store.theme.StoreThemeCategory import StoreThemeCategory
         from ab.java.util.HashMap import HashMap
@@ -190,6 +200,7 @@ class StoreThemeCategoryFactory(CategoryFactoryInterface):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(rootCategoryInterface="CategoryInterface", parentCategoryInterface="CategoryInterface", categoryPropertiesHashMap="HashMap")
     def getInstance_j3_3(self, rootCategoryInterface, parentCategoryInterface, categoryPropertiesHashMap):
         from ab.org.allbinary.business.category.store.theme.StoreThemeCategory import StoreThemeCategory
         from ab.java.util.HashMap import HashMap

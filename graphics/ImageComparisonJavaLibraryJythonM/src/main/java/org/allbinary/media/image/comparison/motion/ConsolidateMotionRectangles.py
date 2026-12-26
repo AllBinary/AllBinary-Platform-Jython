@@ -15,8 +15,10 @@
 # package org.allbinary.media.image.comparison.motion
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.media.image.comparison.motion.MotionRectangles import MotionRectangles
 
 
@@ -31,6 +33,7 @@ class ConsolidateMotionRectangles(MotionRectangles):
         self.logUtil = LogUtil.getInstance()
     
 
+    @java_hints(motionRectangles="MotionRectangles")
     def __init__(self, motionRectangles):
         ConsolidateMotionRectangles._java_defaults(self)
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -53,7 +56,8 @@ class ConsolidateMotionRectangles(MotionRectangles):
         size = vector.size()
         for index in range(0, size):
             motionRectangle = vector.get(index)
-            for i in range(index + 1, vector.size()):
+            i = (_jw if [_jw for _jw in (index + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while i < vector.size():
                 motionRectangle2 = vector.get(i)
                 rectangle = motionRectangle.getRectangle()
                 rectangle2 = motionRectangle2.getRectangle()
@@ -63,9 +67,11 @@ class ConsolidateMotionRectangles(MotionRectangles):
                 bottomY = rectangle2.y + rectangle2.height
                 if rectangle.x <= rectangle2.x and rectangle.y <= rectangle2.y and x2 >= rightX and y2 >= bottomY:
                     removeVector.add(motionRectangle2)
+                i += 1
         self.remove(removeVector)
     
 
+    @java_hints(removeVector="BasicArrayList")
     def remove(self, removeVector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         vector = self.getVector()

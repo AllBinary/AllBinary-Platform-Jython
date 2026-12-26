@@ -15,7 +15,9 @@
 # package org.allbinary.game.input.mapping
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class GameInputMapping(object):
@@ -27,6 +29,7 @@ class GameInputMapping(object):
         self.gameKey = GameKey.NULL_GAME_KEY
     
 
+    @java_hints(name="str", gameKey="GameKey")
     def __init__(self, name, gameKey):
         from ab.org.allbinary.game.input.GameKey import GameKey
         GameInputMapping._init_fields(self)
@@ -34,6 +37,7 @@ class GameInputMapping(object):
         self.setGameKey(gameKey)
     
 
+    @java_hints(gameKey="GameKey")
     def setGameKey(self, gameKey):
         from ab.org.allbinary.game.input.GameKey import GameKey
         self.gameKey = gameKey
@@ -44,6 +48,7 @@ class GameInputMapping(object):
         return self.gameKey
     
 
+    @java_hints(name="str")
     def setName(self, name):
         self.name = name
     

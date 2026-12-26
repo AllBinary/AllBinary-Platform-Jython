@@ -15,9 +15,11 @@
 # package org.allbinary.game.ag.layer.hud.basic
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.graphics.hud.BasicHud import BasicHud
 from ab.org.allbinary.graphics.paint.PaintableInterface import PaintableInterface
@@ -47,6 +49,7 @@ class NumberStringHud(object):
         if "valueTotalDigits" not in vars(self): self.valueTotalDigits = 0
     
 
+    @java_hints(prependString="str", max="int", location="int", direction="int", bufferZone="int", basicColor="BasicColor")
     def __init__(self, prependString, max, location, direction, bufferZone, basicColor):
         NumberStringHud._java_defaults(self)
         from ab.org.allbinary.game.graphics.hud.BasicHudFactory import BasicHudFactory
@@ -58,13 +61,14 @@ class NumberStringHud(object):
         self.prependString = prependString
         self.PREPEND_STRING = list(prependString)
         self.valueString = PrimitiveLongSingleton.getInstance().NUMBER_CHAR_ARRAYS[0]
-        self.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(max + 1)
+        self.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen((_jw if [_jw for _jw in (max + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         self.max = max
         self.value = 0
         if direction == 0:
             raise RuntimeError(BasicHudFactory.getInstance().DIRECTION_EXCEPTION)
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -78,10 +82,12 @@ class NumberStringHud(object):
         return self.value
     
 
+    @java_hints(value="int")
     def add(self, value):
-        self.set(self.value + value)
+        self.set((_jw if [_jw for _jw in (self.value + value,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
+    @java_hints(value="int")
     def set(self, value):
         self.value = value
         if self.value > self.max:
@@ -90,15 +96,18 @@ class NumberStringHud(object):
         self.valueTotalDigits = self.primitiveLongUtil.getCurrentTotalDigits()
     
 
+    @java_hints(value="int")
     def reduce(self, value):
-        self.set(self.value - value)
+        self.set((_jw if [_jw for _jw in (self.value - value,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         java_super_call(super(NumberStringHud, self), "paintDX", graphics, self.PREPEND_STRING, 0, len(self.PREPEND_STRING), self.valueString, 0, self.valueTotalDigits, self.offset)
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.myFontProcessor.process(graphics)
@@ -108,9 +117,10 @@ class NumberStringHud(object):
         len2 = self.valueTotalDigits
         self.basicSetColorUtil.setBasicColorP(graphics, self.getBasicColorP())
         graphics.drawChars(charArray, 0, len_, x, y, 0)
-        graphics.drawChars(charArray2, 0, len2, x - self.offset, y, 0)
+        graphics.drawChars(charArray2, 0, len2, (_jw if [_jw for _jw in (x - self.offset,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, 0)
     
 
+    @java_hints(graphics="Graphics")
     def paintThreed(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass

@@ -15,8 +15,11 @@
 # package org.allbinary.logic.io.file.zip
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -38,6 +41,7 @@ class ZipFileUtil(object):
         return ZipFileUtil.instance
     
 
+    @java_hints(outFilename="str", fileBasicArrayList="BasicArrayList")
     def create(self, outFilename, fileBasicArrayList):
         from ab.org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
         from ab.org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
@@ -74,14 +78,15 @@ class ZipFileUtil(object):
                         outputStream.closeEntry()
                         streamUtil.close(fileInputStream)
                     except Exception as e:
-                        self.logUtil.putF("Skipping File (Probably Local): " + unicode(file.getPath()), self, "create()")
-                current += 1
+                        self.logUtil.putF("Skipping File (Probably Local): " + (_js if [_js for _js in (file.getPath(),)][0] is not None else "null"), self, "create()")
+                current = current + 1 if current != 2147483647 else -2147483648
             streamUtil.close(outputStream)
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "create", e)
     
 
     # throws Exception
+    @java_hints(path="str", zipFile="AbFile", fileName="str")
     def unzip(self, path, zipFile, fileName):
         from ab.org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
         from ab.org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
@@ -97,14 +102,12 @@ class ZipFileUtil(object):
             zipEntry = None
             stringBuffer = StringMaker()
             fileUtil = FileUtil.getInstance()
-            while True:
-                zipEntry = inputStream.getNextEntry()
-                if not ((zipEntry) is not None): break
+            while ([zipEntry for zipEntry in (inputStream.getNextEntry(),)][0]) is not None:
                 entryName = zipEntry.getName()
                 if java_predicate(zipEntry, "isDirectory"):
                     pass
                 else:
-                    entryFile = AbFile.createAbFile(path + entryName)
+                    entryFile = AbFile.createAbFile((path if path is not None else "null") + (entryName if entryName is not None else "null"))
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append("ZipEntry Name: ")
                     stringBuffer.append(entryName)

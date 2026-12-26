@@ -14,9 +14,12 @@
 # package org.allbinary.game.input.form
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.input.form.RTSFormInput import RTSFormInput
 
@@ -33,6 +36,7 @@ class UnitRTSFormInput(RTSFormInput):
         if "newUnitGameNotificationEvent" not in vars(self): self.newUnitGameNotificationEvent = None
     
 
+    @java_hints(groupInterface="list[Group]")
     def __init__(self, groupInterface):
         UnitRTSFormInput._java_defaults(self)
         from ab.org.allbinary.game.layer.RTSGameStrings import RTSGameStrings
@@ -52,6 +56,7 @@ class UnitRTSFormInput(RTSFormInput):
     
 
     # throws Exception
+    @java_hints(allBinaryGameLayerManager="AllBinaryGameLayerManager")
     def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager):
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
@@ -64,6 +69,7 @@ class UnitRTSFormInput(RTSFormInput):
     
 
     # throws Exception
+    @java_hints(associatedRtsLayer="CollidableDestroyableDamageableLayer", rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerManager="AllBinaryLayerManager", item="ABCustomItem", itemIndex="int")
     def processGameSpecific(self, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, itemIndex):
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
         from ab.org.allbinary.game.layer.AdvancedRTSPlayerLayerInterface import AdvancedRTSPlayerLayerInterface
@@ -83,8 +89,8 @@ class UnitRTSFormInput(RTSFormInput):
         geographicMapCellPosition = geographicMapCellPositionArea.getNextSurroundingGeographicMapCellPosition()
         self.getHashtable().put(Layer.ID, associatedRtsLayer)
         self.getHashtable().put(UnitRTSFormInput.DECAL_ID, (rtsPlayerLayerInterface).getDecalBasicColor())
-        if self.newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer.getNullInstance():
-            self.newUnconstructedRTSLayerInterfaceArray[itemIndex] = self.getInstance(layerManager, item, geographicMapCellPosition)
+        if self.newUnconstructedRTSLayerInterfaceArray[itemIndex] is CollidableDestroyableDamageableLayer.getNullInstance():
+            self.newUnconstructedRTSLayerInterfaceArray.__setitem__(itemIndex, self.getInstance(layerManager, item, geographicMapCellPosition))
         else:
             selectedCellPoint = geographicMapCellPosition.getPoint()
             positionedLayer = self.newUnconstructedRTSLayerInterfaceArray[itemIndex]
@@ -99,6 +105,7 @@ class UnitRTSFormInput(RTSFormInput):
     
 
     # throws Exception
+    @java_hints(associatedRtsLayer="RTSLayer", rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerManager="AllBinaryLayerManager", layerInterface="RTSLayer", itemIndex="int")
     def attemptBuild(self, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, layerInterface, itemIndex):
         from ab.org.allbinary.game.input.form.AssignWaypointsUtil import AssignWaypointsUtil
         from ab.org.allbinary.game.input.form.PlayersSingletonFactory import PlayersSingletonFactory
@@ -127,7 +134,7 @@ class UnitRTSFormInput(RTSFormInput):
         self.logUtil.putF(unicode(stringBuffer), self, "attemptBuild")
         if cost <= capital.getTotalMoney():
             layerInterface.construct(rtsPlayerLayerInterface)
-            self.newUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer.getNullInstance()
+            self.newUnconstructedRTSLayerInterfaceArray.__setitem__(itemIndex, CollidableDestroyableDamageableLayer.getNullInstance())
             rtsPlayerLayerInterface.add(BuildingSound.getInstance())
             capital.removeMoney(cost)
             AssignWaypointsUtil.getInstance().set(layerInterface, associatedRtsLayer)

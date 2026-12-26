@@ -15,9 +15,11 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior import CollidableDestroyableDamageableBehavior
 
 
@@ -25,18 +27,20 @@ from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior
 class CollidableRTSBehavior(CollidableDestroyableDamageableBehavior):
     
 
+    @java_hints(collidable="bool")
     def __init__(self, collidable):
         super(CollidableRTSBehavior, self).__init__(collidable)
     
 
+    @java_hints(ownerLayer="CollidableCompositeLayer", collidableInterfaceCompositeInterface="CollidableCompositeLayer")
     def isCollision(self, ownerLayer, collidableInterfaceCompositeInterface):
         from ab.org.allbinary.game.collision.CollisionType import CollisionType
         from ab.org.allbinary.game.collision.CollisionTypeFactory import CollisionTypeFactory
         collisionTypeFactory = CollisionTypeFactory.getInstance()
         collisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
-        if collisionType == collisionTypeFactory.PICKUP:
+        if collisionType is collisionTypeFactory.PICKUP:
             pass
-        elif collisionType == collisionTypeFactory.COLLISION:
+        elif collisionType is collisionTypeFactory.COLLISION:
             return java_super_call(super(CollidableRTSBehavior, self), "isCollision", ownerLayer, collidableInterfaceCompositeInterface)
         else:
             if collidableInterfaceCompositeInterface.getX2() <= ownerLayer.getXP() or collidableInterfaceCompositeInterface.getY2() <= ownerLayer.getYP() or collidableInterfaceCompositeInterface.getYP() >= ownerLayer.getY2() or collidableInterfaceCompositeInterface.getXP() >= ownerLayer.getX2():
@@ -47,20 +51,22 @@ class CollidableRTSBehavior(CollidableDestroyableDamageableBehavior):
     
 
     # throws Exception
+    @java_hints(ownerLayer="CollidableCompositeLayer", collidableInterfaceCompositeInterface="CollidableCompositeLayer")
     def collide(self, ownerLayer, collidableInterfaceCompositeInterface):
         from ab.org.allbinary.game.collision.CollisionType import CollisionType
         from ab.org.allbinary.game.collision.CollisionTypeFactory import CollisionTypeFactory
         collisionTypeFactory = CollisionTypeFactory.getInstance()
         collisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
-        if collisionType == collisionTypeFactory.PICKUP:
+        if collisionType is collisionTypeFactory.PICKUP:
             pass
-        elif collisionType == collisionTypeFactory.COLLISION:
+        elif collisionType is collisionTypeFactory.COLLISION:
             java_super_call(super(CollidableRTSBehavior, self), "collide", ownerLayer, collidableInterfaceCompositeInterface)
         else:
             self.collideNone(ownerLayer, collidableInterfaceCompositeInterface)
     
 
     # throws Exception
+    @java_hints(ownerLayer="CollidableCompositeLayer", collidableInterface="CollidableCompositeLayer")
     def collideNone(self, ownerLayer, collidableInterface):
         pass
 # from org.allbinary.game.collision.CollisionType import CollisionType

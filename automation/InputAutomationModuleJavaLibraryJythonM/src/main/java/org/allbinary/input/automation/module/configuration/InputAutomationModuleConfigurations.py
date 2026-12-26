@@ -15,7 +15,10 @@
 # package org.allbinary.input.automation.module.configuration
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class InputAutomationModuleConfigurations(object):
@@ -40,6 +43,7 @@ class InputAutomationModuleConfigurations(object):
             InputAutomationModuleConfigurations._constructor2_2(self, *args)
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", file="File")
     def _constructor2_1(self, abeClientInformation, file):
         from ab.org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
         from ab.java.io.File import File
@@ -57,18 +61,21 @@ class InputAutomationModuleConfigurations(object):
         bytes = [0] * (100000)
         idFile = FileInputStream(file)
         length = idFile.read(bytes)
-        data = bytes(bytes).decode()
+        data = java_new_string(bytes)
         endIndex = data.rfind('>')
-        document = DomDocumentHelper.create(data[0:endIndex + 1])
+        document = DomDocumentHelper.create(java_substring(data, 0, (_jw if [_jw for _jw in (endIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
         nodeList = document.getElementsByTagName(NewInputAutomationModulesData.NAME)
         if nodeList.getLength() > 0:
             nameNodeList = document.getElementsByTagName(InputAutomationModuleData.NAME)
-            self.logUtil.putF("Number Of Module(s) Specified: " + unicode(nameNodeList.getLength()), self, "Contructor")
-            for index in range(0, nameNodeList.getLength()):
+            self.logUtil.putF("Number Of Module(s) Specified: " + java_str(nameNodeList.getLength()), self, "Contructor")
+            index = 0
+            while index < nameNodeList.getLength():
                 node = nameNodeList.item(index)
                 self.add(InputAutomationModuleConfiguration(abeClientInformation, node))
+                index += 1
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", document="Document")
     def _constructor2_2(self, abeClientInformation, document):
         from ab.org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
         from ab.java.util.HashMap import HashMap
@@ -80,12 +87,15 @@ class InputAutomationModuleConfigurations(object):
         InputAutomationModuleConfigurations._init_fields(self)
         self.setHashMap(HashMap())
         nameNodeList = document.getElementsByTagName(InputAutomationModuleData.NAME)
-        self.logUtil.putF("Number Of Module(s) Specified: " + unicode(nameNodeList.getLength()), self, "Contructor")
-        for index in range(0, nameNodeList.getLength()):
+        self.logUtil.putF("Number Of Module(s) Specified: " + java_str(nameNodeList.getLength()), self, "Contructor")
+        index = 0
+        while index < nameNodeList.getLength():
             node = nameNodeList.item(index)
             self.add(InputAutomationModuleConfiguration(abeClientInformation, node))
+            index += 1
     
 
+    @java_hints(inputAutomationModuleConfigurationList="List[InputAutomationModuleConfiguration]")
     def _constructor1(self, inputAutomationModuleConfigurationList):
         from ab.java.util.HashMap import HashMap
         from ab.java.util.List import List
@@ -104,10 +114,12 @@ class InputAutomationModuleConfigurations(object):
         self.setHashMap(HashMap())
     
 
+    @java_hints(inputAutomationModuleConfiguration="InputAutomationModuleConfiguration")
     def add(self, inputAutomationModuleConfiguration):
         self.getHashMap().put(inputAutomationModuleConfiguration.getClassName(), inputAutomationModuleConfiguration)
     
 
+    @java_hints(inputAutomationModuleConfiguration="InputAutomationModuleConfiguration")
     def remove(self, inputAutomationModuleConfiguration):
         self.getHashMap().remove(inputAutomationModuleConfiguration.getClassName())
     
@@ -117,6 +129,7 @@ class InputAutomationModuleConfigurations(object):
         return self.hashMap
     
 
+    @java_hints(hashMap="HashMap")
     def setHashMap(self, hashMap):
         from ab.java.util.HashMap import HashMap
         self.hashMap = hashMap

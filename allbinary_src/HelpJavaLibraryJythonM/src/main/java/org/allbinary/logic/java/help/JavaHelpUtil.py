@@ -15,7 +15,9 @@
 # package org.allbinary.logic.java.help
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -42,6 +44,7 @@ class JavaHelpUtil(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(filePath="str")
     def getHelpSet_j1_1(self, filePath):
         from ab.java.io.File import File
         from ab.java.net.URL import URL
@@ -55,6 +58,7 @@ class JavaHelpUtil(object):
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(url="URL")
     def getHelpSet_j1_2(self, url):
         from ab.java.net.URL import URL
         try:
@@ -73,18 +77,20 @@ class JavaHelpUtil(object):
         return super(JavaHelpUtil, self).getHelpSet(*args)
     
 
+    @java_hints(helpSet="HelpSet")
     def show(self, helpSet):
         try:
             helpBroker = helpSet.createHelpBroker()
             helpBroker.setLocation(self.point)
             helpBroker.setSize(self.dimension)
-            DisplayHelpFromSource(helpBroker).actionPerformed(self.contextSensitiveHelpActionEvent)
+            CSH.DisplayHelpFromSource(helpBroker).actionPerformed(self.contextSensitiveHelpActionEvent)
             self.logUtil.putF("CSH Action", JavaHelpUtil.getInstance(), "show")
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, JavaHelpUtil.getInstance(), "show", e)
     
 
     @staticmethod
+    @java_hints(args="list[str]")
     def main(args):
         try:
             javaHelpUtil = JavaHelpUtil.getInstance()

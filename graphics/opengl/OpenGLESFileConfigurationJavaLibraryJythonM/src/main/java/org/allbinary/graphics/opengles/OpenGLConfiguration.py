@@ -15,8 +15,11 @@
 # package org.allbinary.graphics.opengles
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -41,7 +44,7 @@ class OpenGLConfiguration(object):
     @staticmethod
     def getInstance():
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if OpenGLConfiguration.instance == NullUtil.getInstance().NULL_OBJECT:
+        if OpenGLConfiguration.instance is NullUtil.getInstance().NULL_OBJECT:
             OpenGLConfiguration.instance = OpenGLConfiguration()
         return OpenGLConfiguration.instance
     
@@ -83,7 +86,7 @@ class OpenGLConfiguration(object):
         elif ((version > openGLFeatureFactory.OPENGL_MINIMUM.getName()) - (version < openGLFeatureFactory.OPENGL_MINIMUM.getName())) == 0:
             self.setVersionSelector(openGLFeatureFactory.OPENGL_MINIMUM)
         else:
-            raise Exception("OpenGLConfiguration: Error reading version selector: " + version)
+            raise Exception("OpenGLConfiguration: Error reading version selector: " + (version if version is not None else "null"))
         type_ = dataInputStream.readUTF()
         if ((type_ > openGLFeatureFactory.OPENGL_AS_GAME_THREAD.getName()) - (type_ < openGLFeatureFactory.OPENGL_AS_GAME_THREAD.getName())) == 0:
             self.setType(openGLFeatureFactory.OPENGL_AS_GAME_THREAD)
@@ -99,7 +102,7 @@ class OpenGLConfiguration(object):
         elif ((imageColor > openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName()) - (imageColor < openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName())) == 0:
             self.setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
         else:
-            raise Exception("OpenGLConfiguration: Error reading image color: " + unicode(imageColor))
+            raise Exception("OpenGLConfiguration: Error reading image color: " + (imageColor if imageColor is not None else "null"))
         color = dataInputStream.readUTF()
         if ((color > openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444.getName()) - (color < openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444.getName())) == 0:
             self.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)
@@ -108,8 +111,8 @@ class OpenGLConfiguration(object):
         elif ((color > openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888.getName()) - (color < openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888.getName())) == 0:
             self.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)
         else:
-            raise Exception("OpenGLConfiguration: Error reading color: " + unicode(color))
-        PreLogUtil.put("Read Configuration: " + unicode(self), self, "read")
+            raise Exception("OpenGLConfiguration: Error reading color: " + (color if color is not None else "null"))
+        PreLogUtil.put("Read Configuration: " + (_js if [_js for _js in (unicode(self),)][0] is not None else "null"), self, "read")
     
 
     # throws Exception
@@ -124,7 +127,7 @@ class OpenGLConfiguration(object):
         from ab.org.allbinary.logic.io.NullCloseable import NullCloseable
         closeable = NullCloseable.NULL_CLOSEABLE
         try:
-            PreLogUtil.put("Write Configuration: " + unicode(self), self, "write")
+            PreLogUtil.put("Write Configuration: " + (_js if [_js for _js in (unicode(self),)][0] is not None else "null"), self, "write")
             fileInputStreamFactory = FileStreamFactory.getInstance()
             fileOutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, self.FILE)
             dataOutputStream = AbDataOutputStream(fileOutputStream)
@@ -162,13 +165,13 @@ class OpenGLConfiguration(object):
                     if not (features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)):
                         self.logUtil.putF("Turning on OpenGL as Default", self, self.commonStrings.INIT)
                         features.addDefault(OpenGLFeatureFactory.getInstance().OPENGL)
-                        self.logUtil.putF("Using OpenGL Type Feature: " + unicode(self.getType()), self, self.commonStrings.INIT)
+                        self.logUtil.putF("Using OpenGL Type Feature: " + java_str(self.getType()), self, self.commonStrings.INIT)
                         features.addDefault(self.getType())
-                        self.logUtil.putF("Using OpenGL ImageColor Feature: " + unicode(self.getImageColor()), self, self.commonStrings.INIT)
+                        self.logUtil.putF("Using OpenGL ImageColor Feature: " + java_str(self.getImageColor()), self, self.commonStrings.INIT)
                         features.addDefault(self.getImageColor())
-                        self.logUtil.putF("Using OpenGL Color Feature: " + unicode(self.getColor()), self, self.commonStrings.INIT)
+                        self.logUtil.putF("Using OpenGL Color Feature: " + java_str(self.getColor()), self, self.commonStrings.INIT)
                         features.addDefault(self.getColor())
-                        self.logUtil.putF("Using OpenGL Version Selector Feature: " + unicode(self.getVersionSelector()), self, self.commonStrings.INIT)
+                        self.logUtil.putF("Using OpenGL Version Selector Feature: " + java_str(self.getVersionSelector()), self, self.commonStrings.INIT)
                         features.addDefault(self.getVersionSelector())
                 else:
                     self.logUtil.putF("OpenGL is enabled, but this game does not support OpenGL (Probably from installing with the same package name from a game that had OpenGL available)", self, self.commonStrings.INIT)
@@ -181,6 +184,7 @@ class OpenGLConfiguration(object):
     
 
     # throws Exception
+    @java_hints(gameFeature="Feature", colorLocked="bool")
     def update(self, gameFeature, colorLocked):
         from ab.org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
         from ab.org.allbinary.game.configuration.feature.Feature import Feature
@@ -188,7 +192,7 @@ class OpenGLConfiguration(object):
         features = Features.getInstance()
         openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
         modified = False
-        if gameFeature == openGLFeatureFactory.OPENGL:
+        if gameFeature is openGLFeatureFactory.OPENGL:
             if features.isFeature(gameFeature):
                 if not (java_predicate(self, "isOpenGL")):
                     self.setOpenGL(True)
@@ -197,29 +201,29 @@ class OpenGLConfiguration(object):
                 if java_predicate(self, "isOpenGL"):
                     self.setOpenGL(False)
                     modified = True
-        if gameFeature == openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS or gameFeature == openGLFeatureFactory.OPENGL_AS_GAME_THREAD:
+        if gameFeature is openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS or gameFeature is openGLFeatureFactory.OPENGL_AS_GAME_THREAD:
             if features.isFeature(gameFeature):
-                if gameFeature != self.getType():
+                if gameFeature is not self.getType():
                     self.setType(gameFeature)
                     modified = True
-        if gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444 or gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_565 or gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888:
+        if gameFeature is openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444 or gameFeature is openGLFeatureFactory.IMAGE_COLOR_DEPTH_565 or gameFeature is openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888:
             if features.isFeature(gameFeature):
-                if self.getImageColor() != gameFeature:
+                if self.getImageColor() is not gameFeature:
                     self.setImageColor(gameFeature)
                     if colorLocked:
-                        if gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444:
+                        if gameFeature is openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444:
                             self.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)
-                        elif gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_565:
+                        elif gameFeature is openGLFeatureFactory.IMAGE_COLOR_DEPTH_565:
                             self.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_565)
-                        elif gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888:
+                        elif gameFeature is openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888:
                             self.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)
                     modified = True
-        if gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444 or gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_565 or gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888:
+        if gameFeature is openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444 or gameFeature is openGLFeatureFactory.OPENGL_COLOR_DEPTH_565 or gameFeature is openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888:
             if features.isFeature(gameFeature):
-                if self.getColor() != gameFeature:
+                if self.getColor() is not gameFeature:
                     self.setColor(gameFeature)
                     modified = True
-        if gameFeature == openGLFeatureFactory.OPENGL_AUTO_SELECT or gameFeature == openGLFeatureFactory.OPENGL_MINIMUM:
+        if gameFeature is openGLFeatureFactory.OPENGL_AUTO_SELECT or gameFeature is openGLFeatureFactory.OPENGL_MINIMUM:
             if features.isFeature(gameFeature):
                 self.setVersionSelector(gameFeature)
             modified = True
@@ -227,6 +231,7 @@ class OpenGLConfiguration(object):
             self.write()
     
 
+    @java_hints(opengl="bool")
     def setOpenGL(self, opengl):
         self.opengl = opengl
     
@@ -235,6 +240,7 @@ class OpenGLConfiguration(object):
         return self.opengl
     
 
+    @java_hints(imageColor="OpenGLFeature")
     def setImageColor(self, imageColor):
         self.imageColor = imageColor
     
@@ -243,6 +249,7 @@ class OpenGLConfiguration(object):
         return self.imageColor
     
 
+    @java_hints(color="OpenGLFeature")
     def setColor(self, color):
         self.color = color
     
@@ -251,6 +258,7 @@ class OpenGLConfiguration(object):
         return self.color
     
 
+    @java_hints(versionSelector="OpenGLFeature")
     def setVersionSelector(self, versionSelector):
         self.versionSelector = versionSelector
     
@@ -259,6 +267,7 @@ class OpenGLConfiguration(object):
         return self.versionSelector
     
 
+    @java_hints(type_="OpenGLFeature")
     def setType(self, type_):
         self.type_ = type_
     

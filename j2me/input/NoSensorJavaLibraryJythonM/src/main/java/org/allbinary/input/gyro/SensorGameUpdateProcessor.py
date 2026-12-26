@@ -15,7 +15,9 @@
 # package org.allbinary.input.gyro
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class SensorGameUpdateProcessor(object):
@@ -28,6 +30,7 @@ class SensorGameUpdateProcessor(object):
         SensorGameUpdateProcessor._init_fields(self)
     
 
+    @java_hints(inputSensor="AllBinarySensor")
     def setInputSensor(self, inputSensor):
         from ab.org.allbinary.input.AllBinarySensor import AllBinarySensor
         self.inputSensor = inputSensor
@@ -39,18 +42,20 @@ class SensorGameUpdateProcessor(object):
     
 
     # throws Exception
+    @java_hints(anyType="object")
     def process(self, anyType):
         pass
     
 
     # throws Exception
+    @java_hints(anyType="object")
     def sendNotifications(self, anyType):
         pass
     
 
     def isAnySensor(self):
         from ab.org.allbinary.input.NoAllBinarySensor import NoAllBinarySensor
-        if self.inputSensor == NoAllBinarySensor.getInstance():
+        if self.inputSensor is NoAllBinarySensor.getInstance():
             return False
         else:
             return True

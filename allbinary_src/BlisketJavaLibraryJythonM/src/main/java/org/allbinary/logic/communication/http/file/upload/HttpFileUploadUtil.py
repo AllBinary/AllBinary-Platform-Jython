@@ -15,7 +15,10 @@
 # package org.allbinary.logic.communication.http.file.upload
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -37,6 +40,7 @@ class HttpFileUploadUtil(object):
     
 
     # throws Exception
+    @java_hints(anyType="object")
     def isValid(self, anyType):
         from ab.org.allbinary.logic.java.anyType.clazz.ClassUtil import ClassUtil
         from ab.org.allbinary.string.CommonSeps import CommonSeps
@@ -45,13 +49,14 @@ class HttpFileUploadUtil(object):
             if isinstance(anyType, FileItem):
                 return True
             else:
-                raise Exception("Object Not Instance Of FileItem but is: " + unicode(ClassUtil.viewAll(anyType, CommonSeps.getInstance().NEW_LINE)))
+                raise Exception("Object Not Instance Of FileItem but is: " + java_str(ClassUtil.viewAll(anyType, CommonSeps.getInstance().NEW_LINE)))
         return False
     
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(fileItem="FileItemStream")
     def log_j1_1(fileItem):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -81,6 +86,7 @@ class HttpFileUploadUtil(object):
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(fileItem="FileItem")
     def log_j1_2(fileItem):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.logic.string.StringMaker import StringMaker

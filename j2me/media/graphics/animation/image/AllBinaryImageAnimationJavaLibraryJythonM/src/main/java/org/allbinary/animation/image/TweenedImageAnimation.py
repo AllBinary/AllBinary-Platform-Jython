@@ -15,8 +15,10 @@
 # package org.allbinary.animation.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.animation.IndexedAnimation import IndexedAnimation
 
 
@@ -40,6 +42,7 @@ class TweenedImageAnimation(IndexedAnimation):
         self.anchor = Anchor.TOP_LEFT
     
 
+    @java_hints(image="Image", dx="int", dy="int", totalFrames="int", animationBehavior="AnimationBehavior")
     def __init__(self, image, dx, dy, totalFrames, animationBehavior):
         TweenedImageAnimation._java_defaults(self)
         from ab.javax.microedition.lcdui.Image import Image
@@ -67,6 +70,7 @@ class TweenedImageAnimation(IndexedAnimation):
         self.circularIndexUtil.previous()
     
 
+    @java_hints(index="int")
     def setFrame(self, index):
         self.circularIndexUtil.setIndex(index)
     
@@ -79,6 +83,7 @@ class TweenedImageAnimation(IndexedAnimation):
         return self.totalFrames
     
 
+    @java_hints(sequence="list[int]")
     def setSequence(self, sequence):
         pass
     
@@ -88,12 +93,13 @@ class TweenedImageAnimation(IndexedAnimation):
         return PrimitiveIntUtil.getArrayInstance()
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         frame = self.getFrame()
-        currentX = self.dx * frame
-        currentY = self.dy * frame
-        graphics.drawImage(self.image, x + currentX, y + currentY, self.anchor)
+        currentX = (_jw if [_jw for _jw in (self.dx * frame,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        currentY = (_jw if [_jw for _jw in (self.dy * frame,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        graphics.drawImage(self.image, (_jw if [_jw for _jw in (x + currentX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + currentY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
     
 
     # throws Exception

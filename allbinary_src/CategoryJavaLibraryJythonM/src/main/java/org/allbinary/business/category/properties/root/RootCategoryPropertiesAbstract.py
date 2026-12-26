@@ -15,7 +15,9 @@
 # package org.allbinary.business.category.properties.root
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.business.category.properties.root.RootCategoryPropertiesInterface import RootCategoryPropertiesInterface
 
 
@@ -25,7 +27,7 @@ class RootCategoryPropertiesAbstract(RootCategoryPropertiesInterface):
         from ab.org.allbinary.business.category.CategoryData import CategoryData
         from ab.org.allbinary.logic.io.path.AbPathData import AbPathData
         self.category = CategoryData.getInstance().ROOTCATEGORY
-        self.fileName = self.category + unicode(AbPathData.getInstance().EXTENSION_SEP) + unicode(CategoryData.getInstance().UNCRYPTED_EXTENSION)
+        self.fileName = (self.category if self.category is not None else "null") + java_str(AbPathData.getInstance().EXTENSION_SEP) + java_str(CategoryData.getInstance().UNCRYPTED_EXTENSION)
     
 
     def __init__(self):
@@ -41,12 +43,14 @@ class RootCategoryPropertiesAbstract(RootCategoryPropertiesInterface):
     
 
     # throws Exception
+    @java_hints(value="str")
     def setValue(self, value):
         raise Exception("No Value Allowed")
     
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(value="AbPath")
     def setRootFilePath_j1_1(self, value):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         raise RuntimeError()
@@ -54,6 +58,7 @@ class RootCategoryPropertiesAbstract(RootCategoryPropertiesInterface):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(value="str")
     def setRootFilePath_j1_2(self, value):
         raise Exception("No Value Allowed")
 
@@ -84,11 +89,13 @@ class RootCategoryPropertiesAbstract(RootCategoryPropertiesInterface):
     
 
     # throws Exception
+    @java_hints(categoryHierarchyInterface="CategoryHierarchyInterface")
     def getWebAppPath(self, categoryHierarchyInterface):
         from ab.org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
         raise Exception("Not Root")
     
 
+    @java_hints(categoryHierarchyInterface="CategoryHierarchyInterface")
     def getPath(self, categoryHierarchyInterface):
         from ab.org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
@@ -127,6 +134,7 @@ class RootCategoryPropertiesAbstract(RootCategoryPropertiesInterface):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toValidationInfoNode(self, document):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node

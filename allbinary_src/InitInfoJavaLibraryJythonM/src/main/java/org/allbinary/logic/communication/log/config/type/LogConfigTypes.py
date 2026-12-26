@@ -15,7 +15,9 @@
 # package org.allbinary.logic.communication.log.config.type
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -52,7 +54,7 @@ class LogConfigTypes(object):
             LogConfigTypeFactory.getInstance()
             loggingInitInfo = LoggingInitInfo()
             logConfigTypeVector = loggingInitInfo.getTypeList()
-            PreLogUtil.put("Number Of Log Configs: " + unicode(loggingInitInfo.getNumberOfLogConfigs()), "LogConfigTypes", "init()")
+            PreLogUtil.put("Number Of Log Configs: " + java_str(loggingInitInfo.getNumberOfLogConfigs()), "LogConfigTypes", "init()")
             PreLogUtil.put("Number Of Log Config Type Names: " + unicode(logConfigTypeVector.size()), "LogConfigTypes", "init()")
             LogConfigTypes.LOGGING.addAllList(logConfigTypeVector)
             LogConfigTypes.LOGGING.add(LogConfigTypeFactory.getInstance().NETBEANS_MODULE)
@@ -62,6 +64,7 @@ class LogConfigTypes(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(node="Node")
     def getInstance(node):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeData import LogConfigTypeData
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeData import LogConfigTypeData
@@ -80,9 +83,9 @@ class LogConfigTypes(object):
         logConfigType = None
         for index in range(0, size):
             logConfigType = availableLogConfigTypes.get(index)
-            if logConfigType.getName().compareTo(name) == 0:
+            if java_compare_to(logConfigType.getName(), name) == 0:
                 return logConfigType
-        raise Exception("No Such LogConfigType: " + name)
+        raise Exception("No Such LogConfigType: " + (name if name is not None else "null"))
 # from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
 # from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
 # from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil

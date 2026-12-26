@@ -15,7 +15,9 @@
 # package org.allbinary.game.configuration
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -35,11 +37,12 @@ class InGameOptionsFormFactory(object):
     @staticmethod
     def getInstance():
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if InGameOptionsFormFactory.instance == NullUtil.getInstance().NULL_OBJECT:
+        if InGameOptionsFormFactory.instance is NullUtil.getInstance().NULL_OBJECT:
             InGameOptionsFormFactory.instance = InGameOptionsFormFactory()
         return InGameOptionsFormFactory.instance
     
 
+    @java_hints(commandListener="CommandListener", initInterface="Init", title="str", backgrounBasicColor="BasicColor", foregroundBasicColor="BasicColor")
     def init(self, commandListener, initInterface, title, backgrounBasicColor, foregroundBasicColor):
         from ab.org.allbinary.game.configuration.InGameOptionsForm import InGameOptionsForm
         from ab.javax.microedition.lcdui.CommandListener import CommandListener
@@ -48,7 +51,7 @@ class InGameOptionsFormFactory(object):
         from ab.org.allbinary.init.Init import Init
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         try:
-            if self.SINGLETON == CommandForm.getNullCommandForm():
+            if self.SINGLETON is CommandForm.getNullCommandForm():
                 initInterface.init()
                 self.SINGLETON = InGameOptionsForm(commandListener, title, backgrounBasicColor, foregroundBasicColor)
         except Exception as e:

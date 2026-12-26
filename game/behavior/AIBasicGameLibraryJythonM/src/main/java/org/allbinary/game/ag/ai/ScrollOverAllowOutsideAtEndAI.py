@@ -15,8 +15,10 @@
 # package org.allbinary.game.ag.ai
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.ai.BasicAI import BasicAI
 
 
@@ -24,6 +26,7 @@ from ab.org.allbinary.game.ai.BasicAI import BasicAI
 class ScrollOverAllowOutsideAtEndAI(BasicAI):
     
 
+    @java_hints(ownerLayerInterface="AllBinaryLayer", gameInput="GameInput")
     def __init__(self, ownerLayerInterface, gameInput):
         from ab.org.allbinary.game.input.GameInput import GameInput
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
@@ -31,6 +34,7 @@ class ScrollOverAllowOutsideAtEndAI(BasicAI):
     
 
     # throws Exception
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processAI(self, allBinaryLayerManager):
         from ab.org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
@@ -42,12 +46,12 @@ class ScrollOverAllowOutsideAtEndAI(BasicAI):
         height = ownerLayerInterface.getHeight()
         displayInfo = DisplayInfoSingleton.getInstance()
         if x > displayInfo.getLastWidth():
-            ownerLayerInterface.setPosition(-width, y, ownerLayerInterface.getZP())
+            ownerLayerInterface.setPosition((_jw if [_jw for _jw in (-width,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, ownerLayerInterface.getZP())
         if y > displayInfo.getLastHeight():
-            ownerLayerInterface.setPosition(x, -height, ownerLayerInterface.getZP())
-        if x < -width:
+            ownerLayerInterface.setPosition(x, (_jw if [_jw for _jw in (-height,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ownerLayerInterface.getZP())
+        if x < (_jw if [_jw for _jw in (-width,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             ownerLayerInterface.setPosition(displayInfo.getLastWidth() + width, y, ownerLayerInterface.getZP())
-        if y < -height:
+        if y < (_jw if [_jw for _jw in (-height,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             ownerLayerInterface.setPosition(x, displayInfo.getLastHeight() + height, ownerLayerInterface.getZP())
 # from org.allbinary.game.input.GameInput import GameInput
 # from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton

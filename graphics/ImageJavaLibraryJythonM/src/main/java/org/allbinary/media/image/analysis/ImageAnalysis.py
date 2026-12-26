@@ -15,8 +15,11 @@
 # package org.allbinary.media.image.analysis
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -39,11 +42,12 @@ class ImageAnalysis(object):
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(bufferedImageArray="list[BufferedImage]", colorRangeInterface="ColorRangeInterface")
     def process_j2_1(self, bufferedImageArray, colorRangeInterface):
         from ab.org.allbinary.string.CommonLabels import CommonLabels
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         commonStrings = CommonStrings.getInstance()
-        self.logUtil.putF(unicode(CommonLabels.getInstance().START) + unicode(colorRangeInterface), self, commonStrings.PROCESS)
+        self.logUtil.putF((_js if [_js for _js in (CommonLabels.getInstance().START,)][0] is not None else "null") + (_js if [_js for _js in (unicode(colorRangeInterface),)][0] is not None else "null"), self, commonStrings.PROCESS)
         imageAnalysisResultsArray = [None] * (len(bufferedImageArray))
         for index in range(0, len(bufferedImageArray)):
             imageAnalysisResultsArray[index] = ImageAnalysis.process(bufferedImageArray[index], colorRangeInterface)
@@ -53,6 +57,7 @@ class ImageAnalysis(object):
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
+    @java_hints(bufferedImage="BufferedImage", colorRangeInterface="ColorRangeInterface")
     def process_j2_2(bufferedImage, colorRangeInterface):
         from ab.org.allbinary.media.image.analysis.ImageAnalysisResults import ImageAnalysisResults
         from ab.org.allbinary.graphics.color.ColorCacheFactory import ColorCacheFactory
@@ -63,7 +68,7 @@ class ImageAnalysis(object):
         blueTotal = 0
         for indexY in range(0, bufferedImage.getHeight()):
             for indexX in range(0, bufferedImage.getWidth()):
-                keyInteger = unicode(bufferedImage.getRGB(indexX, indexY))
+                keyInteger = int(bufferedImage.getRGB(indexX, indexY))
                 colorCacheable = ColorCacheFactory.getInstance().get(keyInteger)
                 color = colorCacheable.getColor()
                 ImageAnalysis.processColorRangeResults(imageAnalysisResults, colorRangeInterface, color)
@@ -73,9 +78,9 @@ class ImageAnalysis(object):
                 blueTotal += color.getBlue()
         totalPixels = imageAnalysisResults.getImageColorRangeResults().getTotalPixelsChecked()
         colorAverage = imageAnalysisResults.getImageColorResults().getColorAverage()
-        colorAverage.setAvgRed(float(redTotal) / float(totalPixels))
-        colorAverage.setAvgGreen(float(greenTotal) / float(totalPixels))
-        colorAverage.setAvgBlue(float(blueTotal) / float(totalPixels))
+        colorAverage.setAvgRed((float(redTotal) / float(totalPixels) if float(totalPixels) else java_fdiv(float(redTotal), float(totalPixels))))
+        colorAverage.setAvgGreen((float(greenTotal) / float(totalPixels) if float(totalPixels) else java_fdiv(float(greenTotal), float(totalPixels))))
+        colorAverage.setAvgBlue((float(blueTotal) / float(totalPixels) if float(totalPixels) else java_fdiv(float(blueTotal), float(totalPixels))))
         return imageAnalysisResults
 
     def process(self, *args):
@@ -89,6 +94,7 @@ class ImageAnalysis(object):
     
 
     @staticmethod
+    @java_hints(imageAnalysisResults="ImageAnalysisResults", colorRangeInterface="ColorRangeInterface", color="Color")
     def processColorRangeResults(imageAnalysisResults, colorRangeInterface, color):
         if colorRangeInterface.isInRange(color):
             imageAnalysisResults.getImageColorRangeResults().addMatchingPixelsChecked()
@@ -98,6 +104,7 @@ class ImageAnalysis(object):
     
 
     @staticmethod
+    @java_hints(imageColorResults="ImageColorResults", colorRangeInterface="ColorRangeInterface", color="Color")
     def processImageColorResults(imageColorResults, colorRangeInterface, color):
         if color.getRed() < imageColorResults.getColorRange().getMinRed():
             imageColorResults.getColorRange().setMinRed(color.getRed())

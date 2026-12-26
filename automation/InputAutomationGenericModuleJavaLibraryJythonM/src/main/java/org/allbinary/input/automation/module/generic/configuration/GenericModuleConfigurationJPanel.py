@@ -15,9 +15,12 @@
 # package org.allbinary.input.automation.module.generic.configuration
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 # from javax.swing.JPanel import JPanel
 from ab.org.allbinary.input.automation.module.generic.configuration.GenericModuleConfigurationInterface import GenericModuleConfigurationInterface
@@ -123,6 +126,7 @@ class GenericModuleConfigurationJPanel(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "okNewProfileJButtonActionPerformed") else _java_listener_owner).okNewProfileJButtonActionPerformed(evt)
         self.okNewProfileJButton.addActionListener(_JavaListenerN67566()
@@ -130,7 +134,7 @@ class GenericModuleConfigurationJPanel(object):
         self.newProfileNameJLabel.setText("New Profile Name")
         newProfileJDialogLayout = GroupLayout(self.newProfileJDialog.getContentPane())
         self.newProfileJDialog.getContentPane().setLayout(newProfileJDialogLayout)
-        newProfileJDialogLayout.setHorizontalGroup(newProfileJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(newProfileJDialogLayout.createSequentialGroup().addGroup(newProfileJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(newProfileJDialogLayout.createSequentialGroup().addGap(80, 80, 80).addComponent(self.newProfileNameJLabel)).addGroup(newProfileJDialogLayout.createSequentialGroup().addGap(30, 30, 30).addComponent(self.newProfileNameJTextField, GroupLayout.PREFERRED_SIZE, 180, GroupLayout.PREFERRED_SIZE)).addGroup(newProfileJDialogLayout.createSequentialGroup().addGap(100, 100, 100).addComponent(self.okNewProfileJButton))).addContainerGap(35, Short.MAX_VALUE)))
+        newProfileJDialogLayout.setHorizontalGroup(newProfileJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(newProfileJDialogLayout.createSequentialGroup().addGroup(newProfileJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(newProfileJDialogLayout.createSequentialGroup().addGap(80, 80, 80).addComponent(self.newProfileNameJLabel)).addGroup(newProfileJDialogLayout.createSequentialGroup().addGap(30, 30, 30).addComponent(self.newProfileNameJTextField, GroupLayout.PREFERRED_SIZE, 180, GroupLayout.PREFERRED_SIZE)).addGroup(newProfileJDialogLayout.createSequentialGroup().addGap(100, 100, 100).addComponent(self.okNewProfileJButton))).addContainerGap(35, 32767)))
         newProfileJDialogLayout.setVerticalGroup(newProfileJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(newProfileJDialogLayout.createSequentialGroup().addGap(10, 10, 10).addComponent(self.newProfileNameJLabel).addGap(16, 16, 16).addComponent(self.newProfileNameJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addGap(20, 20, 20).addComponent(self.okNewProfileJButton)))
         self.setLayout(GridLayout(1, 0))
         self.setMinimumSize(Dimension(400, 300))
@@ -144,6 +148,7 @@ class GenericModuleConfigurationJPanel(object):
             
             
 
+            @java_hints(evt="ListSelectionEvent")
             def valueChanged(self, evt):
                 (self if hasattr(self, "genericProfilesJListValueChanged") else _java_listener_owner).genericProfilesJListValueChanged(evt)
         self.genericProfilesJList.addListSelectionListener(_JavaListenerN68802()
@@ -156,6 +161,7 @@ class GenericModuleConfigurationJPanel(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "newProfileJButtonActionPerformed") else _java_listener_owner).newProfileJButtonActionPerformed(evt)
         self.newProfileJButton.addActionListener(_JavaListenerN69008()
@@ -167,6 +173,7 @@ class GenericModuleConfigurationJPanel(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "deleteProfileJButtonActionPerformed") else _java_listener_owner).deleteProfileJButtonActionPerformed(evt)
         self.deleteProfileJButton.addActionListener(_JavaListenerN69177()
@@ -181,6 +188,7 @@ class GenericModuleConfigurationJPanel(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "screenCaptureJRadioButtonActionPerformed") else _java_listener_owner).screenCaptureJRadioButtonActionPerformed(evt)
         self.screenCaptureJRadioButton.addActionListener(_JavaListenerN69513()
@@ -196,6 +204,7 @@ class GenericModuleConfigurationJPanel(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "savedCaptureJRadioButtonActionPerformed") else _java_listener_owner).savedCaptureJRadioButtonActionPerformed(evt)
         self.savedCaptureJRadioButton.addActionListener(_JavaListenerN69860()
@@ -209,6 +218,7 @@ class GenericModuleConfigurationJPanel(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "captureMotionAnalysisJCheckBoxActionPerformed") else _java_listener_owner).captureMotionAnalysisJCheckBoxActionPerformed(evt)
         self.captureMotionAnalysisJCheckBox.addActionListener(_JavaListenerN70147()
@@ -222,6 +232,7 @@ class GenericModuleConfigurationJPanel(object):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "captureComparisonJCheckBoxActionPerformed") else _java_listener_owner).captureComparisonJCheckBoxActionPerformed(evt)
         self.captureComparisonJCheckBox.addActionListener(_JavaListenerN70434()
@@ -230,21 +241,22 @@ class GenericModuleConfigurationJPanel(object):
         self.jLabel3.setToolTipText("Turns on/off various extended image processing")
         jPanel1Layout = GroupLayout(self.jPanel1)
         self.jPanel1.setLayout(jPanel1Layout)
-        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(jPanel1Layout.createSequentialGroup().addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.screenCaptureJRadioButton).addComponent(self.jLabel1).addComponent(self.jLabel2).addComponent(self.savedCaptureJRadioButton).addComponent(self.captureMotionAnalysisJCheckBox).addComponent(self.captureComparisonJCheckBox).addComponent(self.jLabel3)).addContainerGap(22, Short.MAX_VALUE)))
-        jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(jPanel1Layout.createSequentialGroup().addComponent(self.jLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jLabel2).addGap(7, 7, 7).addComponent(self.screenCaptureJRadioButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.savedCaptureJRadioButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jLabel3).addGap(7, 7, 7).addComponent(self.captureComparisonJCheckBox).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.captureMotionAnalysisJCheckBox).addContainerGap(106, Short.MAX_VALUE)))
+        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(jPanel1Layout.createSequentialGroup().addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.screenCaptureJRadioButton).addComponent(self.jLabel1).addComponent(self.jLabel2).addComponent(self.savedCaptureJRadioButton).addComponent(self.captureMotionAnalysisJCheckBox).addComponent(self.captureComparisonJCheckBox).addComponent(self.jLabel3)).addContainerGap(22, 32767)))
+        jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(jPanel1Layout.createSequentialGroup().addComponent(self.jLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jLabel2).addGap(7, 7, 7).addComponent(self.screenCaptureJRadioButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.savedCaptureJRadioButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jLabel3).addGap(7, 7, 7).addComponent(self.captureComparisonJCheckBox).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.captureMotionAnalysisJCheckBox).addContainerGap(106, 32767)))
         genericProfilesJPanelLayout = GroupLayout(self.genericProfilesJPanel)
         self.genericProfilesJPanel.setLayout(genericProfilesJPanelLayout)
-        genericProfilesJPanelLayout.setHorizontalGroup(genericProfilesJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(genericProfilesJPanelLayout.createSequentialGroup().addGroup(genericProfilesJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(genericProfilesJPanelLayout.createSequentialGroup().addComponent(self.newProfileJButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.deleteProfileJButton)).addGroup(genericProfilesJPanelLayout.createSequentialGroup().addComponent(self.genericProfilesJScrollPane, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jPanel1, GroupLayout.DEFAULT_SIZE, 119, Short.MAX_VALUE))).addContainerGap()))
-        genericProfilesJPanelLayout.setVerticalGroup(genericProfilesJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(genericProfilesJPanelLayout.createSequentialGroup().addGroup(genericProfilesJPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.newProfileJButton).addComponent(self.deleteProfileJButton)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(genericProfilesJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.jPanel1, GroupLayout.DEFAULT_SIZE, 246, Short.MAX_VALUE).addComponent(self.genericProfilesJScrollPane, GroupLayout.DEFAULT_SIZE, 246, Short.MAX_VALUE))))
+        genericProfilesJPanelLayout.setHorizontalGroup(genericProfilesJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(genericProfilesJPanelLayout.createSequentialGroup().addGroup(genericProfilesJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(genericProfilesJPanelLayout.createSequentialGroup().addComponent(self.newProfileJButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.deleteProfileJButton)).addGroup(genericProfilesJPanelLayout.createSequentialGroup().addComponent(self.genericProfilesJScrollPane, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jPanel1, GroupLayout.DEFAULT_SIZE, 119, 32767))).addContainerGap()))
+        genericProfilesJPanelLayout.setVerticalGroup(genericProfilesJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(genericProfilesJPanelLayout.createSequentialGroup().addGroup(genericProfilesJPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.newProfileJButton).addComponent(self.deleteProfileJButton)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(genericProfilesJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.jPanel1, GroupLayout.DEFAULT_SIZE, 246, 32767).addComponent(self.genericProfilesJScrollPane, GroupLayout.DEFAULT_SIZE, 246, 32767))))
         self.genericJTabbedPane.addTab("Profiles", self.genericProfilesJPanel)
         blankGenericProfileActionsJPanelLayout = GroupLayout(self.blankGenericProfileActionsJPanel)
         self.blankGenericProfileActionsJPanel.setLayout(blankGenericProfileActionsJPanelLayout)
-        blankGenericProfileActionsJPanelLayout.setHorizontalGroup(blankGenericProfileActionsJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 395, Short.MAX_VALUE))
-        blankGenericProfileActionsJPanelLayout.setVerticalGroup(blankGenericProfileActionsJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 275, Short.MAX_VALUE))
+        blankGenericProfileActionsJPanelLayout.setHorizontalGroup(blankGenericProfileActionsJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 395, 32767))
+        blankGenericProfileActionsJPanelLayout.setVerticalGroup(blankGenericProfileActionsJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 275, 32767))
         self.genericJTabbedPane.addTab("Actions", self.blankGenericProfileActionsJPanel)
         self.add(self.genericJTabbedPane)
     
 
+    @java_hints(evt="ActionEvent")
     def savedCaptureJRadioButtonActionPerformed(self, evt):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerType import GenericProfileDataWorkerType
         try:
@@ -258,6 +270,7 @@ class GenericModuleConfigurationJPanel(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "savedCaptureJRadioButtonActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def screenCaptureJRadioButtonActionPerformed(self, evt):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerType import GenericProfileDataWorkerType
         try:
@@ -271,6 +284,7 @@ class GenericModuleConfigurationJPanel(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "screenCaptureJRadioButtonActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def captureMotionAnalysisJCheckBoxActionPerformed(self, evt):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerType import GenericProfileDataWorkerType
         try:
@@ -283,6 +297,7 @@ class GenericModuleConfigurationJPanel(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "captureComparisonJCheckBoxActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def captureComparisonJCheckBoxActionPerformed(self, evt):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerType import GenericProfileDataWorkerType
         try:
@@ -296,6 +311,7 @@ class GenericModuleConfigurationJPanel(object):
     
 
     # throws Exception
+    @java_hints(profileNameString="str")
     def updateProfileUI(self, profileNameString):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions import GenericProfileActions
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionsJPanel import GenericProfileActionsJPanel
@@ -307,8 +323,8 @@ class GenericModuleConfigurationJPanel(object):
             genericProfileActionsJPanel.setGenericProfileActions(self.getSelectedGenericProfile().getGenericProfileActions())
             genericProfileActionsJPanel.selectFirstElement()
             layout = self.getBlankGenericProfileActionsJPanel().getLayout()
-            layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 395, Short.MAX_VALUE).addComponent(genericProfileActionsJPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-            layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 256, Short.MAX_VALUE).addComponent(genericProfileActionsJPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+            layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 395, 32767).addComponent(genericProfileActionsJPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+            layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 256, 32767).addComponent(genericProfileActionsJPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
             self.updateProfileOptions()
             self.logUtil.putF("Setting Configuration Profile JPanel", self, "updateProfileUI")
         else:
@@ -338,17 +354,17 @@ class GenericModuleConfigurationJPanel(object):
         size = vector.size()
         for index in range(0, size):
             genericProfileDataWorkerType = vector.get(index)
-            self.logUtil.putF(genericProfile.getName() + " has GenericProfileDataWorkerType: " + unicode(genericProfileDataWorkerType), self, "updateProfileOptions")
-            if genericProfileDataWorkerType == GenericProfileDataWorkerType.SCREEN_CAPTURE:
+            self.logUtil.putF((_js if [_js for _js in (genericProfile.getName(),)][0] is not None else "null") + " has GenericProfileDataWorkerType: " + (_js if [_js for _js in (unicode(genericProfileDataWorkerType),)][0] is not None else "null"), self, "updateProfileOptions")
+            if genericProfileDataWorkerType is GenericProfileDataWorkerType.SCREEN_CAPTURE:
                 self.logUtil.putF("Screen Capture Selected", self, "updateProfileOptions")
                 self.screenCaptureJRadioButton.setSelected(True)
-            elif genericProfileDataWorkerType == GenericProfileDataWorkerType.SAVED_CAPTURE:
+            elif genericProfileDataWorkerType is GenericProfileDataWorkerType.SAVED_CAPTURE:
                 self.logUtil.putF("Saved Capture Selected", self, "updateProfileOptions")
                 self.savedCaptureJRadioButton.setSelected(True)
-            elif genericProfileDataWorkerType == GenericProfileDataWorkerType.COMPARISON:
+            elif genericProfileDataWorkerType is GenericProfileDataWorkerType.COMPARISON:
                 self.logUtil.putF("Checking Comparison Box", self, "updateProfileOptions")
                 self.captureComparisonJCheckBox.setSelected(True)
-            elif genericProfileDataWorkerType == GenericProfileDataWorkerType.MOTION:
+            elif genericProfileDataWorkerType is GenericProfileDataWorkerType.MOTION:
                 self.logUtil.putF("Checking Motion Box", self, "updateProfileOptions")
                 self.captureMotionAnalysisJCheckBox.setSelected(True)
         if not (java_predicate(self.screenCaptureJRadioButton, "isSelected")) and not (java_predicate(self.savedCaptureJRadioButton, "isSelected")):
@@ -361,6 +377,7 @@ class GenericModuleConfigurationJPanel(object):
         return self.blankGenericProfileActionsJPanel
     
 
+    @java_hints(blankGenericProfileActionsJPanel="JPanel")
     def setBlankGenericProfileActionsJPanel(self, blankGenericProfileActionsJPanel):
         self.blankGenericProfileActionsJPanel = blankGenericProfileActionsJPanel
     
@@ -370,6 +387,7 @@ class GenericModuleConfigurationJPanel(object):
         return self.genericProfiles
     
 
+    @java_hints(genericProfiles="GenericProfiles")
     def setGenericProfiles(self, genericProfiles):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.GenericProfiles import GenericProfiles
         self.genericProfiles = genericProfiles
@@ -380,11 +398,13 @@ class GenericModuleConfigurationJPanel(object):
         return self.selectedGenericProfile
     
 
+    @java_hints(selectedGenericProfile="GenericProfile")
     def setSelectedGenericProfile(self, selectedGenericProfile):
         from ab.org.allbinary.input.automation.module.generic.configuration.profile.GenericProfile import GenericProfile
         self.selectedGenericProfile = selectedGenericProfile
     
 
+    @java_hints(evt="ListSelectionEvent")
     def genericProfilesJListValueChanged(self, evt):
         try:
             profileNameString = self.genericProfilesJList.getSelectedValue()
@@ -393,6 +413,7 @@ class GenericModuleConfigurationJPanel(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "genericProfilesJListValueChanged", e)
     
 
+    @java_hints(evt="ActionEvent")
     def deleteProfileJButtonActionPerformed(self, evt):
         try:
             anyType = self.genericProfilesJList.getSelectedValues()
@@ -404,6 +425,7 @@ class GenericModuleConfigurationJPanel(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "deleteProfileJButtonActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def okNewProfileJButtonActionPerformed(self, evt):
         try:
             newProfileName = self.newProfileNameJTextField.getText()
@@ -416,6 +438,7 @@ class GenericModuleConfigurationJPanel(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "okNewProfileJButtonActionPerformed", e)
     
 
+    @java_hints(evt="ActionEvent")
     def newProfileJButtonActionPerformed(self, evt):
         self.newProfileJDialog.setVisible(True)
 # from org.allbinary.util.BasicArrayList import BasicArrayList

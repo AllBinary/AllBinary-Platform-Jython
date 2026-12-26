@@ -15,11 +15,13 @@
 # package org.allbinary.game.ag.layer.hud.basic.health
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.graphics.hud.BasicHud import BasicHud
 from ab.org.allbinary.game.health.HealthListenerInterface import HealthListenerInterface
@@ -57,6 +59,7 @@ class HealthHudWidget(object):
         self.fastBeatTimeDelayHelper = TimeDelayHelper(320)
     
 
+    @java_hints(animationInterface="Animation", healthInterface="Health", location="int", direction="int")
     def __init__(self, animationInterface, healthInterface, location, direction):
         HealthHudWidget._java_defaults(self)
         from ab.org.allbinary.animation.Animation import Animation
@@ -78,9 +81,10 @@ class HealthHudWidget(object):
     def update(self):
         if self.xArray is not None:
             for index in range(0, len(self.xArray)):
-                self.xArray[index] = self.getX() + (index * 16)
+                self.xArray.__setitem__(index, self.getX() + ((_jw if [_jw for _jw in (index * 16,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
     
 
+    @java_hints(x="int")
     def setX(self, x):
         java_super_call(super(HealthHudWidget, self), "setX", x)
         self.update()
@@ -92,14 +96,15 @@ class HealthHudWidget(object):
         self.timeDelayHelper = NoTimeDelayHelper.SINGLETON
         if self.max <= 1 and java_predicate(self.healthInterface, "isAlive"):
             self.max = 1
-            if self.healthScale - self.healthInterface.getHealth() > int((self.healthScale * 2) / 3):
+            if self.healthScale - self.healthInterface.getHealth() > java_idiv(((_jw if [_jw for _jw in (self.healthScale * 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), 3):
                 self.timeDelayHelper = self.slowBeatTimeDelayHelper
-            elif self.healthScale - self.healthInterface.getHealth() > int(self.healthScale / 3):
+            elif self.healthScale - self.healthInterface.getHealth() > java_idiv(self.healthScale, 3):
                 self.timeDelayHelper = self.mediumBeatTimeDelayHelper
             else:
                 self.timeDelayHelper = self.fastBeatTimeDelayHelper
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.myFontProcessor.process(graphics)
@@ -108,6 +113,7 @@ class HealthHudWidget(object):
                 self.animationInterface.paintXY(graphics, self.xArray[index], self.getY())
     
 
+    @java_hints(graphics="Graphics")
     def paintThreed(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         pass

@@ -15,12 +15,15 @@
 # package org.allbinary.canvas
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import time
 from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaThread import JavaThread
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.graphics.displayable.MyCanvas import MyCanvas
@@ -87,6 +90,7 @@ class RunnableCanvas(object):
         self.notified = False
     
 
+    @java_hints(commandListener="CommandListener", childNameList="BasicArrayList", hasParam="bool")
     def __init__(self, commandListener, childNameList, hasParam):
         RunnableCanvas._java_defaults(self)
         from ab.org.allbinary.canvas.RunnableCanvasRefreshHelper import RunnableCanvasRefreshHelper
@@ -96,7 +100,7 @@ class RunnableCanvas(object):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         super(RunnableCanvas, self).__init__(CommonStrings.getInstance().UNKNOWN, childNameList)
         RunnableCanvas._init_fields(self)
-        self.logUtil.putF(unicode(StringMaker().append("RunnableCanvas delay: ").appendint(int(self.loopTimeHelper.delay))), self, self.commonStrings.CONSTRUCTOR)
+        self.logUtil.putF(unicode(StringMaker().append("RunnableCanvas delay: ").appendint(self.loopTimeHelper.delay)), self, self.commonStrings.CONSTRUCTOR)
         self.runnableCanvasRefreshHelper = RunnableCanvasRefreshHelper(self)
         if commandListener is not None:
             self.initCommands(commandListener)
@@ -104,6 +108,7 @@ class RunnableCanvas(object):
             self.logUtil.putF("commandListener was null", self, "initCommands")
     
 
+    @java_hints(cmdListener="CommandListener")
     def initCommands(self, cmdListener):
         from ab.javax.microedition.lcdui.CommandListener import CommandListener
         self.logUtil.putF(self.commonStrings.NOT_IMPLEMENTED, self, "initCommands")
@@ -116,10 +121,12 @@ class RunnableCanvas(object):
             return False
     
 
+    @java_hints(thread="JavaThread")
     def setThread(self, thread):
         self.thread = thread
     
 
+    @java_hints(running="bool")
     def setRunning(self, running):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.thread.NullThread import NullThread
@@ -138,7 +145,7 @@ class RunnableCanvas(object):
     def _isRunning_unlocked(self):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
-        if self.thread == self.currentThread:
+        if self.thread is self.currentThread:
             return self.running
         else:
             stringBuffer = StringMaker()
@@ -157,11 +164,12 @@ class RunnableCanvas(object):
         return self.loopTimeHelper
     
 
+    @java_hints(wait="int")
     def setWait(self, wait):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.loopTimeHelper.delay = wait
-        self.pauseWait = wait * 3
-        self.logUtil.putF(unicode(StringMaker().append("setWait - delay: ").appendint(int(self.loopTimeHelper.delay))), self, self.commonStrings.CONSTRUCTOR)
+        self.pauseWait = (_jw if [_jw for _jw in (wait * 3,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
+        self.logUtil.putF(unicode(StringMaker().append("setWait - delay: ").appendint(self.loopTimeHelper.delay)), self, self.commonStrings.CONSTRUCTOR)
     
 
     def getWait(self):
@@ -196,10 +204,12 @@ class RunnableCanvas(object):
     
 
     # throws Exception
+    @java_hints(wait="long")
     def waitOnNotify(self, wait):
         with self._lock:
             return RunnableCanvas.__dict__["_waitOnNotify_unlocked"].__get__(self, RunnableCanvas)(wait)
 
+    @java_hints(wait="long")
     def _waitOnNotify_unlocked(self, wait):
         if not (self.notified):
             if wait > 0:
@@ -218,6 +228,7 @@ class RunnableCanvas(object):
     
 
     # throws Exception
+    @java_hints(sleep="long")
     def processGameSleep(self, sleep):
         time.sleep((sleep) / 1000)
     
@@ -239,11 +250,11 @@ class RunnableCanvas(object):
                         self.logUtil.putF(unicode(stringMaker.append(self.END_PAUSE).appendlong(currentTimeMillis)), self, self.PROCESS_LOOP_SLEEP)
                         return
         elapsedTime = self.loopTimeHelper.getElapsedTNT()
-        wait = int(self.loopTimeHelper.delay)
+        wait = self.loopTimeHelper.delay
         if elapsedTime > wait:
             elapsedTime = wait
         else:
-            self.processGameSleep(wait - elapsedTime)
+            self.processGameSleep((_jw if [_jw for _jw in (wait - elapsedTime,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000))
     
 
     def isSingleThread(self):

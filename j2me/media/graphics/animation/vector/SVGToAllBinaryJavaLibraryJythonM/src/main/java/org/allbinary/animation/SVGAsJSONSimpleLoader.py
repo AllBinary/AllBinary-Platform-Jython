@@ -15,11 +15,14 @@
 # package org.allbinary.animation
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import math
 from ab.java.lang.System import System
 from ab.java.lang.JavaRuntimeStatic import java_equals
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import traceback
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -61,6 +64,7 @@ class SVGAsJSONSimpleLoader(object):
     
 
     # throws Exception
+    @java_hints(svgAsJson="str")
     def load(self, svgAsJson):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -90,6 +94,7 @@ class SVGAsJSONSimpleLoader(object):
     
 
     # throws Exception
+    @java_hints(pointVector="BasicArrayList", value="object", shapeType="ShapeType")
     def addShapes(self, pointVector, value, shapeType):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.json.me.JSONArray import JSONArray
@@ -103,19 +108,21 @@ class SVGAsJSONSimpleLoader(object):
     
 
     # throws Exception
+    @java_hints(pointVector="BasicArrayList", value="object", shapeType="ShapeType")
     def addShape(self, pointVector, value, shapeType):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.json.me.JSONObject import JSONObject
         shape = self.asObject(value, shapeType.getName())
-        if shapeType == self.shapeTypeFactory.LINE:
+        if shapeType is self.shapeTypeFactory.LINE:
             self.addLine(pointVector, shape)
-        elif shapeType == self.shapeTypeFactory.CIRCLE:
+        elif shapeType is self.shapeTypeFactory.CIRCLE:
             self.addCircle(pointVector, shape)
         else:
             self.addRectangle(pointVector, shape)
     
 
     # throws Exception
+    @java_hints(pointVector="BasicArrayList", line="JSONObject")
     def addLine(self, pointVector, line):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.json.me.JSONObject import JSONObject
@@ -125,6 +132,7 @@ class SVGAsJSONSimpleLoader(object):
     
 
     # throws Exception
+    @java_hints(pointVector="BasicArrayList", circle="JSONObject")
     def addCircle(self, pointVector, circle):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.json.me.JSONObject import JSONObject
@@ -133,13 +141,14 @@ class SVGAsJSONSimpleLoader(object):
         radius = self.readInt(circle, self.KEY_R)
         for index in range(0, self.CIRCLE_SEGMENTS + 1):
             angle = java_divide((math.pi * 2.0 * index), self.CIRCLE_SEGMENTS)
-            x = int(int(math.floor(cx + (math.cos(angle) * radius) + 0.5)))
-            y = int(int(math.floor(cy + (math.sin(angle) * radius) + 0.5)))
+            x = (_jw if [_jw for _jw in (java_round(float(cx) + (math.cos(angle) * float(radius))),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            y = (_jw if [_jw for _jw in (java_round(float(cy) + (math.sin(angle) * float(radius))),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             self.addPoint(pointVector, x, y)
         self.addSeparator(pointVector)
     
 
     # throws Exception
+    @java_hints(pointVector="BasicArrayList", rectangle="JSONObject")
     def addRectangle(self, pointVector, rectangle):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.json.me.JSONObject import JSONObject
@@ -148,32 +157,36 @@ class SVGAsJSONSimpleLoader(object):
         width = self.readInt(rectangle, self.graphicsStrings.WIDTH)
         height = self.readInt(rectangle, self.graphicsStrings.HEIGHT)
         self.addPoint(pointVector, x, y)
-        self.addPoint(pointVector, x + width, y)
-        self.addPoint(pointVector, x + width, y + height)
-        self.addPoint(pointVector, x, y + height)
+        self.addPoint(pointVector, (_jw if [_jw for _jw in (x + width,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y)
+        self.addPoint(pointVector, (_jw if [_jw for _jw in (x + width,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + height,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        self.addPoint(pointVector, x, (_jw if [_jw for _jw in (y + height,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         self.addPoint(pointVector, x, y)
         self.addSeparator(pointVector)
     
 
+    @java_hints(pointVector="BasicArrayList", x="int", y="int")
     def addPoint(self, pointVector, x, y):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         pointVector.add([x, y])
     
 
+    @java_hints(pointVector="BasicArrayList")
     def addSeparator(self, pointVector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         pointVector.add([self.SHAPE_SEPARATOR[0], self.SHAPE_SEPARATOR[1]])
     
 
     # throws Exception
+    @java_hints(anyType="JSONObject", key="str")
     def readInt_j2(self, anyType, key):
         from ab.org.json.me.JSONObject import JSONObject
         value = anyType.get(key)
         if value is None:
-            raise ValueError(self.ERROR_MISSING_KEY_PREFIX + key)
+            raise ValueError((self.ERROR_MISSING_KEY_PREFIX if self.ERROR_MISSING_KEY_PREFIX is not None else "null") + (key if key is not None else "null"))
         return self.toInt(value, key)
     
 
+    @java_hints(anyType="JSONObject", key="str", defaultValue="int")
     def readInt_j3(self, anyType, key, defaultValue):
         from ab.org.json.me.JSONObject import JSONObject
         try:
@@ -190,21 +203,24 @@ class SVGAsJSONSimpleLoader(object):
         return super(SVGAsJSONSimpleLoader, self).readInt(*args)
     
 
+    @java_hints(value="object", key="str")
     def toInt(self, value, key):
         if isinstance(value, Number):
-            return int(int(math.floor(float((value)) + 0.5)))
+            return (_jw if [_jw for _jw in (java_round(float((value))),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if isinstance(value, basestring):
-            return int(int(math.floor(float(value) + 0.5)))
-        raise ValueError(self.ERROR_INVALID_NUMBER_PREFIX + key)
+            return (_jw if [_jw for _jw in (java_round(float(value)),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        raise ValueError((self.ERROR_INVALID_NUMBER_PREFIX if self.ERROR_INVALID_NUMBER_PREFIX is not None else "null") + (key if key is not None else "null"))
     
 
+    @java_hints(value="object", name="str")
     def asObject(self, value, name):
         from ab.org.json.me.JSONObject import JSONObject
         if isinstance(value, JSONObject):
             return value
-        raise ValueError(self.ERROR_EXPECTED_OBJECT_PREFIX + name)
+        raise ValueError((self.ERROR_EXPECTED_OBJECT_PREFIX if self.ERROR_EXPECTED_OBJECT_PREFIX is not None else "null") + (name if name is not None else "null"))
     
 
+    @java_hints(pointVector="BasicArrayList")
     def toPoints(self, pointVector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         if pointVector.size() == 0:
@@ -218,6 +234,7 @@ class SVGAsJSONSimpleLoader(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(args="list[str]")
     def main(args):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonSeps import CommonSeps
@@ -228,9 +245,9 @@ class SVGAsJSONSimpleLoader(object):
         for index in range(0, size):
             size2 = len(points[index])
             for index2 in range(0, size2):
-                stringBuilder.appendint(int(points[index][index2]))
+                stringBuilder.appendint(points[index][index2])
                 stringBuilder.append(CommonSeps.getInstance().COMMA)
-        print(unicode(stringBuilder))
+        print((_js if [_js for _js in (unicode(stringBuilder),)][0] is not None else "null"))
 # from org.allbinary.graphics.GraphicsStrings import GraphicsStrings
 # from org.allbinary.logic.math.PrimitiveIntUtil import PrimitiveIntUtil
 # from org.allbinary.logic.string.StringMaker import StringMaker

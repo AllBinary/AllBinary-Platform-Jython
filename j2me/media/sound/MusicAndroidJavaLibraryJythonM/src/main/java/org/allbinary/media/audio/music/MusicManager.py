@@ -3,7 +3,10 @@
 # package org.allbinary.media.audio.music
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class MusicManager(object):
@@ -37,17 +40,19 @@ class MusicManager(object):
         if "currentIntent" not in vars(self): self.currentIntent = None
     
 
+    @java_hints(musicServiceClass="type", songList="BasicArrayList")
     def __init__(self, musicServiceClass, songList):
         from ab.android.content.Intent import Intent
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         MusicManager._init_fields(self)
-        PreLogUtil.put(self.commonStateStrings.CONTEXT + self.resourceUtil.getContext(), self, self.commonStrings.CONSTRUCTOR)
+        PreLogUtil.put((self.commonStateStrings.CONTEXT if self.commonStateStrings.CONTEXT is not None else "null") + java_str(self.resourceUtil.getContext()), self, self.commonStrings.CONSTRUCTOR)
         self.musicServiceClass = musicServiceClass
         self.currentIntent = Intent(self.resourceUtil.getContext(), musicServiceClass)
         self.songList = songList
     
 
+    @java_hints(nextSongSound="Sound", leftVolume="int", rightVolume="int")
     def nextSong(self, nextSongSound, leftVolume, rightVolume):
         from ab.org.allbinary.media.audio.NoSound import NoSound
         from ab.org.allbinary.media.audio.Sound import Sound
@@ -81,9 +86,7 @@ class MusicManager(object):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.media.audio.Sound import Sound
         index = self.songList.size()
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             sound = self.songList.get(index)
             duration = int(sound.getDuration())
             PreLogUtil.put(unicode(StringMaker().append(self.PLAY).append(sound.getResource()).append(self.FOR).appendlong(duration)), self, self.commonStrings.PROCESS)
@@ -97,14 +100,14 @@ class MusicManager(object):
         from ab.org.allbinary.media.audio.Sound import Sound
         try:
             self.resourceUtil.getContext().stopService(self.currentIntent)
-            if self.nextSongSound == NoSound.getInstance():
+            if self.nextSongSound is NoSound.getInstance():
                 self.currentSongSound = self.basicArrayListUtil.getRandom(self.songList)
             else:
                 self.currentSongSound = self.nextSongSound
                 self.nextSongSound = NoSound.getInstance()
             duration = int(self.currentSongSound.getDuration())
             PreLogUtil.put(unicode(StringMaker().append(self.PLAY).append(self.currentSongSound.getResource()).append(self.FOR).appendlong(duration)), self, self.commonStrings.PROCESS)
-            self.timeDelayHelper.delay = duration
+            self.timeDelayHelper.delay = (_jw if [_jw for _jw in (duration,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             self.currentIntent.putExtra(self.musicStrings.SONG_EXTRA, int(self.resourceUtil.getResourceId(self.currentSongSound.getResource())))
             self.currentIntent.putExtra(self.musicStrings.LEFT_VOLUME, self.leftVolume)
             self.currentIntent.putExtra(self.musicStrings.RIGHT_VOLUME, self.rightVolume)
@@ -113,7 +116,7 @@ class MusicManager(object):
             resource = StringUtil.getInstance().EMPTY_STRING
             if self.currentSongSound is not None:
                 resource = self.currentSongSound.getResource()
-            PreLogUtil.putOE(unicode(self.commonStrings.EXCEPTION_LABEL) + resource, self, self.commonStrings.PROCESS, e)
+            PreLogUtil.putOE((self.commonStrings.EXCEPTION_LABEL if self.commonStrings.EXCEPTION_LABEL is not None else "null") + (resource if resource is not None else "null"), self, self.commonStrings.PROCESS, e)
     
 
     # throws Exception
@@ -122,6 +125,7 @@ class MusicManager(object):
     
 
     @staticmethod
+    @java_hints(activity="Activity", musicServiceClass="type")
     def pause(activity, musicServiceClass):
         from ab.android.app.Activity import Activity
         from ab.android.content.Context import Context
@@ -134,6 +138,7 @@ class MusicManager(object):
     
 
     @staticmethod
+    @java_hints(activity="Activity", musicServiceClass="type")
     def resume(activity, musicServiceClass):
         from ab.android.app.Activity import Activity
         from ab.android.content.Intent import Intent

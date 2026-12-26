@@ -15,7 +15,9 @@
 # package org.allbinary.game.input.form
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.layer.building.event.BuildingEventListenerInterface import BuildingEventListenerInterface
@@ -51,6 +53,7 @@ class VisibleCellPositionsSingleton(object):
         ScrollMapEventHandler.getInstance().addListenerInterface(self)
     
 
+    @java_hints(simpleTiledLayer="SimpleTiledLayer")
     def init(self, simpleTiledLayer):
         from ab.javax.microedition.lcdui.game.SimpleTiledLayer import SimpleTiledLayer
         self.paintSimpleTiledLayer = self.ALL_VISIBLE_TILEDLAYER
@@ -63,6 +66,7 @@ class VisibleCellPositionsSingleton(object):
         self.setSimpleTiledLayer(simpleTiledLayer)
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -71,29 +75,33 @@ class VisibleCellPositionsSingleton(object):
     
 
     # throws Exception
+    @java_hints(event="RTSLayerEvent")
     def onBuildingEvent(self, event):
         from ab.org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
         self.paintSimpleTiledLayer = self.simpleTiledLayer
     
 
     # throws Exception
+    @java_hints(scrollMapEvent="ScrollMapEvent")
     def onMoveEvent(self, scrollMapEvent):
         from ab.org.allbinary.layer.event.ScrollMapEvent import ScrollMapEvent
         self.move(scrollMapEvent.getDx(), scrollMapEvent.getDy())
     
 
+    @java_hints(list_="BasicArrayList")
     def addStationaryCellPositions(self, list_):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.graphics.CellPosition import CellPosition
-        for index in range(list_.size() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (list_.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             cellPosition = list_.get(index)
             self.stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] += 1
     
 
+    @java_hints(list_="BasicArrayList")
     def removeStationaryCellPositions(self, list_):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.graphics.CellPosition import CellPosition
-        for index in range(list_.size() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (list_.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             cellPosition = list_.get(index)
             self.stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] -= 1
     
@@ -103,10 +111,10 @@ class VisibleCellPositionsSingleton(object):
             temp = self.currentlyVisibleCellPositions
             self.currentlyVisibleCellPositions = self.visibleCellPositions
             self.visibleCellPositions = temp
-            for index in range(len(self.visibleCellPositions) - 1, 0 - 1, -1):
-                for index2 in range(len(self.visibleCellPositions[0]) - 1, 0 - 1, -1):
+            for index in range((_jw if [_jw for _jw in (len(self.visibleCellPositions) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
+                for index2 in range((_jw if [_jw for _jw in (len(self.visibleCellPositions[0]) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     self.visibleCellPositions[index][index2] = self.stationaryVisibleCellPositions[index][index2]
-        self.currentIndex += 1
+        self.currentIndex = self.currentIndex + 1 if self.currentIndex != 2147483647 else -2147483648
         if self.currentIndex > 10:
             self.currentIndex = 0
     
@@ -118,14 +126,16 @@ class VisibleCellPositionsSingleton(object):
             return False
     
 
+    @java_hints(list_="BasicArrayList")
     def addCellPositions(self, list_):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.graphics.CellPosition import CellPosition
-        for index in range(list_.size() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (list_.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             cellPosition = list_.get(index)
             self.visibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] += 1
     
 
+    @java_hints(cellPosition="CellPosition")
     def isVisible(self, cellPosition):
         from ab.org.allbinary.graphics.CellPosition import CellPosition
         if self.visibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] > 0:
@@ -134,15 +144,18 @@ class VisibleCellPositionsSingleton(object):
             return False
     
 
+    @java_hints(dx="int", dy="int")
     def move(self, dx, dy):
         self.getSimpleTiledLayer().moveDXY(dx, dy)
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.paintSimpleTiledLayer.paint(graphics, self.currentlyVisibleCellPositions)
     
 
+    @java_hints(simpleTiledLayer="SimpleTiledLayer")
     def setSimpleTiledLayer(self, simpleTiledLayer):
         from ab.javax.microedition.lcdui.game.SimpleTiledLayer import SimpleTiledLayer
         self.simpleTiledLayer = simpleTiledLayer

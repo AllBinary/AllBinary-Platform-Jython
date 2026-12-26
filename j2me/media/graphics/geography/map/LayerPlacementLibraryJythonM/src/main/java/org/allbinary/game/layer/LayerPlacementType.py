@@ -15,7 +15,9 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class LayerPlacementType(object):
@@ -24,6 +26,7 @@ class LayerPlacementType(object):
         if "type_" not in vars(self): self.type_ = 0
     
 
+    @java_hints(type_="int")
     def __init__(self, type_):
         LayerPlacementType._init_fields(self)
         self.type_ = type_
@@ -33,6 +36,7 @@ class LayerPlacementType(object):
         return self.type_
     
 
+    @java_hints(type_="int")
     def setType(self, type_):
         self.type_ = type_
 

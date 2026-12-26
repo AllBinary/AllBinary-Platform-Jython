@@ -15,7 +15,9 @@
 # package org.allbinary.business.category
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 # Java interface
@@ -26,6 +28,7 @@ class CategoryFactoryInterface(object):
         raise NotImplementedError()
     
 
+    @java_hints(categoryPath="AbPath")
     def getRootInstance_j1(self, categoryPath):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         raise NotImplementedError()
@@ -36,23 +39,27 @@ class CategoryFactoryInterface(object):
         return super(CategoryFactoryInterface, self).getRootInstance(*args)
     
 
+    @java_hints(node="Node")
     def getRootInstanceFromNode(self, node):
         from ab.org.w3c.dom.Node import Node
         raise NotImplementedError()
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(rootCategoryInterface="CategoryInterface", parentCategoryInterface="CategoryInterface", name="str")
     def getInstance_j3_1(self, rootCategoryInterface, parentCategoryInterface, name):
         raise NotImplementedError()
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(rootCategoryInterface="CategoryInterface", parentCategoryInterface="CategoryInterface", node="Node")
     def getInstance_j3_2(self, rootCategoryInterface, parentCategoryInterface, node):
         from ab.org.w3c.dom.Node import Node
         raise NotImplementedError()
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(rootCategoryInterface="CategoryInterface", parentCategoryInterface="CategoryInterface", categoryPropertiesHashMap="HashMap")
     def getInstance_j3_3(self, rootCategoryInterface, parentCategoryInterface, categoryPropertiesHashMap):
         from ab.java.util.HashMap import HashMap
         raise NotImplementedError()

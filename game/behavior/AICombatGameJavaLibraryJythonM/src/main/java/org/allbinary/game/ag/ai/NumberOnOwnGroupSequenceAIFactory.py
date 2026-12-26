@@ -15,7 +15,10 @@
 # package org.allbinary.game.ag.ai
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class NumberOnOwnGroupSequenceAIFactory(object):
@@ -29,6 +32,7 @@ class NumberOnOwnGroupSequenceAIFactory(object):
     
 
     # throws Exception
+    @java_hints(hashtable="ABHashtable[object, object]", artificialIntelligenceInterface="list[ArtificialIntelligenceInterface]", ownerLayerInterface="AllBinaryLayer", gameInput="GameInput")
     def getInstance(self, hashtable, artificialIntelligenceInterface, ownerLayerInterface, gameInput):
         from ab.org.allbinary.game.ag.ai.NumberInSameGroupSequence import NumberInSameGroupSequence
         from ab.org.allbinary.game.ag.ai.NumberOnOwnGroupSequenceAI import NumberOnOwnGroupSequenceAI
@@ -55,9 +59,9 @@ class NumberOnOwnGroupSequenceAIFactory(object):
         stringBuffer.append(" + 1")
         commonStrings = CommonStrings.getInstance()
         self.logUtil.putF(unicode(stringBuffer), self, commonStrings.GET_INSTANCE)
-        if len(artificialIntelligenceInterface) - 1 > list_.size():
+        if (_jw if [_jw for _jw in (len(artificialIntelligenceInterface) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) > list_.size():
             raise Exception("Not enough AI properties.")
-        if len(artificialIntelligenceInterface) - 1 < list_.size():
+        if (_jw if [_jw for _jw in (len(artificialIntelligenceInterface) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < list_.size():
             raise Exception("Too Many AI properties.")
         numberOnSameTeam = [None] * (list_.size())
         for index in range(0, len(numberOnSameTeam)):

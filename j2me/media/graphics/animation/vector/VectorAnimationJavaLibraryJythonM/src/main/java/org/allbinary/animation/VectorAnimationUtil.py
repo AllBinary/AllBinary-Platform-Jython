@@ -15,7 +15,9 @@
 # package org.allbinary.animation
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -32,6 +34,7 @@ class VectorAnimationUtil(object):
         pass
     
 
+    @java_hints(vector="BasicArrayList", pointsPerFrame="int")
     def toAnimationArrayFromListOfPointListWithPointsPerFrame(self, vector, pointsPerFrame):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         size = vector.size()
@@ -47,6 +50,7 @@ class VectorAnimationUtil(object):
         return points
     
 
+    @java_hints(vector="BasicArrayList")
     def toAnimationArrayFromListOfPointList(self, vector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         size = vector.size()
@@ -63,6 +67,7 @@ class VectorAnimationUtil(object):
         return points
     
 
+    @java_hints(list_="BasicArrayList")
     def toFrameArrayFromPointBasicArrayList(self, list_):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -70,8 +75,8 @@ class VectorAnimationUtil(object):
         size = list_.size()
         for index in range(0, size):
             nextPoint = list_.objectArray[index]
-            points[index][0] = nextPoint.getX()
-            points[index][1] = nextPoint.getY()
+            points[index].__setitem__(0, nextPoint.getX())
+            points[index].__setitem__(1, nextPoint.getY())
         return points
 # from org.allbinary.graphics.GPoint import GPoint
 # from org.allbinary.util.BasicArrayList import BasicArrayList

@@ -15,7 +15,9 @@
 # package org.allbinary.business.context.modules.storefront.statistics
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -26,6 +28,7 @@ class RealTimeStoreFrontStatisticsView(DomNodeInterface):
         if "userRole" not in vars(self): self.userRole = None
     
 
+    @java_hints(storeFrontStatisticsInterface="StoreFrontStatisticsInterface", userRole="UserRole")
     def __init__(self, storeFrontStatisticsInterface, userRole):
         from ab.org.allbinary.business.user.role.UserRole import UserRole
         RealTimeStoreFrontStatisticsView._init_fields(self)
@@ -34,6 +37,7 @@ class RealTimeStoreFrontStatisticsView(DomNodeInterface):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsData import StoreFrontStatisticsData
         from ab.org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface import StoreFrontAdvertisementsStatisticsInterface
@@ -57,7 +61,7 @@ class RealTimeStoreFrontStatisticsView(DomNodeInterface):
         storeFrontOrdersHistoryStatisticsInterface = self.storeFrontStatisticsInterface.getOrders()
         storeFrontOrdersHistoryStatisticsDomNodeInterface = StoreFrontOrdersHistoryStatisticsView(storeFrontOrdersHistoryStatisticsInterface)
         node.appendChild(storeFrontOrdersHistoryStatisticsDomNodeInterface.toXmlNode(document))
-        if self.userRole == UserRoleFactory.getInstance().ADMINISTRATOR:
+        if self.userRole is UserRoleFactory.getInstance().ADMINISTRATOR:
             storeFrontUsersStatisticsInterface = self.storeFrontStatisticsInterface.getUsers()
             storeFrontUsersStatisticsDomNodeInterface = StoreFrontUsersStatisticsView(storeFrontUsersStatisticsInterface)
             node.appendChild(storeFrontUsersStatisticsDomNodeInterface.toXmlNode(document))

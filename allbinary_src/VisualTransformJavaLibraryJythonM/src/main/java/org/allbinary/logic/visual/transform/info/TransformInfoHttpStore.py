@@ -15,9 +15,12 @@
 # package org.allbinary.logic.visual.transform.info
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.visual.transform.info.TransformInfoHttp import TransformInfoHttp
 from ab.org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreInterface import TransformInfoHttpStoreInterface
@@ -46,6 +49,7 @@ class TransformInfoHttpStore(object):
             TransformInfoHttpStore._constructor3_2(self, *args)
     
 
+    @java_hints(propertiesHashMap="HashMap", pageContext="PageContext")
     def _constructor2(self, propertiesHashMap, pageContext):
         TransformInfoHttpStore._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -54,9 +58,10 @@ class TransformInfoHttpStore(object):
         super(TransformInfoHttpStore, self).__init__(propertiesHashMap, pageContext, True)
         TransformInfoHttpStore._init_fields(self)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Properties HashMap: " + unicode(propertiesHashMap), self, self.commonStrings.CONSTRUCTOR)
+            self.logUtil.putF("Properties HashMap: " + (_js if [_js for _js in (unicode(propertiesHashMap),)][0] is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
     
 
+    @java_hints(databaseHashMap="HashMap", propertiesHashMap="HashMap", pageContext="PageContext")
     def _constructor3_1(self, databaseHashMap, propertiesHashMap, pageContext):
         TransformInfoHttpStore._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -76,6 +81,7 @@ class TransformInfoHttpStore(object):
         self.setStoreName(databaseHashMap.get(StoreFrontData.getInstance().NAME))
     
 
+    @java_hints(storeFrontInterface="StoreFrontInterface", propertiesHashMap="HashMap", pageContext="PageContext")
     def _constructor3_2(self, storeFrontInterface, propertiesHashMap, pageContext):
         TransformInfoHttpStore._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -85,7 +91,7 @@ class TransformInfoHttpStore(object):
         super(TransformInfoHttpStore, self).__init__(propertiesHashMap, pageContext)
         TransformInfoHttpStore._init_fields(self)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Properties HashMap: " + unicode(propertiesHashMap), self, self.commonStrings.CONSTRUCTOR)
+            self.logUtil.putF("Properties HashMap: " + (_js if [_js for _js in (unicode(propertiesHashMap),)][0] is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
         self.setStoreName(storeFrontInterface.getName())
     
 
@@ -121,6 +127,7 @@ class TransformInfoHttpStore(object):
         return AbPath(self.getPath(), self.getDataFile())
     
 
+    @java_hints(value="str")
     def setStoreName(self, value):
         java_super_call(super(TransformInfoHttpStore, self), "setStoreName", value)
     

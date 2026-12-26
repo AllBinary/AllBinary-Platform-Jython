@@ -15,10 +15,12 @@
 # package org.allbinary.business.user.commerce.inventory.item
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import datetime
 from ab.java.util.Calendar import Calendar
-from ab.java.util.Date import Date
 from ab.org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
 
 
@@ -68,6 +70,7 @@ class BasicItem(ItemInterface):
             BasicItem._constructor0(self, *args)
     
 
+    @java_hints(itemHashMap="HashMap")
     def _constructor1(self, itemHashMap):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.entry.EntryData import EntryData
@@ -151,124 +154,153 @@ class BasicItem(ItemInterface):
         self.specials = EMPTY
     
 
+    @java_hints(itemId="str")
     def setId(self, itemId):
         self.itemId = itemId
     
 
+    @java_hints(number="str")
     def setNumber(self, number):
         self.number = number
     
 
+    @java_hints(value="str")
     def setInBaskets(self, value):
         self.inBaskets = value
     
 
+    @java_hints(value="str")
     def setWeight(self, value):
         self.weight = value
     
 
+    @java_hints(value="str")
     def setNewOrUsed(self, value):
         self.newOrUsed = value
     
 
+    @java_hints(value="str")
     def setSummary(self, value):
         self.summary = value
     
 
+    @java_hints(value="str")
     def setDistributor(self, value):
         self.distributor = value
     
 
+    @java_hints(value="str")
     def setIdUsedByDistributor(self, value):
         self.idUsedByDistributor = value
     
 
+    @java_hints(value="str")
     def setProducedBy(self, value):
         self.producedBy = value
     
 
+    @java_hints(value="str")
     def setProductionDate(self, value):
         self.productionDate = value
     
 
+    @java_hints(value="str")
     def setStartProductionDate(self, value):
         self.startProductionDate = value
     
 
+    @java_hints(value="str")
     def setDescription(self, value):
         self.description = value
     
 
+    @java_hints(value="str")
     def setKeywords(self, value):
         self.keywords = value
     
 
+    @java_hints(value="str")
     def setCategory(self, value):
         self.category = value
     
 
+    @java_hints(value="str")
     def setType(self, value):
         self.type_ = value
     
 
+    @java_hints(value="str")
     def setSmallImage(self, value):
         self.smallImage = value
     
 
+    @java_hints(value="str")
     def setMediumImage(self, value):
         self.mediumImage = value
     
 
+    @java_hints(value="str")
     def setLargeImage(self, value):
         self.largeImage = value
     
 
+    @java_hints(value="str")
     def setTimeEntered(self, value):
         self.timeEntered = value
     
 
+    @java_hints(value="str")
     def setLastModified(self, value):
         self.lastModified = value
     
 
+    @java_hints(value="Money")
     def setPrice(self, value):
         from ab.org.allbinary.business.user.commerce.money.Money import Money
         self.price = value
     
 
+    @java_hints(value="str")
     def setComment(self, value):
         self.comment = value
     
 
+    @java_hints(value="str")
     def setCustoms(self, value):
         self.customs = value
     
 
+    @java_hints(value="str")
     def setDownloads(self, value):
         from ab.org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
         self.downloads = value
         if not (StringValidationUtil.getInstance().isEmpty(self.downloads)):
-            downloadInteger = unicode(self.downloads)
+            downloadInteger = int(self.downloads)
             if int(downloadInteger) != 0:
                 self.setDownloadable(True)
     
 
+    @java_hints(value="str")
     def setGroups(self, value):
         self.groups = value
     
 
+    @java_hints(value="str")
     def setOptions(self, value):
         self.options = value
     
 
+    @java_hints(value="str")
     def setPermissions(self, value):
         self.permissions = value
     
 
+    @java_hints(value="str")
     def setSpecials(self, value):
         self.specials = value
     
 
+    @java_hints(value="str")
     def setEnabled(self, value):
         self.enabled = value
     
@@ -386,6 +418,7 @@ class BasicItem(ItemInterface):
         return self.specials
     
 
+    @java_hints(downloadable="bool")
     def setDownloadable(self, downloadable):
         self.downloadable = downloadable
     

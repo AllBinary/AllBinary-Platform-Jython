@@ -15,9 +15,11 @@
 # package admin.tags
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.tags.CustomTagSupport import CustomTagSupport
 
 
@@ -43,10 +45,12 @@ class BasketTag(CustomTagSupport):
         BasketTag._init_fields(self)
     
 
+    @java_hints(command="str")
     def setCommand(self, command):
         self.command = command
     
 
+    @java_hints(value="str")
     def setStoreName(self, value):
         self.storeName = value
     
@@ -141,14 +145,14 @@ class BasketTag(CustomTagSupport):
             if self.command is not None:
                 self.propertiesHashMap = StdUtil.getInstance().createHashMap()
                 self.propertiesHashMap.put(StoreFrontData.getInstance().NAME, self.storeName)
-                if ((self.command > BasketData.INSERT) - (self.command < BasketData.INSERT)) == 0:
+                if java_compare_to(self.command, BasketData.INSERT) == 0:
                     if not (self.addItemToBasket()):
                         self.pageContext.getOut().println("Item is not currently being sold.<p/>")
-                elif ((self.command > BasketData.DELETE) - (self.command < BasketData.DELETE)) == 0:
+                elif java_compare_to(self.command, BasketData.DELETE) == 0:
                     self.removeItemFromBasket()
-                elif ((self.command > BasketData.ADJUST) - (self.command < BasketData.ADJUST)) == 0:
+                elif java_compare_to(self.command, BasketData.ADJUST) == 0:
                     self.adjustBasket()
-                elif ((self.command > BasketData.ISEMPTY) - (self.command < BasketData.ISEMPTY)) == 0:
+                elif java_compare_to(self.command, BasketData.ISEMPTY) == 0:
                     if java_predicate(self, "isBasketEmpty"):
                         return self.EVAL_BODY_INCLUDE
                     else:

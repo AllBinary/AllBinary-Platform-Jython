@@ -15,7 +15,9 @@
 # package org.allbinary.business.init
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class LicenseInitInfo(object):
@@ -35,6 +37,7 @@ class LicenseInitInfo(object):
         return self.id
     
 
+    @java_hints(index="int")
     def getServer(self, index):
         return self.serverList.get(index)
     
@@ -43,6 +46,7 @@ class LicenseInitInfo(object):
         return self.serverList.size()
     
 
+    @java_hints(value="str")
     def setLicenseId(self, value):
         self.id = value
     
@@ -51,10 +55,12 @@ class LicenseInitInfo(object):
         self.serverList.clear()
     
 
+    @java_hints(value="str", index="int")
     def setServer(self, value, index):
         self.serverList.addAt(index, value)
     
 
+    @java_hints(value="str")
     def addServer(self, value):
         self.serverList.add(value)
     
@@ -64,11 +70,12 @@ class LicenseInitInfo(object):
         return self.serverList
     
 
+    @java_hints(servers="BasicArrayList")
     def setServerList(self, servers):
         from ab.org.allbinary.debug.DebugFactory import DebugFactory
         from ab.org.allbinary.debug.NoDebug import NoDebug
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
-        if DebugFactory.getInstance() == NoDebug.getInstance():
+        if DebugFactory.getInstance() is NoDebug.getInstance():
             self.serverList = servers
 # from org.allbinary.debug.DebugFactory import DebugFactory
 # from org.allbinary.debug.NoDebug import NoDebug

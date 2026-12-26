@@ -15,7 +15,9 @@
 # package org.allbinary.logic.visual.transform.info.objectConfig
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryInterface import TransformInfoObjectConfigAndManipulatorFactoryInterface
 
 
@@ -31,6 +33,7 @@ class TransformInfoObjectConfigAndManipulatorFactoryBase(TransformInfoObjectConf
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoInterface="TransformInfoInterface", objectConfigFileAbPath="AbPath")
     def getInstance_j3_1(self, abeClientInformation, transformInfoInterface, objectConfigFileAbPath):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
@@ -39,6 +42,7 @@ class TransformInfoObjectConfigAndManipulatorFactoryBase(TransformInfoObjectConf
     
 
     # throws Exception
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoInterface="TransformInfoInterface")
     def getInstance_j2(self, abeClientInformation, transformInfoInterface):
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
@@ -47,6 +51,7 @@ class TransformInfoObjectConfigAndManipulatorFactoryBase(TransformInfoObjectConf
 
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
+    @java_hints(abeClientInformation="AbeClientInformationInterface", transformInfoInterface="TransformInfoInterface", document="Document")
     def getInstance_j3_2(self, abeClientInformation, transformInfoInterface, document):
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         from ab.org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface

@@ -15,7 +15,10 @@
 # package org.allbinary.business.user.commerce.money.payment.gateway
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 # from java.io.Serializable import Serializable
 
 
@@ -26,6 +29,7 @@ class PaymentGatewayPrimaryKey(object):
         if "name" not in vars(self): self.name = None
     
 
+    @java_hints(storeName="str", gatewayName="str")
     def __init__(self, storeName, gatewayName):
         PaymentGatewayPrimaryKey._init_fields(self)
         self.setStoreName(storeName)
@@ -36,6 +40,7 @@ class PaymentGatewayPrimaryKey(object):
         return self.storeName
     
 
+    @java_hints(storeName="str")
     def setStoreName(self, storeName):
         self.storeName = storeName
     
@@ -44,6 +49,7 @@ class PaymentGatewayPrimaryKey(object):
         return self.name
     
 
+    @java_hints(name="str")
     def setName(self, name):
         self.name = name
     

@@ -15,9 +15,12 @@
 # package org.allbinary.graphics.opengles
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -66,6 +69,7 @@ class CurrentDisplayableFactory(object):
         self.DEFAULT_CHILD_NAME_LIST.add(HighScoresCanvas.NAME)
     
 
+    @java_hints(displayable="MyCanvas")
     def setMyCanvas(self, displayable):
         from ab.org.allbinary.graphics.displayable.MyCanvas import MyCanvas
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
@@ -77,12 +81,14 @@ class CurrentDisplayableFactory(object):
         self.setDisplayable(displayable)
     
 
+    @java_hints(displayable="Displayable")
     def setDisplayable(self, displayable):
         from ab.javax.microedition.lcdui.Displayable import Displayable
         self.displayable = displayable
         self.setOpenGlReadydisplayable(displayable)
     
 
+    @java_hints(openGlReadydisplayable="Displayable")
     def setOpenGlReadydisplayable(self, openGlReadydisplayable):
         from ab.javax.microedition.lcdui.Displayable import Displayable
         self.openGlReadydisplayable = openGlReadydisplayable
@@ -94,13 +100,14 @@ class CurrentDisplayableFactory(object):
         return self.openGlReadydisplayable
     
 
+    @java_hints(runnable="GameRunnable")
     def setRunnable(self, runnable):
         from ab.org.allbinary.game.displayable.canvas.GameRunnable import GameRunnable
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         PreLogUtil.put(unicode(StringMaker().append(self.RUNNABLE).append(self.stringUtil.toString(runnable))), self, self.SET_RUNNABLE)
         self.runnable = runnable
-        if self.usedRunnable != self.runnable:
+        if self.usedRunnable is not self.runnable:
             self.update()
         else:
             PreLogUtil.put(unicode(StringMaker().append(self.RUNNABLE_WAS_ALREADY_IN_USE).append(self.stringUtil.toString(runnable))), self, self.SET_RUNNABLE)
@@ -159,6 +166,7 @@ class CurrentDisplayableFactory(object):
         return self.usedRunnable
     
 
+    @java_hints(usedRunnable="GameRunnable")
     def setUsedRunnable(self, usedRunnable):
         from ab.org.allbinary.game.displayable.canvas.GameRunnable import GameRunnable
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil

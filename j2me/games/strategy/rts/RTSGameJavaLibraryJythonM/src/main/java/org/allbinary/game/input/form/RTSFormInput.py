@@ -15,7 +15,10 @@
 # package org.allbinary.game.input.form
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class RTSFormInput(object):
@@ -38,6 +41,7 @@ class RTSFormInput(object):
         self.selectedStickyItem = ABCustomItem.getNullInstance()
     
 
+    @java_hints(groupInterfaceArray="list[Group]")
     def __init__(self, groupInterfaceArray):
         from ab.org.allbinary.direction.DirectionFactory import DirectionFactory
         from ab.org.allbinary.game.identification.Group import Group
@@ -45,7 +49,7 @@ class RTSFormInput(object):
         RTSFormInput._init_fields(self)
         size = len(self.newUnconstructedRTSLayerInterfaceArray)
         for index in range(0, size):
-            self.newUnconstructedRTSLayerInterfaceArray[index] = CollidableDestroyableDamageableLayer.getNullInstance()
+            self.newUnconstructedRTSLayerInterfaceArray.__setitem__(index, CollidableDestroyableDamageableLayer.getNullInstance())
         self.groupInterfaceArray = groupInterfaceArray
         self.hashtable.put(DirectionFactory.getInstance().NAME, DirectionFactory.getInstance().DOWN)
         if groupInterfaceArray is not None:
@@ -53,12 +57,14 @@ class RTSFormInput(object):
     
 
     # throws Exception
+    @java_hints(allBinaryGameLayerManager="AllBinaryGameLayerManager")
     def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager):
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
         pass
     
 
     # throws Exception
+    @java_hints(associatedRtsLayer="CollidableDestroyableDamageableLayer", rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerManager="AllBinaryLayerManager", point="GPoint")
     def processAtPoint(self, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point):
         from ab.org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
@@ -77,6 +83,7 @@ class RTSFormInput(object):
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager")
     def process(self, layerManager):
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
@@ -84,6 +91,7 @@ class RTSFormInput(object):
     
 
     # throws Exception
+    @java_hints(associatedRtsLayer="CollidableDestroyableDamageableLayer", rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerManager="AllBinaryLayerManager", item="ABCustomItem", index="int")
     def processGameSpecific(self, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index):
         from ab.org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
@@ -93,6 +101,7 @@ class RTSFormInput(object):
     
 
     # throws Exception
+    @java_hints(associatedRtsLayer="CollidableDestroyableDamageableLayer", rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerManager="AllBinaryLayerManager", point="GPoint")
     def processSticky(self, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point):
         from ab.org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
@@ -112,6 +121,7 @@ class RTSFormInput(object):
     
 
     # throws Exception
+    @java_hints(associatedRtsLayer="CollidableDestroyableDamageableLayer", rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerManager="AllBinaryLayerManager", item="ABCustomItem", index="int")
     def processStickyGameSpecific(self, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index):
         from ab.org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
@@ -121,6 +131,7 @@ class RTSFormInput(object):
     
 
     # throws Exception
+    @java_hints(rtsPlayerLayerInterface="RTSPlayerLayerInterface", point="GPoint")
     def getItemAt(self, rtsPlayerLayerInterface, point):
         from ab.org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
@@ -134,6 +145,7 @@ class RTSFormInput(object):
     
 
     # throws Exception
+    @java_hints(rtsPlayerLayerInterface="RTSPlayerLayerInterface", point="GPoint")
     def getIndexAt(self, rtsPlayerLayerInterface, point):
         from ab.org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
         from ab.org.allbinary.graphics.GPoint import GPoint
@@ -146,6 +158,7 @@ class RTSFormInput(object):
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager", aItem="ABCustomItem", geographicMapCellPosition="GeographicMapCellPosition")
     def getInstance(self, layerManager, aItem, geographicMapCellPosition):
         from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
         from ab.org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem import LayerInterfaceFactoryImageItem
@@ -170,6 +183,7 @@ class RTSFormInput(object):
         return self.selectedGeographicCellPosition
     
 
+    @java_hints(selectedGeographicCellPosition="GeographicMapCellPosition")
     def setSelectedGeographicCellPosition(self, selectedGeographicCellPosition):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
@@ -181,6 +195,7 @@ class RTSFormInput(object):
         return self.stickyItemSelected
     
 
+    @java_hints(stickyItemSelected="bool")
     def setStickyItemSelected(self, stickyItemSelected):
         self.stickyItemSelected = stickyItemSelected
     
@@ -190,6 +205,7 @@ class RTSFormInput(object):
         return self.selectedStickyItem
     
 
+    @java_hints(selectedStickyItem="ABCustomItem")
     def setSelectedStickyItem(self, selectedStickyItem):
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
         self.selectedStickyItem = selectedStickyItem
@@ -199,6 +215,7 @@ class RTSFormInput(object):
         return self.selectedStickyItemIndex
     
 
+    @java_hints(selectedStickyItemIndex="int")
     def setSelectedStickyItemIndex(self, selectedStickyItemIndex):
         self.selectedStickyItemIndex = selectedStickyItemIndex
     

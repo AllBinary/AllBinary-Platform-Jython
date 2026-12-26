@@ -15,7 +15,10 @@
 # package org.allbinary.media.image.comparison
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.media.image.io.ImageIOInterface import ImageIOInterface
 
 
@@ -32,6 +35,7 @@ class ComparisonImageInputOutput(ImageIOInterface):
     
 
     # throws Exception
+    @java_hints(frame="int")
     def save_j1(self, frame):
         from ab.org.allbinary.media.image.comparison.ImageComparisonResultCacheSingleton import ImageComparisonResultCacheSingleton
         from ab.org.allbinary.logic.util.cache.AutomaticCacheInterface import AutomaticCacheInterface
@@ -43,12 +47,13 @@ class ComparisonImageInputOutput(ImageIOInterface):
                 imageComparisonResult = imageComparisonResultFrameCacheable.getImageComparisonResult()
                 self.save(imageComparisonResult, imageComparisonResultFrameCacheable.getFrame())
             else:
-                self.logUtil.putF("Comparison Results Not Available for Output: " + unicode(frame), self, commonStrings.SAVE)
+                self.logUtil.putF("Comparison Results Not Available for Output: " + java_str(frame), self, commonStrings.SAVE)
         else:
-            self.logUtil.putF("No Comparison Results: for first frame: " + unicode(frame), self, commonStrings.SAVE)
+            self.logUtil.putF("No Comparison Results: for first frame: " + java_str(frame), self, commonStrings.SAVE)
     
 
     # throws Exception
+    @java_hints(imageComparisonResult="ImageComparisonResult", frame="int")
     def save_j2(self, imageComparisonResult, frame):
         from ab.org.allbinary.media.image.comparison.ChangedPixelsUtil import ChangedPixelsUtil
         from ab.org.allbinary.input.automation.ImageOutputData import ImageOutputData
@@ -74,8 +79,8 @@ class ComparisonImageInputOutput(ImageIOInterface):
         filePathStringBuffer2.append(MediaDataFactory.getInstance().JPG.getExtension())
         filePath2 = unicode(filePathStringBuffer2)
         bufferedImageCacheables = ChangedPixelsUtil.generateBufferedImageChacheables(imageComparisonResult)
-        self.logUtil.putF("Comparison Image File Path 1: " + filePath1, self, commonStrings.SAVE)
-        self.logUtil.putF("Comparison Image File Path 2: " + filePath2, self, commonStrings.SAVE)
+        self.logUtil.putF("Comparison Image File Path 1: " + (filePath1 if filePath1 is not None else "null"), self, commonStrings.SAVE)
+        self.logUtil.putF("Comparison Image File Path 2: " + (filePath2 if filePath2 is not None else "null"), self, commonStrings.SAVE)
         bufferedImageArray = [None] * (2)
         bufferedImageArray[0] = bufferedImageCacheables[0].getBufferedImage()
         bufferedImageArray[1] = bufferedImageCacheables[1].getBufferedImage()

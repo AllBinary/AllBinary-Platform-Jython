@@ -15,7 +15,9 @@
 # package org.allbinary.game.layer.special
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -28,6 +30,7 @@ class AnalogInputBuilder(object):
         return AnalogInputBuilder.instance
     
 
+    @java_hints(inputProcessorArray="list[GameInputProcessor]", collidableDestroyableDamageableLayer="CollidableDestroyableDamageableLayer")
     def disable(self, inputProcessorArray, collidableDestroyableDamageableLayer):
         from ab.org.allbinary.game.layer.special.SpecialUpGameInputProcessor import SpecialUpGameInputProcessor
         from ab.org.allbinary.game.layer.special.SpecialDownGameInputProcessor import SpecialDownGameInputProcessor
@@ -37,14 +40,15 @@ class AnalogInputBuilder(object):
         from ab.org.allbinary.game.layer.special.Special3GameInputProcessor import Special3GameInputProcessor
         from ab.javax.microedition.lcdui.Canvas import Canvas
         from ab.org.allbinary.game.input.GameInputProcessor import GameInputProcessor
-        inputProcessorArray[Canvas.UP] = SpecialUpGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray[Canvas.DOWN] = SpecialDownGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray[Canvas.RIGHT] = SpecialRightGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray[Canvas.LEFT] = SpecialLeftGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray[Canvas.KEY_NUM0] = Special1GameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray[Canvas.KEY_NUM5] = Special3GameInputProcessor(collidableDestroyableDamageableLayer)
+        inputProcessorArray.__setitem__(Canvas.UP, SpecialUpGameInputProcessor(collidableDestroyableDamageableLayer))
+        inputProcessorArray.__setitem__(Canvas.DOWN, SpecialDownGameInputProcessor(collidableDestroyableDamageableLayer))
+        inputProcessorArray.__setitem__(Canvas.RIGHT, SpecialRightGameInputProcessor(collidableDestroyableDamageableLayer))
+        inputProcessorArray.__setitem__(Canvas.LEFT, SpecialLeftGameInputProcessor(collidableDestroyableDamageableLayer))
+        inputProcessorArray.__setitem__(Canvas.KEY_NUM0, Special1GameInputProcessor(collidableDestroyableDamageableLayer))
+        inputProcessorArray.__setitem__(Canvas.KEY_NUM5, Special3GameInputProcessor(collidableDestroyableDamageableLayer))
     
 
+    @java_hints(inputProcessorArray="list[GameInputProcessor]", collidableDestroyableDamageableLayer="CollidableDestroyableDamageableLayer")
     def enable(self, inputProcessorArray, collidableDestroyableDamageableLayer):
         from ab.org.allbinary.game.layer.special.SpecialAnalogUpGameInputProcessor import SpecialAnalogUpGameInputProcessor
         from ab.org.allbinary.game.layer.special.SpecialAnalogDownGameInputProcessor import SpecialAnalogDownGameInputProcessor
@@ -54,12 +58,12 @@ class AnalogInputBuilder(object):
         from ab.org.allbinary.game.layer.special.SpecialAnalogRightTriggerGameInputProcessor import SpecialAnalogRightTriggerGameInputProcessor
         from ab.javax.microedition.lcdui.Canvas import Canvas
         from ab.org.allbinary.game.input.GameInputProcessor import GameInputProcessor
-        inputProcessorArray[Canvas.UP] = SpecialAnalogUpGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray[Canvas.DOWN] = SpecialAnalogDownGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray[Canvas.RIGHT] = SpecialAnalogRightGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray[Canvas.LEFT] = SpecialAnalogLeftGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray[Canvas.KEY_NUM0] = SpecialAnalogLeftTriggerGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray[Canvas.KEY_NUM5] = SpecialAnalogRightTriggerGameInputProcessor(collidableDestroyableDamageableLayer)
+        inputProcessorArray.__setitem__(Canvas.UP, SpecialAnalogUpGameInputProcessor(collidableDestroyableDamageableLayer))
+        inputProcessorArray.__setitem__(Canvas.DOWN, SpecialAnalogDownGameInputProcessor(collidableDestroyableDamageableLayer))
+        inputProcessorArray.__setitem__(Canvas.RIGHT, SpecialAnalogRightGameInputProcessor(collidableDestroyableDamageableLayer))
+        inputProcessorArray.__setitem__(Canvas.LEFT, SpecialAnalogLeftGameInputProcessor(collidableDestroyableDamageableLayer))
+        inputProcessorArray.__setitem__(Canvas.KEY_NUM0, SpecialAnalogLeftTriggerGameInputProcessor(collidableDestroyableDamageableLayer))
+        inputProcessorArray.__setitem__(Canvas.KEY_NUM5, SpecialAnalogRightTriggerGameInputProcessor(collidableDestroyableDamageableLayer))
 # from javax.microedition.lcdui.Canvas import Canvas
 # from org.allbinary.game.input.GameInputProcessor import GameInputProcessor
 

@@ -15,8 +15,11 @@
 # package org.allbinary.game.configuration.feature
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -35,7 +38,7 @@ class Features(object):
     @staticmethod
     def getInstance():
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        if Features.SINGLETON == NullUtil.getInstance().NULL_OBJECT:
+        if Features.SINGLETON is NullUtil.getInstance().NULL_OBJECT:
             Features.SINGLETON = Features()
         return Features.SINGLETON
     
@@ -49,6 +52,7 @@ class Features(object):
     
 
     # throws Exception
+    @java_hints(gameFeature="Feature")
     def addDefault(self, gameFeature):
         self.add(gameFeature)
         if not (self.defaultList.contains(gameFeature)):
@@ -56,6 +60,7 @@ class Features(object):
     
 
     # throws Exception
+    @java_hints(gameFeature="Feature")
     def add(self, gameFeature):
         from ab.org.allbinary.game.configuration.event.GameFeatureEvent import GameFeatureEvent
         from ab.org.allbinary.game.configuration.event.GameFeatureEventHandler import GameFeatureEventHandler
@@ -68,6 +73,7 @@ class Features(object):
     
 
     # throws Exception
+    @java_hints(gameFeature="Feature")
     def removeDefault(self, gameFeature):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonLabels import CommonLabels
@@ -77,6 +83,7 @@ class Features(object):
     
 
     # throws Exception
+    @java_hints(gameFeature="Feature")
     def remove(self, gameFeature):
         from ab.org.allbinary.game.configuration.event.GameFeatureEvent import GameFeatureEvent
         from ab.org.allbinary.game.configuration.event.GameFeatureEventHandler import GameFeatureEventHandler
@@ -123,15 +130,18 @@ class Features(object):
             PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
     
 
+    @java_hints(gameFeature="Feature")
     def isDefault(self, gameFeature):
         return self.defaultList.contains(gameFeature)
     
 
+    @java_hints(gameFeature="Feature")
     def isFeature(self, gameFeature):
         return self.list_.contains(gameFeature)
     
 
     # throws Exception
+    @java_hints(gameFeature="Feature")
     def toggle(self, gameFeature):
         if self.isFeature(gameFeature):
             self.remove(gameFeature)

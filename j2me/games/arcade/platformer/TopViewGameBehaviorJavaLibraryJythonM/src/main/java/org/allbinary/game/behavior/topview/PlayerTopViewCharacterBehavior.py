@@ -15,8 +15,10 @@
 # package org.allbinary.game.behavior.topview
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.behavior.topview.TopViewCharacterBehavior import TopViewCharacterBehavior
 
 
@@ -36,6 +38,7 @@ class PlayerTopViewCharacterBehavior(TopViewCharacterBehavior):
     
 
     # throws Exception
+    @java_hints(layer="AllBinaryLayer", direction="Direction", x="int", y="int", geographicMapInterfaceArray="list[BasicGeographicMap]", geographicMapCellPosition="GeographicMapCellPosition")
     def terrainEvent(self, layer, direction, x, y, geographicMapInterfaceArray, geographicMapCellPosition):
         from ab.org.allbinary.direction.Direction import Direction
         from ab.org.allbinary.game.tracking.TrackingEventCircularStaticPool import TrackingEventCircularStaticPool
@@ -46,6 +49,7 @@ class PlayerTopViewCharacterBehavior(TopViewCharacterBehavior):
         TrackingEventHandler.getInstance().fireEvent(TrackingEventCircularStaticPool.getInstance().getNextInstance(layer))
     
 
+    @java_hints(layer="AllBinaryLayer", geographicMapInterfaceArray="list[BasicGeographicMap]", x="int", y="int")
     def terrainMove(self, layer, geographicMapInterfaceArray, x, y):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         from ab.org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
@@ -54,11 +58,13 @@ class PlayerTopViewCharacterBehavior(TopViewCharacterBehavior):
         basicGeographicMapUtil.setPosition(geographicMapInterfaceArray, x, y)
     
 
+    @java_hints(layer="AllBinaryLayer", ax="int", ay="int")
     def moveIfOnScreen(self, layer, ax, ay):
         from ab.org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         pass
     
 
+    @java_hints(terrainTiledLayer="AllBinaryTiledLayer", x="int", y="int")
     def isTiledLayerMoveable(self, terrainTiledLayer, x, y):
         from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
         from ab.org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton

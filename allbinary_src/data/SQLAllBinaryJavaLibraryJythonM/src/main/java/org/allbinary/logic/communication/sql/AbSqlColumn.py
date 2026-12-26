@@ -15,8 +15,11 @@
 # package org.allbinary.logic.communication.sql
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.communication.sql.AbSqlTable import AbSqlTable
 
 
@@ -40,6 +43,7 @@ class AbSqlColumn(AbSqlTable):
         self.INVALID_RESULT = "-1"
     
 
+    @java_hints(databaseConnectionInfoInterface="DbConnectionInfo")
     def __init__(self, databaseConnectionInfoInterface):
         AbSqlColumn._java_defaults(self)
         from ab.org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
@@ -47,6 +51,7 @@ class AbSqlColumn(AbSqlTable):
         AbSqlColumn._init_fields(self)
     
 
+    @java_hints(columnName="str", key="str", value="str")
     def getLargestIntegerInColumnWhere(self, columnName, key, value):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
@@ -80,10 +85,11 @@ class AbSqlColumn(AbSqlTable):
             return largestAsString
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(unicode(self.FAILED_SQL_STATEMENT) + sqlStatement, self, self.METHOD_GET_LARGETS_INTEGER_IN_COLUMN, e)
+                self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_GET_LARGETS_INTEGER_IN_COLUMN, e)
             return self.INVALID_RESULT
     
 
+    @java_hints(columnName="str")
     def getColumn(self, columnName):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -112,10 +118,11 @@ class AbSqlColumn(AbSqlTable):
             return column
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(unicode(self.FAILED_SQL_STATEMENT) + sqlStatement, self, self.METHOD_GET_COLUMN, e)
+                self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_GET_COLUMN, e)
             return column
     
 
+    @java_hints(columnName="str", key="str", value="str")
     def getColumnWhere(self, columnName, key, value):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -151,7 +158,7 @@ class AbSqlColumn(AbSqlTable):
             return column
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(unicode(self.FAILED_SQL_STATEMENT) + sqlStatement, self, self.METHOD_GET_COLUMN_WHERE, e)
+                self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_GET_COLUMN_WHERE, e)
             return column
 # from java.sql.ResultSet import ResultSet
 # from org.allbinary.util.BasicArrayList import BasicArrayList

@@ -15,9 +15,12 @@
 # package org.allbinary.game.layer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
 
 
@@ -35,6 +38,7 @@ class AllBinaryJ2METiledLayer(AllBinaryTiledLayer):
         self.font2 = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, 4)
     
 
+    @java_hints(dataId="int", tiledLayer="TiledLayer", mapTwoDArray="list[list[int]]", debugColor="int")
     def __init__(self, dataId, tiledLayer, mapTwoDArray, debugColor):
         AllBinaryJ2METiledLayer._java_defaults(self)
         from ab.javax.microedition.lcdui.game.TiledLayer import TiledLayer
@@ -45,11 +49,13 @@ class AllBinaryJ2METiledLayer(AllBinaryTiledLayer):
         self.setCells(mapTwoDArray)
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.tiledLayerP.paint(graphics)
     
 
+    @java_hints(graphics="Graphics")
     def paintDebug(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -72,19 +78,17 @@ class AllBinaryJ2METiledLayer(AllBinaryTiledLayer):
         stringMaker = StringMaker()
         rowIndex = firstRow
         while rowIndex < totalRows:
-            # continue skips the update below
             x = x0
             columnIndex = firstColumn
             while columnIndex < totalColumns:
-                # continue skips the update below
                 tile = self.tiledLayerP.getCell(columnIndex, rowIndex)
                 if tile < 0:
                     tile = self.tiledLayerP.getAnimatedTile(tile)
                 if tile == 0:
-                    continue
-                tile -= 1
+                    columnIndex += 1; x += tileWidth; continue
+                tile = tile - 1 if tile != -2147483648 else 2147483647
                 stringMaker.delete(0, stringMaker.length())
-                graphics.drawString(unicode(stringMaker.appendint(columnIndex).append(commonSeps.COMMA).appendint(rowIndex).append(commonSeps.COLON).appendint(tile)), x + 5, y + 10, 0)
+                graphics.drawString(unicode(stringMaker.appendint(columnIndex).append(commonSeps.COMMA).appendint(rowIndex).append(commonSeps.COLON).appendint(tile)), (_jw if [_jw for _jw in (x + 5,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + 10,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
                 columnIndex += 1
                 x += tileWidth
             rowIndex += 1
@@ -92,14 +96,16 @@ class AllBinaryJ2METiledLayer(AllBinaryTiledLayer):
         graphics.setFont(font)
     
 
+    @java_hints(dx="int", dy="int")
     def moveDXY(self, dx, dy):
         self.tiledLayerP.move(dx, dy)
-        java_super_call(super(AllBinaryJ2METiledLayer, self), "moveDXY", -dx, -dy)
+        java_super_call(super(AllBinaryJ2METiledLayer, self), "moveDXY", (_jw if [_jw for _jw in (-dx,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (-dy,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
+    @java_hints(x="int", y="int", z="int")
     def setPosition(self, x, y, z):
         self.tiledLayerP.setPosition(x, y)
-        java_super_call(super(AllBinaryJ2METiledLayer, self), "setPosition", -x, -y, z)
+        java_super_call(super(AllBinaryJ2METiledLayer, self), "setPosition", (_jw if [_jw for _jw in (-x,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (-y,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), z)
     
 
     def getTiledLayer(self):
@@ -115,6 +121,7 @@ class AllBinaryJ2METiledLayer(AllBinaryTiledLayer):
         return self.tiledLayerP.getCellHeight()
     
 
+    @java_hints(col="int", row="int")
     def getCell(self, col, row):
         return self.tiledLayerP.getCell(col, row)
     
@@ -127,10 +134,12 @@ class AllBinaryJ2METiledLayer(AllBinaryTiledLayer):
         return self.tiledLayerP.getRows()
     
 
+    @java_hints(col="int", row="int", index="int")
     def setCell(self, col, row, index):
         self.tiledLayerP.setCell(col, row, index)
     
 
+    @java_hints(animationTileIndex="int")
     def getAnimatedTile(self, animationTileIndex):
         return self.tiledLayerP.getAnimatedTile(animationTileIndex)
 # from javax.microedition.lcdui.Font import Font

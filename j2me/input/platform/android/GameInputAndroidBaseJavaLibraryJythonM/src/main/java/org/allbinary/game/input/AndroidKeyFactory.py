@@ -3,8 +3,10 @@
 # package org.allbinary.game.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.android.ActivityFractureUtil import ActivityFractureUtil
 
 
@@ -264,54 +266,62 @@ class AndroidKeyFactory(ActivityFractureUtil):
         self.logUtil.putF("Start/End", self, commonStrings.INIT)
     
 
+    @java_hints(input="Input")
     def isSubmission(self, input):
-        if input == self.ENTER:
+        if input is self.ENTER:
             return True
-        elif input == self.DPAD_CENTER:
+        elif input is self.DPAD_CENTER:
             return True
         return False
     
 
+    @java_hints(input="Input")
     def isDelete(self, input):
         return False
     
 
+    @java_hints(input="Input")
     def isBackSpace(self, input):
-        if input == self.DEL:
+        if input is self.DEL:
             return True
         return False
     
 
+    @java_hints(input="Input")
     def isLeft(self, input):
-        if input == self.DPAD_LEFT:
+        if input is self.DPAD_LEFT:
             return True
         return False
     
 
+    @java_hints(input="Input")
     def isRight(self, input):
-        if input == self.DPAD_RIGHT:
+        if input is self.DPAD_RIGHT:
             return True
         return False
     
 
+    @java_hints(input="Input")
     def isUp(self, input):
-        if input == self.DPAD_UP:
+        if input is self.DPAD_UP:
             return True
         return False
     
 
+    @java_hints(input="Input")
     def isDown(self, input):
-        if input == self.DPAD_DOWN:
+        if input is self.DPAD_DOWN:
             return True
         return False
     
 
+    @java_hints(input="Input")
     def isEnter(self, input):
-        if input == self.DPAD_CENTER:
+        if input is self.DPAD_CENTER:
             return True
-        elif input == self.ENTER:
+        elif input is self.ENTER:
             return True
-        elif input == self.CALL:
+        elif input is self.CALL:
             return True
         return False
 # from android.view.KeyEvent import KeyEvent

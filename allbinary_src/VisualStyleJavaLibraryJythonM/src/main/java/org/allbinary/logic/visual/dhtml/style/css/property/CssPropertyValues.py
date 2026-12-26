@@ -15,7 +15,10 @@
 # package org.allbinary.logic.visual.dhtml.style.css.property
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -39,6 +42,7 @@ class CssPropertyValues(DomNodeInterface):
         self.propertyValueVector = BasicArrayListD()
     
 
+    @java_hints(node="Node")
     def _constructor1(self, node):
         from ab.org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValueData import CssPropertyValueData
         from ab.java.util.HashMap import HashMap
@@ -63,7 +67,7 @@ class CssPropertyValues(DomNodeInterface):
             valueNode = DomSearchHelper.getNode(DomData.VALUE, cssPropertyValueNode.getChildNodes())
             propertyValue = DomNodeHelper.getTextNodeValue(valueNode)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STYLE):
-                self.logUtil.putF("Property Value: " + propertyValue, self, "CssProperties()")
+                self.logUtil.putF("Property Value: " + (propertyValue if propertyValue is not None else "null"), self, "CssProperties()")
             indexNode = DomSearchHelper.getNode(DomData.INDEX, cssPropertyValueNode.getChildNodes())
             indexValue = DomNodeHelper.getTextNodeValue(indexNode)
             indexPropertyValueHashMap.put(indexValue, propertyValue)
@@ -94,12 +98,13 @@ class CssPropertyValues(DomNodeInterface):
             stringBuffer.appendint(index)
             stringBuffer.append(commonSeps.BRACKET_CLOSE)
             hashMap.put(unicode(stringBuffer), value)
-            index += 1
+            index = index + 1 if index != 2147483647 else -2147483648
             index += 1
         return hashMap
     
 
     # throws Exception
+    @java_hints(document="Document")
     def toXmlNode(self, document):
         from ab.org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyData import CssPropertyData
         from ab.org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValueData import CssPropertyValueData
@@ -111,7 +116,7 @@ class CssPropertyValues(DomNodeInterface):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             hashMap = self.toHashMap()
-            self.logUtil.putF("CssPropertyValues HashMap: " + unicode(hashMap), self, "toXmlNode()")
+            self.logUtil.putF("CssPropertyValues HashMap: " + (_js if [_js for _js in (unicode(hashMap),)][0] is not None else "null"), self, "toXmlNode()")
         return ModDomHelper.createNameValueIndexNodes(document, CssPropertyData.getInstance().VALUES, CssPropertyValueData.getInstance().NAME, self.propertyValueVector)
 # from java.util.HashMap import HashMap
 # from org.allbinary.util.BasicArrayList import BasicArrayList

@@ -15,8 +15,10 @@
 # package org.allbinary.logic.control.search
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.business.context.AbContext import AbContext
 
 
@@ -37,6 +39,7 @@ class SearchRequest(AbContext):
         if "storeFront" not in vars(self): self.storeFront = None
     
 
+    @java_hints(storeFront="StoreFrontInterface", searchParams="SearchParams", xslFile="str", contentType="str", propertiesHashMap="HashMap", pageContext="PageContext")
     def __init__(self, storeFront, searchParams, xslFile, contentType, propertiesHashMap, pageContext):
         SearchRequest._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -50,23 +53,28 @@ class SearchRequest(AbContext):
         self.contentType = contentType
     
 
+    @java_hints(storeFront="StoreFrontInterface")
     def setStoreFront(self, storeFront):
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
         self.storeFront = storeFront
     
 
+    @java_hints(searchParams="SearchParams")
     def setParams(self, searchParams):
         self.searchParams = searchParams
     
 
+    @java_hints(value="str")
     def setXslFile(self, value):
         self.xslFile = value
     
 
+    @java_hints(value="str")
     def setFileBaseName(self, value):
         self.pageName = value
     
 
+    @java_hints(value="str")
     def setContentType(self, value):
         self.contentType = value
     
@@ -93,6 +101,7 @@ class SearchRequest(AbContext):
     
 
     # throws Exception
+    @java_hints(document="Document")
     def getFileBaseNameNode(self, document):
         from ab.org.allbinary.logic.control.search.SearchData import SearchData
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper

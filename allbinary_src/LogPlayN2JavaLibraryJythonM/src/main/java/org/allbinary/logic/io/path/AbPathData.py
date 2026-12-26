@@ -15,7 +15,10 @@
 # package org.allbinary.logic.io.path
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -39,6 +42,7 @@ class AbPathData(object):
         AbPathData._init_fields(self)
     
 
+    @java_hints(filePath="str")
     def getExtensionIndex(self, filePath):
         indexOfFileExtensionDelmiter = filePath.rfind(self.EXTENSION_SEP)
         indexOfLatDelimiter = filePath.rfind(self.SEPARATORCHAR)
@@ -49,24 +53,27 @@ class AbPathData(object):
         return indexOfFileExtensionDelmiter
     
 
+    @java_hints(filePath="str")
     def getExtensionWithDot(self, filePath):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         indexOfFileExtensionDelmiter = self.getExtensionIndex(filePath)
         extension = StringUtil.getInstance().EMPTY_STRING
         if indexOfFileExtensionDelmiter >= 0:
-            extension = filePath[indexOfFileExtensionDelmiter:]
+            extension = java_substring(filePath, indexOfFileExtensionDelmiter)
         return extension
     
 
+    @java_hints(filePath="str")
     def getExtension(self, filePath):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         indexOfFileExtensionDelmiter = self.getExtensionIndex(filePath)
         extension = StringUtil.getInstance().EMPTY_STRING
         if indexOfFileExtensionDelmiter >= 0:
-            extension = filePath[indexOfFileExtensionDelmiter + 1:]
+            extension = java_substring(filePath, (_jw if [_jw for _jw in (indexOfFileExtensionDelmiter + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         return extension
     
 
+    @java_hints(path="str")
     def getNameFromPath(self, path):
         from ab.org.allbinary.logic.io.file.FilePathData import FilePathData
         endIndex = path.rfind(self.SEPARATORCHAR)
@@ -74,14 +81,15 @@ class AbPathData(object):
             endIndex = path.rfind(FilePathData.getInstance().SEPARATORCHAR)
         if endIndex < 0:
             return path
-        if len(path) == endIndex + 1:
-            categoryName = path[0:endIndex]
+        if len(path) == (_jw if [_jw for _jw in (endIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
+            categoryName = java_substring(path, 0, endIndex)
             return self.getNameFromPath(categoryName)
         else:
-            categoryName = path[endIndex + 1:]
+            categoryName = java_substring(path, (_jw if [_jw for _jw in (endIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             return categoryName
     
 
+    @java_hints(path="str")
     def removeNameFromPath(self, path):
         from ab.org.allbinary.logic.io.file.FilePathData import FilePathData
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
@@ -90,10 +98,10 @@ class AbPathData(object):
             endIndex = path.rfind(FilePathData.getInstance().SEPARATORCHAR)
         if endIndex < 0:
             return StringUtil.getInstance().EMPTY_STRING
-        if len(path) == endIndex + 1:
-            return self.removeNameFromPath(path[0:endIndex - 1])
+        if len(path) == (_jw if [_jw for _jw in (endIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
+            return self.removeNameFromPath(java_substring(path, 0, (_jw if [_jw for _jw in (endIndex - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
         else:
-            pathWithoutName = path[0:endIndex]
+            pathWithoutName = java_substring(path, 0, endIndex)
             return pathWithoutName
 # from jsinterop.annotations.JsType import JsType
 # from org.allbinary.logic.io.file.FilePathData import FilePathData

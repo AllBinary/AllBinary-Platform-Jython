@@ -15,8 +15,10 @@
 # package org.allbinary.media.audio
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 
 
@@ -37,6 +39,7 @@ class AllBinaryMediaManager(object):
     
 
     @staticmethod
+    @java_hints(aMuted="bool")
     def setMuted(aMuted):
         pass
     
@@ -48,6 +51,7 @@ class AllBinaryMediaManager(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(soundsFactoryInterface="SoundsFactoryInterface")
     def init(soundsFactoryInterface):
         from ab.org.allbinary.media.audio.Sounds import Sounds
         from ab.org.allbinary.TsUtil import TsUtil
@@ -66,6 +70,7 @@ class AllBinaryMediaManager(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(soundsFactoryInterface="SoundsFactoryInterface")
     def shutdown(soundsFactoryInterface):
         from ab.org.allbinary.media.audio.Sounds import Sounds
         from ab.org.allbinary.media.audio.AndroidMediaPlayerWrapper import AndroidMediaPlayerWrapper
@@ -93,7 +98,7 @@ class AllBinaryMediaManager(object):
                             androidMediaPlayerWrapper = player2
                             MediaPlayerUtil.getInstance().waitForMediaPlayer(androidMediaPlayerWrapper.getMediaPlayer())
                         else:
-                            raise Exception("Unknown Property Player: " + __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(player)))
+                            raise Exception("Unknown Property Player: " + (_js if [_js for _js in (__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(player)),)][0] is not None else "null"))
             Sounds(soundsFactoryInterface).closeAll()
             TsUtil.getInstance().gc()
             soundsFactoryInterface.setInitialized(False)
@@ -103,6 +108,7 @@ class AllBinaryMediaManager(object):
 
     # throws Exception
     @staticmethod
+    @java_hints(resource="str")
     def createPlayer(resource):
         from ab.org.allbinary.media.audio.NoPlayer import NoPlayer
         from ab.org.allbinary.media.audio.AndroidMediaPlayerWrapper import AndroidMediaPlayerWrapper
@@ -112,13 +118,13 @@ class AllBinaryMediaManager(object):
         from ab.org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.string.CommonLabels import CommonLabels
-        AllBinaryMediaManager.mostUsedTotal += 1
+        AllBinaryMediaManager.mostUsedTotal = AllBinaryMediaManager.mostUsedTotal + 1 if AllBinaryMediaManager.mostUsedTotal != 2147483647 else -2147483648
         logUtil = LogUtil.getInstance()
         if Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND):
             try:
                 return AndroidMediaPlayerWrapper(resource)
             except Exception as e:
-                logUtil.put("Could not create AndroidMediaPlayerWrapper using NoPlayer at " + unicode(CommonLabels.getInstance().TOTAL_LABEL) + unicode(AllBinaryMediaManager.mostUsedTotal), AllBinaryMediaManager.THIS, "createPlayer", e)
+                logUtil.put("Could not create AndroidMediaPlayerWrapper using NoPlayer at " + (_js if [_js for _js in (CommonLabels.getInstance().TOTAL_LABEL,)][0] is not None else "null") + unicode(AllBinaryMediaManager.mostUsedTotal), AllBinaryMediaManager.THIS, "createPlayer", e)
                 return NoPlayer.NO_PLAYER
         else:
             return NoPlayer.NO_PLAYER
@@ -126,6 +132,7 @@ class AllBinaryMediaManager(object):
 
     # throws IOException, MediaException
     @staticmethod
+    @java_hints(stream="InputStream", type_="str")
     def createPlayerFromInputStream(stream, type_):
         from ab.java.io.InputStream import InputStream
         from ab.javax.microedition.media.MediaException import MediaException
@@ -135,11 +142,13 @@ class AllBinaryMediaManager(object):
 
     # throws MediaException
     @staticmethod
+    @java_hints(frequency="int", time="int", volume="int")
     def playTone(frequency, time, volume):
         with AllBinaryMediaManager._lock:
             return AllBinaryMediaManager._playTone_unlocked(frequency, time, volume)
 
     @staticmethod
+    @java_hints(frequency="int", time="int", volume="int")
     def _playTone_unlocked(frequency, time, volume):
         from ab.javax.microedition.media.MediaException import MediaException
         raise MediaException("No Tone Player")

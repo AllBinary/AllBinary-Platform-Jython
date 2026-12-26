@@ -15,12 +15,14 @@
 # package org.allbinary.data.tables.user.address
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import datetime
 from ab.java.util.Calendar import Calendar
-from ab.java.util.Date import Date
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 from ab.org.allbinary.data.tables.user.address.StreetAddressesEntityInterface import StreetAddressesEntityInterface
@@ -52,6 +54,7 @@ class StreetAddressesEntity(object):
         StreetAddressesEntity._init_fields(self)
     
 
+    @java_hints(userName="str")
     def _constructor1(self, userName):
         StreetAddressesEntity._java_defaults(self)
         from ab.org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
@@ -60,6 +63,7 @@ class StreetAddressesEntity(object):
         self.userName = userName
     
 
+    @java_hints(index="int")
     def remove(self, index):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.user.UserData import UserData
@@ -79,12 +83,14 @@ class StreetAddressesEntity(object):
                 self.logUtil.put(self.commonStrings.FAILURE, self, "remove", e)
     
 
+    @java_hints(address="StreetAddress")
     def add_j1(self, address):
         from ab.org.allbinary.business.user.address.StreetAddress import StreetAddress
         from ab.org.allbinary.data.tables.TableDataFactory import TableDataFactory
         self.add(address, TableDataFactory.getInstance().INTEGER_MAX_VALUE_STRING)
     
 
+    @java_hints(address="StreetAddress", index="str")
     def add_j2(self, address, index):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -104,7 +110,7 @@ class StreetAddressesEntity(object):
             values.add(address.getCode())
             values.add(address.getCountry())
             calendar = Calendar.getInstance()
-            time = unicode(unicode(int(calendar.getTimeInMillis())))
+            time = java_new_string(unicode(int(calendar.getTimeInMillis())))
             values.add(time)
             java_super_call(super(StreetAddressesEntity, self), "insert", values)
             self.setDefault(self.getLastId())
@@ -120,6 +126,7 @@ class StreetAddressesEntity(object):
         return super(StreetAddressesEntity, self).add(*args)
     
 
+    @java_hints(address="StreetAddress")
     def update(self, address):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.user.UserData import UserData
@@ -175,6 +182,7 @@ class StreetAddressesEntity(object):
             return None
     
 
+    @java_hints(index="int")
     def get_j1(self, index):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.user.UserData import UserData
@@ -232,6 +240,7 @@ class StreetAddressesEntity(object):
             return None
     
 
+    @java_hints(value="str")
     def setDefault(self, value):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.business.user.UserData import UserData

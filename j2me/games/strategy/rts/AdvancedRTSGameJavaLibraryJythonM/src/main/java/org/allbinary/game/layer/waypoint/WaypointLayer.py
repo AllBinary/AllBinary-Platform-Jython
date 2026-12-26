@@ -15,10 +15,12 @@
 # package org.allbinary.game.layer.waypoint
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
 
 
@@ -26,6 +28,7 @@ from ab.org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLaye
 class WaypointLayer(AdvancedRTSGameLayer):
     
 
+    @java_hints(remoteInfo="RemoteInfo", parentLayer="PathFindingLayerInterface", groupInterface="list[Group]", rootName="str", name="str", animationInterfaceFactoryInterface="AnimationInterfaceFactoryInterface", proceduralAnimationInterfaceFactoryInterface="ProceduralAnimationInterfaceFactoryInterface", rectangle="Rectangle", x="int", y="int")
     def __init__(self, remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y):
         from ab.org.allbinary.game.layer.waypoint.CollidableWaypointBehavior import CollidableWaypointBehavior
         from ab.org.allbinary.game.layer.waypoint.Waypoint import Waypoint
@@ -46,18 +49,21 @@ class WaypointLayer(AdvancedRTSGameLayer):
         self.setAnimationInterface(self.indexedButShouldBeRotationAnimationInterface)
     
 
+    @java_hints(rtsPlayerLayerInterface="RTSPlayerLayerInterface")
     def construct(self, rtsPlayerLayerInterface):
         from ab.org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
         self.percentCompleteP = 100
         self.initVisibility(rtsPlayerLayerInterface)
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         if java_predicate(self, "isVisible"):
             java_super_call(super(WaypointLayer, self), "paint", graphics)
     
 
+    @java_hints(allBinaryLayerManager="AllBinaryLayerManager")
     def processTick(self, allBinaryLayerManager):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         try:
@@ -66,16 +72,19 @@ class WaypointLayer(AdvancedRTSGameLayer):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "processTick", e)
     
 
+    @java_hints(damage="int", damageType="int")
     def damage(self, damage, damageType):
         pass
     
 
     # throws Exception
+    @java_hints(damageType="int")
     def getDamage(self, damageType):
         return 0
     
 
     # throws Exception
+    @java_hints(destroyed="bool")
     def setDestroyed(self, destroyed):
         from ab.org.allbinary.game.layer.waypoint.WaypointCellPositionHistory import WaypointCellPositionHistory
         java_super_call(super(WaypointLayer, self), "setDestroyed", destroyed)

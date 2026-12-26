@@ -15,7 +15,9 @@
 # package org.allbinary.image
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -30,12 +32,14 @@ class ImageFactory(object):
     
 
     # throws Exception
+    @java_hints(url="str")
     def createImageUrl(self, url):
         from ab.javax.microedition.lcdui.Image import Image
         return Image.createImage(url)
     
 
     # throws Exception
+    @java_hints(caller="str", width="int", height="int")
     def createImage(self, caller, width, height):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.allbinary.MIDPUtil import MIDPUtil
@@ -43,6 +47,7 @@ class ImageFactory(object):
     
 
     # throws Exception
+    @java_hints(key="object", inputStream="InputStream")
     def createImageFromInputStream_j2(self, key, inputStream):
         from ab.java.io.InputStream import InputStream
         from ab.javax.microedition.lcdui.Image import Image
@@ -52,6 +57,7 @@ class ImageFactory(object):
     
 
     # throws Exception
+    @java_hints(inputStream="InputStream")
     def createImageFromInputStream_j1(self, inputStream):
         from ab.java.io.InputStream import InputStream
         from ab.javax.microedition.lcdui.Image import Image

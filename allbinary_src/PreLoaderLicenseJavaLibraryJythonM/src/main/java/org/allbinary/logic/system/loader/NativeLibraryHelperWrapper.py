@@ -15,7 +15,9 @@
 # package org.allbinary.logic.system.loader
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import gc
 from ab.java.lang.ClassLoader import ClassLoader
 
@@ -28,6 +30,7 @@ class NativeLibraryHelperWrapper(object):
         if "anyType" not in vars(self): self.anyType = None
     
 
+    @java_hints(libraryName="str")
     def __init__(self, libraryName):
         NativeLibraryHelperWrapper._init_fields(self)
         self.setLibraryName(libraryName)
@@ -53,12 +56,12 @@ class NativeLibraryHelperWrapper(object):
     def unload(self):
         self.anyType = None
         self.loader = None
-        gc.collect()
-        gc.collect()
+        __import__("ab.java.lang.System", fromlist=["System"]).System.gc()
+        __import__("ab.java.lang.System", fromlist=["System"]).System.gc()
     
 
     def toString(self):
-        return "Library: " + unicode(self.getLibraryName())
+        return "Library: " + (_js if [_js for _js in (self.getLibraryName(),)][0] is not None else "null")
 
     def __str__(self):
         return self.toString()
@@ -68,6 +71,7 @@ class NativeLibraryHelperWrapper(object):
         return self.libraryName
     
 
+    @java_hints(libraryName="str")
     def setLibraryName(self, libraryName):
         self.libraryName = libraryName
 # from java.lang.reflect.Constructor import Constructor

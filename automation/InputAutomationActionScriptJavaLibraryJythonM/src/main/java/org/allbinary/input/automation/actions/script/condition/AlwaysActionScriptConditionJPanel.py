@@ -15,9 +15,11 @@
 # package org.allbinary.input.automation.actions.script.condition
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 # from javax.swing.JPanel import JPanel
 
 
@@ -50,6 +52,7 @@ class AlwaysActionScriptConditionJPanel(JPanel):
         if "titleJLabel" not in vars(self): self.titleJLabel = None
     
 
+    @java_hints(alwaysActionScriptConditionInterface="AlwaysActionScriptConditionInterface")
     def __init__(self, alwaysActionScriptConditionInterface):
         AlwaysActionScriptConditionJPanel._java_defaults(self)
         super(AlwaysActionScriptConditionJPanel, self).__init__()
@@ -80,6 +83,7 @@ class AlwaysActionScriptConditionJPanel(JPanel):
         return self.alwaysActionJDialog
     
 
+    @java_hints(alwaysActionJDialog="JDialog")
     def setAlwaysActionJDialog(self, alwaysActionJDialog):
         self.alwaysActionJDialog = alwaysActionJDialog
     
@@ -100,6 +104,7 @@ class AlwaysActionScriptConditionJPanel(JPanel):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "okJButtonActionPerformed") else _java_listener_owner).okJButtonActionPerformed(evt)
         self.okJButton.addActionListener(_JavaListenerN66985()
@@ -108,7 +113,7 @@ class AlwaysActionScriptConditionJPanel(JPanel):
         self.alwaysJComboBox.setModel(DefaultComboBoxModel(["true", "false"]))
         alwaysActionJDialogLayout = GroupLayout(self.alwaysActionJDialog.getContentPane())
         self.alwaysActionJDialog.getContentPane().setLayout(alwaysActionJDialogLayout)
-        alwaysActionJDialogLayout.setHorizontalGroup(alwaysActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(alwaysActionJDialogLayout.createSequentialGroup().addGroup(alwaysActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(alwaysActionJDialogLayout.createSequentialGroup().addGap(47, 47, 47).addGroup(alwaysActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING, False).addGroup(GroupLayout.Alignment.TRAILING, alwaysActionJDialogLayout.createSequentialGroup().addComponent(self.jLabel2).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addComponent(self.alwaysJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addComponent(self.titleJLabel))).addGroup(alwaysActionJDialogLayout.createSequentialGroup().addGap(79, 79, 79).addComponent(self.okJButton))).addContainerGap(45, Short.MAX_VALUE)))
+        alwaysActionJDialogLayout.setHorizontalGroup(alwaysActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(alwaysActionJDialogLayout.createSequentialGroup().addGroup(alwaysActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(alwaysActionJDialogLayout.createSequentialGroup().addGap(47, 47, 47).addGroup(alwaysActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING, False).addGroup(GroupLayout.Alignment.TRAILING, alwaysActionJDialogLayout.createSequentialGroup().addComponent(self.jLabel2).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, 32767).addComponent(self.alwaysJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addComponent(self.titleJLabel))).addGroup(alwaysActionJDialogLayout.createSequentialGroup().addGap(79, 79, 79).addComponent(self.okJButton))).addContainerGap(45, 32767)))
         alwaysActionJDialogLayout.setVerticalGroup(alwaysActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(alwaysActionJDialogLayout.createSequentialGroup().addContainerGap().addComponent(self.titleJLabel).addGap(20, 20, 20).addGroup(alwaysActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.alwaysJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.jLabel2)).addGap(15, 15, 15).addComponent(self.okJButton).addContainerGap()))
         self.setMinimumSize(Dimension(100, 0))
         self.alwaysActionJButton.setText("Edit")
@@ -117,6 +122,7 @@ class AlwaysActionScriptConditionJPanel(JPanel):
             
             
 
+            @java_hints(evt="ActionEvent")
             def actionPerformed(self, evt):
                 (self if hasattr(self, "alwaysActionJButtonActionPerformed") else _java_listener_owner).alwaysActionJButtonActionPerformed(evt)
         self.alwaysActionJButton.addActionListener(_JavaListenerN68280()
@@ -124,15 +130,17 @@ class AlwaysActionScriptConditionJPanel(JPanel):
         self.jLabel1.setText("Always:")
         layout = GroupLayout(self)
         self.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.jLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 33, Short.MAX_VALUE).addComponent(self.alwaysActionJButton)))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.jLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 33, 32767).addComponent(self.alwaysActionJButton)))
         layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel1).addComponent(self.alwaysActionJButton)))
     
 
+    @java_hints(evt="ActionEvent")
     def okJButtonActionPerformed(self, evt):
         self.update()
         self.getAlwaysActionJDialog().setVisible(False)
     
 
+    @java_hints(evt="ActionEvent")
     def alwaysActionJButtonActionPerformed(self, evt):
         self.getAlwaysActionJDialog().setVisible(True)
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil

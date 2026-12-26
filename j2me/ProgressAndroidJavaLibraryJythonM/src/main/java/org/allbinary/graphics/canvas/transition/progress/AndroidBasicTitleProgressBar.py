@@ -15,10 +15,12 @@
 # package org.allbinary.graphics.canvas.transition.progress
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.graphics.displayable.event.DisplayChangeEventListener import DisplayChangeEventListener
 from ab.org.allbinary.graphics.canvas.transition.progress.ProgressCanvas import ProgressCanvas
@@ -57,6 +59,7 @@ class AndroidBasicTitleProgressBar(object):
         self.animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
     
 
+    @java_hints(title="str", backgroundBasicColor="BasicColor", foregroundBasicColor="BasicColor")
     def __init__(self, title, backgroundBasicColor, foregroundBasicColor):
         AndroidBasicTitleProgressBar._java_defaults(self)
         from ab.javax.microedition.lcdui.NullImage import NullImage
@@ -84,6 +87,7 @@ class AndroidBasicTitleProgressBar(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
     
 
+    @java_hints(activity="Activity")
     def initActivity(self, activity):
         from ab.org.allbinary.graphics.canvas.transition.progress.ShowTitleProgressBarRunnable import ShowTitleProgressBarRunnable
         from ab.org.allbinary.graphics.canvas.transition.progress.DismissTitleProgressBarRunnable import DismissTitleProgressBarRunnable
@@ -91,7 +95,7 @@ class AndroidBasicTitleProgressBar(object):
         from ab.org.allbinary.graphics.canvas.transition.progress.TitleProgressBarPortionSetProgressRunnable import TitleProgressBarPortionSetProgressRunnable
         from ab.android.app.Activity import Activity
         try:
-            if self.midletActivity != activity:
+            if self.midletActivity is not activity:
                 self.midletActivity = activity
                 self.showTitleProgressBarRunnable = ShowTitleProgressBarRunnable(self.midletActivity, self)
                 self.dismissTitleProgressBarRunnable = DismissTitleProgressBarRunnable(self.midletActivity, self)
@@ -127,6 +131,7 @@ class AndroidBasicTitleProgressBar(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.UPDATE, e)
     
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def onEvent(self, eventObject):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -134,6 +139,7 @@ class AndroidBasicTitleProgressBar(object):
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     
 
+    @java_hints(displayChangeEvent="DisplayChangeEvent")
     def onDisplayChangeEvent(self, displayChangeEvent):
         from ab.org.allbinary.logic.java.exception.ExceptionUtil import ExceptionUtil
         from ab.org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
@@ -142,7 +148,7 @@ class AndroidBasicTitleProgressBar(object):
             self.loadProgressImages()
             self.updateCurrent()
         except Exception as e:
-            self.logUtil.putF(self.commonStrings.EXCEPTION_LABEL + ExceptionUtil.getInstance().getStackTrace(e), self, self.canvasStrings.ON_DISPLAY_CHANGE_EVENT)
+            self.logUtil.putF((self.commonStrings.EXCEPTION_LABEL if self.commonStrings.EXCEPTION_LABEL is not None else "null") + (_js if [_js for _js in (ExceptionUtil.getInstance().getStackTrace(e),)][0] is not None else "null"), self, self.canvasStrings.ON_DISPLAY_CHANGE_EVENT)
             self.animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
     
 
@@ -159,10 +165,10 @@ class AndroidBasicTitleProgressBar(object):
             else:
                 self.setImages(2, lastWidth, lastHeight)
         except ValueError as e:
-            self.logUtil.putF("IllegalArgumentException " + unicode(ExceptionUtil.getInstance().getStackTrace(e)), self, "loadProgressImages")
+            self.logUtil.putF("IllegalArgumentException " + (_js if [_js for _js in (ExceptionUtil.getInstance().getStackTrace(e),)][0] is not None else "null"), self, "loadProgressImages")
             self.animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
         except Exception as e:
-            self.logUtil.putF(self.commonStrings.EXCEPTION_LABEL + ExceptionUtil.getInstance().getStackTrace(e), self, "loadProgressImages")
+            self.logUtil.putF((self.commonStrings.EXCEPTION_LABEL if self.commonStrings.EXCEPTION_LABEL is not None else "null") + (_js if [_js for _js in (ExceptionUtil.getInstance().getStackTrace(e),)][0] is not None else "null"), self, "loadProgressImages")
             self.animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
     
 
@@ -192,6 +198,7 @@ class AndroidBasicTitleProgressBar(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.END_METHOD_NAME, e)
     
 
+    @java_hints(value="int", text="str", index="int")
     def addEarlyPortion(self, value, text, index):
         from ab.org.allbinary.AndroidUtil import AndroidUtil
         try:
@@ -203,6 +210,7 @@ class AndroidBasicTitleProgressBar(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.ADD_PORTION, e)
     
 
+    @java_hints(value="int", text="str", index="int")
     def addPortion(self, value, text, index):
         try:
             self.portion = value
@@ -212,6 +220,7 @@ class AndroidBasicTitleProgressBar(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.ADD_PORTION, e)
     
 
+    @java_hints(value="int", text="str")
     def addNormalPortion(self, value, text):
         try:
             self.portion = value
@@ -221,6 +230,7 @@ class AndroidBasicTitleProgressBar(object):
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.ADD_PORTION, e)
     
 
+    @java_hints(value="int")
     def setValue(self, value):
         try:
             java_super_call(super(AndroidBasicTitleProgressBar, self), "setValue", value)
@@ -234,6 +244,7 @@ class AndroidBasicTitleProgressBar(object):
     
 
     # throws Exception
+    @java_hints(index="int", lastWidth="int", lastHeight="int")
     def setImages(self, index, lastWidth, lastHeight):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.javax.microedition.lcdui.NullImage import NullImage
@@ -242,17 +253,18 @@ class AndroidBasicTitleProgressBar(object):
         from ab.org.allbinary.image.ImageCacheFactory import ImageCacheFactory
         from ab.org.allbinary.media.image.ImageScaleUtil import ImageScaleUtil
         image = self.image
-        if image != NullImage.NULL_IMAGE:
+        if image is not NullImage.NULL_IMAGE:
             if Features.getInstance().isFeature(MainFeatureFactory.getInstance().FULL_SCREEN):
-                if self.IMAGE[index] == NullImage.NULL_IMAGE:
-                    self.IMAGE[index] = ImageScaleUtil.getInstance().createImage2(ImageCacheFactory.getInstance(), image, float(lastWidth), float(image.getWidth()), float(lastHeight) - 20.0, float(image.getHeight()), False)
+                if self.IMAGE[index] is NullImage.NULL_IMAGE:
+                    self.IMAGE.__setitem__(index, ImageScaleUtil.getInstance().createImage2(ImageCacheFactory.getInstance(), image, float(lastWidth), float(image.getWidth()), float(lastHeight) - 20.0, float(image.getHeight()), False))
             else:
-                nextIndex = index + 1
-                if self.IMAGE[nextIndex] == NullImage.NULL_IMAGE:
-                    self.IMAGE[nextIndex] = ImageScaleUtil.getInstance().createImage2(ImageCacheFactory.getInstance(), image, float(lastWidth), float(image.getWidth()), float(lastHeight) - 28.0, float(image.getHeight()), False)
+                nextIndex = (_jw if [_jw for _jw in (index + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                if self.IMAGE[nextIndex] is NullImage.NULL_IMAGE:
+                    self.IMAGE.__setitem__(nextIndex, ImageScaleUtil.getInstance().createImage2(ImageCacheFactory.getInstance(), image, float(lastWidth), float(image.getWidth()), float(lastHeight) - 28.0, float(image.getHeight()), False))
     
 
     # throws Exception
+    @java_hints(graphics="Graphics")
     def initOpenGL(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.javax.microedition.lcdui.NullImage import NullImage
@@ -263,12 +275,13 @@ class AndroidBasicTitleProgressBar(object):
         preResourceImageUtil = PreResourceImageUtil.getInstance()
         size = len(self.IMAGE)
         for index in range(0, size):
-            if self.IMAGE[index] != NullImage.NULL_IMAGE:
-                self.IMAGE[index] = preResourceImageUtil.encapsulate(self.IMAGE[index])
+            if self.IMAGE[index] is not NullImage.NULL_IMAGE:
+                self.IMAGE.__setitem__(index, preResourceImageUtil.encapsulate(self.IMAGE[index]))
         self.updateCurrent()
     
 
     # throws Exception
+    @java_hints(graphics="Graphics")
     def update(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.javax.microedition.lcdui.NullImage import NullImage
@@ -280,11 +293,12 @@ class AndroidBasicTitleProgressBar(object):
         preResourceImageUtil = PreResourceImageUtil.getInstance()
         size = len(self.IMAGE)
         for index in range(0, size):
-            if self.IMAGE[index] != NullImage.NULL_IMAGE:
+            if self.IMAGE[index] is not NullImage.NULL_IMAGE:
                 preResourceImageUtil.update(graphics, self.IMAGE[index])
     
 
     # throws Exception
+    @java_hints(index="int")
     def getImage(self, index):
         from ab.javax.microedition.lcdui.Image import Image
         from ab.javax.microedition.lcdui.NullImage import NullImage
@@ -298,6 +312,7 @@ class AndroidBasicTitleProgressBar(object):
         return image
     
 
+    @java_hints(graphics="Graphics")
     def paint2(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         try:
@@ -308,15 +323,18 @@ class AndroidBasicTitleProgressBar(object):
     
 
     @staticmethod
+    @java_hints(background="int")
     def setBackgroundResource(background):
         AndroidBasicTitleProgressBar.background = background
     
 
+    @java_hints(background="bool")
     def setBackground(self, background):
         java_super_call(super(AndroidBasicTitleProgressBar, self), "setBackground", background)
         self.updateCurrent()
     
 
+    @java_hints(portion="int")
     def setPortion(self, portion):
         self.portion = portion
     

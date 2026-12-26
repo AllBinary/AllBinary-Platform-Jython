@@ -15,7 +15,10 @@
 # package org.allbinary.business.user.commerce.shipping
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static_block
 
 
@@ -43,6 +46,7 @@ class ShippingMethodsFactory(object):
         ShippingMethodsFactory.SHIPPINGMETHODSFILEPATHSTRING = unicode(stringBuffer)
     
 
+    @java_hints(abeClientInformation="AbeClientInformationInterface", storeFrontInterface="StoreFrontInterface")
     def __init__(self, abeClientInformation, storeFrontInterface):
         from ab.org.allbinary.business.user.commerce.shipping.ShippingMethodsData import ShippingMethodsData
         from ab.org.allbinary.business.user.commerce.shipping.ShippingMethodData import ShippingMethodData
@@ -81,7 +85,8 @@ class ShippingMethodsFactory(object):
         self.document = DomDocumentHelper.create(data)
         self.shippingVector = BasicArrayListD()
         nodeList = self.document.getElementsByTagName(ShippingMethodsData.NAME)
-        for index in range(0, nodeList.getLength()):
+        index = 0
+        while index < nodeList.getLength():
             node = nodeList.item(index)
             shippingMethodNodeChildren = node.getChildNodes()
             shippingMethodNameNode = DomSearchHelper.getNode(ShippingMethodData.NAME, shippingMethodNodeChildren)
@@ -91,8 +96,9 @@ class ShippingMethodsFactory(object):
             self.shippingVector.add(shippingMethodInterface)
             defaultShippingMethodNameNode = DomSearchHelper.getNode(ShippingMethodData.DEFAULT, shippingMethodNameNode.getChildNodes())
             defaultShippingMethodNameNodeValue = DomNodeHelper.getTextNodeValue(defaultShippingMethodNameNode)
-            if defaultShippingMethodNameNodeValue is not None and ((defaultShippingMethodNameNodeValue > ShippingMethodData.DEFAULT) - (defaultShippingMethodNameNodeValue < ShippingMethodData.DEFAULT)) == 0:
+            if defaultShippingMethodNameNodeValue is not None and java_compare_to(defaultShippingMethodNameNodeValue, ShippingMethodData.DEFAULT) == 0:
                 self.defaultShippingMethodInterface = shippingMethodInterface
+            index += 1
         if self.shippingVector.size() < 1:
             self.defaultShippingMethodInterface = BasicWeightShippingModuleView()
             self.shippingVector.add(self.defaultShippingMethodInterface)

@@ -15,9 +15,12 @@
 # package org.allbinary.animation.text
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.animation.IndexedAnimation import IndexedAnimation
 from ab.org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
@@ -26,6 +29,7 @@ from ab.org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInt
 @java_inherited_overloads
 class TextAnimation(object):
     __metaclass__ = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_with_bases"]).java_class_with_bases(java_bases(IndexedAnimation, UpdateMyFontInterface))
+    fontTextureOffset = True
     def _java_defaults(self):
         vars(self).setdefault("updateMyFontProcessor", None)
         vars(self).setdefault("myFontProcessor", None)
@@ -48,6 +52,18 @@ class TextAnimation(object):
         self.textChangeListener = TextChangeListener.getInstance()
     
 
+    @staticmethod
+    def isFontTextureOffset():
+        return TextAnimation.fontTextureOffset
+    
+
+    @staticmethod
+    @java_hints(fontTextureOffset="bool")
+    def setFontTextureOffset(fontTextureOffset):
+        TextAnimation.fontTextureOffset = fontTextureOffset
+    
+
+    @java_hints(text="str", animationBehavior="AnimationBehavior")
     def __init__(self, text, animationBehavior):
         TextAnimation._java_defaults(self)
         from ab.org.allbinary.animation.AnimationBehavior import AnimationBehavior
@@ -56,6 +72,7 @@ class TextAnimation(object):
         self.setText(text)
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.org.allbinary.animation.text.TextChangeListener import TextChangeListener
         from ab.javax.microedition.lcdui.Font import Font
@@ -64,8 +81,8 @@ class TextAnimation(object):
         from ab.org.allbinary.graphics.threed.SWTJOGLProcessor import SWTJOGLProcessor
         font = graphics.getFont()
         self.fontHeight = font.getHeight()
-        adjustedFontHeight = int(-float(self.fontHeight) * 2.00)
-        self.offsetY = (adjustedFontHeight if java_predicate(SWTJOGLProcessor.getInstance(), "isJOGL") else 0)
+        adjustedFontHeight = java_d2i(-float(self.fontHeight) * 2.00)
+        self.offsetY = (adjustedFontHeight if TextAnimation.fontTextureOffset and java_predicate(SWTJOGLProcessor.getInstance(), "isJOGL") else 0)
         self.textChangeListener.onMeasure()
         self.textChangeListener = TextChangeListener.getInstance()
         self.myFontProcessor = MyFontProcessor.getInstance()
@@ -76,25 +93,29 @@ class TextAnimation(object):
         pass
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.myFontProcessor.process(graphics)
         self.paintXYNoUpdate(graphics, x, y)
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXYNoUpdate(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
         size = len(self.textArrayP)
         for index in range(0, size):
-            graphics.drawString(self.textArrayP[index], x, y + self.offsetY + (index * self.fontHeight), self.anchor)
+            graphics.drawString(self.textArrayP[index], x, (_jw if [_jw for _jw in (y + self.offsetY + (index * self.fontHeight),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
     
 
+    @java_hints(text="str", textChangeListener="TextChangeListener")
     def setTextWithOnMeasure(self, text, textChangeListener):
         self.setText(text)
         self.textChangeListener = textChangeListener
     
 
+    @java_hints(text="str")
     def setText(self, text):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -110,10 +131,10 @@ class TextAnimation(object):
                 endIndex = index
                 if index < 0:
                     endIndex = len(text)
-                list_.add(text[startIndex:endIndex])
+                list_.add(java_substring(text, startIndex, endIndex))
                 if index < 0:
                     break
-                index += 1
+                index = index + 1 if index != 2147483647 else -2147483648
         if list_.size() > 0:
             textArray = [None] * (list_.size())
             size = list_.size()

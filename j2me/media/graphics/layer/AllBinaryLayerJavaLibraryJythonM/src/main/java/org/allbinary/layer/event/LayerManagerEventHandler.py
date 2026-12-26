@@ -15,9 +15,11 @@
 # package org.allbinary.layer.event
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
@@ -50,6 +52,7 @@ class LayerManagerEventHandler(BasicEventHandler):
         LayerManagerEventHandler._init_fields(self)
     
 
+    @java_hints(layerManagerEventListener="LayerManagerEventListener")
     def addListener(self, layerManagerEventListener):
         if not (self.list_.contains(layerManagerEventListener)):
             self.list_.add(layerManagerEventListener)
@@ -60,6 +63,7 @@ class LayerManagerEventHandler(BasicEventHandler):
         java_super_call(super(LayerManagerEventHandler, self), "removeAllListeners")
     
 
+    @java_hints(eventListenerInterface="EventListenerInterface")
     def removeListener(self, eventListenerInterface):
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
         self.list_.remove(eventListenerInterface)
@@ -67,13 +71,12 @@ class LayerManagerEventHandler(BasicEventHandler):
     
 
     # throws Exception
+    @java_hints(eventObject="AllBinaryEventObject")
     def fireEvent(self, eventObject):
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         from ab.org.allbinary.logic.util.event.EventStrings import EventStrings
         index = self.list_.size()
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             try:
                 layerManagerEventListener = self.list_.objectArray[index]
                 layerManagerEventListener.onCreateLayerManagerEvent(eventObject)
@@ -83,19 +86,19 @@ class LayerManagerEventHandler(BasicEventHandler):
     
 
     # throws Exception
+    @java_hints(eventObject="AllBinaryEventObject")
     def fireDeleteEvent(self, eventObject):
         with self._lock:
             return LayerManagerEventHandler.__dict__["_fireDeleteEvent_unlocked"].__get__(self, LayerManagerEventHandler)(eventObject)
 
+    @java_hints(eventObject="AllBinaryEventObject")
     def _fireDeleteEvent_unlocked(self, eventObject):
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
         from ab.org.allbinary.logic.util.event.EventStrings import EventStrings
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         index = self.list_.size()
-        while True:
-            index = index - 1
-            if not (index >= 0): break
+        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
             try:
                 layerManagerEventListener = self.list_.objectArray[index]
                 layerManagerEventListener.onDeleteLayerManagerEvent(eventObject)
@@ -112,10 +115,11 @@ class LayerManagerEventHandler(BasicEventHandler):
                 layerManagerEventListenerInterface.onDeleteLayerManagerEvent(eventObject)
             except Exception as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
-            listenerIndex += 1
+            listenerIndex = listenerIndex + 1 if listenerIndex != 2147483647 else -2147483648
     
 
     # throws Exception
+    @java_hints(eventObject="AllBinaryEventObject", eventListenerInterface="EventListenerInterface")
     def process(self, eventObject, eventListenerInterface):
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface

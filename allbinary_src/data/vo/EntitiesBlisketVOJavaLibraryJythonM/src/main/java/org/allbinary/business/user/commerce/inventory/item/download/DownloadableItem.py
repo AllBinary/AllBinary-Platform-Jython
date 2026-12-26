@@ -15,10 +15,12 @@
 # package org.allbinary.business.user.commerce.inventory.item.download
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import datetime
 from ab.java.util.Calendar import Calendar
-from ab.java.util.Date import Date
 
 
 class DownloadableItem(object):
@@ -49,6 +51,7 @@ class DownloadableItem(object):
             DownloadableItem._constructor1_2(self, *args)
     
 
+    @java_hints(id="str")
     def _constructor1_1(self, id):
         from ab.org.allbinary.business.entry.EntryData import EntryData
         from ab.org.allbinary.data.generator.ProductIdGenerator import ProductIdGenerator
@@ -65,11 +68,12 @@ class DownloadableItem(object):
         self.changes = EMPTY_STRING
         self.licenseFile = EMPTY_STRING
         self.file = EMPTY_STRING
-        self.size = unicode(0)
-        self.validTime = unicode(0)
+        self.size = (0)
+        self.validTime = (0)
         self.retries = EMPTY_STRING
     
 
+    @java_hints(hashMap="HashMap")
     def _constructor1_2(self, hashMap):
         from ab.org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
         from ab.org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
@@ -106,12 +110,12 @@ class DownloadableItem(object):
         self.file = hashMap.get(DownloadItemData.FILE)
         value = hashMap.get(DownloadItemData.SIZE)
         if not (StringValidationUtil.getInstance().isEmpty(value)):
-            self.size = unicode(value)
+            self.size = int(value)
         else:
             self.size = int(0)
         validTime = hashMap.get(DownloadItemData.VALID_TIME)
         if not (StringValidationUtil.getInstance().isEmpty(validTime)):
-            self.validTime = unicode(validTime)
+            self.validTime = int(validTime)
         else:
             totalYears = hashMap.get(DownloadItemData.VALID_TIME_YEARS)
             totalMonths = hashMap.get(DownloadItemData.VALID_TIME_MONTHS)
@@ -179,7 +183,7 @@ class DownloadableItem(object):
         values.put(DownloadItemData.VALID_TIME, unicode(self.getValidTime()))
         values.put(DownloadItemData.RETRIES, self.getRetries())
         calendar = Calendar.getInstance()
-        time = unicode(unicode(int(calendar.getTimeInMillis())))
+        time = java_new_string(unicode(int(calendar.getTimeInMillis())))
         values.put(EntryData.getInstance().LASTMODIFIED, time)
         return values
     

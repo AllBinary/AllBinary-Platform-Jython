@@ -15,9 +15,12 @@
 # package org.allbinary.data.tables.generator
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 from ab.org.allbinary.data.tables.generator.IdGeneratorEntityInterface import IdGeneratorEntityInterface
@@ -53,18 +56,20 @@ class IdGeneratorEntity(object):
     
 
     # throws Exception
+    @java_hints(name="str")
     def get(self, name):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.StdUtil import StdUtil
         keysAndValues = StdUtil.getInstance().createHashMap()
         keysAndValues.put(self.NAME, name)
         hashMap = java_super_call(super(IdGeneratorEntity, self), "getRow", keysAndValues)
-        if (hashMap.get(self.NAME)).compareTo(name) != 0:
+        if java_compare_to((hashMap.get(self.NAME)), name) != 0:
             raise Exception("results do not match")
         value = hashMap.get(self.VALUE)
         return int(value)
     
 
+    @java_hints(values="BasicArrayList")
     def insert(self, values):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         try:
@@ -74,6 +79,7 @@ class IdGeneratorEntity(object):
             self.logUtil.put(self.commonStrings.FAILURE, self, self.INSERT, e)
     
 
+    @java_hints(value="str")
     def delete(self, value):
         try:
             java_super_call(super(IdGeneratorEntity, self), "deleteWhere", self.NAME, value)
@@ -82,15 +88,17 @@ class IdGeneratorEntity(object):
             self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
     
 
+    @java_hints(name="str", value="int")
     def update_j2(self, name, value):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.StdUtil import StdUtil
         map = StdUtil.getInstance().createHashMap()
         map.put(self.NAME, name)
-        map.put(self.VALUE, value)
+        map.put(self.VALUE, unicode(value))
         self.update(map)
     
 
+    @java_hints(hashMap="HashMap")
     def update_j1(self, hashMap):
         from ab.java.util.HashMap import HashMap
         java_super_call(super(IdGeneratorEntity, self), "updateWhere", self.NAME, hashMap.get(self.NAME), hashMap)
@@ -110,6 +118,7 @@ class IdGeneratorEntity(object):
         return java_super_call(super(IdGeneratorEntity, self), "dropTable")
     
 
+    @java_hints(key="str", value="str")
     def deleteWhere(self, key, value):
         java_super_call(super(IdGeneratorEntity, self), "deleteWhere", key, value)
 # from java.util.HashMap import HashMap

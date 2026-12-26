@@ -15,7 +15,10 @@
 # package org.allbinary.logic.visual.dhtml.html
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class HtmlForm(object):
@@ -34,6 +37,7 @@ class HtmlForm(object):
         if "inputs" not in vars(self): self.inputs = None
     
 
+    @java_hints(action="str")
     def __init__(self, action):
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
         HtmlForm._init_fields(self)
@@ -49,11 +53,13 @@ class HtmlForm(object):
         self.method = self.GET
     
 
+    @java_hints(htmlInput="HtmlInput")
     def addInput(self, htmlInput):
         from ab.org.allbinary.logic.visual.dhtml.html.input.HtmlInput import HtmlInput
         self.inputs.add(htmlInput)
     
 
+    @java_hints(htmlTable="HtmlTable")
     def addTable(self, htmlTable):
         from ab.org.allbinary.logic.visual.dhtml.html.table.HtmlTable import HtmlTable
         self.inputs.add(htmlTable)
@@ -66,17 +72,17 @@ class HtmlForm(object):
         inputArray = self.inputs.toArray()
         inputSize = len(inputArray)
         result = self.FORMBEGIN
-        result += unicode(self.METHOD)
-        result += unicode(self.method)
-        result += "\" "
-        result += unicode(self.ACTION)
-        result += unicode(self.action)
-        result += "\" "
-        result += unicode(self.END)
+        result = result if result is not None else "null"; result += java_str(self.METHOD)
+        result = result if result is not None else "null"; result += java_str(self.method)
+        result = result if result is not None else "null"; result += "\" "
+        result = result if result is not None else "null"; result += java_str(self.ACTION)
+        result = result if result is not None else "null"; result += java_str(self.action)
+        result = result if result is not None else "null"; result += "\" "
+        result = result if result is not None else "null"; result += java_str(self.END)
         for i in range(0, inputSize):
-            result += unicode(unicode(inputArray[i]))
-            result += " "
-        result += unicode(self.FORMEND)
+            result = result if result is not None else "null"; result += java_str(unicode(inputArray[i]))
+            result = result if result is not None else "null"; result += " "
+        result = result if result is not None else "null"; result += java_str(self.FORMEND)
         return result
 
     def __str__(self):

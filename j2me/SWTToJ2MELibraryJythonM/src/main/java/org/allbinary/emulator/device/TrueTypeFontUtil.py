@@ -15,10 +15,12 @@
 # package org.allbinary.emulator.device
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.emulator.device.TrueTypeFontUtilBase import TrueTypeFontUtilBase
 
@@ -59,6 +61,7 @@ class TrueTypeFontUtil(TrueTypeFontUtilBase):
         self.widthScale = (1.2 if (self.scale == 2) else 1.0)
     
 
+    @java_hints(gl="GL10", filename="str", cellSize="int", basicColor="BasicColor")
     def getFontBitmapGL(self, gl, filename, cellSize, basicColor):
         from ab.javax.microedition.khronos.opengles.GL10 import GL10
         from ab.javax.microedition.lcdui.Image import Image
@@ -70,7 +73,7 @@ class TrueTypeFontUtil(TrueTypeFontUtilBase):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         try:
-            if self.fontImage == OpenGLESImage.NULL_OPENGL_IMAGE:
+            if self.fontImage is OpenGLESImage.NULL_OPENGL_IMAGE:
                 canvasStrings = CanvasStrings.getInstance()
                 openGLCapabilities = OpenGLCapabilities.getInstance()
                 if openGLCapabilities.isTextureSizeValid(1024) and self.scale == 2:
@@ -110,30 +113,31 @@ class TrueTypeFontUtil(TrueTypeFontUtilBase):
         imageLoader = ImageLoader()
         width = image.getWidth()
         height = image.getHeight()
-        pixels = [0] * (width * height)
+        pixels = [0] * (((((width * height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         image.getRGB(pixels, 0, width, 0, 0, width, height)
         imageData = ImageData(width, height, 32, PaletteData(0xFF0000, 0xFF00, 0xFF))
         for index in range(0, len(pixels)):
             pixels[index] &= 0xFFFFFF
         for row in range(0, height):
-            imageData.setPixels(0, row, width, pixels, row * width)
+            imageData.setPixels(0, row, width, pixels, (_jw if [_jw for _jw in (row * width,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         imageData.transparentPixel = imageData.getPixel(0, 0)
         imageLoader.data = [imageData]
-        imageLoader.save(CommonSeps.getInstance().PERIOD + CanvasStrings.getInstance().FONT_ATLAS, SWT.IMAGE_PNG)
+        imageLoader.save((_js if [_js for _js in (CommonSeps.getInstance().PERIOD,)][0] is not None else "null") + (_js if [_js for _js in (CanvasStrings.getInstance().FONT_ATLAS,)][0] is not None else "null"), SWT.IMAGE_PNG)
     
 
+    @java_hints(filename="str", cellSize="int", basicColor="BasicColor")
     def getFontBitmap(self, filename, cellSize, basicColor):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.javax.microedition.lcdui.Image import Image
         from ab.org.allbinary.graphics.PointFactory import PointFactory
         from ab.org.allbinary.graphics.Rectangle import Rectangle
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
-        cellsPerRow2 = self.CELLS_PER_ROW * 2
-        cellsPerRow3 = self.CELLS_PER_ROW * 3
-        cellsPerRow4 = self.CELLS_PER_ROW * 4
-        cellsPerRow5 = self.CELLS_PER_ROW * 5
-        cellsPerRow6 = self.CELLS_PER_ROW * 6
-        cellsPerRow7 = self.CELLS_PER_ROW * 7
+        cellsPerRow2 = (_jw if [_jw for _jw in (self.CELLS_PER_ROW * 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        cellsPerRow3 = (_jw if [_jw for _jw in (self.CELLS_PER_ROW * 3,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        cellsPerRow4 = (_jw if [_jw for _jw in (self.CELLS_PER_ROW * 4,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        cellsPerRow5 = (_jw if [_jw for _jw in (self.CELLS_PER_ROW * 5,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        cellsPerRow6 = (_jw if [_jw for _jw in (self.CELLS_PER_ROW * 6,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        cellsPerRow7 = (_jw if [_jw for _jw in (self.CELLS_PER_ROW * 7,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         image = Image.createImageWH(self.textureSize, self.textureSize)
         graphics = image.getGraphics()
         graphics.setColor(int(basicColor))
@@ -142,58 +146,59 @@ class TrueTypeFontUtil(TrueTypeFontUtilBase):
         x = 0
         y = 0
         for index in range(0, self.size):
-            self.characterArray[0] = self.pattern.charAt(index)
-            self._characterWidth[index] = bounds.getMaxX()
+            self.characterArray.__setitem__(0, self.pattern[index])
+            self._characterWidth.__setitem__(index, bounds.getMaxX())
             if bounds.getMaxY() - bounds.getPoint().getX() > biggestHeight:
                 biggestHeight = bounds.getMaxY() - bounds.getPoint().getX()
-            x = (index % self.CELLS_PER_ROW) * cellSize
-            x += (int(cellSize) >> (int(1) & 31))
-            x -= (self._characterWidth[index] >> 1)
-            y = -int(cellSize) >> (int(1) & 31)
+            x = (_jw if [_jw for _jw in ((java_irem(index, self.CELLS_PER_ROW)) * cellSize,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            x = (_jw if [_jw for _jw in (x + (int(cellSize) >> (int(1) & 31)),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            x = (_jw if [_jw for _jw in (x - (int(self._characterWidth[index]) >> (int(1) & 31)),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            y = (_jw if [_jw for _jw in (-int(cellSize) >> (int(1) & 31),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if index >= self.CELLS_PER_ROW:
-                y += cellSize
+                y = (_jw if [_jw for _jw in (y + cellSize,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if index >= cellsPerRow2:
-                y += cellSize
+                y = (_jw if [_jw for _jw in (y + cellSize,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if index >= cellsPerRow3:
-                y += cellSize
+                y = (_jw if [_jw for _jw in (y + cellSize,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if index >= cellsPerRow4:
-                y += cellSize
+                y = (_jw if [_jw for _jw in (y + cellSize,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if index >= cellsPerRow5:
-                y += cellSize
+                y = (_jw if [_jw for _jw in (y + cellSize,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if index >= cellsPerRow6:
-                y += cellSize
+                y = (_jw if [_jw for _jw in (y + cellSize,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if index >= cellsPerRow7:
-                y += cellSize
-            y += cellSize
-            y -= (int(cellSize) >> (int(2) & 31))
+                y = (_jw if [_jw for _jw in (y + cellSize,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            y = (_jw if [_jw for _jw in (y + cellSize,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            y = (_jw if [_jw for _jw in (y - (int(cellSize) >> (int(2) & 31)),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             graphics.drawChar(self.characterArray[0], x, y, 0)
         return image
     
 
+    @java_hints(filename="str", fontSize="int")
     def getFontWidths(self, filename, fontSize):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         commonStrings = CommonStrings.getInstance()
         for index in range(0, self.size):
-            self.characterArray[0] = self.pattern.charAt(index)
+            self.characterArray.__setitem__(0, self.pattern[index])
             if self.characterArray[0] == ' ':
-                self._characterWidth[index] = (int(fontSize / 4))
+                self._characterWidth[index] = (java_idiv(fontSize, 4))
             else:
-                shortPatternIndex = self.shortPattern.indexOf(self.characterArray[0])
-                w = int((self.widthFloatArray[shortPatternIndex] / 75.0)) + 19
+                shortPatternIndex = self.shortPattern.find(self.characterArray[0])
+                w = (_jw if [_jw for _jw in (java_d2i((self.widthFloatArray[shortPatternIndex] / 75.0)) + 19,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 self._characterWidth[index] = w
                 if self.characterArray[0] == '.' or self.characterArray[0] == '1':
-                    self._characterWidth[index] += 4
+                    self._characterWidth[index] = self._characterWidth[index] + 4 if self._characterWidth[index] <= 2147483643 else self._characterWidth[index] - 4294967292
                 if self.characterArray[0] >= 'a' and self.characterArray[0] < 'k':
-                    self._characterWidth[index] -= 2
+                    self._characterWidth[index] = self._characterWidth[index] - 2 if self._characterWidth[index] >= -2147483646 else self._characterWidth[index] + 4294967294
                 if self.characterArray[0] >= 'k' and self.characterArray[0] < 'v':
-                    self._characterWidth[index] -= 4
+                    self._characterWidth[index] = self._characterWidth[index] - 4 if self._characterWidth[index] >= -2147483644 else self._characterWidth[index] + 4294967292
                 if self.characterArray[0] >= 'v' and self.characterArray[0] < 'z':
-                    self._characterWidth[index] -= 8
+                    self._characterWidth[index] = self._characterWidth[index] - 8 if self._characterWidth[index] >= -2147483640 else self._characterWidth[index] + 4294967288
                 if self.characterArray[0] == 'D':
-                    self._characterWidth[index] -= 4
+                    self._characterWidth[index] = self._characterWidth[index] - 4 if self._characterWidth[index] >= -2147483644 else self._characterWidth[index] + 4294967292
                 if self.characterArray[0] >= 'A' and self.characterArray[0] <= 'Z':
-                    self._characterWidth[index] -= 2
-            self._characterWidth[index] = int((self._characterWidth[index] * self.widthScale))
+                    self._characterWidth[index] = self._characterWidth[index] - 2 if self._characterWidth[index] >= -2147483646 else self._characterWidth[index] + 4294967294
+            self._characterWidth[index] = java_d2i((float(self._characterWidth[index]) * self.widthScale))
         return self._characterWidth
 # from javax.microedition.khronos.opengles.GL10 import GL10
 # from javax.microedition.lcdui.Graphics import Graphics

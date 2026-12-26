@@ -15,8 +15,10 @@
 # package org.allbinary.graphics.j2me.dialog
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 # from javax.swing.JDialog import JDialog
 
 
@@ -37,6 +39,7 @@ class NewWorkAreaJDialog(JDialog):
         if "nameJTextField" not in vars(self): self.nameJTextField = None
     
 
+    @java_hints(parent="MyFrame", modal="bool", dimension="Dimension", newName="str")
     def __init__(self, parent, modal, dimension, newName):
         NewWorkAreaJDialog._java_defaults(self)
         from ab.org.allbinary.graphics.j2me.MyFrame import MyFrame
@@ -55,6 +58,7 @@ class NewWorkAreaJDialog(JDialog):
             
                 
 
+                @java_hints(evt="ActionEvent")
                 def actionPerformed(self, evt):
                     try:
                         (self if hasattr(self, "disposeNewDialog") else _java_listener_owner).disposeNewDialog()
@@ -103,6 +107,7 @@ class NewWorkAreaJDialog(JDialog):
             
             
 
+            @java_hints(evt="WindowEvent")
             def windowClosing(self, evt):
                 (self if hasattr(self, "closeDialog") else _java_listener_owner).closeDialog(evt)
         self.addWindowListener(_JavaListenerN67645()
@@ -110,12 +115,14 @@ class NewWorkAreaJDialog(JDialog):
         self.pack()
     
 
+    @java_hints(evt="WindowEvent")
     def closeDialog(self, evt):
         self.setVisible(False)
         self.dispose()
     
 
     @staticmethod
+    @java_hints(args="list[str]")
     def main(args):
         from ab.org.allbinary.graphics.j2me.MyFrame import MyFrame
         try:

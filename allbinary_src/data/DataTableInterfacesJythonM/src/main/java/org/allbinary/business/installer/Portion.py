@@ -15,7 +15,9 @@
 # package org.allbinary.business.installer
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class Portion(object):
@@ -25,6 +27,7 @@ class Portion(object):
         if "total" not in vars(self): self.total = None
     
 
+    @java_hints(hashMap="HashMap")
     def __init__(self, hashMap):
         from ab.java.util.HashMap import HashMap
         Portion._init_fields(self)

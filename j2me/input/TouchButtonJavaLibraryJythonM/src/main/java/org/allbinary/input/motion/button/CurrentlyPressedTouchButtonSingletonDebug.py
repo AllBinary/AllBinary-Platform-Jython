@@ -15,9 +15,12 @@
 # package org.allbinary.input.motion.button
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.input.motion.button.CurrentlyPressedTouchButtonSingleton import CurrentlyPressedTouchButtonSingleton
 
@@ -59,6 +62,7 @@ class CurrentlyPressedTouchButtonSingletonDebug(CurrentlyPressedTouchButtonSingl
         return CurrentlyPressedTouchButtonSingletonDebug.instanceC
     
 
+    @java_hints(append="str", touchButtonInput="TouchButtonInput")
     def appendTouchButtonInput(self, append, touchButtonInput):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonSeps import CommonSeps
@@ -70,12 +74,14 @@ class CurrentlyPressedTouchButtonSingletonDebug(CurrentlyPressedTouchButtonSingl
         self.string = unicode(StringMaker().append(self.listString).append(self.appendText))
     
 
+    @java_hints(append="str")
     def append(self, append):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         self.appendText = unicode(StringMaker().append(self.appendText).append(append))
         self.string = unicode(StringMaker().append(self.listString).append(self.appendText))
     
 
+    @java_hints(x="int", y="int")
     def clearLog(self, x, y):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
@@ -88,26 +94,32 @@ class CurrentlyPressedTouchButtonSingletonDebug(CurrentlyPressedTouchButtonSingl
         self.append(self.RELEASED_AND_NOT_FIRED)
     
 
+    @java_hints(touchButtonInput="TouchButtonInput")
     def releaseAndFired(self, touchButtonInput):
         self.appendTouchButtonInput(self.RELEASED_AND_FIRED, touchButtonInput)
     
 
+    @java_hints(touchButtonInput="TouchButtonInput")
     def releaseAndFired2(self, touchButtonInput):
         self.appendTouchButtonInput(self.RELEASED_AND_FIRED_2, touchButtonInput)
     
 
+    @java_hints(touchButtonInput="TouchButtonInput")
     def releaseAndFiredAssociated(self, touchButtonInput):
         self.appendTouchButtonInput(self.ASSOCIATED_RELEASED_AND_FIRED, touchButtonInput)
     
 
+    @java_hints(touchButtonInput="TouchButtonInput")
     def pressedAndFired(self, touchButtonInput):
         self.appendTouchButtonInput(self.PRESSED_AND_FIRED, touchButtonInput)
     
 
+    @java_hints(touchButtonInput="TouchButtonInput")
     def pressedAndNotFired(self, touchButtonInput):
         self.appendTouchButtonInput(self.PRESSED_AND_NOT_FIRED, touchButtonInput)
     
 
+    @java_hints(index="int")
     def removeAt(self, index):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         touchButtonInput = java_super_call(super(CurrentlyPressedTouchButtonSingletonDebug, self), "removeAt", index)
@@ -116,6 +128,7 @@ class CurrentlyPressedTouchButtonSingletonDebug(CurrentlyPressedTouchButtonSingl
         return touchButtonInput
     
 
+    @java_hints(touchButtonInput="TouchButtonInput")
     def remove(self, touchButtonInput):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         isRemoved = java_super_call(super(CurrentlyPressedTouchButtonSingletonDebug, self), "remove", touchButtonInput)
@@ -124,6 +137,7 @@ class CurrentlyPressedTouchButtonSingletonDebug(CurrentlyPressedTouchButtonSingl
         return isRemoved
     
 
+    @java_hints(touchButtonInput="TouchButtonInput")
     def add(self, touchButtonInput):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         java_super_call(super(CurrentlyPressedTouchButtonSingletonDebug, self), "add", touchButtonInput)

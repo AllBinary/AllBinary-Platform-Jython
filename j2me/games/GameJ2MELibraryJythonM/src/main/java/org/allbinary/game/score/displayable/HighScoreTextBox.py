@@ -15,10 +15,12 @@
 # package org.allbinary.game.score.displayable
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.graphics.form.item.CustomTextBox import CustomTextBox
 
 
@@ -43,6 +45,7 @@ class HighScoreTextBox(CustomTextBox):
         self.submitted = False
     
 
+    @java_hints(highScoresFactoryInterface="HighScoresFactoryInterface", highScoresHelper="HighScoresHelperBaseInterface", abeClientInformation="AbeClientInformationInterface", gameInfo="GameInfo", cmdListener="CommandListener", name="str", highScore="HighScore", backgrounBasicColor="BasicColor", foregroundBasicColor="BasicColor")
     def __init__(self, highScoresFactoryInterface, highScoresHelper, abeClientInformation, gameInfo, cmdListener, name, highScore, backgrounBasicColor, foregroundBasicColor):
         HighScoreTextBox._java_defaults(self)
         from ab.org.allbinary.game.score.displayable.HighScoreUtil import HighScoreUtil
@@ -67,6 +70,7 @@ class HighScoreTextBox(CustomTextBox):
             self.getTextFieldItem().setString(username)
     
 
+    @java_hints(cmdListener="CommandListener")
     def initCommands(self, cmdListener):
         from ab.org.allbinary.game.score.displayable.HighScoreUtil import HighScoreUtil
         from ab.javax.microedition.lcdui.CommandListener import CommandListener
@@ -109,6 +113,7 @@ class HighScoreTextBox(CustomTextBox):
         java_super_call(super(HighScoreTextBox, self), "update")
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         java_super_call(super(HighScoreTextBox, self), "paint", graphics)

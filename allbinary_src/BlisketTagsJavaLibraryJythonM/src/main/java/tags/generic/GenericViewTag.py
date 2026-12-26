@@ -15,8 +15,10 @@
 # package tags.generic
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.tags.TransformTag import TransformTag
 
 
@@ -44,12 +46,14 @@ class GenericViewTag(TransformTag):
             self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
     
 
+    @java_hints(value="str")
     def setOutput(self, value):
         from ab.org.allbinary.logic.io.InputOutputTypeData import InputOutputTypeData
         self.output = value
         self.getPropertiesHashMap().put(InputOutputTypeData.getInstance().NAME, self.output)
     
 
+    @java_hints(value="str")
     def setFile(self, value):
         from ab.org.allbinary.logic.io.InputOutputTypeData import InputOutputTypeData
         self.file = value

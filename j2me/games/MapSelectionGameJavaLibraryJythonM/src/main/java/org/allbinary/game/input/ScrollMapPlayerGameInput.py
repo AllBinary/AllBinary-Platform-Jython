@@ -15,9 +15,11 @@
 # package org.allbinary.game.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_divide
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.game.input.PlayerGameInput import PlayerGameInput
 
 
@@ -47,6 +49,7 @@ class ScrollMapPlayerGameInput(PlayerGameInput):
         self.scrollMapEvent = ScrollMapEvent(self)
     
 
+    @java_hints(geographicMapInterface="BasicGeographicMap", list_="BasicArrayList", playerInputId="int")
     def __init__(self, geographicMapInterface, list_, playerInputId):
         ScrollMapPlayerGameInput._java_defaults(self)
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
@@ -61,12 +64,13 @@ class ScrollMapPlayerGameInput(PlayerGameInput):
     
 
     # throws Exception
+    @java_hints(dx="int", dy="int")
     def move(self, dx, dy):
         from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
         from ab.org.allbinary.layer.event.ScrollMapEventHandler import ScrollMapEventHandler
         terrainTiledLayer = self.geographicMapInterface.getAllBinaryTiledLayer()
-        terrainTiledLayer.moveDXY(-dx, -dy)
-        self.scrollMapEvent.setDxDy(-dx, -dy)
+        terrainTiledLayer.moveDXY((_jw if [_jw for _jw in (-dx,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (-dy,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        self.scrollMapEvent.setDxDy((_jw if [_jw for _jw in (-dx,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (-dy,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         ScrollMapEventHandler.getInstance().fireEvent(self.scrollMapEvent)
     
 
@@ -84,13 +88,14 @@ class ScrollMapPlayerGameInput(PlayerGameInput):
         self.move(-terrainTiledLayer.getXP(), 0)
         if terrainTiledLayer.getWidth() < displayInfo.getLastWidth():
             diffX = ((displayInfo.getLastWidth() - terrainTiledLayer.getWidth()) >> 1)
-            self.move(-diffX, 0)
+            self.move((_jw if [_jw for _jw in (-diffX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
         else:
             diffX = ((terrainTiledLayer.getWidth() - displayInfo.getLastWidth()) >> 1)
             self.move(diffX, 0)
     
 
     # throws Exception
+    @java_hints(anchor="int")
     def scrollY(self, anchor):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
@@ -146,14 +151,15 @@ class ScrollMapPlayerGameInput(PlayerGameInput):
         from ab.org.allbinary.game.input.ScrollMapLeftGameInputProcessor import ScrollMapLeftGameInputProcessor
         from ab.org.allbinary.game.input.GameInputProcessorUtil import GameInputProcessorUtil
         from ab.javax.microedition.lcdui.Canvas import Canvas
-        self.inputProcessorArray[Canvas.UP] = ScrollMapUpGameInputProcessor(self)
-        self.inputProcessorArray[Canvas.DOWN] = ScrollMapDownGameInputProcessor(self)
-        self.inputProcessorArray[Canvas.KEY_NUM9] = ScrollMapRightGameInputProcessor(self)
-        self.inputProcessorArray[Canvas.KEY_NUM7] = ScrollMapLeftGameInputProcessor(self)
+        self.inputProcessorArray.__setitem__(Canvas.UP, ScrollMapUpGameInputProcessor(self))
+        self.inputProcessorArray.__setitem__(Canvas.DOWN, ScrollMapDownGameInputProcessor(self))
+        self.inputProcessorArray.__setitem__(Canvas.KEY_NUM9, ScrollMapRightGameInputProcessor(self))
+        self.inputProcessorArray.__setitem__(Canvas.KEY_NUM7, ScrollMapLeftGameInputProcessor(self))
         GameInputProcessorUtil.init(self.inputProcessorArray)
     
 
     # throws Exception
+    @java_hints(key="int")
     def processInputKey(self, key):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
@@ -161,6 +167,7 @@ class ScrollMapPlayerGameInput(PlayerGameInput):
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager")
     def processInput(self, layerManager):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
@@ -201,30 +208,34 @@ class ScrollMapPlayerGameInput(PlayerGameInput):
             return displayInfo.getLastWidth() - terrainTiledLayer.getWidth() + terrainTiledLayer.getCellWidth()
     
 
+    @java_hints(newY="int")
     def keepOnMapMaxY(self, newY):
         y = self.geographicMapInterface.getAllBinaryTiledLayer().getYP()
-        if y > self.maxBottom + self.border:
+        if y > (_jw if [_jw for _jw in (self.maxBottom + self.border,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             return False
         else:
             return True
     
 
+    @java_hints(newY="int")
     def keepOnMapMinY(self, newY):
         y = self.geographicMapInterface.getAllBinaryTiledLayer().getYP()
-        if y < -self.border:
+        if y < (_jw if [_jw for _jw in (-self.border,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             return False
         else:
             return True
     
 
+    @java_hints(newX="int")
     def keepOnMapMaxX(self, newX):
         x = self.geographicMapInterface.getAllBinaryTiledLayer().getXP()
-        if x < -self.maxRight - self.border:
+        if x < (_jw if [_jw for _jw in ((_jw if [_jw for _jw in (-self.maxRight,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) - self.border,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             return False
         else:
             return True
     
 
+    @java_hints(newX="int")
     def keepOnMapMinX(self, newX):
         x = self.geographicMapInterface.getAllBinaryTiledLayer().getXP()
         if x > self.border:

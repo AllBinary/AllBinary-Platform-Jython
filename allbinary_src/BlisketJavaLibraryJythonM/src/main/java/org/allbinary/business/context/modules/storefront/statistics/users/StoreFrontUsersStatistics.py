@@ -15,7 +15,10 @@
 # package org.allbinary.business.context.modules.storefront.statistics.users
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface import StoreFrontUsersStatisticsInterface
 
 
@@ -26,6 +29,7 @@ class StoreFrontUsersStatistics(StoreFrontUsersStatisticsInterface):
         if "totalUsersByRoleHashMap" not in vars(self): self.totalUsersByRoleHashMap = None
     
 
+    @java_hints(storeFrontInterface="StoreFrontInterface")
     def __init__(self, storeFrontInterface):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
@@ -47,18 +51,20 @@ class StoreFrontUsersStatistics(StoreFrontUsersStatisticsInterface):
             self.totalUsersByRoleHashMap.put(nextUserRole, currentNumberOfUsersForRole)
     
 
+    @java_hints(userRole="UserRole")
     def getNewTotal(self, userRole):
         from ab.org.allbinary.business.user.role.UserRole import UserRole
         numberOfUsersForRoleLong = self.totalUsersByRoleHashMap.get(userRole)
         if numberOfUsersForRoleLong is None:
             numberOfUsersForRoleLong = int(0)
-        return int(int(numberOfUsersForRoleLong) + 1)
+        return int((_jw if [_jw for _jw in (int(numberOfUsersForRoleLong) + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000))
     
 
     def getNumberOfUsers(self):
         return self.totalNumberOfUsers
     
 
+    @java_hints(role="str")
     def getNumberOfUsersByRole(self, role):
         totalForRole = self.totalUsersByRoleHashMap.get(role)
         return totalForRole

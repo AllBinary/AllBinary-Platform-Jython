@@ -15,9 +15,12 @@
 # package org.allbinary.game.input
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.game.input.PlayerGameInput import PlayerGameInput
 
 
@@ -56,6 +59,7 @@ class RTSPlayerGameInput(PlayerGameInput):
         self.selectedRtsFormInput = NullRTSFormInputFactory.getInstance()
     
 
+    @java_hints(gameCanvas="AllBinaryGameCanvas", inputList="BasicArrayList", playerInputId="int", towerInfoPaintable="RTSLayerInfoPaintable", rtsPlayerLayerInterface="RTSPlayerLayerInterface", layerPositionFinderInterface="LayerPositionFinderInterface", selectRTSLayerVisitorFactoryInterface="SelectRTSLayerVisitorFactoryInterface")
     def __init__(self, gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface):
         RTSPlayerGameInput._java_defaults(self)
         from ab.org.allbinary.game.input.SelectedRTSLayersPlayerGameInput import SelectedRTSLayersPlayerGameInput
@@ -76,7 +80,7 @@ class RTSPlayerGameInput(PlayerGameInput):
         self.towerInfoPaintable = towerInfoPaintable
         self.rtsPlayerLayerInterface = rtsPlayerLayerInterface
         self.selectedRTSLayerPlayerGameInput = SelectedRTSLayersPlayerGameInput(self.getRTSLayerInfoPaintable(), self.getRtsPlayerLayerInterface(), self.inputList, playerInputId, selectRTSLayerVisitorFactoryInterface)
-        if self.rtsPlayerLayerInterface != NullRTSLayer.NULL_RTS_LAYER:
+        if self.rtsPlayerLayerInterface is not NullRTSLayer.NULL_RTS_LAYER:
             self.setSelectedRtsFormInput(self.rtsPlayerLayerInterface.getRTSFormInput())
         geographicMapCompositeInterface = self.gameCanvas.getLayerManager()
         geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]
@@ -85,14 +89,16 @@ class RTSPlayerGameInput(PlayerGameInput):
     
 
     # throws Exception
+    @java_hints(allBinaryGameLayerManager="AllBinaryGameLayerManager")
     def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager):
         from ab.org.allbinary.game.input.form.NullRTSFormInputFactory import NullRTSFormInputFactory
         from ab.org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
         self.selectedRTSLayerPlayerGameInput.setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        if self.selectedRtsFormInput != NullRTSFormInputFactory.getInstance():
+        if self.selectedRtsFormInput is not NullRTSFormInputFactory.getInstance():
             self.selectedRtsFormInput.setAllBinaryGameLayerManager(allBinaryGameLayerManager)
     
 
+    @java_hints(displayChangeEvent="DisplayChangeEvent")
     def onDisplayChangeEvent(self, displayChangeEvent):
         from ab.org.allbinary.graphics.displayable.event.DisplayChangeEvent import DisplayChangeEvent
         try:
@@ -121,11 +127,11 @@ class RTSPlayerGameInput(PlayerGameInput):
         from ab.org.allbinary.game.input.GameInputProcessorUtil import GameInputProcessorUtil
         from ab.org.allbinary.game.input.GameInputProcessorUtil import GameInputProcessorUtil
         from ab.javax.microedition.lcdui.Canvas import Canvas
-        self.inputProcessorArray[Canvas.LEFT] = RTSPlayerLeftGameInputProcessor(self)
+        self.inputProcessorArray.__setitem__(Canvas.LEFT, RTSPlayerLeftGameInputProcessor(self))
         self.inputProcessorArray[Canvas.KEY_NUM0] = self.inputProcessorArray[Canvas.LEFT]
-        self.inputProcessorArray[Canvas.RIGHT] = RTSPlayerRightGameInputProcessor(self)
+        self.inputProcessorArray.__setitem__(Canvas.RIGHT, RTSPlayerRightGameInputProcessor(self))
         self.inputProcessorArray[Canvas.KEY_POUND] = self.inputProcessorArray[Canvas.RIGHT]
-        self.removeInputProcessorArray[Canvas.KEY_NUM1] = RTSPlayerFireGameInputProcessor(self)
+        self.removeInputProcessorArray.__setitem__(Canvas.KEY_NUM1, RTSPlayerFireGameInputProcessor(self))
         self.removeInputProcessorArray[Canvas.KEY_NUM3] = self.removeInputProcessorArray[Canvas.KEY_NUM1]
         self.removeInputProcessorArray[Canvas.KEY_NUM3] = self.removeInputProcessorArray[Canvas.KEY_NUM1]
         self.removeInputProcessorArray[Canvas.LEFT] = self.removeInputProcessorArray[Canvas.KEY_NUM1]
@@ -137,6 +143,7 @@ class RTSPlayerGameInput(PlayerGameInput):
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager")
     def processInput(self, layerManager):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
@@ -160,12 +167,14 @@ class RTSPlayerGameInput(PlayerGameInput):
     
 
     # throws Exception
+    @java_hints(layerManager="AllBinaryLayerManager")
     def processMotionInput(self, layerManager):
         from ab.org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         pass
     
 
     # throws Exception
+    @java_hints(motionGestureEvent="MotionGestureEvent")
     def select(self, motionGestureEvent):
         from ab.org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
         from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
@@ -187,10 +196,10 @@ class RTSPlayerGameInput(PlayerGameInput):
         x = point.getX() + allBinaryTiledLayer.getXP()
         y = point.getY() + allBinaryTiledLayer.getYP()
         geographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(x, y)
-        if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
+        if geographicMapCellPosition is not SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
             SecondaryPlayerQueueFactory.getInstance().add(SelectSound.getInstance())
             layer = self.layerPositionFinderInterface.getLayerInterface(geographicMapCellPosition)
-            if layer == AllBinaryLayer.NULL_ALLBINARY_LAYER:
+            if layer is AllBinaryLayer.NULL_ALLBINARY_LAYER:
                 layer = CollidableDestroyableDamageableLayer.getNullInstance()
             else:
                 geographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(layer.getXP(), layer.getYP())
@@ -202,12 +211,14 @@ class RTSPlayerGameInput(PlayerGameInput):
     
 
     # throws Exception
+    @java_hints(rtsLayer="CollidableDestroyableDamageableLayer", geographicMapCellPosition="GeographicMapCellPosition")
     def setSelectedRTSLayer(self, rtsLayer, geographicMapCellPosition):
         from ab.org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         self.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(rtsLayer)
     
 
+    @java_hints(graphics="Graphics")
     def paint(self, graphics):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.game.layer.RTSLayer import RTSLayer
@@ -228,12 +239,12 @@ class RTSPlayerGameInput(PlayerGameInput):
         width = 0
         height = 0
         if list_.size() > 0:
-            for index in range(list_.size() - 1, 0 - 1, -1):
+            for index in range((_jw if [_jw for _jw in (list_.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                 rtsLayer = list_.get(index)
                 width = rtsLayer.getWidth()
                 height = rtsLayer.getHeight()
                 graphics.drawRect(rtsLayer.getXP() - allBinaryTiledLayer.getXP(), rtsLayer.getYP() - allBinaryTiledLayer.getYP(), width, height)
-        elif geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
+        elif geographicMapCellPosition is not SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
             point = geographicMapCellPosition.getPoint()
             width = allBinaryTiledLayer.getCellWidth()
             height = allBinaryTiledLayer.getCellHeight()
@@ -253,6 +264,7 @@ class RTSPlayerGameInput(PlayerGameInput):
         return self.selectedRtsFormInput
     
 
+    @java_hints(selectedRtsFormInput="RTSFormInput")
     def setSelectedRtsFormInput(self, selectedRtsFormInput):
         from ab.org.allbinary.game.input.form.RTSFormInput import RTSFormInput
         from ab.org.allbinary.logic.string.StringMaker import StringMaker

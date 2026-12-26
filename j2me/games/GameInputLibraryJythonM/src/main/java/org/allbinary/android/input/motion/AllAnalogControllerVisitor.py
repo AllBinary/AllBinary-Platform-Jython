@@ -15,8 +15,10 @@
 # package org.allbinary.android.input.motion
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.android.input.motion.AnalogControllerVisitor import AnalogControllerVisitor
 
 
@@ -27,6 +29,7 @@ class AllAnalogControllerVisitor(AnalogControllerVisitor):
         super(AllAnalogControllerVisitor, self).__init__()
     
 
+    @java_hints(allbinaryLayerManager="AllBinaryLayerManager", analogLocationInputProcessor="AnalogLocationInputProcessor")
     def process(self, allbinaryLayerManager, analogLocationInputProcessor):
         from ab.org.allbinary.game.input.analog.AnalogLocationInput import AnalogLocationInput
         from ab.org.allbinary.game.input.analog.AnalogLocationInputFactory import AnalogLocationInputFactory
@@ -34,7 +37,7 @@ class AllAnalogControllerVisitor(AnalogControllerVisitor):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         analogLocationInputList = AnalogLocationInputFactory.getInstance().getList()
         analogLocationInput = None
-        for index in range(analogLocationInputList.size() - 1, 0 - 1, -1):
+        for index in range((_jw if [_jw for _jw in (analogLocationInputList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             analogLocationInput = analogLocationInputList.get(index)
             analogLocationInputProcessor.process(allbinaryLayerManager, analogLocationInput)
 # from org.allbinary.game.input.analog.AnalogLocationInput import AnalogLocationInput

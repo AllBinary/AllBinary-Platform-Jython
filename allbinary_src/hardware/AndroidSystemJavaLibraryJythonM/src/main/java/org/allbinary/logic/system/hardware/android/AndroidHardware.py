@@ -15,7 +15,10 @@
 # package org.allbinary.logic.system.hardware.android
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.org.allbinary.logic.system.hardware.HardwareInterface import HardwareInterface
 
 
@@ -29,7 +32,7 @@ class AndroidHardware(HardwareInterface):
         self.commonStrings = CommonStrings.getInstance()
         self.componentInterfaceVector = BasicArrayListD()
         self.PROC_BUS_INPUT_DIRECTORY = "/proc/bus/input/"
-        self.DEVICES = self.PROC_BUS_INPUT_DIRECTORY + "devices/"
+        self.DEVICES = (self.PROC_BUS_INPUT_DIRECTORY if self.PROC_BUS_INPUT_DIRECTORY is not None else "null") + "devices/"
         self.MINHARDWARE = 3
     
 
@@ -42,6 +45,7 @@ class AndroidHardware(HardwareInterface):
     
 
     # throws Exception
+    @java_hints(filePath="str")
     def init(self, filePath):
         from ab.java.io.Closeable import Closeable
         from ab.org.allbinary.logic.io.NullCloseable import NullCloseable
@@ -49,7 +53,7 @@ class AndroidHardware(HardwareInterface):
         try:
             lineNumberReader = self.get(filePath)
         except Exception as e:
-            self.logUtil.put("Hardware Data: " + unicode(self), self, self.commonStrings.INIT, e)
+            self.logUtil.put("Hardware Data: " + (_js if [_js for _js in (unicode(self),)][0] is not None else "null"), self, self.commonStrings.INIT, e)
             raise e
         finally:
             if lineNumberReader is not None:
@@ -57,6 +61,7 @@ class AndroidHardware(HardwareInterface):
     
 
     # throws Exception
+    @java_hints(filePath="str")
     def get(self, filePath):
         from ab.org.allbinary.logic.system.hardware.components.android.UnknownHardware import UnknownHardware
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -67,10 +72,12 @@ class AndroidHardware(HardwareInterface):
         nextLine = lineNumberReader.readLine()
         while nextLine is not None:
             nextLine = lineNumberReader.readLine()
-            self.componentInterfaceVector.add(UnknownHardware(nextLine))
+            if nextLine is not None:
+                self.componentInterfaceVector.add(UnknownHardware(nextLine))
         return lineNumberReader
     
 
+    @java_hints(index="int")
     def getComponent(self, index):
         from ab.org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
         return self.componentInterfaceVector.get(index)
@@ -92,10 +99,12 @@ class AndroidHardware(HardwareInterface):
         return self.toString()
     
 
+    @java_hints(hardwareInterface="HardwareInterface")
     def compareTo(self, hardwareInterface):
         return True
     
 
+    @java_hints(hardwareInterface="HardwareInterface")
     def difference(self, hardwareInterface):
         from ab.org.allbinary.logic.StdUtil import StdUtil
         from ab.org.allbinary.util.ABHashtable import ABHashtable

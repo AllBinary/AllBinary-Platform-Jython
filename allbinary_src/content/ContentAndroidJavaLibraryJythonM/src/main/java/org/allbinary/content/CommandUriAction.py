@@ -15,7 +15,9 @@
 # package org.allbinary.content
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -37,11 +39,13 @@ class CommandUriAction(object):
         return CommandUriAction.instance
     
 
+    @java_hints(command="Command", url="str")
     def add(self, command, url):
         from ab.javax.microedition.lcdui.Command import Command
         self.hashtable.put(command, url)
     
 
+    @java_hints(command="Command")
     def process(self, command):
         from ab.javax.microedition.lcdui.Command import Command
         from ab.android.content.Intent import Intent
@@ -55,6 +59,7 @@ class CommandUriAction(object):
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.PROCESS, e)
     
 
+    @java_hints(command="Command")
     def getIntent(self, command):
         from ab.javax.microedition.lcdui.Command import Command
         from ab.android.content.Intent import Intent

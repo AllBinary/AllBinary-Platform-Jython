@@ -15,9 +15,11 @@
 # package org.allbinary.game.layer.item
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.game.rts.technology.event.TechEventListenerInterface import TechEventListenerInterface
 from ab.org.allbinary.animation.Animation import Animation
@@ -56,6 +58,7 @@ class RTSLayerCostAnimation(object):
         self.fontHeight = 0
     
 
+    @java_hints(image="Image", layerInterfaceFactoryInterface="CostLayerInterfaceFactoryInterface")
     def __init__(self, image, layerInterfaceFactoryInterface):
         RTSLayerCostAnimation._java_defaults(self)
         from ab.javax.microedition.lcdui.Image import Image
@@ -67,6 +70,7 @@ class RTSLayerCostAnimation(object):
         self.update()
     
 
+    @java_hints(graphics="Graphics")
     def updateMeasurement(self, graphics):
         from ab.javax.microedition.lcdui.Font import Font
         from ab.javax.microedition.lcdui.Graphics import Graphics
@@ -77,6 +81,7 @@ class RTSLayerCostAnimation(object):
         self.myFontProcessor = MyFontProcessor.getInstance()
     
 
+    @java_hints(event="AllBinaryEventObject")
     def onEvent(self, event):
         from ab.org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -84,6 +89,7 @@ class RTSLayerCostAnimation(object):
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     
 
+    @java_hints(event="AllBinaryEventObject")
     def onTechEvent(self, event):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
@@ -101,14 +107,15 @@ class RTSLayerCostAnimation(object):
         self.len_ = self.primitiveLongUtil.getCurrentTotalDigits()
     
 
+    @java_hints(graphics="Graphics", x="int", y="int")
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         self.myFontProcessor.process(graphics)
         java_super_call(super(RTSLayerCostAnimation, self), "paintXY", graphics, x, y)
         adjustedCostY = self.image.getHeight() - self.fontHeight
-        xa = x + 2
-        graphics.drawString(self.DOLLAR, xa, y + adjustedCostY, 0)
-        graphics.drawChars(self.costString, 0, self.len_, x + self.adjustedCostX, y + adjustedCostY, 0)
+        xa = (_jw if [_jw for _jw in (x + 2,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        graphics.drawString(self.DOLLAR, xa, (_jw if [_jw for _jw in (y + adjustedCostY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+        graphics.drawChars(self.costString, 0, self.len_, (_jw if [_jw for _jw in (x + self.adjustedCostX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y + adjustedCostY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
 # from javax.microedition.lcdui.Font import Font
 # from javax.microedition.lcdui.Graphics import Graphics
 # from javax.microedition.lcdui.Image import Image

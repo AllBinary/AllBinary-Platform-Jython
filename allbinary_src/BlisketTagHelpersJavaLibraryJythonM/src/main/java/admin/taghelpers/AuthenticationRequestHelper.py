@@ -15,10 +15,13 @@
 # package admin.taghelpers
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_equals
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.admin.taghelpers.TagHelper import TagHelper
 
 
@@ -49,6 +52,7 @@ class AuthenticationRequestHelper(TagHelper):
             AuthenticationRequestHelper._constructor2_2(self, *args)
     
 
+    @java_hints(hashMap="HashMap", pageContext="PageContext")
     def _constructor2_1(self, hashMap, pageContext):
         AuthenticationRequestHelper._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -59,6 +63,7 @@ class AuthenticationRequestHelper(TagHelper):
         self.request = pageContext.getRequest()
     
 
+    @java_hints(hashMap="HashMap", httpServletRequest="HttpServletRequest")
     def _constructor2_2(self, hashMap, httpServletRequest):
         AuthenticationRequestHelper._java_defaults(self)
         from ab.java.util.HashMap import HashMap
@@ -72,9 +77,9 @@ class AuthenticationRequestHelper(TagHelper):
     # throws Exception
     def generateNewPassword(self):
         if self.weblisketSession is not None and self.weblisketSession.getId() is not None:
-            startIndex = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.weblisketSession.getId())
+            startIndex = len(self.weblisketSession.getId())
             if startIndex >= 8:
-                return self.weblisketSession.getId().substring(startIndex - 8)
+                return java_substring(self.weblisketSession.getId(), (_jw if [_jw for _jw in (startIndex - 8,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             else:
                 raise Exception("Error Generating New Password")
         else:
@@ -95,11 +100,11 @@ class AuthenticationRequestHelper(TagHelper):
             userName = self.request.getParameter(WeblisketSessionData.REMOVABLEUSERNAME)
             email = self.request.getParameter(UserData.MAINEMAIL)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
-                self.logUtil.putF("Generating New Password For: " + userName, self, "newPassword()")
+                self.logUtil.putF("Generating New Password For: " + (userName if userName is not None else "null"), self, "newPassword()")
             userEntityInterface = UserEntityFactory.getInstance()
             userInterface = userEntityInterface.getUser(userName)
-            if userInterface.getMainEmail().compareTo(email) != 0:
-                if userInterface.getSecondaryEmail() is not None and userInterface.getSecondaryEmail().compareTo(email) != 0:
+            if java_compare_to(userInterface.getMainEmail(), email) != 0:
+                if userInterface.getSecondaryEmail() is not None and java_compare_to(userInterface.getSecondaryEmail(), email) != 0:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
                         self.logUtil.putF("Requested Email Is Not In User Profile", self, "newPassword()")
                     return False
@@ -109,7 +114,7 @@ class AuthenticationRequestHelper(TagHelper):
             UserEntityFactory.getInstance().update(userName, newPasswordHashMap)
             NewPasswordEmail(self.abeClientInformation, userInterface, newPassword).process()
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
-                self.logUtil.putF("Generated New Password For: " + userName, self, "newPassword()")
+                self.logUtil.putF("Generated New Password For: " + (userName if userName is not None else "null"), self, "newPassword()")
             return True
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
@@ -134,13 +139,13 @@ class AuthenticationRequestHelper(TagHelper):
             newPassword = self.request.getParameter(WeblisketSessionData.REMOVABLENEWPASSWORD)
             newReenteredPassword = self.request.getParameter(WeblisketSessionData.REMOVABLEREENTERNEWPASSWORD)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
-                self.logUtil.putF("Changing Password For User: " + userName, self, "changePassword()")
+                self.logUtil.putF("Changing Password For User: " + (userName if userName is not None else "null"), self, "changePassword()")
             password = Password(newPassword)
             if not (java_predicate(password, "isValid")):
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
                     self.logUtil.putF("New Password Is Not Valid", self, "changePassword()")
                 return False
-            if ((newPassword > newReenteredPassword) - (newPassword < newReenteredPassword)) != 0:
+            if java_compare_to(newPassword, newReenteredPassword) != 0:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
                     self.logUtil.putF("New Password Fields Do Not Match", self, "changePassword()")
                 return False
@@ -148,7 +153,7 @@ class AuthenticationRequestHelper(TagHelper):
             userEntityInterface = UserEntityFactory.getInstance()
             userInterface = userEntityInterface.getUser(userName)
             login = userEntityInterface.login(userName, passwordString)
-            if ((login > GLOBALS2.LOGINSUCCESS) - (login < GLOBALS2.LOGINSUCCESS)) == 0:
+            if java_compare_to(login, GLOBALS2.LOGINSUCCESS) == 0:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
                     self.logUtil.putF("Authentication Successful", self, "changePassword()")
                 newPasswordHashMap = password.toHashMap(None)
@@ -164,6 +169,7 @@ class AuthenticationRequestHelper(TagHelper):
             return False
     
 
+    @java_hints(userName="str", password="str", roles="BasicArrayList")
     def isRoleValid(self, userName, password, roles):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.business.user.UserInterface import UserInterface
@@ -180,7 +186,7 @@ class AuthenticationRequestHelper(TagHelper):
             userInterface = userEntityInterface.getUser(userName)
             if userInterface.getRole() is None:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
-                    self.logUtil.putF("Role is null: " + unicode(userInterface.getRole()) + " Valid Roles: " + unicode(roles), self, "isRoleValid()")
+                    self.logUtil.putF("Role is null: " + java_str(userInterface.getRole()) + " Valid Roles: " + (_js if [_js for _js in (unicode(roles),)][0] is not None else "null"), self, "isRoleValid()")
                 return False
             basicUserRoleArray = roles.toArray()
             size = len(basicUserRoleArray)

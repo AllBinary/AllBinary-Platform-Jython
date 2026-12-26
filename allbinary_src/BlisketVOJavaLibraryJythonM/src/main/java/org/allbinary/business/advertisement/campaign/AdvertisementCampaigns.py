@@ -15,7 +15,9 @@
 # package org.allbinary.business.advertisement.campaign
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.org.allbinary.business.advertisement.campaign.AdvertisementCampaignsInterface import AdvertisementCampaignsInterface
 
 
@@ -25,17 +27,20 @@ class AdvertisementCampaigns(AdvertisementCampaignsInterface):
         if "advertisementsVector" not in vars(self): self.advertisementsVector = None
     
 
+    @java_hints(vector="BasicArrayList")
     def __init__(self, vector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         AdvertisementCampaigns._init_fields(self)
         self.advertisementsVector = self.advertisementsVector
     
 
+    @java_hints(advertisementInterface="AdvertisementInterface")
     def add(self, advertisementInterface):
         from ab.org.allbinary.business.advertisement.AdvertisementInterface import AdvertisementInterface
         self.advertisementsVector.add(advertisementInterface)
     
 
+    @java_hints(index="int")
     def get(self, index):
         from ab.org.allbinary.business.advertisement.AdvertisementInterface import AdvertisementInterface
         return self.advertisementsVector.get(index)
@@ -49,6 +54,7 @@ class AdvertisementCampaigns(AdvertisementCampaignsInterface):
         return True
     
 
+    @java_hints(advertisementSearchInterface="AdvertisementSearchInterface")
     def search(self, advertisementSearchInterface):
         from ab.org.allbinary.business.advertisement.AdvertisementsInterface import AdvertisementsInterface
         from ab.org.allbinary.business.advertisement.search.AdvertisementSearchInterface import AdvertisementSearchInterface
