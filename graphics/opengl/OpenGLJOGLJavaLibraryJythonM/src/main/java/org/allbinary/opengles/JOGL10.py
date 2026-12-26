@@ -573,8 +573,8 @@ class JOGL10(GL10):
 # from com.jogamp.opengl.glu.GLU import GLU
 # from com.jogamp.opengl.GL import GL
 # from com.jogamp.opengl.GL2 import GL2
-# from java.nio.Buffer import Buffer
-# from java.nio.FloatBuffer import FloatBuffer
-# from java.nio.IntBuffer import IntBuffer
+from java.nio import Buffer
+from java.nio import FloatBuffer
+from java.nio import IntBuffer
 
 

@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
@@ -28,6 +29,7 @@ from ab.admin.taghelpers.ModifyTable import ModifyTable
 class StoreFrontsRequestHelper(ModifyTable):
     _lock = threading.RLock()
     def _java_defaults(self):
+        vars(self).setdefault("lockObject", None)
         vars(self).setdefault("logUtil", None)
         vars(self).setdefault("abeClientInformation", None)
         vars(self).setdefault("pageContext", None)
@@ -40,6 +42,8 @@ class StoreFrontsRequestHelper(ModifyTable):
     def _init_fields(self):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
+        from ab.org.allbinary.thread.SynchObject import SynchObject
+        self.lockObject = SynchObject()
         self.logUtil = LogUtil.getInstance()
         self.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
         if "pageContext" not in vars(self): self.pageContext = None
@@ -131,52 +135,46 @@ class StoreFrontsRequestHelper(ModifyTable):
     
 
     def install(self):
-        with self._lock:
-            return StoreFrontsRequestHelper.__dict__["_install_unlocked"].__get__(self, StoreFrontsRequestHelper)()
-
-    def _install_unlocked(self):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        try:
-            stringBuffer = StringMaker()
-            stringBuffer.append("Intall StoreFront Successfully: ")
-            stringBuffer.appendint(int(self.portion.getCurrent()))
-            stringBuffer.append(" of ")
-            stringBuffer.appendint(int(self.portion.getTotal()))
-            success = unicode(stringBuffer)
-            self.modifyingStoreFrontInterface.install(int(self.portion.getCurrent()), int(self.portion.getTotal()))
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "install()")
-            return success
-        except Exception as e:
-            error = "Failed to Install storefront"
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "install()", e)
-            return error
+        with java_monitor(self.lockObject):
+            try:
+                stringBuffer = StringMaker()
+                stringBuffer.append("Intall StoreFront Successfully: ")
+                stringBuffer.appendint(int(self.portion.getCurrent()))
+                stringBuffer.append(" of ")
+                stringBuffer.appendint(int(self.portion.getTotal()))
+                success = unicode(stringBuffer)
+                self.modifyingStoreFrontInterface.install(int(self.portion.getCurrent()), int(self.portion.getTotal()))
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                    self.logUtil.putF(success, self, "install()")
+                return success
+            except Exception as e:
+                error = "Failed to Install storefront"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    self.logUtil.put(self.commonStrings.EXCEPTION, self, "install()", e)
+                return error
     
 
     def insert(self):
-        with self._lock:
-            return StoreFrontsRequestHelper.__dict__["_insert_unlocked"].__get__(self, StoreFrontsRequestHelper)()
-
-    def _insert_unlocked(self):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory import StoreFrontsEntityFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        try:
-            success = "Added Successfully"
-            values = self.modifyingStoreFrontInterface.toVector()
-            StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance().insert(values)
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "insert()")
-            return success
-        except Exception as e:
-            error = "Failed to add storefront"
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "insert()", e)
-            return error
+        with java_monitor(self.lockObject):
+            try:
+                success = "Added Successfully"
+                values = self.modifyingStoreFrontInterface.toVector()
+                StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance().insert(values)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                    self.logUtil.putF(success, self, "insert()")
+                return success
+            except Exception as e:
+                error = "Failed to add storefront"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    self.logUtil.put(self.commonStrings.EXCEPTION, self, "insert()", e)
+                return error
     
 
     def delete(self):
@@ -218,5 +216,6 @@ class StoreFrontsRequestHelper(ModifyTable):
 # from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+# from org.allbinary.thread.SynchObject import SynchObject
 
 

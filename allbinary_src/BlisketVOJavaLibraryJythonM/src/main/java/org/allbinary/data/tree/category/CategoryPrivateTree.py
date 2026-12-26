@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
@@ -27,6 +28,8 @@ class CategoryPrivateTree(object):
 
     def _init_fields(self):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.thread.SynchObject import SynchObject
+        self.lockObject = SynchObject()
         self.logUtil = LogUtil.getInstance()
         if "categoryFactoryInterface" not in vars(self): self.categoryFactoryInterface = None
     
@@ -47,11 +50,6 @@ class CategoryPrivateTree(object):
     # throws Exception
     @java_hints(categoryInterface="CategoryInterface")
     def save(self, categoryInterface):
-        with self._lock:
-            return CategoryPrivateTree.__dict__["_save_unlocked"].__get__(self, CategoryPrivateTree)(categoryInterface)
-
-    @java_hints(categoryInterface="CategoryInterface")
-    def _save_unlocked(self, categoryInterface):
         from ab.org.allbinary.business.category.CategoryComponent import CategoryComponent
         from ab.org.allbinary.business.category.CategoryData import CategoryData
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
@@ -59,35 +57,32 @@ class CategoryPrivateTree(object):
         from ab.org.w3c.dom.Document import Document
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-            self.logUtil.putF("Saving Category File: " + java_str(categoryInterface.getFilePath()), self, "save()")
-        document = CategoryComponent(categoryInterface).toXmlDoc()
-        cryptFileWriter = CryptFileWriter(CategoryData.getInstance().UNCRYPTED_EXTENSION, CategoryData.getInstance().ENCRYPTED_EXTENSION)
-        cryptFileWriter.write(categoryInterface.getFilePath(), document)
-        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-            self.logUtil.putF("end", self, "save()")
+        with java_monitor(self.lockObject):
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                self.logUtil.putF("Saving Category File: " + java_str(categoryInterface.getFilePath()), self, "save()")
+            document = CategoryComponent(categoryInterface).toXmlDoc()
+            cryptFileWriter = CryptFileWriter(CategoryData.getInstance().UNCRYPTED_EXTENSION, CategoryData.getInstance().ENCRYPTED_EXTENSION)
+            cryptFileWriter.write(categoryInterface.getFilePath(), document)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                self.logUtil.putF("end", self, "save()")
     
 
     # throws Exception
     @java_hints(categoryInterface="CategoryInterface")
     def delete(self, categoryInterface):
-        with self._lock:
-            return CategoryPrivateTree.__dict__["_delete_unlocked"].__get__(self, CategoryPrivateTree)(categoryInterface)
-
-    @java_hints(categoryInterface="CategoryInterface")
-    def _delete_unlocked(self, categoryInterface):
         from ab.org.allbinary.business.category.CategoryInterface import CategoryInterface
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        if java_predicate(categoryInterface, "isLeaf"):
-            categoryFile = AbFile.createAbFileFromAbPath(categoryInterface.getFilePath())
-            if categoryFile.delete():
+        with java_monitor(self.lockObject):
+            if java_predicate(categoryInterface, "isLeaf"):
+                categoryFile = AbFile.createAbFileFromAbPath(categoryInterface.getFilePath())
+                if categoryFile.delete():
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                        self.logUtil.putF("Removed: " + java_str(categoryInterface.getFilePath()), self, "delete(CategoryInterface)")
+            else:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF("Removed: " + java_str(categoryInterface.getFilePath()), self, "delete(CategoryInterface)")
-        else:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF("Not a leaf unable to remove", self, "delete(CategoryInterface)")
+                    self.logUtil.putF("Not a leaf unable to remove", self, "delete(CategoryInterface)")
 # from org.allbinary.business.category.CategoryComponent import CategoryComponent
 # from org.allbinary.business.category.CategoryData import CategoryData
 # from org.allbinary.business.category.CategoryFactoryInterface import CategoryFactoryInterface
@@ -99,5 +94,6 @@ class CategoryPrivateTree(object):
 # from org.w3c.dom.Document import Document
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+# from org.allbinary.thread.SynchObject import SynchObject
 
 

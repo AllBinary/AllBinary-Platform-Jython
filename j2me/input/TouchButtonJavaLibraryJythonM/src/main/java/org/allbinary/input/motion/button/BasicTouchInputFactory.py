@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
@@ -29,7 +30,9 @@ class BasicTouchInputFactory(object):
 
     def _init_fields(self):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from ab.org.allbinary.thread.SynchObject import SynchObject
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
+        self.lockObject = SynchObject()
         self.logUtil = LogUtil.getInstance()
         if "SPECIAL_BUTTON_SEVEN_TESTING_ONLY" not in vars(self): self.SPECIAL_BUTTON_SEVEN_TESTING_ONLY = None
         if "SPECIAL_BUTTON_EIGHT_TESTING_ONLY" not in vars(self): self.SPECIAL_BUTTON_EIGHT_TESTING_ONLY = None
@@ -90,28 +93,24 @@ class BasicTouchInputFactory(object):
 
     @java_hints(inputToGameKeyMapping="InputToGameKeyMapping")
     def init(self, inputToGameKeyMapping):
-        with self._lock:
-            return BasicTouchInputFactory.__dict__["_init_unlocked"].__get__(self, BasicTouchInputFactory)(inputToGameKeyMapping)
-
-    @java_hints(inputToGameKeyMapping="InputToGameKeyMapping")
-    def _init_unlocked(self, inputToGameKeyMapping):
         from ab.org.allbinary.game.input.mapping.InputToGameKeyMapping import InputToGameKeyMapping
-        if not (self.initialized):
-            self.initialized = True
-            self.list_.add(self.UP)
-            self.list_.add(self.LEFT)
-            self.list_.add(self.RIGHT)
-            self.list_.add(self.DOWN)
-            self.list_.add(self.SPECIAL_BUTTON_TWO)
-            self.list_.add(self.SPECIAL_BUTTON_FOUR)
-            self.list_.add(self.SPECIAL_BUTTON_THREE)
-            self.list_.add(self.SPECIAL_BUTTON_ONE)
-            self.list_.add(self.SPECIAL_BUTTON_FIVE)
-            self.list_.add(self.SPECIAL_BUTTON_SIX)
-            self.list_.add(self.SPECIAL_BUTTON_SIX)
-            self.list_.add(self.SPECIAL_BUTTON_SEVEN_TESTING_ONLY)
-            self.list_.add(self.SPECIAL_BUTTON_EIGHT_TESTING_ONLY)
-            self.updateAllFromList(self.list_, inputToGameKeyMapping)
+        with java_monitor(self.lockObject):
+            if not (self.initialized):
+                self.initialized = True
+                self.list_.add(self.UP)
+                self.list_.add(self.LEFT)
+                self.list_.add(self.RIGHT)
+                self.list_.add(self.DOWN)
+                self.list_.add(self.SPECIAL_BUTTON_TWO)
+                self.list_.add(self.SPECIAL_BUTTON_FOUR)
+                self.list_.add(self.SPECIAL_BUTTON_THREE)
+                self.list_.add(self.SPECIAL_BUTTON_ONE)
+                self.list_.add(self.SPECIAL_BUTTON_FIVE)
+                self.list_.add(self.SPECIAL_BUTTON_SIX)
+                self.list_.add(self.SPECIAL_BUTTON_SIX)
+                self.list_.add(self.SPECIAL_BUTTON_SEVEN_TESTING_ONLY)
+                self.list_.add(self.SPECIAL_BUTTON_EIGHT_TESTING_ONLY)
+                self.updateAllFromList(self.list_, inputToGameKeyMapping)
     
 
     @java_hints(inputToGameKeyMapping="InputToGameKeyMapping")
@@ -142,6 +141,7 @@ class BasicTouchInputFactory(object):
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil
 # from org.allbinary.logic.string.StringMaker import StringMaker
 # from org.allbinary.string.CommonLabels import CommonLabels
+# from org.allbinary.thread.SynchObject import SynchObject
 # from org.allbinary.util.BasicArrayList import BasicArrayList
 # from org.allbinary.util.BasicArrayListD import BasicArrayListD
 

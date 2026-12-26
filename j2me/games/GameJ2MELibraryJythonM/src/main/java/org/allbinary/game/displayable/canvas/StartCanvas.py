@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
@@ -355,21 +356,15 @@ class StartCanvas(object):
     
 
     def pause(self):
-        with self._lock:
-            return StartCanvas.__dict__["_pause_unlocked"].__get__(self, StartCanvas)()
-
-    def _pause_unlocked(self):
-        self.close()
-        self.setPaused(True)
+        with java_monitor(self.lockObject):
+            self.close()
+            self.setPaused(True)
     
 
     def unPause(self):
-        with self._lock:
-            return StartCanvas.__dict__["_unPause_unlocked"].__get__(self, StartCanvas)()
-
-    def _unPause_unlocked(self):
-        self.open()
-        self.setPaused(False)
+        with java_monitor(self.lockObject):
+            self.open()
+            self.setPaused(False)
     
 
     def isPausable(self):
@@ -432,11 +427,8 @@ class StartCanvas(object):
     
 
     def processGameOver(self):
-        with self._lock:
-            return StartCanvas.__dict__["_processGameOver_unlocked"].__get__(self, StartCanvas)()
-
-    def _processGameOver_unlocked(self):
-        self.logUtil.putF("Not Implemented since not a game", self, "setGameOver")
+        with java_monitor(self.lockObject):
+            self.logUtil.putF("Not Implemented since not a game", self, "setGameOver")
     
 
     def demoStateChange(self):

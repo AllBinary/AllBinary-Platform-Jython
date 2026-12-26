@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
@@ -28,10 +29,12 @@ from ab.org.allbinary.globals.UrlGlobalsInterface import UrlGlobalsInterface
 class WebAppUrlGlobals(UrlGlobalsInterface):
     _lock = threading.RLock()
     def _java_defaults(self):
+        vars(self).setdefault("lockObject", None)
         vars(self).setdefault("path", None)
         vars(self).setdefault("isWebappPathSet", False)
 
     def _init_fields(self):
+        self.lockObject = object()
         if "path" not in vars(self): self.path = None
         self.isWebappPathSet = False
 
@@ -52,13 +55,9 @@ class WebAppUrlGlobals(UrlGlobalsInterface):
 
     @java_hints(path="str")
     def setWebappPath(self, path):
-        with self._lock:
-            return WebAppUrlGlobals.__dict__["_setWebappPath_unlocked"].__get__(self, WebAppUrlGlobals)(path)
-
-    @java_hints(path="str")
-    def _setWebappPath_unlocked(self, path):
-        path = path
-        self.isWebappPathSet = True
+        with java_monitor(self.lockObject):
+            path = path
+            self.isWebappPathSet = True
     
 
     def getTestHtmlPath(self):

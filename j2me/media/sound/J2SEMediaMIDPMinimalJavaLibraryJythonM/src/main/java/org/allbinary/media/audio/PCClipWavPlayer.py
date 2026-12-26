@@ -18,6 +18,7 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import math
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_equals
 from ab.java.lang.JavaBoxes import Boolean
 from ab.java.lang.JavaRuntimeStatic import java_super_call
@@ -60,30 +61,23 @@ class PCClipWavPlayer(object):
     
 
     def getMediaTime(self):
-        with self._lock:
-            return PCClipWavPlayer.__dict__["_getMediaTime_unlocked"].__get__(self, PCClipWavPlayer)()
-
-    def _getMediaTime_unlocked(self):
-        position = self.clip.getMicrosecondPosition()
-        duration = self.clip.getMicrosecondLength()
-        offset = (java_irem(position, duration) if self.getLoopCount() < 0 and duration > 0 else position)
-        return java_round(java_fdiv(float(offset) * float(self.rate), float(PCClipWavPlayer.NORMAL_RATE)))
+        with java_monitor(self.lockObject):
+            position = self.clip.getMicrosecondPosition()
+            duration = self.clip.getMicrosecondLength()
+            offset = (java_irem(position, duration) if self.getLoopCount() < 0 and duration > 0 else position)
+            return java_round(java_fdiv(float(offset) * float(self.rate), float(PCClipWavPlayer.NORMAL_RATE)))
     
 
     # throws MediaException
     @java_hints(micros="long")
     def setMediaTime(self, micros):
-        with self._lock:
-            return PCClipWavPlayer.__dict__["_setMediaTime_unlocked"].__get__(self, PCClipWavPlayer)(micros)
-
-    @java_hints(micros="long")
-    def _setMediaTime_unlocked(self, micros):
         from ab.javax.microedition.media.MediaException import MediaException
-        position = max(0, min(java_round((float(micros) * float(PCClipWavPlayer.NORMAL_RATE) / float(self.rate) if float(self.rate) else java_fdiv(float(micros) * float(PCClipWavPlayer.NORMAL_RATE), float(self.rate)))), self.clip.getMicrosecondLength()))
-        self.clip.setMicrosecondPosition(position)
-        if not (java_predicate(self.clip, "isRunning")):
-            self.nextStartMicros = position
-        return self.getMediaTime()
+        with java_monitor(self.lockObject):
+            position = max(0, min(java_round((float(micros) * float(PCClipWavPlayer.NORMAL_RATE) / float(self.rate) if float(self.rate) else java_fdiv(float(micros) * float(PCClipWavPlayer.NORMAL_RATE), float(self.rate)))), self.clip.getMicrosecondLength()))
+            self.clip.setMicrosecondPosition(position)
+            if not (java_predicate(self.clip, "isRunning")):
+                self.nextStartMicros = position
+            return self.getMediaTime()
     
 
     @java_hints(inputStream="InputStream")
@@ -142,11 +136,8 @@ class PCClipWavPlayer(object):
     
 
     def getRate(self):
-        with self._lock:
-            return PCClipWavPlayer.__dict__["_getRate_unlocked"].__get__(self, PCClipWavPlayer)()
-
-    def _getRate_unlocked(self):
-        return self.rate
+        with java_monitor(self.lockObject):
+            return self.rate
     
 
     def getMinRate(self):
@@ -159,50 +150,43 @@ class PCClipWavPlayer(object):
 
     @java_hints(requested="int")
     def setRate(self, requested):
-        with self._lock:
-            return PCClipWavPlayer.__dict__["_setRate_unlocked"].__get__(self, PCClipWavPlayer)(requested)
-
-    @java_hints(requested="int")
-    def _setRate_unlocked(self, requested):
         from ab.javax.sound.sampled.Clip import Clip
-        next = min(self.getMaxRate(), max(self.getMinRate(), requested))
-        if next == self.rate or not (java_predicate(self.clip, "isOpen")):
+        with java_monitor(self.lockObject):
+            next = min(self.getMaxRate(), max(self.getMinRate(), requested))
+            if next == self.rate or not (java_predicate(self.clip, "isOpen")):
+                return self.rate
+            try:
+                replacement = self.open(next)
+                previous = self.clip
+                volume = self.getVolume()
+                active = java_predicate(previous, "isRunning")
+                position = self.getMediaTime()
+                previous.removeLineListener(self)
+                previous.stop()
+                self.clip = replacement
+                self.rate = next
+                previous.close()
+                self.setVolumeF(java_fmin(1.0, volume))
+                self.setMediaTime(position)
+                if active:
+                    self.nextStartMicros = 0
+                    replacement.loop(self.clipRepeatCount())
+                    replacement.start()
+            except Exception as failure:
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, failure)
             return self.rate
-        try:
-            replacement = self.open(next)
-            previous = self.clip
-            volume = self.getVolume()
-            active = java_predicate(previous, "isRunning")
-            position = self.getMediaTime()
-            previous.removeLineListener(self)
-            previous.stop()
-            self.clip = replacement
-            self.rate = next
-            previous.close()
-            self.setVolumeF(java_fmin(1.0, volume))
-            self.setMediaTime(position)
-            if active:
-                self.nextStartMicros = 0
-                replacement.loop(self.clipRepeatCount())
-                replacement.start()
-        except Exception as failure:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, failure)
-        return self.rate
     
 
     def close(self):
-        with self._lock:
-            return PCClipWavPlayer.__dict__["_close_unlocked"].__get__(self, PCClipWavPlayer)()
-
-    def _close_unlocked(self):
         from ab.javax.microedition.media.Player import Player
         from ab.org.allbinary.logic.NullUtil import NullUtil
-        self.request = self.request + 1 if self.request != 9223372036854775807 else -9223372036854775808
-        self.clip.removeLineListener(self)
-        self.clip.stop()
-        self.clip.close()
-        self.samples = NullUtil.getInstance().NULL_BYTE_ARRAY
-        self.setState(Player.CLOSED)
+        with java_monitor(self.lockObject):
+            self.request = self.request + 1 if self.request != 9223372036854775807 else -9223372036854775808
+            self.clip.removeLineListener(self)
+            self.clip.stop()
+            self.clip.close()
+            self.samples = NullUtil.getInstance().NULL_BYTE_ARRAY
+            self.setState(Player.CLOSED)
     
 
     def getContentType(self):
@@ -212,29 +196,26 @@ class PCClipWavPlayer(object):
 
     # throws MediaException
     def start(self):
-        with self._lock:
-            return PCClipWavPlayer.__dict__["_start_unlocked"].__get__(self, PCClipWavPlayer)()
-
-    def _start_unlocked(self):
         from ab.org.allbinary.thread.ARunnable import ARunnable
         from ab.javax.microedition.media.MediaException import MediaException
         from ab.javax.microedition.media.Player import Player
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.thread.MusicThreadPool import MusicThreadPool
-        self.setState(Player.STARTED)
-        token = (setattr(self, "request", [_jv0 for _jv0 in (self.request + 1 if self.request < 1073741823 else (self.request + 1 if self.request != 9223372036854775807 else -9223372036854775808),)][0]) or _jv0)
-        _java_listener_owner = self
-        class _JavaListenerN70447(ARunnable):
+        with java_monitor(self.lockObject):
+            self.setState(Player.STARTED)
+            token = (setattr(self, "request", [_jv0 for _jv0 in (self.request + 1 if self.request < 1073741823 else (self.request + 1 if self.request != 9223372036854775807 else -9223372036854775808),)][0]) or _jv0)
+            _java_listener_owner = self
+            class _JavaListenerN70545(ARunnable):
             
-            
+                
 
-            def run(self):
-                from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-                try:
-                    _java_listener_owner.start2(token)
-                except Exception as e:
-                    PreLogUtil.putOE((self if hasattr(self, "commonStrings") else _java_listener_owner).commonStrings.EXCEPTION, self, (self if hasattr(self, "commonStrings") else _java_listener_owner).commonStrings.PROCESS, e)
-        MusicThreadPool.getInstance().runTask(_JavaListenerN70447()
+                def run(self):
+                    from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
+                    try:
+                        _java_listener_owner.start2(token)
+                    except Exception as e:
+                        PreLogUtil.putOE((self if hasattr(self, "commonStrings") else _java_listener_owner).commonStrings.EXCEPTION, self, (self if hasattr(self, "commonStrings") else _java_listener_owner).commonStrings.PROCESS, e)
+            MusicThreadPool.getInstance().runTask(_JavaListenerN70545()
             )
     
 
@@ -247,31 +228,24 @@ class PCClipWavPlayer(object):
     # throws Exception
     @java_hints(token="long")
     def start2(self, token):
-        with self._lock:
-            return PCClipWavPlayer.__dict__["_start2_unlocked"].__get__(self, PCClipWavPlayer)(token)
-
-    @java_hints(token="long")
-    def _start2_unlocked(self, token):
         from ab.javax.microedition.media.Player import Player
-        if token != self.request or self.getState() == Player.CLOSED:
-            return
-        self.clip.setMicrosecondPosition(self.nextStartMicros)
-        self.nextStartMicros = 0
-        self.clip.loop(self.clipRepeatCount())
-        self.clip.start()
-        java_super_call(super(PCClipWavPlayer, self), "start")
+        with java_monitor(self.lockObject):
+            if token != self.request or self.getState() == Player.CLOSED:
+                return
+            self.clip.setMicrosecondPosition(self.nextStartMicros)
+            self.nextStartMicros = 0
+            self.clip.loop(self.clipRepeatCount())
+            self.clip.start()
+            java_super_call(super(PCClipWavPlayer, self), "start")
     
 
     # throws MediaException
     def stop(self):
-        with self._lock:
-            return PCClipWavPlayer.__dict__["_stop_unlocked"].__get__(self, PCClipWavPlayer)()
-
-    def _stop_unlocked(self):
         from ab.javax.microedition.media.MediaException import MediaException
-        self.request = self.request + 1 if self.request != 9223372036854775807 else -9223372036854775808
-        self.clip.stop()
-        java_super_call(super(PCClipWavPlayer, self), "stop")
+        with java_monitor(self.lockObject):
+            self.request = self.request + 1 if self.request != 9223372036854775807 else -9223372036854775808
+            self.clip.stop()
+            java_super_call(super(PCClipWavPlayer, self), "stop")
     
 
     @java_hints(controlType="str")
@@ -320,24 +294,20 @@ class PCClipWavPlayer(object):
 
     @java_hints(event="LineEvent")
     def update(self, event):
-        with self._lock:
-            return PCClipWavPlayer.__dict__["_update_unlocked"].__get__(self, PCClipWavPlayer)(event)
-
-    @java_hints(event="LineEvent")
-    def _update_unlocked(self, event):
         from ab.javax.microedition.media.Player import Player
         from ab.javax.microedition.media.PlayerListener import PlayerListener
         from ab.javax.sound.sampled.LineEvent import LineEvent
-        if event.getLine() != self.clip or self.getState() == Player.CLOSED:
-            return
-        if java_equals(event.getType(), LineEvent.Type.STOP):
-            if java_predicate(self.clip, "isRunning") or self.clip.getFramePosition() < self.clip.getFrameLength():
+        with java_monitor(self.lockObject):
+            if event.getLine() != self.clip or self.getState() == Player.CLOSED:
                 return
-            self.setState(Player.PREFETCHED)
-            size = self.listenersList.size()
-            for index in range(0, size):
-                listener = self.listenersList.get(index)
-                listener.playerUpdate(self, PlayerListener.END_OF_MEDIA, None)
+            if java_equals(event.getType(), LineEvent.Type.STOP):
+                if java_predicate(self.clip, "isRunning") or self.clip.getFramePosition() < self.clip.getFrameLength():
+                    return
+                self.setState(Player.PREFETCHED)
+                size = self.listenersList.size()
+                for index in range(0, size):
+                    listener = self.listenersList.get(index)
+                    listener.playerUpdate(self, PlayerListener.END_OF_MEDIA, None)
 # from org.allbinary.thread.ARunnable import ARunnable
 # from java.io.ByteArrayInputStream import ByteArrayInputStream
 # from java.io.ByteArrayOutputStream import ByteArrayOutputStream

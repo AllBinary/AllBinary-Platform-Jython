@@ -28,6 +28,7 @@ class BasicEventHandler(BasicEventHandlerInterface):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.logic.util.event.EventStrings import EventStrings
         from ab.org.allbinary.string.CommonStrings import CommonStrings
+        self.lockObject = object()
         self.logUtil = LogUtil.getInstance()
         self.commonStrings = CommonStrings.getInstance()
         self.eventStrings = EventStrings.getInstance()

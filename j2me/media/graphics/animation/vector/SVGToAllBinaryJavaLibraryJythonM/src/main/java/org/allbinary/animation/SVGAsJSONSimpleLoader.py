@@ -194,7 +194,7 @@ class SVGAsJSONSimpleLoader(object):
                 value = anyType.get(key)
                 return self.toInt(value, key)
         except Exception as e:
-            traceback.print_exception(e)
+            (lambda _jt: traceback.print_exception(type(_jt), _jt, None))(e)
         return defaultValue
 
     def readInt(self, *args):

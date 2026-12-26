@@ -16,6 +16,7 @@
 
 from __future__ import absolute_import, division, print_function, unicode_literals
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.System import System
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
@@ -31,6 +32,7 @@ class OperatingSystemFactory(object):
     def _init_fields(self):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.string.CommonStrings import CommonStrings
+        self.lockObject = object()
         self.logUtil = LogUtil.getInstance()
         self.commonStrings = CommonStrings.getInstance()
         self.genericOperatingSystem = NoOperatingSystem.NO_OPERATING_SYSTEM
@@ -47,10 +49,6 @@ class OperatingSystemFactory(object):
     
 
     def getOperatingSystemInstance(self):
-        with self._lock:
-            return OperatingSystemFactory.__dict__["_getOperatingSystemInstance_unlocked"].__get__(self, OperatingSystemFactory)()
-
-    def _getOperatingSystemInstance_unlocked(self):
         from ab.org.allbinary.logic.system.os.OperatingSystems import OperatingSystems
         from ab.org.allbinary.logic.system.os.SystemProperties import SystemProperties
         from ab.org.allbinary.logic.system.os.NoOperatingSystem import NoOperatingSystem
@@ -63,37 +61,38 @@ class OperatingSystemFactory(object):
         from ab.org.allbinary.logic.system.os.linux.LinuxOperatingSystemFactory import LinuxOperatingSystemFactory
         from ab.org.allbinary.logic.system.os.solaris.SolarisOperatingSystemFactory import SolarisOperatingSystemFactory
         from ab.org.allbinary.logic.system.os.windows.WindowsOperatingSystemFactory import WindowsOperatingSystemFactory
-        try:
-            operatingSystems = OperatingSystems.getInstance()
-            systemProperties = SystemProperties.getInstance()
-            osName = systemProperties.getName()
-            osArch = systemProperties.getArch()
-            osVersion = systemProperties.getVersion()
-            if not (self.hasDetected):
-                self.logUtil.putF("osName: " + (osName if osName is not None else "null"), self, self.commonStrings.GET_INSTANCE)
-                self.hasDetected = True
-                if osName.find(operatingSystems.LINUX) >= 0:
-                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
-                        self.logUtil.putF("Found a Linux OS", self, self.commonStrings.GET_INSTANCE)
-                    self.genericOperatingSystem = LinuxOperatingSystemFactory.getInstance().getOperatingSystemInstance()
-                elif osName.find(operatingSystems.WINDOWS) >= 0:
-                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
-                        self.logUtil.putF("Found a Windows OS", self, self.commonStrings.GET_INSTANCE)
-                    self.genericOperatingSystem = WindowsOperatingSystemFactory.getInstance().getOperatingSystemInstance()
-                elif osName.find(operatingSystems.SOLARIS) >= 0:
-                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
-                        self.logUtil.putF("Found a Solaris OS", self, self.commonStrings.GET_INSTANCE)
-                    self.genericOperatingSystem = SolarisOperatingSystemFactory.getInstance().getOperatingSystemInstance()
-                else:
-                    raise Exception(unicode(StringMaker().append("OS Not Supported: ").append(osName)))
-                log = LogFactory.getInstanceF(unicode(StringMaker().append("OperatingSystem Info: ").append(StringUtil.getInstance().toString(self.genericOperatingSystem))), self, self.commonStrings.GET_INSTANCE)
-                print((_js if [_js for _js in (unicode(log),)][0] is not None else "null"))
-                self.logUtil.putL(log)
-            return self.genericOperatingSystem
-        except Exception as e:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.GET_INSTANCE, e)
-            return NoOperatingSystem.NO_OPERATING_SYSTEM
+        with java_monitor(self.lockObject):
+            try:
+                operatingSystems = OperatingSystems.getInstance()
+                systemProperties = SystemProperties.getInstance()
+                osName = systemProperties.getName()
+                osArch = systemProperties.getArch()
+                osVersion = systemProperties.getVersion()
+                if not (self.hasDetected):
+                    self.logUtil.putF("osName: " + (osName if osName is not None else "null"), self, self.commonStrings.GET_INSTANCE)
+                    self.hasDetected = True
+                    if osName.find(operatingSystems.LINUX) >= 0:
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
+                            self.logUtil.putF("Found a Linux OS", self, self.commonStrings.GET_INSTANCE)
+                        self.genericOperatingSystem = LinuxOperatingSystemFactory.getInstance().getOperatingSystemInstance()
+                    elif osName.find(operatingSystems.WINDOWS) >= 0:
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
+                            self.logUtil.putF("Found a Windows OS", self, self.commonStrings.GET_INSTANCE)
+                        self.genericOperatingSystem = WindowsOperatingSystemFactory.getInstance().getOperatingSystemInstance()
+                    elif osName.find(operatingSystems.SOLARIS) >= 0:
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
+                            self.logUtil.putF("Found a Solaris OS", self, self.commonStrings.GET_INSTANCE)
+                        self.genericOperatingSystem = SolarisOperatingSystemFactory.getInstance().getOperatingSystemInstance()
+                    else:
+                        raise Exception(unicode(StringMaker().append("OS Not Supported: ").append(osName)))
+                    log = LogFactory.getInstanceF(unicode(StringMaker().append("OperatingSystem Info: ").append(StringUtil.getInstance().toString(self.genericOperatingSystem))), self, self.commonStrings.GET_INSTANCE)
+                    print((_js if [_js for _js in (unicode(log),)][0] is not None else "null"))
+                    self.logUtil.putL(log)
+                return self.genericOperatingSystem
+            except Exception as e:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
+                    self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.GET_INSTANCE, e)
+                return NoOperatingSystem.NO_OPERATING_SYSTEM
 # from org.allbinary.logic.communication.log.Log import Log
 # from org.allbinary.logic.communication.log.LogFactory import LogFactory
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil

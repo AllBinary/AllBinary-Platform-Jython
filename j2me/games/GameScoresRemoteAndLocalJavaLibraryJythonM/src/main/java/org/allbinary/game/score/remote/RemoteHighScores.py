@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
@@ -28,6 +29,7 @@ from ab.org.allbinary.game.score.HighScores import HighScores
 
 @java_inherited_overloads
 class RemoteHighScores(HighScores):
+    CLASS_LOCK_OBJECT = None
     hashTable = None
     _lock = threading.RLock()
     def _java_defaults(self):
@@ -68,44 +70,34 @@ class RemoteHighScores(HighScores):
     @staticmethod
     @java_hints(abeClientInformation="AbeClientInformationInterface", softwareInformation="SoftwareInformation", gameInfo="GameInfo", heading="str", columnTwoHeading="str", isAscending="bool")
     def getInstance(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending):
-        with RemoteHighScores._lock:
-            return RemoteHighScores._getInstance_unlocked(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending)
-
-    @staticmethod
-    @java_hints(abeClientInformation="AbeClientInformationInterface", softwareInformation="SoftwareInformation", gameInfo="GameInfo", heading="str", columnTwoHeading="str", isAscending="bool")
-    def _getInstance_unlocked(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending):
         from ab.org.allbinary.game.GameInfo import GameInfo
         from ab.org.allbinary.logic.system.SoftwareInformation import SoftwareInformation
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        return RemoteHighScores.getInstancePreload(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, True)
+        with java_monitor(RemoteHighScores.CLASS_LOCK_OBJECT):
+            return RemoteHighScores.getInstancePreload(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, True)
     
 
     @staticmethod
     @java_hints(abeClientInformation="AbeClientInformationInterface", softwareInformation="SoftwareInformation", gameInfo="GameInfo", heading="str", columnTwoHeading="str", isAscending="bool", preload="bool")
     def getInstancePreload(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, preload):
-        with RemoteHighScores._lock:
-            return RemoteHighScores._getInstancePreload_unlocked(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, preload)
-
-    @staticmethod
-    @java_hints(abeClientInformation="AbeClientInformationInterface", softwareInformation="SoftwareInformation", gameInfo="GameInfo", heading="str", columnTwoHeading="str", isAscending="bool", preload="bool")
-    def _getInstancePreload_unlocked(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, preload):
         from ab.org.allbinary.game.GameInfo import GameInfo
         from ab.org.allbinary.game.score.RemoteErrorHighScoresSingletonFactory import RemoteErrorHighScoresSingletonFactory
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.logic.system.SoftwareInformation import SoftwareInformation
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         from ab.org.allbinary.string.CommonStrings import CommonStrings
-        logUtil = LogUtil.getInstance()
-        try:
-            highScores = RemoteHighScores.hashTable.get(gameInfo)
-            if highScores is None:
-                highScores = RemoteHighScores(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, preload)
-                RemoteHighScores.hashTable.put(gameInfo, highScores)
-            return highScores
-        except Exception as e:
-            commonStrings = CommonStrings.getInstance()
-            logUtil.put(commonStrings.EXCEPTION, RemoteErrorHighScoresSingletonFactory.getInstance(), commonStrings.GET_INSTANCE, e)
-            return RemoteErrorHighScoresSingletonFactory.getInstance()
+        with java_monitor(RemoteHighScores.CLASS_LOCK_OBJECT):
+            logUtil = LogUtil.getInstance()
+            try:
+                highScores = RemoteHighScores.hashTable.get(gameInfo)
+                if highScores is None:
+                    highScores = RemoteHighScores(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, preload)
+                    RemoteHighScores.hashTable.put(gameInfo, highScores)
+                return highScores
+            except Exception as e:
+                commonStrings = CommonStrings.getInstance()
+                logUtil.put(commonStrings.EXCEPTION, RemoteErrorHighScoresSingletonFactory.getInstance(), commonStrings.GET_INSTANCE, e)
+                return RemoteErrorHighScoresSingletonFactory.getInstance()
     
 
     @java_hints(newHighScore="HighScore")
@@ -170,9 +162,16 @@ class RemoteHighScores(HighScores):
 # from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
 # from org.allbinary.string.CommonLabels import CommonLabels
 # from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.thread.SynchObject import SynchObject
 # from org.allbinary.util.ABHashtable import ABHashtable
 # from org.allbinary.util.EnumerationUtil import EnumerationUtil
 
+
+def _RemoteHighScores_CLASS_LOCK_OBJECT():
+    from ab.org.allbinary.thread.SynchObject import SynchObject
+    return SynchObject()
+
+lazy_static(RemoteHighScores, "CLASS_LOCK_OBJECT", _RemoteHighScores_CLASS_LOCK_OBJECT)
 
 def _RemoteHighScores_hashTable():
     from ab.org.allbinary.logic.StdUtil import StdUtil

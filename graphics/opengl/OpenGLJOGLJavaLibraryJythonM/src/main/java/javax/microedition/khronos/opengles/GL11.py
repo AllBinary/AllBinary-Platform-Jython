@@ -435,8 +435,8 @@ class GL11(GL10):
     @java_hints(size="int", type_="int", stride="int", offset="int")
     def glVertexPointer(self, size, type_, stride, offset):
         raise NotImplementedError()
-# from java.nio.Buffer import Buffer
-# from java.nio.FloatBuffer import FloatBuffer
-# from java.nio.IntBuffer import IntBuffer
+from java.nio import Buffer
+from java.nio import FloatBuffer
+from java.nio import IntBuffer
 
 

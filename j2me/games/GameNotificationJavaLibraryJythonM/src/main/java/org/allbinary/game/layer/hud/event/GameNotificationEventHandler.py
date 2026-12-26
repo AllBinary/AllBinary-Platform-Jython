@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
@@ -43,20 +44,17 @@ class GameNotificationEventHandler(BasicEventHandler):
     
 
     def removeAllListeners(self):
-        with self._lock:
-            return GameNotificationEventHandler.__dict__["_removeAllListeners_unlocked"].__get__(self, GameNotificationEventHandler)()
-
-    def _removeAllListeners_unlocked(self):
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
         from ab.org.allbinary.logic.util.event.NullEventListener import NullEventListener
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
-        eventListenerInterface = NullEventListener.NULL_EVENT_LISTENER
-        list_ = self.eventListenerInterfaceList
-        if list_.size() > 0:
-            eventListenerInterface = list_.objectArray[0]
-        java_super_call(super(GameNotificationEventHandler, self), "removeAllListeners")
-        if eventListenerInterface is not NullEventListener.NULL_EVENT_LISTENER:
-            self.addListenerInterface(eventListenerInterface)
+        with java_monitor(self.lockObject):
+            eventListenerInterface = NullEventListener.NULL_EVENT_LISTENER
+            list_ = self.eventListenerInterfaceList
+            if list_.size() > 0:
+                eventListenerInterface = list_.objectArray[0]
+            java_super_call(super(GameNotificationEventHandler, self), "removeAllListeners")
+            if eventListenerInterface is not NullEventListener.NULL_EVENT_LISTENER:
+                self.addListenerInterface(eventListenerInterface)
     
 
     @staticmethod

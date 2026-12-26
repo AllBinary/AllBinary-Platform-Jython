@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
@@ -33,6 +34,7 @@ class BasicPlayer(object):
 
     def _init_fields(self):
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
+        self.lockObject = object()
         self.listenersList = BasicArrayListD()
         if "timeBase" not in vars(self): self.timeBase = None
         if "stateP" not in vars(self): self.stateP = 0
@@ -68,14 +70,10 @@ class BasicPlayer(object):
 
     @java_hints(playerListener="PlayerListener")
     def addPlayerListener(self, playerListener):
-        with self._lock:
-            return BasicPlayer.__dict__["_addPlayerListener_unlocked"].__get__(self, BasicPlayer)(playerListener)
-
-    @java_hints(playerListener="PlayerListener")
-    def _addPlayerListener_unlocked(self, playerListener):
         from ab.javax.microedition.media.PlayerListener import PlayerListener
-        if not (self.listenersList.contains(playerListener)):
-            self.listenersList.add(playerListener)
+        with java_monitor(self.lockObject):
+            if not (self.listenersList.contains(playerListener)):
+                self.listenersList.add(playerListener)
     
 
     @java_hints(playerListener="PlayerListener")
@@ -90,12 +88,8 @@ class BasicPlayer(object):
 
     @java_hints(state="int")
     def setState(self, state):
-        with self._lock:
-            return BasicPlayer.__dict__["_setState_unlocked"].__get__(self, BasicPlayer)(state)
-
-    @java_hints(state="int")
-    def _setState_unlocked(self, state):
-        self.stateP = state
+        with java_monitor(self.lockObject):
+            self.stateP = state
     
 
     def getDuration(self):
@@ -113,13 +107,9 @@ class BasicPlayer(object):
 
     @java_hints(timeBase="TimeBase")
     def setTimeBase(self, timeBase):
-        with self._lock:
-            return BasicPlayer.__dict__["_setTimeBase_unlocked"].__get__(self, BasicPlayer)(timeBase)
-
-    @java_hints(timeBase="TimeBase")
-    def _setTimeBase_unlocked(self, timeBase):
         from ab.javax.microedition.media.TimeBase import TimeBase
-        self.timeBase = timeBase
+        with java_monitor(self.lockObject):
+            self.timeBase = timeBase
     
 
     def deallocate(self):
@@ -140,12 +130,8 @@ class BasicPlayer(object):
 
     @java_hints(count="int")
     def setLoopCount(self, count):
-        with self._lock:
-            return BasicPlayer.__dict__["_setLoopCount_unlocked"].__get__(self, BasicPlayer)(count)
-
-    @java_hints(count="int")
-    def _setLoopCount_unlocked(self, count):
-        self.loopCountP = count
+        with java_monitor(self.lockObject):
+            self.loopCountP = count
     
 
     def getLoopCount(self):
@@ -155,33 +141,23 @@ class BasicPlayer(object):
     # throws MediaException
     @java_hints(now="long")
     def setMediaTime(self, now):
-        with self._lock:
-            return BasicPlayer.__dict__["_setMediaTime_unlocked"].__get__(self, BasicPlayer)(now)
-
-    @java_hints(now="long")
-    def _setMediaTime_unlocked(self, now):
         from ab.javax.microedition.media.MediaException import MediaException
-        return 0
+        with java_monitor(self.lockObject):
+            return 0
     
 
     # throws MediaException
     def start(self):
-        with self._lock:
-            return BasicPlayer.__dict__["_start_unlocked"].__get__(self, BasicPlayer)()
-
-    def _start_unlocked(self):
         from ab.javax.microedition.media.MediaException import MediaException
-        self.setState(Player.STARTED)
+        with java_monitor(self.lockObject):
+            self.setState(Player.STARTED)
     
 
     # throws MediaException
     def stop(self):
-        with self._lock:
-            return BasicPlayer.__dict__["_stop_unlocked"].__get__(self, BasicPlayer)()
-
-    def _stop_unlocked(self):
         from ab.javax.microedition.media.MediaException import MediaException
-        self.setState(Player.PREFETCHED)
+        with java_monitor(self.lockObject):
+            self.setState(Player.PREFETCHED)
     
 
     @java_hints(leftVolume="int", rightVolume="int")

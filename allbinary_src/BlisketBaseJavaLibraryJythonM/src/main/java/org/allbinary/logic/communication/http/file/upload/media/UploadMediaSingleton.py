@@ -17,12 +17,15 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
+from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
 class UploadMediaSingleton(object):
+    CLASS_LOCK_OBJECT = None
     uploadMedia = None
     _lock = threading.RLock()
 
@@ -75,14 +78,10 @@ class UploadMediaSingleton(object):
 
     @staticmethod
     def getInstance():
-        with UploadMediaSingleton._lock:
-            return UploadMediaSingleton._getInstance_unlocked()
-
-    @staticmethod
-    def _getInstance_unlocked():
-        if UploadMediaSingleton.uploadMedia is None:
-            UploadMediaSingleton.uploadMedia = UploadMediaSingleton()
-        return UploadMediaSingleton.uploadMedia
+        with java_monitor(UploadMediaSingleton.CLASS_LOCK_OBJECT):
+            if UploadMediaSingleton.uploadMedia is None:
+                UploadMediaSingleton.uploadMedia = UploadMediaSingleton()
+            return UploadMediaSingleton.uploadMedia
     
 
     @java_hints(mediaFileType="str")
@@ -142,5 +141,12 @@ class UploadMediaSingleton(object):
 # from org.allbinary.string.CommonStrings import CommonStrings
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+# from org.allbinary.thread.SynchObject import SynchObject
 
+
+def _UploadMediaSingleton_CLASS_LOCK_OBJECT():
+    from ab.org.allbinary.thread.SynchObject import SynchObject
+    return SynchObject()
+
+lazy_static(UploadMediaSingleton, "CLASS_LOCK_OBJECT", _UploadMediaSingleton_CLASS_LOCK_OBJECT)
 

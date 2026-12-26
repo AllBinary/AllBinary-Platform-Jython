@@ -58,7 +58,7 @@ class PrintLicenseInitInfo(object):
                 print("Lic Serv: " + java_str(list_.get(index)))
         except Exception as e:
             print("Error: " + java_str(e), end="")
-            traceback.print_exception(e)
+            (lambda _jt: traceback.print_exception(type(_jt), _jt, None))(e)
     
 
     # throws Exception

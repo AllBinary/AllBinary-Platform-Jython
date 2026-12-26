@@ -16,6 +16,7 @@
 
 from __future__ import absolute_import, division, print_function, unicode_literals
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
@@ -29,6 +30,7 @@ class OperatingSystemFactory(object):
 
     def _init_fields(self):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.lockObject = object()
         self.logUtil = LogUtil.getInstance()
         self.genericOperatingSystem = NoOperatingSystem.NO_OPERATING_SYSTEM
         self.hasDetected = False
@@ -44,10 +46,6 @@ class OperatingSystemFactory(object):
     
 
     def getOperatingSystemInstance(self):
-        with self._lock:
-            return OperatingSystemFactory.__dict__["_getOperatingSystemInstance_unlocked"].__get__(self, OperatingSystemFactory)()
-
-    def _getOperatingSystemInstance_unlocked(self):
         from ab.org.allbinary.logic.system.os.SystemProperties import SystemProperties
         from ab.org.allbinary.logic.system.os.OperatingSystems import OperatingSystems
         from ab.org.allbinary.logic.system.os.OperatingSystems import OperatingSystems
@@ -55,26 +53,27 @@ class OperatingSystemFactory(object):
         from ab.org.allbinary.logic.system.os.android.AndroidOperatingSystemFactory import AndroidOperatingSystemFactory
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonStrings import CommonStrings
-        commonStrings = CommonStrings.getInstance()
-        try:
-            systemProperties = SystemProperties.getInstance()
-            osName = systemProperties.getName()
-            if not (self.hasDetected):
-                self.hasDetected = True
-                if osName.find(OperatingSystems.getInstance().ANDROID) >= 0:
-                    self.logUtil.putF("Found a Android OS", self, commonStrings.GET_INSTANCE)
-                    self.genericOperatingSystem = AndroidOperatingSystemFactory.getInstance().getOperatingSystemInstance()
-                    self.logUtil.putF(unicode(StringMaker().append("Operating System Info: ").append(unicode(self.genericOperatingSystem))), self, commonStrings.GET_INSTANCE)
-                elif osName.find(OperatingSystems.getInstance().HARMONY) >= 0:
-                    self.logUtil.putF("Found a Harmony OS", self, commonStrings.GET_INSTANCE)
-                    self.genericOperatingSystem = AndroidOperatingSystemFactory.getInstance().getOperatingSystemInstance()
-                    self.logUtil.putF(unicode(StringMaker().append("Operating System Info: ").append(unicode(self.genericOperatingSystem))), self, commonStrings.GET_INSTANCE)
-                else:
-                    raise Exception(unicode(StringMaker().append("OS Not Supported: ").append(osName)))
-        except Exception as e:
-            self.genericOperatingSystem = NoOperatingSystem.NO_OPERATING_SYSTEM
-            self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-        return self.genericOperatingSystem
+        with java_monitor(self.lockObject):
+            commonStrings = CommonStrings.getInstance()
+            try:
+                systemProperties = SystemProperties.getInstance()
+                osName = systemProperties.getName()
+                if not (self.hasDetected):
+                    self.hasDetected = True
+                    if osName.find(OperatingSystems.getInstance().ANDROID) >= 0:
+                        self.logUtil.putF("Found a Android OS", self, commonStrings.GET_INSTANCE)
+                        self.genericOperatingSystem = AndroidOperatingSystemFactory.getInstance().getOperatingSystemInstance()
+                        self.logUtil.putF(unicode(StringMaker().append("Operating System Info: ").append(unicode(self.genericOperatingSystem))), self, commonStrings.GET_INSTANCE)
+                    elif osName.find(OperatingSystems.getInstance().HARMONY) >= 0:
+                        self.logUtil.putF("Found a Harmony OS", self, commonStrings.GET_INSTANCE)
+                        self.genericOperatingSystem = AndroidOperatingSystemFactory.getInstance().getOperatingSystemInstance()
+                        self.logUtil.putF(unicode(StringMaker().append("Operating System Info: ").append(unicode(self.genericOperatingSystem))), self, commonStrings.GET_INSTANCE)
+                    else:
+                        raise Exception(unicode(StringMaker().append("OS Not Supported: ").append(osName)))
+            except Exception as e:
+                self.genericOperatingSystem = NoOperatingSystem.NO_OPERATING_SYSTEM
+                self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
+            return self.genericOperatingSystem
 # from org.allbinary.logic.system.os.android.AndroidOperatingSystemFactory import AndroidOperatingSystemFactory
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil
 # from org.allbinary.logic.string.StringMaker import StringMaker

@@ -538,9 +538,9 @@ class NullGL10(GL10):
     @java_hints(i="int", i1="int")
     def glPolygonMode(self, i, i1):
         return
-# from java.nio.Buffer import Buffer
-# from java.nio.FloatBuffer import FloatBuffer
-# from java.nio.IntBuffer import IntBuffer
+from java.nio import Buffer
+from java.nio import FloatBuffer
+from java.nio import IntBuffer
 # from org.allbinary.logic.string.StringUtil import StringUtil
 
 

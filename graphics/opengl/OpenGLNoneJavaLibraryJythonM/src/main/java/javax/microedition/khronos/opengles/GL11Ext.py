@@ -175,9 +175,9 @@ class GL11Ext(GL):
         implementation = GL11Ext.__dict__.get("glWeightPointerOES_j" + unicode(len(args)))
         if implementation is not None: return implementation.__get__(self, GL11Ext)(*args)
         return super(GL11Ext, self).glWeightPointerOES(*args)
-# from java.nio.Buffer import Buffer
-# from java.nio.FloatBuffer import FloatBuffer
-# from java.nio.IntBuffer import IntBuffer
-# from java.nio.ShortBuffer import ShortBuffer
+from java.nio import Buffer
+from java.nio import FloatBuffer
+from java.nio import IntBuffer
+from java.nio import ShortBuffer
 
 

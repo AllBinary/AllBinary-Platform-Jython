@@ -139,9 +139,9 @@ class OpenGLESGL11VBOImage(OpenGLESImage):
         gl.glDisableClientState(GL10.GL_VERTEX_ARRAY)
         gl.glDisableClientState(GL10.GL_TEXTURE_COORD_ARRAY)
         gl.glDisable(GL10.GL_TEXTURE_2D)
-# from java.nio.ByteBuffer import ByteBuffer
-# from java.nio.ByteOrder import ByteOrder
-# from java.nio.FloatBuffer import FloatBuffer
+from java.nio import ByteBuffer
+from java.nio import ByteOrder
+from java.nio import FloatBuffer
 # from javax.microedition.khronos.opengles.GL import GL
 # from javax.microedition.khronos.opengles.GL10 import GL10
 # from javax.microedition.lcdui.Image import Image

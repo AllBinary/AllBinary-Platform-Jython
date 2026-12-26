@@ -47,7 +47,7 @@ class FileListFetcher(object):
             files = self.subDirectory.search(AbFile.createAbFile(path))
             return files
         except Exception as e:
-            traceback.print_exception(e)
+            (lambda _jt: traceback.print_exception(type(_jt), _jt, None))(e)
             print("Error: " + java_str(e) + "\nMsg: " + (_js if [_js for _js in (unicode(e),)][0] is not None else "null"))
         return None
     
@@ -69,7 +69,7 @@ class FileListFetcher(object):
             files = self.subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
             return files
         except Exception as e:
-            traceback.print_exception(e)
+            (lambda _jt: traceback.print_exception(type(_jt), _jt, None))(e)
             print("Error: " + java_str(e) + "\nMsg: " + (_js if [_js for _js in (unicode(e),)][0] is not None else "null"))
         return None
     
@@ -89,7 +89,7 @@ class FileListFetcher(object):
             files = self.subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
             return files
         except Exception as e:
-            traceback.print_exception(e)
+            (lambda _jt: traceback.print_exception(type(_jt), _jt, None))(e)
             print("Error: " + java_str(e) + "\nMsg: " + (_js if [_js for _js in (unicode(e),)][0] is not None else "null"))
         return None
     
@@ -108,7 +108,7 @@ class FileListFetcher(object):
             files = self.subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
             return files
         except Exception as e:
-            traceback.print_exception(e)
+            (lambda _jt: traceback.print_exception(type(_jt), _jt, None))(e)
             print("Error: " + java_str(e) + "\nMsg: " + (_js if [_js for _js in (unicode(e),)][0] is not None else "null"))
         return None
 
@@ -139,7 +139,7 @@ class FileListFetcher(object):
             files = self.subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
             return files
         except Exception as e:
-            traceback.print_exception(e)
+            (lambda _jt: traceback.print_exception(type(_jt), _jt, None))(e)
             print("Error: " + java_str(e) + "\nMsg: " + (_js if [_js for _js in (unicode(e),)][0] is not None else "null"))
         return None
     
@@ -159,7 +159,7 @@ class FileListFetcher(object):
             files = self.subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
             return files
         except Exception as e:
-            traceback.print_exception(e)
+            (lambda _jt: traceback.print_exception(type(_jt), _jt, None))(e)
             print("Error: " + java_str(e) + "\nMsg: " + (_js if [_js for _js in (unicode(e),)][0] is not None else "null"))
         return None
 
@@ -184,7 +184,7 @@ class FileListFetcher(object):
             files = self.subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
             return files
         except Exception as e:
-            traceback.print_exception(e)
+            (lambda _jt: traceback.print_exception(type(_jt), _jt, None))(e)
             print("Error: " + java_str(e) + "\nMsg: " + (_js if [_js for _js in (unicode(e),)][0] is not None else "null"))
         return None
 # from org.allbinary.logic.io.file.directory.DirectoryBooleanFileVisitor import DirectoryBooleanFileVisitor

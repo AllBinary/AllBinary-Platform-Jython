@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.System import System
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
@@ -42,7 +43,6 @@ class XslHelper(object):
         SAXON = None
         XALAN = None
         QUIXSLT = None
-        _lock = threading.RLock()
 
         def _init_fields(self):
             if "name" not in vars(self): self.name = None
@@ -90,6 +90,7 @@ class XslHelper(object):
         _lock = threading.RLock()
 
         def _init_fields(self):
+            self.lockObject = object()
             if "resolver" not in vars(self): self.resolver = None
             if "processor" not in vars(self): self.processor = None
             if "templates" not in vars(self): self.templates = None
@@ -104,18 +105,14 @@ class XslHelper(object):
         # throws Exception
         @java_hints(stylesheet="Callable[object]")
         def get(self, stylesheet):
-            with self._lock:
-                return XslHelper.TemplatesCache.__dict__["_get_unlocked"].__get__(self, XslHelper.TemplatesCache)(stylesheet)
-
-        @java_hints(stylesheet="Callable[object]")
-        def _get_unlocked(self, stylesheet):
-            selected = XslHelper.getInstance().getProcessor()
-            if self.templates is None or self.processor is not selected:
-                factory = selected.newTransformerFactory()
-                factory.setURIResolver(self.resolver)
-                self.templates = factory.newTemplates(stylesheet.call())
-                self.processor = selected
-            return self.templates
+            with java_monitor(self.lockObject):
+                selected = XslHelper.getInstance().getProcessor()
+                if self.templates is None or self.processor is not selected:
+                    factory = selected.newTransformerFactory()
+                    factory.setURIResolver(self.resolver)
+                    self.templates = factory.newTemplates(stylesheet.call())
+                    self.processor = selected
+                return self.templates
 
     def _init_fields(self):
         self.processor = XslHelper.Processor.JAXP

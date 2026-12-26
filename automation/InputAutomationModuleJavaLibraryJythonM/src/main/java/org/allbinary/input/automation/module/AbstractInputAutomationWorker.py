@@ -18,6 +18,7 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import time
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaThread import JavaThread
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
@@ -32,6 +33,8 @@ class AbstractInputAutomationWorker(RunnableInterface):
     def _init_fields(self):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.string.CommonStrings import CommonStrings
+        from ab.org.allbinary.thread.SynchObject import SynchObject
+        self.lockObject = SynchObject()
         self.logUtil = LogUtil.getInstance()
         self.commonStrings = CommonStrings.getInstance()
         if "index" not in vars(self): self.index = 0
@@ -55,54 +58,38 @@ class AbstractInputAutomationWorker(RunnableInterface):
     
 
     def isRunning(self):
-        with self._lock:
-            return AbstractInputAutomationWorker.__dict__["_isRunning_unlocked"].__get__(self, AbstractInputAutomationWorker)()
-
-    def _isRunning_unlocked(self):
-        return self.running
+        with java_monitor(self.lockObject):
+            return self.running
     
 
     @java_hints(running="bool")
     def setRunning(self, running):
-        with self._lock:
-            return AbstractInputAutomationWorker.__dict__["_setRunning_unlocked"].__get__(self, AbstractInputAutomationWorker)(running)
-
-    @java_hints(running="bool")
-    def _setRunning_unlocked(self, running):
-        self.running = running
+        with java_monitor(self.lockObject):
+            self.running = running
     
 
     def isAnyDataWorkerRunning(self):
-        with self._lock:
-            return AbstractInputAutomationWorker.__dict__["_isAnyDataWorkerRunning_unlocked"].__get__(self, AbstractInputAutomationWorker)()
-
-    def _isAnyDataWorkerRunning_unlocked(self):
-        if self.captureThread is not None and (self.captureThread.is_alive() or java_predicate(self.getCaptureWorker(), "isRunning") or java_predicate(self.getMotionRectanglesWorker(), "isRunning") or java_predicate(self.getImageComparisonWorker(), "isRunning")):
-            return True
-        return False
+        with java_monitor(self.lockObject):
+            if self.captureThread is not None and (self.captureThread.is_alive() or java_predicate(self.getCaptureWorker(), "isRunning") or java_predicate(self.getMotionRectanglesWorker(), "isRunning") or java_predicate(self.getImageComparisonWorker(), "isRunning")):
+                return True
+            return False
     
 
     # throws Exception
     def startDataWorkers(self):
-        with self._lock:
-            return AbstractInputAutomationWorker.__dict__["_startDataWorkers_unlocked"].__get__(self, AbstractInputAutomationWorker)()
-
-    def _startDataWorkers_unlocked(self):
-        if not (self.isAnyDataWorkerRunning()):
-            self.captureThread = JavaThread(target=self.getCaptureWorker().run)
-            self.logUtil.putF("Starting CaptureWorkers - Need more images - Thread State: " + (_js if [_js for _js in (unicode(self.captureThread.getState()),)][0] is not None else "null"), self, "startCaptureWorkers")
-            self.captureThread.start()
+        with java_monitor(self.lockObject):
+            if not (self.isAnyDataWorkerRunning()):
+                self.captureThread = JavaThread(target=self.getCaptureWorker().run)
+                self.logUtil.putF("Starting CaptureWorkers - Need more images - Thread State: " + (_js if [_js for _js in (unicode(self.captureThread.getState()),)][0] is not None else "null"), self, "startCaptureWorkers")
+                self.captureThread.start()
     
 
     # throws Exception
     def waitForDataWorkers(self):
-        with self._lock:
-            return AbstractInputAutomationWorker.__dict__["_waitForDataWorkers_unlocked"].__get__(self, AbstractInputAutomationWorker)()
-
-    def _waitForDataWorkers_unlocked(self):
-        while self.isAnyDataWorkerRunning():
-            self.logUtil.putF("Waiting", self, self.commonStrings.RUN)
-            time.sleep((250) / 1000)
+        with java_monitor(self.lockObject):
+            while self.isAnyDataWorkerRunning():
+                self.logUtil.putF("Waiting", self, self.commonStrings.RUN)
+                time.sleep((250) / 1000)
     
 
     # throws Exception
@@ -180,6 +167,7 @@ class AbstractInputAutomationWorker(RunnableInterface):
 # from org.allbinary.media.image.comparison.motion.MotionRectanglesWorker import MotionRectanglesWorker
 # from org.allbinary.string.CommonLabels import CommonLabels
 # from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.thread.SynchObject import SynchObject
 # from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
 
 

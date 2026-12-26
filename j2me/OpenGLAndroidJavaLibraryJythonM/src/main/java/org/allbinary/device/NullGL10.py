@@ -719,9 +719,9 @@ class NullGL10(GL10):
     @java_hints(x="int", y="int", width="int", height="int")
     def glViewport(self, x, y, width, height):
         return
-# from java.nio.Buffer import Buffer
-# from java.nio.FloatBuffer import FloatBuffer
-# from java.nio.IntBuffer import IntBuffer
+from java.nio import Buffer
+from java.nio import FloatBuffer
+from java.nio import IntBuffer
 # from org.allbinary.logic.string.StringUtil import StringUtil
 
 

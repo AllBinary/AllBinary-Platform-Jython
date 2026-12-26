@@ -133,30 +133,27 @@ class RunnableCanvas(object):
         self.running = running
         if not (self.running):
             self.thread = NullThread.NULL_THREAD
-            with java_monitor(self):
-                self.threadObjectUtil.notifyObject(self)
+            with java_monitor(self.lockObject):
+                self.threadObjectUtil.notifyObject(self.lockObject)
         self.logUtil.putF(unicode(StringMaker().append(self.IS_RUNNING).appendboolean(self.running)), self, self.SET_RUNNING)
     
 
     def isRunning(self):
-        with self._lock:
-            return RunnableCanvas.__dict__["_isRunning_unlocked"].__get__(self, RunnableCanvas)()
-
-    def _isRunning_unlocked(self):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
-        if self.thread is self.currentThread:
-            return self.running
-        else:
-            stringBuffer = StringMaker()
-            stringBuffer.append(self.THREAD)
-            if self.thread is not None:
-                stringBuffer.append(unicode(self.thread))
-            stringBuffer.append(self.NOT_EQUAL)
-            if self.currentThread is not None:
-                stringBuffer.append(StringUtil.getInstance().toString(self.currentThread))
-            self.logUtil.putF(unicode(stringBuffer), self, self.IS_RUNNING)
-            return False
+        with java_monitor(self.lockObject):
+            if self.thread is self.currentThread:
+                return self.running
+            else:
+                stringBuffer = StringMaker()
+                stringBuffer.append(self.THREAD)
+                if self.thread is not None:
+                    stringBuffer.append(unicode(self.thread))
+                stringBuffer.append(self.NOT_EQUAL)
+                if self.currentThread is not None:
+                    stringBuffer.append(StringUtil.getInstance().toString(self.currentThread))
+                self.logUtil.putF(unicode(stringBuffer), self, self.IS_RUNNING)
+                return False
     
 
     def getLoopTimeHelperP(self):
@@ -198,24 +195,20 @@ class RunnableCanvas(object):
     # throws Exception
     def stopWaiting(self):
         self.notified = True
-        with java_monitor(self):
-            self.threadObjectUtil.notifyObject(self)
+        with java_monitor(self.lockObject):
+            self.threadObjectUtil.notifyObject(self.lockObject)
         self.repaint()
     
 
     # throws Exception
     @java_hints(wait="long")
     def waitOnNotify(self, wait):
-        with self._lock:
-            return RunnableCanvas.__dict__["_waitOnNotify_unlocked"].__get__(self, RunnableCanvas)(wait)
-
-    @java_hints(wait="long")
-    def _waitOnNotify_unlocked(self, wait):
-        if not (self.notified):
-            if wait > 0:
-                self.threadObjectUtil.waitObjectFor(self, wait)
-            else:
-                self.threadObjectUtil.waitObject(self)
+        with java_monitor(self.lockObject):
+            if not (self.notified):
+                if wait > 0:
+                    self.threadObjectUtil.waitObjectFor(self.lockObject, wait)
+                else:
+                    self.threadObjectUtil.waitObject(self.lockObject)
     
 
     # throws Exception

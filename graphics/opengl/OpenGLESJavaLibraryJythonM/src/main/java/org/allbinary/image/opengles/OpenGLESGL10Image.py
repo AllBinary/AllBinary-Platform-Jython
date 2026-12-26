@@ -189,9 +189,9 @@ class OpenGLESGL10Image(OpenGLESImage):
     def draw(self, gl, x, y, z):
         from ab.javax.microedition.khronos.opengles.GL10 import GL10
         self.openGLESImageDraw.draw(gl, x, y, z)
-# from java.nio.ByteBuffer import ByteBuffer
-# from java.nio.ByteOrder import ByteOrder
-# from java.nio.FloatBuffer import FloatBuffer
+from java.nio import ByteBuffer
+from java.nio import ByteOrder
+from java.nio import FloatBuffer
 # from javax.microedition.khronos.opengles.GL import GL
 # from javax.microedition.khronos.opengles.GL10 import GL10
 # from javax.microedition.lcdui.Image import Image

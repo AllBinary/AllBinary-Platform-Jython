@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
@@ -27,6 +28,7 @@ from ab.org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEve
 
 @java_inherited_overloads
 class DestroyedEventHandler(BasicEventHandler):
+    CLASS_LOCK_OBJECT = None
     instance = None
     _lock = threading.RLock()
     def _java_defaults(self):
@@ -39,12 +41,8 @@ class DestroyedEventHandler(BasicEventHandler):
 
     @staticmethod
     def getInstance():
-        with DestroyedEventHandler._lock:
-            return DestroyedEventHandler._getInstance_unlocked()
-
-    @staticmethod
-    def _getInstance_unlocked():
-        return DestroyedEventHandler.instance
+        with java_monitor(DestroyedEventHandler.CLASS_LOCK_OBJECT):
+            return DestroyedEventHandler.instance
     
 
     def __init__(self):
@@ -61,24 +59,17 @@ class DestroyedEventHandler(BasicEventHandler):
     
 
     def removeAllListeners(self):
-        with self._lock:
-            return DestroyedEventHandler.__dict__["_removeAllListeners_unlocked"].__get__(self, DestroyedEventHandler)()
-
-    def _removeAllListeners_unlocked(self):
-        self.list_.clear()
-        java_super_call(super(DestroyedEventHandler, self), "removeAllListeners")
+        with java_monitor(self.lockObject):
+            self.list_.clear()
+            java_super_call(super(DestroyedEventHandler, self), "removeAllListeners")
     
 
     @java_hints(eventListenerInterface="EventListenerInterface")
     def removeListener(self, eventListenerInterface):
-        with self._lock:
-            return DestroyedEventHandler.__dict__["_removeListener_unlocked"].__get__(self, DestroyedEventHandler)(eventListenerInterface)
-
-    @java_hints(eventListenerInterface="EventListenerInterface")
-    def _removeListener_unlocked(self, eventListenerInterface):
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
-        self.list_.remove(eventListenerInterface)
-        java_super_call(super(DestroyedEventHandler, self), "removeListener", eventListenerInterface)
+        with java_monitor(self.lockObject):
+            self.list_.remove(eventListenerInterface)
+            java_super_call(super(DestroyedEventHandler, self), "removeListener", eventListenerInterface)
     
 
     # throws Exception
@@ -108,9 +99,16 @@ class DestroyedEventHandler(BasicEventHandler):
 # from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
 # from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
 # from org.allbinary.logic.util.event.EventStrings import EventStrings
+# from org.allbinary.thread.SynchObject import SynchObject
 # from org.allbinary.util.BasicArrayList import BasicArrayList
 # from org.allbinary.util.BasicArrayListD import BasicArrayListD
 
+
+def _DestroyedEventHandler_CLASS_LOCK_OBJECT():
+    from ab.org.allbinary.thread.SynchObject import SynchObject
+    return SynchObject()
+
+lazy_static(DestroyedEventHandler, "CLASS_LOCK_OBJECT", _DestroyedEventHandler_CLASS_LOCK_OBJECT)
 
 def _DestroyedEventHandler_instance():
     return DestroyedEventHandler()

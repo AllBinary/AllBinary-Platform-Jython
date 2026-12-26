@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
@@ -28,6 +29,7 @@ from ab.org.allbinary.layer.LayerManager import LayerManager
 class AllBinaryLayerManager(LayerManager):
     _lock = threading.RLock()
     def _java_defaults(self):
+        vars(self).setdefault("lockObject", None)
         vars(self).setdefault("layerManagerEventHandler", None)
         vars(self).setdefault("createLayerManagerEvent", None)
         vars(self).setdefault("deleteLayerManagerEvent", None)
@@ -36,6 +38,8 @@ class AllBinaryLayerManager(LayerManager):
     def _init_fields(self):
         from ab.org.allbinary.layer.event.LayerManagerEvent import LayerManagerEvent
         from ab.org.allbinary.layer.event.LayerManagerEventHandler import LayerManagerEventHandler
+        from ab.org.allbinary.thread.SynchObject import SynchObject
+        self.lockObject = SynchObject()
         self.layerManagerEventHandler = LayerManagerEventHandler.getInstance()
         self.createLayerManagerEvent = LayerManagerEvent(self, self.layerManagerEventHandler.CREATE)
         self.deleteLayerManagerEvent = LayerManagerEvent(self, self.layerManagerEventHandler.DELETE)
@@ -96,19 +100,15 @@ class AllBinaryLayerManager(LayerManager):
     # throws Exception
     @java_hints(layerInterface="AllBinaryLayer")
     def remove(self, layerInterface):
-        with self._lock:
-            return AllBinaryLayerManager.__dict__["_remove_unlocked"].__get__(self, AllBinaryLayerManager)(layerInterface)
-
-    @java_hints(layerInterface="AllBinaryLayer")
-    def _remove_unlocked(self, layerInterface):
-        self.deleteLayerManagerEvent.setLayerInterface(layerInterface)
-        self.layerManagerEventHandler.fireDeleteEvent(self.deleteLayerManagerEvent)
-        layerProcessorInterface = None
-        index = len(self.basicLayerProcessorArray)
-        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
-            layerProcessorInterface = self.basicLayerProcessorArray[index]
-            layerProcessorInterface.getLayerManager().remove(layerInterface)
-        java_super_call(super(AllBinaryLayerManager, self), "remove", layerInterface)
+        with java_monitor(self.lockObject):
+            self.deleteLayerManagerEvent.setLayerInterface(layerInterface)
+            self.layerManagerEventHandler.fireDeleteEvent(self.deleteLayerManagerEvent)
+            layerProcessorInterface = None
+            index = len(self.basicLayerProcessorArray)
+            while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
+                layerProcessorInterface = self.basicLayerProcessorArray[index]
+                layerProcessorInterface.getLayerManager().remove(layerInterface)
+            java_super_call(super(AllBinaryLayerManager, self), "remove", layerInterface)
     
 
     # throws Exception
@@ -130,5 +130,6 @@ class AllBinaryLayerManager(LayerManager):
         java_super_call(super(AllBinaryLayerManager, self), "cleanup")
 # from org.allbinary.layer.event.LayerManagerEvent import LayerManagerEvent
 # from org.allbinary.layer.event.LayerManagerEventHandler import LayerManagerEventHandler
+# from org.allbinary.thread.SynchObject import SynchObject
 
 

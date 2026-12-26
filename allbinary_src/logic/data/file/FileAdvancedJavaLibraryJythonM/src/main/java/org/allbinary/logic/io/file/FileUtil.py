@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
@@ -38,6 +39,7 @@ class FileUtil(object):
         from ab.org.allbinary.logic.io.StreamUtil import StreamUtil
         from ab.org.allbinary.logic.io.file.directory.Directory import Directory
         from ab.org.allbinary.string.CommonStrings import CommonStrings
+        self.lockObject = object()
         self.logUtil = LogUtil.getInstance()
         self.directory = Directory.getInstance()
         self.logConfigTypeFactory = LogConfigTypeFactory.getInstance()
@@ -436,11 +438,6 @@ class FileUtil(object):
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @java_hints(fromAbPath="AbPath", to="AbPath")
     def copy_j2_2(self, fromAbPath, to):
-        with self._lock:
-            return FileUtil.__dict__["_copy_j2_2_unlocked"].__get__(self, FileUtil)(fromAbPath, to)
-
-    @java_hints(fromAbPath="AbPath", to="AbPath")
-    def _copy_j2_2_unlocked(self, fromAbPath, to):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
@@ -450,76 +447,77 @@ class FileUtil(object):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.java.io.File import File
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        COPY = "copy"
-        try:
-            if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                stringBuffer = StringMaker()
-                stringBuffer.append("Copying AbPaths from: ")
-                stringBuffer.append(unicode(fromAbPath))
-                stringBuffer.append(" to: ")
-                stringBuffer.append(unicode(to))
-                self.logUtil.putF(unicode(stringBuffer), FileUtil.getInstance(), COPY)
-            if fromAbPath is None:
-                raise Exception("Cannot Copy From A Null Location")
-            if to is None:
-                raise Exception("Cannot Copy To A Null Location")
-            fromLocationFile = AbFile.createAbFileFromAbPath(fromAbPath)
-            toLocationFile = AbFile.createAbFileFromAbPath(to)
-            if java_predicate(fromLocationFile, "isFile"):
-                if java_predicate(toLocationFile, "isDirectory"):
-                    file = AbFile.createAbFileWithChild(toLocationFile, fromLocationFile.getName())
-                    self.copyFile(fromLocationFile, file)
-                    if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                        stringBuffer = StringMaker()
-                        stringBuffer.append("Copied file=")
-                        stringBuffer.append(fromLocationFile.getName())
-                        stringBuffer.append(" from: ")
-                        stringBuffer.append(fromLocationFile.getPath())
-                        stringBuffer.append(" to: ")
-                        stringBuffer.append(toLocationFile.getPath())
-                        self.logUtil.putF(unicode(stringBuffer), FileUtil.getInstance(), COPY)
-                else:
-                    self.copyFile(fromLocationFile, toLocationFile)
-                    if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                        stringBuffer = StringMaker()
-                        stringBuffer.append("Copied file with new name ")
-                        stringBuffer.append(" from: ")
-                        stringBuffer.append(fromLocationFile.getPath())
-                        stringBuffer.append(" to: ")
-                        stringBuffer.append(toLocationFile.getPath())
-                        self.logUtil.putF(unicode(stringBuffer), FileUtil.getInstance(), COPY)
-            elif java_predicate(fromLocationFile, "isDirectory") and java_predicate(toLocationFile, "isDirectory"):
-                if fromAbPath.toFileSystemString()[(_jw if [_jw for _jw in (len(fromAbPath.toFileSystemString()) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] == os.sep:
-                    if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                        self.logUtil.putF("Copying subdirectories", FileUtil.getInstance(), COPY)
-                    fileArray = FileWrapperUtil.wrapFiles(fromLocationFile.listFiles())
-                    for index in range(0, len(fileArray)):
-                        file = fileArray[index]
-                        if java_predicate(file, "isFile"):
-                            aFile = AbFile.createAbFileWithChild(toLocationFile, file.getName())
-                            self.copyFile(file, aFile)
-                        elif java_predicate(file, "isDirectory"):
-                            self.copyDirectory(file, toLocationFile)
-                        else:
-                            raise Exception("File Copy Error")
-                    if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                        self.logUtil.putF("Copied subdirectories", FileUtil.getInstance(), COPY)
-                else:
-                    if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                        self.logUtil.putF("Copyinhg directory", FileUtil.getInstance(), COPY)
-                    self.copyDirectory(fromLocationFile, toLocationFile)
-                    if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                        self.logUtil.putF("Copied directory", FileUtil.getInstance(), COPY)
-            return True
-        except Exception as e:
-            if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILEERROR):
-                stringBuffer = StringMaker()
-                stringBuffer.append("Error Copying fromAbPath: ")
-                stringBuffer.append(unicode(fromAbPath))
-                stringBuffer.append(" to: ")
-                stringBuffer.append(unicode(to))
-                self.logUtil.put(unicode(stringBuffer), FileUtil.getInstance(), COPY, e)
-            raise e
+        with java_monitor(self.lockObject):
+            COPY = "copy"
+            try:
+                if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
+                    stringBuffer = StringMaker()
+                    stringBuffer.append("Copying AbPaths from: ")
+                    stringBuffer.append(unicode(fromAbPath))
+                    stringBuffer.append(" to: ")
+                    stringBuffer.append(unicode(to))
+                    self.logUtil.putF(unicode(stringBuffer), FileUtil.getInstance(), COPY)
+                if fromAbPath is None:
+                    raise Exception("Cannot Copy From A Null Location")
+                if to is None:
+                    raise Exception("Cannot Copy To A Null Location")
+                fromLocationFile = AbFile.createAbFileFromAbPath(fromAbPath)
+                toLocationFile = AbFile.createAbFileFromAbPath(to)
+                if java_predicate(fromLocationFile, "isFile"):
+                    if java_predicate(toLocationFile, "isDirectory"):
+                        file = AbFile.createAbFileWithChild(toLocationFile, fromLocationFile.getName())
+                        self.copyFile(fromLocationFile, file)
+                        if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
+                            stringBuffer = StringMaker()
+                            stringBuffer.append("Copied file=")
+                            stringBuffer.append(fromLocationFile.getName())
+                            stringBuffer.append(" from: ")
+                            stringBuffer.append(fromLocationFile.getPath())
+                            stringBuffer.append(" to: ")
+                            stringBuffer.append(toLocationFile.getPath())
+                            self.logUtil.putF(unicode(stringBuffer), FileUtil.getInstance(), COPY)
+                    else:
+                        self.copyFile(fromLocationFile, toLocationFile)
+                        if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
+                            stringBuffer = StringMaker()
+                            stringBuffer.append("Copied file with new name ")
+                            stringBuffer.append(" from: ")
+                            stringBuffer.append(fromLocationFile.getPath())
+                            stringBuffer.append(" to: ")
+                            stringBuffer.append(toLocationFile.getPath())
+                            self.logUtil.putF(unicode(stringBuffer), FileUtil.getInstance(), COPY)
+                elif java_predicate(fromLocationFile, "isDirectory") and java_predicate(toLocationFile, "isDirectory"):
+                    if fromAbPath.toFileSystemString()[(_jw if [_jw for _jw in (len(fromAbPath.toFileSystemString()) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] == os.sep:
+                        if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
+                            self.logUtil.putF("Copying subdirectories", FileUtil.getInstance(), COPY)
+                        fileArray = FileWrapperUtil.wrapFiles(fromLocationFile.listFiles())
+                        for index in range(0, len(fileArray)):
+                            file = fileArray[index]
+                            if java_predicate(file, "isFile"):
+                                aFile = AbFile.createAbFileWithChild(toLocationFile, file.getName())
+                                self.copyFile(file, aFile)
+                            elif java_predicate(file, "isDirectory"):
+                                self.copyDirectory(file, toLocationFile)
+                            else:
+                                raise Exception("File Copy Error")
+                        if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
+                            self.logUtil.putF("Copied subdirectories", FileUtil.getInstance(), COPY)
+                    else:
+                        if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
+                            self.logUtil.putF("Copyinhg directory", FileUtil.getInstance(), COPY)
+                        self.copyDirectory(fromLocationFile, toLocationFile)
+                        if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
+                            self.logUtil.putF("Copied directory", FileUtil.getInstance(), COPY)
+                return True
+            except Exception as e:
+                if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILEERROR):
+                    stringBuffer = StringMaker()
+                    stringBuffer.append("Error Copying fromAbPath: ")
+                    stringBuffer.append(unicode(fromAbPath))
+                    stringBuffer.append(" to: ")
+                    stringBuffer.append(unicode(to))
+                    self.logUtil.put(unicode(stringBuffer), FileUtil.getInstance(), COPY, e)
+                raise e
 
     def copy(self, *args):
         if len(args) == 2 and True and (args[0] is None or any(base.__name__ == "AbFileInputStream" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "AbDataOutputStream" for base in type(args[1]).__mro__)):

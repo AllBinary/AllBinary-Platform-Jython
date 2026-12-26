@@ -75,7 +75,7 @@ class SetLicenseInitInfo(object):
             LicenseInitInfoUtil.getInstance().read()
         except Exception as e:
             print("Error: " + java_str(e), end="")
-            traceback.print_exception(e)
+            (lambda _jt: traceback.print_exception(type(_jt), _jt, None))(e)
     
 
     # throws Exception

@@ -16,6 +16,7 @@
 
 from __future__ import absolute_import, division, print_function, unicode_literals
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
@@ -27,19 +28,23 @@ from ab.org.allbinary.input.automation.module.AbstractInputAutomationFactory imp
 class GenericModuleFactory(AbstractInputAutomationFactory):
     NAME = None
     _lock = threading.RLock()
+    def _java_defaults(self):
+        vars(self).setdefault("lockObject", None)
+
+    def _init_fields(self):
+        from ab.org.allbinary.thread.SynchObject import SynchObject
+        self.lockObject = SynchObject()
     
 
     def __init__(self):
+        GenericModuleFactory._java_defaults(self)
         from ab.org.allbinary.input.automation.module.generic.configuration.GenericModuleConfigurationJPanel import GenericModuleConfigurationJPanel
         super(GenericModuleFactory, self).__init__(GenericModuleFactory.NAME, GenericModuleConfigurationJPanel())
+        GenericModuleFactory._init_fields(self)
     
 
     # throws Exception
     def getInstance(self):
-        with self._lock:
-            return GenericModuleFactory.__dict__["_getInstance_unlocked"].__get__(self, GenericModuleFactory)()
-
-    def _getInstance_unlocked(self):
         from ab.org.allbinary.input.automation.module.generic.GenericInputAutomationAction import GenericInputAutomationAction
         from ab.org.allbinary.input.automation.module.generic.GenericInputAutomationWorker import GenericInputAutomationWorker
         from ab.org.allbinary.input.automation.module.InputAutomationActionInterface import InputAutomationActionInterface
@@ -48,9 +53,10 @@ class GenericModuleFactory(AbstractInputAutomationFactory):
         from ab.org.allbinary.input.automation.module.generic.constraints.NoImageComparatorConstraints import NoImageComparatorConstraints
         from ab.org.allbinary.input.automation.module.generic.constraints.NoMotionRectangleConstraints import NoMotionRectangleConstraints
         from ab.org.allbinary.thread.RunnableInterface import RunnableInterface
-        genericProfile = (self.getConfigurationJPanel()).getSelectedGenericProfile()
-        inputAutomationActionInterface = GenericInputAutomationAction()
-        return GenericInputAutomationWorker(inputAutomationActionInterface, genericProfile, NoMotionRectangleConstraints(), NoImageComparatorConstraints())
+        with java_monitor(self.lockObject):
+            genericProfile = (self.getConfigurationJPanel()).getSelectedGenericProfile()
+            inputAutomationActionInterface = GenericInputAutomationAction()
+            return GenericInputAutomationWorker(inputAutomationActionInterface, genericProfile, NoMotionRectangleConstraints(), NoImageComparatorConstraints())
 # from org.allbinary.input.automation.module.InputAutomationActionInterface import InputAutomationActionInterface
 # from org.allbinary.input.automation.module.InputAutomationModuleData import InputAutomationModuleData
 # from org.allbinary.input.automation.module.generic.configuration.GenericModuleConfigurationJPanel import GenericModuleConfigurationJPanel
@@ -58,6 +64,7 @@ class GenericModuleFactory(AbstractInputAutomationFactory):
 # from org.allbinary.input.automation.module.generic.constraints.NoImageComparatorConstraints import NoImageComparatorConstraints
 # from org.allbinary.input.automation.module.generic.constraints.NoMotionRectangleConstraints import NoMotionRectangleConstraints
 # from org.allbinary.thread.RunnableInterface import RunnableInterface
+# from org.allbinary.thread.SynchObject import SynchObject
 
 
 def _GenericModuleFactory_NAME():

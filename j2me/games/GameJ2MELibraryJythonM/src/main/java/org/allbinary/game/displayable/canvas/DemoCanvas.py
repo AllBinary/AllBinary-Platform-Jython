@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaThread import JavaThread
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
@@ -405,26 +406,20 @@ class DemoCanvas(object):
     
 
     def pause(self):
-        with self._lock:
-            return DemoCanvas.__dict__["_pause_unlocked"].__get__(self, DemoCanvas)()
-
-    def _pause_unlocked(self):
         from ab.org.allbinary.game.displayable.canvas.NullWaitGameRunnable import NullWaitGameRunnable
-        self.close()
-        self.setPaused(True)
-        self.gameRunnable = NullWaitGameRunnable.getInstance()
-        self.gameCanvas.pause()
+        with java_monitor(self.lockObject):
+            self.close()
+            self.setPaused(True)
+            self.gameRunnable = NullWaitGameRunnable.getInstance()
+            self.gameCanvas.pause()
     
 
     def unPause(self):
-        with self._lock:
-            return DemoCanvas.__dict__["_unPause_unlocked"].__get__(self, DemoCanvas)()
-
-    def _unPause_unlocked(self):
-        self.open()
-        self.gameCanvas.unPause()
-        self.gameRunnable = self.gameCanvas.gameRunnable
-        self.setPaused(False)
+        with java_monitor(self.lockObject):
+            self.open()
+            self.gameCanvas.unPause()
+            self.gameRunnable = self.gameCanvas.gameRunnable
+            self.setPaused(False)
     
 
     def isPausable(self):
@@ -488,11 +483,8 @@ class DemoCanvas(object):
     
 
     def processGameOver(self):
-        with self._lock:
-            return DemoCanvas.__dict__["_processGameOver_unlocked"].__get__(self, DemoCanvas)()
-
-    def _processGameOver_unlocked(self):
-        self.logUtil.putF("Not Implemented since not a game", self, "setGameOver")
+        with java_monitor(self.lockObject):
+            self.logUtil.putF("Not Implemented since not a game", self, "setGameOver")
     
 
     def demoStateChange(self):

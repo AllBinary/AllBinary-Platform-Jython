@@ -47,7 +47,7 @@ class OpenGLGLUUtils(object):
         implementation = OpenGLGLUUtils.__dict__.get("texImage2D_j" + unicode(len(args)))
         if implementation is not None: return implementation.__get__(self, OpenGLGLUUtils)(*args)
         return super(OpenGLGLUUtils, self).texImage2D(*args)
-# from java.nio.ByteBuffer import ByteBuffer
+from java.nio import ByteBuffer
 # from javax.microedition.khronos.opengles.GL10 import GL10
 # from org.allbinary.graphics.OpenGLBitmap import OpenGLBitmap
 # from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage

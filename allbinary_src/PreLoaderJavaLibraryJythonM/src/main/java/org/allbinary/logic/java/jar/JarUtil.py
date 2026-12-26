@@ -61,7 +61,7 @@ class JarUtil(object):
                     break
         except OSError as ex:
             print(java_str(ex), file=__import__("sys").stderr)
-            traceback.print_exception(ex)
+            (lambda _jt: traceback.print_exception(type(_jt), _jt, None))(ex)
     
 
     # throws Exception

@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
@@ -34,6 +35,8 @@ class AbPathUtilOld(object):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.logic.io.file.FilePathData import FilePathData
         from ab.org.allbinary.logic.io.path.AbPathData import AbPathData
+        from ab.org.allbinary.thread.SynchObject import SynchObject
+        self.lockObject = SynchObject()
         self.logUtil = LogUtil.getInstance()
         self.abPathData = AbPathData.getInstance()
         self.filePathData = FilePathData.getInstance()
@@ -185,44 +188,36 @@ class AbPathUtilOld(object):
 
     @java_hints(categoryPath="str")
     def getNameFromPath(self, categoryPath):
-        with self._lock:
-            return AbPathUtilOld.__dict__["_getNameFromPath_unlocked"].__get__(self, AbPathUtilOld)(categoryPath)
-
-    @java_hints(categoryPath="str")
-    def _getNameFromPath_unlocked(self, categoryPath):
-        endIndex = categoryPath.rfind(self.abPathData.SEPARATOR)
-        if endIndex < 0:
-            endIndex = categoryPath.rfind(self.filePathData.SEPARATORCHAR)
-        if endIndex < 0:
-            return categoryPath
-        if len(categoryPath) == (_jw if [_jw for _jw in (endIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
-            categoryName = java_substring(categoryPath, 0, endIndex)
-            return self.getNameFromPath(categoryName)
-        else:
-            categoryName = java_substring(categoryPath, (_jw if [_jw for _jw in (endIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
-            return categoryName
+        with java_monitor(self.lockObject):
+            endIndex = categoryPath.rfind(self.abPathData.SEPARATOR)
+            if endIndex < 0:
+                endIndex = categoryPath.rfind(self.filePathData.SEPARATORCHAR)
+            if endIndex < 0:
+                return categoryPath
+            if len(categoryPath) == (_jw if [_jw for _jw in (endIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
+                categoryName = java_substring(categoryPath, 0, endIndex)
+                return self.getNameFromPath(categoryName)
+            else:
+                categoryName = java_substring(categoryPath, (_jw if [_jw for _jw in (endIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                return categoryName
     
 
     # throws Exception
     @java_hints(categoryPath="str")
     def removeNameFromPath(self, categoryPath):
-        with self._lock:
-            return AbPathUtilOld.__dict__["_removeNameFromPath_unlocked"].__get__(self, AbPathUtilOld)(categoryPath)
-
-    @java_hints(categoryPath="str")
-    def _removeNameFromPath_unlocked(self, categoryPath):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
-        endIndex = categoryPath.rfind(self.abPathData.SEPARATOR)
-        if endIndex < 0:
-            endIndex = categoryPath.rfind(self.filePathData.SEPARATORCHAR)
-        if endIndex < 0:
-            return AbPath.createAbPath()
-        if len(categoryPath) == (_jw if [_jw for _jw in (endIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
-            return self.removeNameFromPath(java_substring(categoryPath, 0, (_jw if [_jw for _jw in (endIndex - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
-        else:
-            categoryName = java_substring(categoryPath, 0, endIndex)
-            return AbPath(categoryName, StringUtil.getInstance().EMPTY_STRING)
+        with java_monitor(self.lockObject):
+            endIndex = categoryPath.rfind(self.abPathData.SEPARATOR)
+            if endIndex < 0:
+                endIndex = categoryPath.rfind(self.filePathData.SEPARATORCHAR)
+            if endIndex < 0:
+                return AbPath.createAbPath()
+            if len(categoryPath) == (_jw if [_jw for _jw in (endIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
+                return self.removeNameFromPath(java_substring(categoryPath, 0, (_jw if [_jw for _jw in (endIndex - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+            else:
+                categoryName = java_substring(categoryPath, 0, endIndex)
+                return AbPath(categoryName, StringUtil.getInstance().EMPTY_STRING)
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil
 # from org.allbinary.logic.io.file.FilePathData import FilePathData
 # from org.allbinary.logic.io.path.AbFilePath import AbFilePath
@@ -232,6 +227,7 @@ class AbPathUtilOld(object):
 # from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+# from org.allbinary.thread.SynchObject import SynchObject
 
 
 def _AbPathUtilOld_instance():

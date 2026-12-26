@@ -448,30 +448,24 @@ class AllBinaryGameCanvas(object):
     
 
     def pause(self):
-        with self._lock:
-            return AllBinaryGameCanvas.__dict__["_pause_unlocked"].__get__(self, AllBinaryGameCanvas)()
-
-    def _pause_unlocked(self):
         from ab.org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        self.gameBehavior.pause(self)
-        self.closeMenu()
-        java_super_call(super(AllBinaryGameCanvas, self), "pause")
-        self.touchButtonFactory.toggle(java_predicate(self, "isPaused"), BasicArrayListUtil.getInstance().getImmutableInstance())
-        self.tsUtil.gc()
+        with java_monitor(self.lockObject):
+            self.gameBehavior.pause(self)
+            self.closeMenu()
+            java_super_call(super(AllBinaryGameCanvas, self), "pause")
+            self.touchButtonFactory.toggle(java_predicate(self, "isPaused"), BasicArrayListUtil.getInstance().getImmutableInstance())
+            self.tsUtil.gc()
     
 
     def unPause(self):
-        with self._lock:
-            return AllBinaryGameCanvas.__dict__["_unPause_unlocked"].__get__(self, AllBinaryGameCanvas)()
-
-    def _unPause_unlocked(self):
         from ab.org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        self.logUtil.putF(self.commonStrings.START, self, self.gameStrings.UNPAUSE)
-        self.closeMenu()
-        self.tsUtil.gc()
-        java_super_call(super(AllBinaryGameCanvas, self), "unPause")
-        self.touchButtonFactory.toggle(java_predicate(self, "isPaused"), BasicArrayListUtil.getInstance().getImmutableInstance())
-        self.gameBehavior.unPause(self)
+        with java_monitor(self.lockObject):
+            self.logUtil.putF(self.commonStrings.START, self, self.gameStrings.UNPAUSE)
+            self.closeMenu()
+            self.tsUtil.gc()
+            java_super_call(super(AllBinaryGameCanvas, self), "unPause")
+            self.touchButtonFactory.toggle(java_predicate(self, "isPaused"), BasicArrayListUtil.getInstance().getImmutableInstance())
+            self.gameBehavior.unPause(self)
     
 
     def isPausable(self):
@@ -613,11 +607,6 @@ class AllBinaryGameCanvas(object):
     # throws Exception
     @java_hints(abeClientInformation="AbeClientInformationInterface")
     def initConfigurable(self, abeClientInformation):
-        with self._lock:
-            return AllBinaryGameCanvas.__dict__["_initConfigurable_unlocked"].__get__(self, AllBinaryGameCanvas)(abeClientInformation)
-
-    @java_hints(abeClientInformation="AbeClientInformationInterface")
-    def _initConfigurable_unlocked(self, abeClientInformation):
         from ab.org.allbinary.game.configuration.event.ChangedGameFeatureListener import ChangedGameFeatureListener
         from ab.org.allbinary.game.configuration.feature.Features import Features
         from ab.org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
@@ -628,23 +617,24 @@ class AllBinaryGameCanvas(object):
         from ab.org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        progressCanvas = ProgressCanvasFactory.getInstance()
-        progressCanvas.addNormalPortion(50, "Setting Configurables")
-        GameInitializationUtil.getInstance().initGame(abeClientInformation, self, self.gameInitializationInterfaceFactoryInterface)
-        gameFeatureFactory = GameFeatureFactory.getInstance()
-        changedGameFeatureListener = ChangedGameFeatureListener.getInstance()
-        if changedGameFeatureListener.isChangedFeature(gameFeatureFactory.SOUND):
-            features = Features.getInstance()
-            self.logUtil.putF(unicode(StringMaker().append("Sound Changing To: ").appendboolean(features.isFeature(gameFeatureFactory.SOUND))), self, "initConfigurable")
-            self.mediaInit()
-            changedGameFeatureListener.remove(gameFeatureFactory.SOUND)
-        sensorFeatureFactory = SensorFeatureFactory.getInstance()
-        if changedGameFeatureListener.isChangedFeature(sensorFeatureFactory.ORIENTATION_SENSORS) or changedGameFeatureListener.isChangedFeature(sensorFeatureFactory.NO_ORIENTATION) or changedGameFeatureListener.isChangedFeature(sensorFeatureFactory.SIMULATED_ORIENTATION_SENSORS):
-            changedGameFeatureListener.remove(sensorFeatureFactory.NO_ORIENTATION)
-            changedGameFeatureListener.remove(sensorFeatureFactory.ORIENTATION_SENSORS)
-            changedGameFeatureListener.remove(sensorFeatureFactory.SIMULATED_ORIENTATION_SENSORS)
-        resourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
-        self.loadResourceLoadingLevel(resourceLoadingLevelFactory.LOAD_GAME)
+        with java_monitor(self.lockObject):
+            progressCanvas = ProgressCanvasFactory.getInstance()
+            progressCanvas.addNormalPortion(50, "Setting Configurables")
+            GameInitializationUtil.getInstance().initGame(abeClientInformation, self, self.gameInitializationInterfaceFactoryInterface)
+            gameFeatureFactory = GameFeatureFactory.getInstance()
+            changedGameFeatureListener = ChangedGameFeatureListener.getInstance()
+            if changedGameFeatureListener.isChangedFeature(gameFeatureFactory.SOUND):
+                features = Features.getInstance()
+                self.logUtil.putF(unicode(StringMaker().append("Sound Changing To: ").appendboolean(features.isFeature(gameFeatureFactory.SOUND))), self, "initConfigurable")
+                self.mediaInit()
+                changedGameFeatureListener.remove(gameFeatureFactory.SOUND)
+            sensorFeatureFactory = SensorFeatureFactory.getInstance()
+            if changedGameFeatureListener.isChangedFeature(sensorFeatureFactory.ORIENTATION_SENSORS) or changedGameFeatureListener.isChangedFeature(sensorFeatureFactory.NO_ORIENTATION) or changedGameFeatureListener.isChangedFeature(sensorFeatureFactory.SIMULATED_ORIENTATION_SENSORS):
+                changedGameFeatureListener.remove(sensorFeatureFactory.NO_ORIENTATION)
+                changedGameFeatureListener.remove(sensorFeatureFactory.ORIENTATION_SENSORS)
+                changedGameFeatureListener.remove(sensorFeatureFactory.SIMULATED_ORIENTATION_SENSORS)
+            resourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
+            self.loadResourceLoadingLevel(resourceLoadingLevelFactory.LOAD_GAME)
     
 
     # throws Exception
@@ -799,21 +789,14 @@ class AllBinaryGameCanvas(object):
     
 
     def isGameOver(self):
-        with self._lock:
-            return AllBinaryGameCanvas.__dict__["_isGameOver_unlocked"].__get__(self, AllBinaryGameCanvas)()
-
-    def _isGameOver_unlocked(self):
-        return self.gameOver
+        with java_monitor(self.lockObject):
+            return self.gameOver
     
 
     @java_hints(gameOver="bool")
     def setGameOver(self, gameOver):
-        with self._lock:
-            return AllBinaryGameCanvas.__dict__["_setGameOver_unlocked"].__get__(self, AllBinaryGameCanvas)(gameOver)
-
-    @java_hints(gameOver="bool")
-    def _setGameOver_unlocked(self, gameOver):
-        self.gameOver = gameOver
+        with java_monitor(self.lockObject):
+            self.gameOver = gameOver
     
 
     # throws Exception
@@ -1207,8 +1190,8 @@ class AllBinaryGameCanvas(object):
     
 
     def notifyDonePainting(self):
-        with java_monitor(self):
-            self.threadObjectUtil.notifyObject(self)
+        with java_monitor(self.lockObject):
+            self.threadObjectUtil.notifyObject(self.lockObject)
     
 
     # throws Exception

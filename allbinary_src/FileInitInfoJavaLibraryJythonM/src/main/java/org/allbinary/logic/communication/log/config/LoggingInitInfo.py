@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
@@ -25,6 +26,7 @@ from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
 class LoggingInitInfo(object):
+    CLASS_LOCK_OBJECT = None
     INITFILENAME = "logConfig.xml"
     PACKAGE = None
     logConfigInfoList = None
@@ -39,46 +41,33 @@ class LoggingInitInfo(object):
     # throws Exception
     @staticmethod
     def getDoc():
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._getDoc_unlocked()
-
-    @staticmethod
-    def _getDoc_unlocked():
         from ab.org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
         from ab.org.allbinary.globals.URLGLOBALS import URLGLOBALS
         from ab.org.allbinary.logic.io.AbFileLocalInputStream import AbFileLocalInputStream
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.w3c.dom.Document import Document
-        path = (_js if [_js for _js in (URLGLOBALS.getWebappPath(),)][0] is not None else "null") + (LoggingInitInfo.PACKAGE if LoggingInitInfo.PACKAGE is not None else "null")
-        FILEABPATH = AbPath(path, LoggingInitInfo.INITFILENAME)
-        file = AbFile.createAbFileFromAbPath(FILEABPATH)
-        document = getattr(DomDocumentHelper, "create_j1_1", DomDocumentHelper.create)(AbFileLocalInputStream(file))
-        return document
+        with java_monitor(LoggingInitInfo.CLASS_LOCK_OBJECT):
+            path = (_js if [_js for _js in (URLGLOBALS.getWebappPath(),)][0] is not None else "null") + (LoggingInitInfo.PACKAGE if LoggingInitInfo.PACKAGE is not None else "null")
+            FILEABPATH = AbPath(path, LoggingInitInfo.INITFILENAME)
+            file = AbFile.createAbFileFromAbPath(FILEABPATH)
+            document = getattr(DomDocumentHelper, "create_j1_1", DomDocumentHelper.create)(AbFileLocalInputStream(file))
+            return document
     
 
     # throws Exception
     @staticmethod
     def write():
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._write_unlocked()
-
-    @staticmethod
-    def _write_unlocked():
-        try:
-            LoggingInitInfo.hasRead = False
-        except Exception as e:
-            raise e
+        with java_monitor(LoggingInitInfo.CLASS_LOCK_OBJECT):
+            try:
+                LoggingInitInfo.hasRead = False
+            except Exception as e:
+                raise e
     
 
     # throws Exception
     @staticmethod
     def read():
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._read_unlocked()
-
-    @staticmethod
-    def _read_unlocked():
         from ab.org.allbinary.logic.communication.log.config.LogConfigsData import LogConfigsData
         from ab.org.allbinary.logic.communication.log.config.LogConfigData import LogConfigData
         from ab.org.allbinary.logic.communication.log.config.LogConfig import LogConfig
@@ -88,46 +77,38 @@ class LoggingInitInfo(object):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
         from ab.org.w3c.dom.NodeList import NodeList
-        try:
-            document = LoggingInitInfo.getDoc()
-            logConfigsNodeList = document.getElementsByTagName(LogConfigsData.getInstance().NAME)
-            logConfigsNode = logConfigsNodeList.item(0)
-            logConfigNodeVector = DomSearchHelper.getAllNodes(LogConfigData.getInstance().NAME, logConfigsNode.getChildNodes())
-            LoggingInitInfo.logConfigInfoList = BasicArrayListD()
-            size = logConfigNodeVector.size()
-            for i in range(0, size):
-                node = logConfigNodeVector.get(i)
-                logConfigInfo = LogConfig(node)
-                LoggingInitInfo.logConfigInfoList.add(logConfigInfo)
-        except Exception as e:
-            raise e
+        with java_monitor(LoggingInitInfo.CLASS_LOCK_OBJECT):
+            try:
+                document = LoggingInitInfo.getDoc()
+                logConfigsNodeList = document.getElementsByTagName(LogConfigsData.getInstance().NAME)
+                logConfigsNode = logConfigsNodeList.item(0)
+                logConfigNodeVector = DomSearchHelper.getAllNodes(LogConfigData.getInstance().NAME, logConfigsNode.getChildNodes())
+                LoggingInitInfo.logConfigInfoList = BasicArrayListD()
+                size = logConfigNodeVector.size()
+                for i in range(0, size):
+                    node = logConfigNodeVector.get(i)
+                    logConfigInfo = LogConfig(node)
+                    LoggingInitInfo.logConfigInfoList.add(logConfigInfo)
+            except Exception as e:
+                raise e
     
 
     @staticmethod
     @java_hints(value="bool")
     def setHasRead(value):
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._setHasRead_unlocked(value)
-
-    @staticmethod
-    @java_hints(value="bool")
-    def _setHasRead_unlocked(value):
-        LoggingInitInfo.hasRead = value
+        with java_monitor(LoggingInitInfo.CLASS_LOCK_OBJECT):
+            LoggingInitInfo.hasRead = value
     
 
     # throws Exception
     @staticmethod
     def updateIfNeeded():
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._updateIfNeeded_unlocked()
-
-    @staticmethod
-    def _updateIfNeeded_unlocked():
-        if not (LoggingInitInfo.hasRead):
-            LoggingInitInfo.read()
-            LoggingInitInfo.hasRead = True
-            if LoggingInitInfo.logConfigInfoList is None:
-                raise Exception("Read Failed")
+        with java_monitor(LoggingInitInfo.CLASS_LOCK_OBJECT):
+            if not (LoggingInitInfo.hasRead):
+                LoggingInitInfo.read()
+                LoggingInitInfo.hasRead = True
+                if LoggingInitInfo.logConfigInfoList is None:
+                    raise Exception("Read Failed")
     
 
     def isValid(self):
@@ -140,14 +121,9 @@ class LoggingInitInfo(object):
     @staticmethod
     @java_hints(logConfigInfoVector="BasicArrayList")
     def set(logConfigInfoVector):
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._set_unlocked(logConfigInfoVector)
-
-    @staticmethod
-    @java_hints(logConfigInfoVector="BasicArrayList")
-    def _set_unlocked(logConfigInfoVector):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
-        LoggingInitInfo.logConfigInfoList = logConfigInfoVector
+        with java_monitor(LoggingInitInfo.CLASS_LOCK_OBJECT):
+            LoggingInitInfo.logConfigInfoList = logConfigInfoVector
     
 
     # throws Exception
@@ -220,6 +196,11 @@ class LoggingInitInfo(object):
 # from org.w3c.dom.Node import Node
 # from org.w3c.dom.NodeList import NodeList
 
+
+def _LoggingInitInfo_CLASS_LOCK_OBJECT():
+    return object()
+
+lazy_static(LoggingInitInfo, "CLASS_LOCK_OBJECT", _LoggingInitInfo_CLASS_LOCK_OBJECT)
 
 def _LoggingInitInfo_PACKAGE():
     from ab.org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS

@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
@@ -25,6 +26,7 @@ from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
 class InstallerInfo(object):
+    CLASS_LOCK_OBJECT = None
     instance = None
     INITFILENAME = "installerdata.dat"
     PACKAGE = None
@@ -35,6 +37,7 @@ class InstallerInfo(object):
 
     def _init_fields(self):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.lockObject = object()
         self.logUtil = LogUtil.getInstance()
     
 
@@ -44,10 +47,6 @@ class InstallerInfo(object):
 
     # throws Exception
     def write(self):
-        with self._lock:
-            return InstallerInfo.__dict__["_write_unlocked"].__get__(self, InstallerInfo)()
-
-    def _write_unlocked(self):
         from ab.org.allbinary.globals.URLGLOBALS import URLGLOBALS
         from ab.org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
         from ab.org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
@@ -57,28 +56,25 @@ class InstallerInfo(object):
         from ab.org.allbinary.logic.system.security.crypt.WeakCrypt import WeakCrypt
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        FILEABPATH = AbPath((_js if [_js for _js in (URLGLOBALS.getMainPath(),)][0] is not None else "null") + (InstallerInfo.PACKAGE if InstallerInfo.PACKAGE is not None else "null"), InstallerInfo.INITFILENAME)
-        try:
-            newFile = AbFile.createAbFileFromAbPath(FILEABPATH)
-            newFile.createNewFile()
-            dataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(newFile)
-            cryptedUserName = java_get_bytes(WeakCrypt(1).encrypt(self.getUserName()))
-            cryptedPassword = java_get_bytes(WeakCrypt(2).encrypt(self.getPassword()))
-            dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedUserName))
-            dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedPassword))
-            InstallerInfo.hasRead = False
-        except Exception as e:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
-                self.logUtil.putF("Failed", self, "write")
-            raise e
+        with java_monitor(self.lockObject):
+            FILEABPATH = AbPath((_js if [_js for _js in (URLGLOBALS.getMainPath(),)][0] is not None else "null") + (InstallerInfo.PACKAGE if InstallerInfo.PACKAGE is not None else "null"), InstallerInfo.INITFILENAME)
+            try:
+                newFile = AbFile.createAbFileFromAbPath(FILEABPATH)
+                newFile.createNewFile()
+                dataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(newFile)
+                cryptedUserName = java_get_bytes(WeakCrypt(1).encrypt(self.getUserName()))
+                cryptedPassword = java_get_bytes(WeakCrypt(2).encrypt(self.getPassword()))
+                dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedUserName))
+                dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedPassword))
+                InstallerInfo.hasRead = False
+            except Exception as e:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
+                    self.logUtil.putF("Failed", self, "write")
+                raise e
     
 
     # throws Exception
     def read(self):
-        with self._lock:
-            return InstallerInfo.__dict__["_read_unlocked"].__get__(self, InstallerInfo)()
-
-    def _read_unlocked(self):
         from ab.org.allbinary.globals.URLGLOBALS import URLGLOBALS
         from ab.org.allbinary.logic.io.AbDataInputStream import AbDataInputStream
         from ab.org.allbinary.logic.io.AbFileLocalInputStream import AbFileLocalInputStream
@@ -88,34 +84,30 @@ class InstallerInfo(object):
         from ab.org.allbinary.logic.system.security.crypt.WeakCrypt import WeakCrypt
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        FILEABPATH = AbPath((_js if [_js for _js in (URLGLOBALS.getMainPath(),)][0] is not None else "null") + (InstallerInfo.PACKAGE if InstallerInfo.PACKAGE is not None else "null"), InstallerInfo.INITFILENAME)
-        try:
-            file = AbFile.createAbFileFromAbPath(FILEABPATH)
-            if java_predicate(file, "isFile"):
-                iFile = AbFileLocalInputStream(file)
-                iData = AbDataInputStream(iFile)
-                decryptedUserName = java_new_string(DatabaseEncoder.decode(iData.readUTF()))
-                decryptedPassword = java_new_string(DatabaseEncoder.decode(iData.readUTF()))
-                self.setUserName(WeakCrypt(1).decrypt(decryptedUserName))
-                self.setPassword(WeakCrypt(2).decrypt(decryptedPassword))
-            else:
-                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
-                    self.logUtil.putF("Not a File - Failed Loading: " + (_js if [_js for _js in (unicode(FILEABPATH),)][0] is not None else "null"), self, "read")
-        except Exception as e:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
-                self.logUtil.putF("Failed", self, "read")
+        with java_monitor(self.lockObject):
+            FILEABPATH = AbPath((_js if [_js for _js in (URLGLOBALS.getMainPath(),)][0] is not None else "null") + (InstallerInfo.PACKAGE if InstallerInfo.PACKAGE is not None else "null"), InstallerInfo.INITFILENAME)
+            try:
+                file = AbFile.createAbFileFromAbPath(FILEABPATH)
+                if java_predicate(file, "isFile"):
+                    iFile = AbFileLocalInputStream(file)
+                    iData = AbDataInputStream(iFile)
+                    decryptedUserName = java_new_string(DatabaseEncoder.decode(iData.readUTF()))
+                    decryptedPassword = java_new_string(DatabaseEncoder.decode(iData.readUTF()))
+                    self.setUserName(WeakCrypt(1).decrypt(decryptedUserName))
+                    self.setPassword(WeakCrypt(2).decrypt(decryptedPassword))
+                else:
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
+                        self.logUtil.putF("Not a File - Failed Loading: " + (_js if [_js for _js in (unicode(FILEABPATH),)][0] is not None else "null"), self, "read")
+            except Exception as e:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
+                    self.logUtil.putF("Failed", self, "read")
     
 
     @staticmethod
     @java_hints(value="bool")
     def setHasRead(value):
-        with InstallerInfo._lock:
-            return InstallerInfo._setHasRead_unlocked(value)
-
-    @staticmethod
-    @java_hints(value="bool")
-    def _setHasRead_unlocked(value):
-        InstallerInfo.hasRead = value
+        with java_monitor(InstallerInfo.CLASS_LOCK_OBJECT):
+            InstallerInfo.hasRead = value
     
 
     @java_hints(userName="str")
@@ -130,18 +122,15 @@ class InstallerInfo(object):
 
     # throws Exception
     def updateIfNeeded(self):
-        with self._lock:
-            return InstallerInfo.__dict__["_updateIfNeeded_unlocked"].__get__(self, InstallerInfo)()
-
-    def _updateIfNeeded_unlocked(self):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        if not (InstallerInfo.hasRead):
-            InstallerInfo.hasRead = True
-            self.read()
-            if InstallerInfo.userName is None or InstallerInfo.password is None:
-                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
-                    self.logUtil.putF("Failed", self, "updateIfNeeded")
+        with java_monitor(self.lockObject):
+            if not (InstallerInfo.hasRead):
+                InstallerInfo.hasRead = True
+                self.read()
+                if InstallerInfo.userName is None or InstallerInfo.password is None:
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
+                        self.logUtil.putF("Failed", self, "updateIfNeeded")
     
 
     # throws Exception
@@ -178,6 +167,11 @@ class InstallerInfo(object):
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
 
+
+def _InstallerInfo_CLASS_LOCK_OBJECT():
+    return object()
+
+lazy_static(InstallerInfo, "CLASS_LOCK_OBJECT", _InstallerInfo_CLASS_LOCK_OBJECT)
 
 def _InstallerInfo_instance():
     return InstallerInfo()

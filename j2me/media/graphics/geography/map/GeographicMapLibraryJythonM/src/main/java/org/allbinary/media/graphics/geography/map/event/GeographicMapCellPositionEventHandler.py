@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
@@ -86,34 +87,30 @@ class GeographicMapCellPositionEventHandler(BasicEventHandler):
     # throws Exception
     @java_hints(eventObject="AllBinaryEventObject")
     def fireRemoveEvent(self, eventObject):
-        with self._lock:
-            return GeographicMapCellPositionEventHandler.__dict__["_fireRemoveEvent_unlocked"].__get__(self, GeographicMapCellPositionEventHandler)(eventObject)
-
-    @java_hints(eventObject="AllBinaryEventObject")
-    def _fireRemoveEvent_unlocked(self, eventObject):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.game.layer.geographic.map.MiniMapLayer import MiniMapLayer
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
         from ab.org.allbinary.logic.util.event.EventStrings import EventStrings
-        list_ = self.eventListenerInterfaceList
-        index = self.list_.size()
-        while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
-            try:
-                miniMapLayer = self.list_.get(index)
-                miniMapLayer.onRemoveGeographicMapCellPositionEvent(eventObject)
-            except Exception as e:
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
-        eventListenerInterface = None
-        geographicMapCellPositionEventListenerInterface = None
-        size = list_.size()
-        for index in range(0, size):
-            try:
-                eventListenerInterface = list_.get(index)
-                geographicMapCellPositionEventListenerInterface = (eventListenerInterface)
-                geographicMapCellPositionEventListenerInterface.onRemoveGeographicMapCellPositionEvent(eventObject)
-            except Exception as e:
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
+        with java_monitor(self.lockObject):
+            list_ = self.eventListenerInterfaceList
+            index = self.list_.size()
+            while [index for index in (index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647),)][0] >= 0:
+                try:
+                    miniMapLayer = self.list_.get(index)
+                    miniMapLayer.onRemoveGeographicMapCellPositionEvent(eventObject)
+                except Exception as e:
+                    self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
+            eventListenerInterface = None
+            geographicMapCellPositionEventListenerInterface = None
+            size = list_.size()
+            for index in range(0, size):
+                try:
+                    eventListenerInterface = list_.get(index)
+                    geographicMapCellPositionEventListenerInterface = (eventListenerInterface)
+                    geographicMapCellPositionEventListenerInterface.onRemoveGeographicMapCellPositionEvent(eventObject)
+                except Exception as e:
+                    self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
     
 
     # throws Exception

@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
@@ -80,40 +81,34 @@ class DemoGameMidlet(GameMidlet):
 
     # throws Exception
     def setDemo(self):
-        with self._lock:
-            return DemoGameMidlet.__dict__["_setDemo_unlocked"].__get__(self, DemoGameMidlet)()
-
-    def _setDemo_unlocked(self):
         from ab.org.allbinary.game.midlet.DemoRunnable import DemoRunnable
         from ab.org.allbinary.graphics.canvas.transition.progress.ProgressCanvas import ProgressCanvas
         from ab.org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
         from ab.org.allbinary.thread.PrimaryThreadPool import PrimaryThreadPool
-        self.logUtil.putF(self.commonStrings.START, self, "setDemo")
-        progressCanvas = ProgressCanvasFactory.getInstance()
-        progressCanvas.start()
-        PrimaryThreadPool.getInstance().runTask(DemoRunnable(self))
+        with java_monitor(self.lockObject):
+            self.logUtil.putF(self.commonStrings.START, self, "setDemo")
+            progressCanvas = ProgressCanvasFactory.getInstance()
+            progressCanvas.start()
+            PrimaryThreadPool.getInstance().runTask(DemoRunnable(self))
     
 
     # throws Exception
     def createGame(self):
-        with self._lock:
-            return DemoGameMidlet.__dict__["_createGame_unlocked"].__get__(self, DemoGameMidlet)()
-
-    def _createGame_unlocked(self):
         from ab.org.allbinary.game.midlet.CreateGameRunnable import CreateGameRunnable
         from ab.org.allbinary.graphics.canvas.transition.progress.ProgressCanvas import ProgressCanvas
         from ab.org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
         from ab.org.allbinary.logic.StdUtil import StdUtil
         from ab.org.allbinary.thread.PrimaryThreadPool import PrimaryThreadPool
         from ab.org.allbinary.util.ABHashtable import ABHashtable
-        CREATE_GAME = "createGame"
-        self.logUtil.putF(self.commonStrings.START, self, CREATE_GAME)
-        progressCanvas = ProgressCanvasFactory.getInstance()
-        progressCanvas.start()
-        hashtable = self.getStartStateHashtable()
-        self.setStartStateHashtable(StdUtil.getInstance().NULL_TABLE)
-        PrimaryThreadPool.getInstance().runTask(CreateGameRunnable(self, hashtable))
-        self.logUtil.putF(self.commonStrings.END, self, CREATE_GAME)
+        with java_monitor(self.lockObject):
+            CREATE_GAME = "createGame"
+            self.logUtil.putF(self.commonStrings.START, self, CREATE_GAME)
+            progressCanvas = ProgressCanvasFactory.getInstance()
+            progressCanvas.start()
+            hashtable = self.getStartStateHashtable()
+            self.setStartStateHashtable(StdUtil.getInstance().NULL_TABLE)
+            PrimaryThreadPool.getInstance().runTask(CreateGameRunnable(self, hashtable))
+            self.logUtil.putF(self.commonStrings.END, self, CREATE_GAME)
     
 
     def isReady(self):

@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
@@ -31,6 +32,7 @@ class AbSqlTableUtil(object):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         from ab.org.allbinary.string.CommonSeps import CommonSeps
         from ab.org.allbinary.string.CommonStrings import CommonStrings
+        self.lockObject = object()
         self.TABLE_LABEL = "Table: "
         self.stringUtil = StringUtil.getInstance()
         self.commonStrings = CommonStrings.getInstance()
@@ -48,30 +50,22 @@ class AbSqlTableUtil(object):
 
     @java_hints(abSqlTable="AbSqlTable")
     def backupTable(self, abSqlTable):
-        with self._lock:
-            return AbSqlTableUtil.__dict__["_backupTable_unlocked"].__get__(self, AbSqlTableUtil)(abSqlTable)
-
-    @java_hints(abSqlTable="AbSqlTable")
-    def _backupTable_unlocked(self, abSqlTable):
-        tableName = abSqlTable.getTableName()
-        return (self.TABLE_LABEL if self.TABLE_LABEL is not None else "null") + (tableName if tableName is not None else "null") + " Backup Failed"
+        with java_monitor(self.lockObject):
+            tableName = abSqlTable.getTableName()
+            return (self.TABLE_LABEL if self.TABLE_LABEL is not None else "null") + (tableName if tableName is not None else "null") + " Backup Failed"
     
 
     @java_hints(abSqlTable="AbSqlTable", portion="Portion")
     def restoreTable(self, abSqlTable, portion):
-        with self._lock:
-            return AbSqlTableUtil.__dict__["_restoreTable_unlocked"].__get__(self, AbSqlTableUtil)(abSqlTable, portion)
-
-    @java_hints(abSqlTable="AbSqlTable", portion="Portion")
-    def _restoreTable_unlocked(self, abSqlTable, portion):
         from ab.org.allbinary.business.installer.Portion import Portion
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
-        tableName = abSqlTable.getTableName()
-        stringBuffer = StringMaker()
-        stringBuffer.append(self.TABLE_LABEL)
-        stringBuffer.append(tableName)
-        stringBuffer.append(" Restoration Failed")
-        return unicode(stringBuffer)
+        with java_monitor(self.lockObject):
+            tableName = abSqlTable.getTableName()
+            stringBuffer = StringMaker()
+            stringBuffer.append(self.TABLE_LABEL)
+            stringBuffer.append(tableName)
+            stringBuffer.append(" Restoration Failed")
+            return unicode(stringBuffer)
 # from org.allbinary.business.installer.Portion import Portion
 # from org.allbinary.logic.string.StringMaker import StringMaker
 # from org.allbinary.logic.string.StringUtil import StringUtil

@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
@@ -63,46 +64,31 @@ class ImageComparisonWorker(object):
     
 
     def isRunning(self):
-        with self._lock:
-            return ImageComparisonWorker.__dict__["_isRunning_unlocked"].__get__(self, ImageComparisonWorker)()
-
-    def _isRunning_unlocked(self):
-        return self.running
+        with java_monitor(self.lockObject):
+            return self.running
     
 
     @java_hints(running="bool")
     def setRunning(self, running):
-        with self._lock:
-            return ImageComparisonWorker.__dict__["_setRunning_unlocked"].__get__(self, ImageComparisonWorker)(running)
-
-    @java_hints(running="bool")
-    def _setRunning_unlocked(self, running):
-        self.running = running
+        with java_monitor(self.lockObject):
+            self.running = running
     
 
     @java_hints(capturedImageWorkerResultsEvent="CapturedImageWorkerResultsEvent")
     def onCaptureEvent(self, capturedImageWorkerResultsEvent):
-        with self._lock:
-            return ImageComparisonWorker.__dict__["_onCaptureEvent_unlocked"].__get__(self, ImageComparisonWorker)(capturedImageWorkerResultsEvent)
-
-    @java_hints(capturedImageWorkerResultsEvent="CapturedImageWorkerResultsEvent")
-    def _onCaptureEvent_unlocked(self, capturedImageWorkerResultsEvent):
         from ab.org.allbinary.input.media.image.capture.CapturedImageWorkerResultsEvent import CapturedImageWorkerResultsEvent
-        self.bufferedImageVector.add(capturedImageWorkerResultsEvent)
-        if self.bufferedImageVector.size() > 1:
-            self.run()
+        with java_monitor(self.lockObject):
+            self.bufferedImageVector.add(capturedImageWorkerResultsEvent)
+            if self.bufferedImageVector.size() > 1:
+                self.run()
     
 
     @java_hints(allBinaryEventObject="AllBinaryEventObject")
     def onEvent(self, allBinaryEventObject):
-        with self._lock:
-            return ImageComparisonWorker.__dict__["_onEvent_unlocked"].__get__(self, ImageComparisonWorker)(allBinaryEventObject)
-
-    @java_hints(allBinaryEventObject="AllBinaryEventObject")
-    def _onEvent_unlocked(self, allBinaryEventObject):
         from ab.org.allbinary.input.media.image.capture.CapturedImageWorkerResultsEvent import CapturedImageWorkerResultsEvent
         from ab.org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        self.onCaptureEvent(allBinaryEventObject)
+        with java_monitor(self.lockObject):
+            self.onCaptureEvent(allBinaryEventObject)
     
 
     def run(self):

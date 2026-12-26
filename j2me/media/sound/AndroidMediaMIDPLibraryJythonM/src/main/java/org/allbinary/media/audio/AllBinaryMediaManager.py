@@ -17,13 +17,16 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
+from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
 #AndroidMediaMIDPLibrary
 class AllBinaryMediaManager(object):
+    CLASS_LOCK_OBJECT = None
     THIS = "AllBinaryMediaManagerAndroid"
     mostUsedTotal = 0
     _lock = threading.RLock()
@@ -144,14 +147,9 @@ class AllBinaryMediaManager(object):
     @staticmethod
     @java_hints(frequency="int", time="int", volume="int")
     def playTone(frequency, time, volume):
-        with AllBinaryMediaManager._lock:
-            return AllBinaryMediaManager._playTone_unlocked(frequency, time, volume)
-
-    @staticmethod
-    @java_hints(frequency="int", time="int", volume="int")
-    def _playTone_unlocked(frequency, time, volume):
         from ab.javax.microedition.media.MediaException import MediaException
-        raise MediaException("No Tone Player")
+        with java_monitor(AllBinaryMediaManager.CLASS_LOCK_OBJECT):
+            raise MediaException("No Tone Player")
     
 
     @staticmethod
@@ -169,5 +167,12 @@ class AllBinaryMediaManager(object):
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil
 # from org.allbinary.string.CommonLabels import CommonLabels
 # from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.thread.SynchObject import SynchObject
 
+
+def _AllBinaryMediaManager_CLASS_LOCK_OBJECT():
+    from ab.org.allbinary.thread.SynchObject import SynchObject
+    return SynchObject()
+
+lazy_static(AllBinaryMediaManager, "CLASS_LOCK_OBJECT", _AllBinaryMediaManager_CLASS_LOCK_OBJECT)
 

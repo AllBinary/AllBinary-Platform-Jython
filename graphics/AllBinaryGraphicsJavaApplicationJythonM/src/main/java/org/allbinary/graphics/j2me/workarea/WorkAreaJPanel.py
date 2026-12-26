@@ -18,6 +18,7 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import time
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
@@ -37,6 +38,7 @@ class WorkAreaJPanel(object):
     document = None
     _lock = threading.RLock()
     def _java_defaults(self):
+        vars(self).setdefault("lockObject", None)
         vars(self).setdefault("logUtil", None)
         vars(self).setdefault("canvasJPanelList", None)
         vars(self).setdefault("canvasHolderJPanel", None)
@@ -49,6 +51,7 @@ class WorkAreaJPanel(object):
 
     def _init_fields(self):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.lockObject = [None] * (0)
         self.logUtil = LogUtil.getInstance()
         if "canvasJPanelList" not in vars(self): self.canvasJPanelList = None
         if "canvasHolderJPanel" not in vars(self): self.canvasHolderJPanel = None
@@ -175,27 +178,18 @@ class WorkAreaJPanel(object):
     
 
     def play(self):
-        with self._lock:
-            return WorkAreaJPanel.__dict__["_play_unlocked"].__get__(self, WorkAreaJPanel)()
-
-    def _play_unlocked(self):
-        self.isPlaying_field = True
+        with java_monitor(self.lockObject):
+            self.isPlaying_field = True
     
 
     def stop(self):
-        with self._lock:
-            return WorkAreaJPanel.__dict__["_stop_unlocked"].__get__(self, WorkAreaJPanel)()
-
-    def _stop_unlocked(self):
-        self.isPlaying_field = False
+        with java_monitor(self.lockObject):
+            self.isPlaying_field = False
     
 
     def isPlaying(self):
-        with self._lock:
-            return WorkAreaJPanel.__dict__["_isPlaying_unlocked"].__get__(self, WorkAreaJPanel)()
-
-    def _isPlaying_unlocked(self):
-        return self.isPlaying_field
+        with java_monitor(self.lockObject):
+            return self.isPlaying_field
     
 
     def getName(self):
@@ -303,21 +297,17 @@ class WorkAreaJPanel(object):
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @java_hints(index="int")
     def select_j1_1(self, index):
-        with self._lock:
-            return WorkAreaJPanel.__dict__["_select_j1_1_unlocked"].__get__(self, WorkAreaJPanel)(index)
-
-    @java_hints(index="int")
-    def _select_j1_1_unlocked(self, index):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-        if index < self.canvasJPanelList.size():
-            canvasJPanel = self.canvasJPanelList.get(index)
-            if canvasJPanel is not None:
-                self.canvasHolderJPanel.removeAll()
-                self.canvasHolderJPanel.add(canvasJPanel)
-                self.selectedFrame = index
-                canvasJPanel.changed()
-                self.canvasHolderJPanel.repaint()
-                canvasJPanel.repaint()
+        with java_monitor(self.lockObject):
+            if index < self.canvasJPanelList.size():
+                canvasJPanel = self.canvasJPanelList.get(index)
+                if canvasJPanel is not None:
+                    self.canvasHolderJPanel.removeAll()
+                    self.canvasHolderJPanel.add(canvasJPanel)
+                    self.selectedFrame = index
+                    canvasJPanel.changed()
+                    self.canvasHolderJPanel.repaint()
+                    canvasJPanel.repaint()
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
@@ -365,7 +355,7 @@ class WorkAreaJPanel(object):
         self.innerJPanel = JPanel()
         self.setLayout(GridLayout(1, 1))
         _java_listener_owner = self
-        class _JavaListenerN73513(KeyAdapter):
+        class _JavaListenerN73642(KeyAdapter):
             
             
 
@@ -382,7 +372,7 @@ class WorkAreaJPanel(object):
             @java_hints(evt="KeyEvent")
             def keyReleased(self, evt):
                 (self if hasattr(self, "innerJPanelKeyReleased") else _java_listener_owner).innerJPanelKeyReleased(evt)
-        self.innerJPanel.addKeyListener(_JavaListenerN73513()
+        self.innerJPanel.addKeyListener(_JavaListenerN73642()
             )
         self.add(self.innerJPanel)
     

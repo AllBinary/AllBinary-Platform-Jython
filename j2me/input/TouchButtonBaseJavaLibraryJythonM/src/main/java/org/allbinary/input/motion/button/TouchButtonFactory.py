@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
@@ -28,6 +29,8 @@ class TouchButtonFactory(object):
 
     def _init_fields(self):
         from ab.org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+        from ab.org.allbinary.thread.SynchObject import SynchObject
+        self.lockObject = SynchObject()
         self.LIST = BasicArrayListUtil.getInstance().getImmutableInstance()
         self.list_ = self.LIST
         self.savedList = self.LIST
@@ -50,28 +53,24 @@ class TouchButtonFactory(object):
 
     @java_hints(save="bool", list_="BasicArrayList")
     def toggle(self, save, list_):
-        with self._lock:
-            return TouchButtonFactory.__dict__["_toggle_unlocked"].__get__(self, TouchButtonFactory)(save, list_)
-
-    @java_hints(save="bool", list_="BasicArrayList")
-    def _toggle_unlocked(self, save, list_):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        if list_ is not BasicArrayListUtil.getInstance().getImmutableInstance():
-            self.savedList = list_
-            if not (self.saved):
-                self.list_ = self.savedList
-        else:
-            if save:
+        with java_monitor(self.lockObject):
+            if list_ is not BasicArrayListUtil.getInstance().getImmutableInstance():
+                self.savedList = list_
                 if not (self.saved):
-                    self.saved = True
-                    self.savedList = self.list_
-                    self.list_ = self.LIST
-                else:
-                    pass
+                    self.list_ = self.savedList
             else:
-                self.list_ = self.savedList
-                self.saved = False
+                if save:
+                    if not (self.saved):
+                        self.saved = True
+                        self.savedList = self.list_
+                        self.list_ = self.LIST
+                    else:
+                        pass
+                else:
+                    self.list_ = self.savedList
+                    self.saved = False
     
 
     # throws Exception
@@ -88,6 +87,7 @@ class TouchButtonFactory(object):
         return self.list_
 # from org.allbinary.util.BasicArrayList import BasicArrayList
 # from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+# from org.allbinary.thread.SynchObject import SynchObject
 
 
 def _TouchButtonFactory_SINGLETON():

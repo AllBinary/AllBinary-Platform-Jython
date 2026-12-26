@@ -34,6 +34,7 @@ class ThreadPool(object):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         from ab.org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+        self.lockObject = object()
         self.logUtil = LogUtil.getInstance()
         self.commonStrings = CommonStrings.getInstance()
         self.NULL_RUNNABLE = NullRunnable.getInstance()
@@ -76,7 +77,7 @@ class ThreadPool(object):
 
     @java_hints(task="PriorityRunnable")
     def runTaskWithPriority(self, task):
-        with java_monitor(self):
+        with java_monitor(self.lockObject):
             if not (self.isAlive):
                 self.init()
             if task is not None:
@@ -93,48 +94,48 @@ class ThreadPool(object):
                 else:
                     index = self.taskQueue.indexOf(lowerPriorityRunnable)
                     self.taskQueue.addAt(index, task)
-                java_monitor(self).notify()
+                java_monitor(self.lockObject).notify()
     
 
     @java_hints(task="object")
     def runTask(self, task):
-        with java_monitor(self):
+        with java_monitor(self.lockObject):
             if not (self.isAlive):
                 self.init()
             if task is not None:
                 self.taskQueue.add(task)
-                java_monitor(self).notify()
+                java_monitor(self.lockObject).notify()
     
 
     # throws InterruptedException
     def getTask(self):
-        with java_monitor(self):
+        with java_monitor(self.lockObject):
             while self.taskQueue.size() == 0:
                 if not (self.isAlive):
                     return self.NULL_RUNNABLE
-                java_wait(self)
+                java_wait(self.lockObject)
             runnable = self.taskQueue.removeAt(0)
             return runnable
     
 
     def clear(self):
-        with java_monitor(self):
+        with java_monitor(self.lockObject):
             if self.isAlive:
                 self.taskQueue.clear()
     
 
     def close(self):
-        with java_monitor(self):
+        with java_monitor(self.lockObject):
             if self.isAlive:
                 self.isAlive = False
                 self.taskQueue.clear()
     
 
     def join(self):
-        with java_monitor(self):
+        with java_monitor(self.lockObject):
             self.isAlive = False
             self.taskQueue.clear()
-            java_monitor(self).notify_all()
+            java_monitor(self.lockObject).notify_all()
     
 
     def isBusy(self):

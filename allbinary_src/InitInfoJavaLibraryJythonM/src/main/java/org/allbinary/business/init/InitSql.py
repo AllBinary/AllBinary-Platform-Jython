@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
@@ -32,6 +33,7 @@ class InitSql(object):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         from ab.org.allbinary.string.CommonSeps import CommonSeps
         from ab.org.allbinary.string.CommonStrings import CommonStrings
+        self.lockObject = object()
         self.stringUtil = StringUtil.getInstance()
         self.commonSeps = CommonSeps.getInstance()
         self.sqlTypeStrings = SqlTypeStrings.getInstance()
@@ -160,49 +162,45 @@ class InitSql(object):
 
     @java_hints(key="str", value="str", updatedKeyValuePairs="HashMap")
     def updateWhere(self, key, value, updatedKeyValuePairs):
-        with self._lock:
-            return InitSql.__dict__["_updateWhere_unlocked"].__get__(self, InitSql)(key, value, updatedKeyValuePairs)
-
-    @java_hints(key="str", value="str", updatedKeyValuePairs="HashMap")
-    def _updateWhere_unlocked(self, key, value, updatedKeyValuePairs):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer = StringMaker()
-        stringBuffer.append(self.sqlStrings.UPDATE)
-        stringBuffer.append(self.tableName)
-        stringBuffer.append(self.sqlStrings.SET)
-        try:
-            columnArray = updatedKeyValuePairs.keySet().toArray()
-            size = len(columnArray)
-            for i in range(0, size):
-                columnName = unicode(columnArray[i])
-                stringBuffer.append(self.commonSeps.SPACE)
-                stringBuffer.append(columnName)
-                stringBuffer.append(self.EQUAL_QUOTE)
-                columnValue = updatedKeyValuePairs.get(columnName)
-                if columnValue is None:
-                    columnValue = self.stringUtil.EMPTY_STRING
-                else:
-                    pass
-                stringBuffer.append(self.getValue(columnValue))
+        with java_monitor(self.lockObject):
+            stringBuffer = StringMaker()
+            stringBuffer.append(self.sqlStrings.UPDATE)
+            stringBuffer.append(self.tableName)
+            stringBuffer.append(self.sqlStrings.SET)
+            try:
+                columnArray = updatedKeyValuePairs.keySet().toArray()
+                size = len(columnArray)
+                for i in range(0, size):
+                    columnName = unicode(columnArray[i])
+                    stringBuffer.append(self.commonSeps.SPACE)
+                    stringBuffer.append(columnName)
+                    stringBuffer.append(self.EQUAL_QUOTE)
+                    columnValue = updatedKeyValuePairs.get(columnName)
+                    if columnValue is None:
+                        columnValue = self.stringUtil.EMPTY_STRING
+                    else:
+                        pass
+                    stringBuffer.append(self.getValue(columnValue))
+                    stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
+                    if i < (_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
+                        stringBuffer.append(self.commonSeps.COMMA)
+                stringBuffer.append(self.sqlStrings.WHERE)
+                stringBuffer.append(key)
+                stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
+                stringBuffer.append(self.getValue(value))
                 stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-                if i < (_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
-                    stringBuffer.append(self.commonSeps.COMMA)
-            stringBuffer.append(self.sqlStrings.WHERE)
-            stringBuffer.append(key)
-            stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
-            stringBuffer.append(self.getValue(value))
-            stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-            sqlStatement = unicode(stringBuffer)
-            self.executeSQLStatement(sqlStatement)
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                PreLogUtil.put((self.SUCCESS_SQL_STATEMENT if self.SUCCESS_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self.INIT_SQL, self.METHOD_UPDATE_WHERE)
-        except Exception as e:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                PreLogUtil.putOE((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + java_str(stringBuffer), self.INIT_SQL, self.METHOD_UPDATE_WHERE, e)
+                sqlStatement = unicode(stringBuffer)
+                self.executeSQLStatement(sqlStatement)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                    PreLogUtil.put((self.SUCCESS_SQL_STATEMENT if self.SUCCESS_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self.INIT_SQL, self.METHOD_UPDATE_WHERE)
+            except Exception as e:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                    PreLogUtil.putOE((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + java_str(stringBuffer), self.INIT_SQL, self.METHOD_UPDATE_WHERE, e)
     
 
     @java_hints(values="BasicArrayList")
@@ -236,16 +234,12 @@ class InitSql(object):
 
     @java_hints(value="str")
     def getValue(self, value):
-        with self._lock:
-            return InitSql.__dict__["_getValue_unlocked"].__get__(self, InitSql)(value)
-
-    @java_hints(value="str")
-    def _getValue_unlocked(self, value):
         from ab.org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        if StringValidationUtil.getInstance().isEmpty(value):
-            return self.stringUtil.EMPTY_STRING
-        else:
-            return value
+        with java_monitor(self.lockObject):
+            if StringValidationUtil.getInstance().isEmpty(value):
+                return self.stringUtil.EMPTY_STRING
+            else:
+                return value
     
 
     # throws Exception, SQLException

@@ -364,8 +364,8 @@ class JOGL11(object):
         (getattr(self.gl11, "glVertexPointer_j4_2", self.gl11.glVertexPointer) if type(self.gl11).__name__ == "GL2" else self.gl11.glVertexPointer)(size, type_, stride, offset)
 # from com.jogamp.opengl.GL import GL
 # from com.jogamp.opengl.GL2 import GL2
-# from java.nio.Buffer import Buffer
-# from java.nio.FloatBuffer import FloatBuffer
-# from java.nio.IntBuffer import IntBuffer
+from java.nio import Buffer
+from java.nio import FloatBuffer
+from java.nio import IntBuffer
 
 

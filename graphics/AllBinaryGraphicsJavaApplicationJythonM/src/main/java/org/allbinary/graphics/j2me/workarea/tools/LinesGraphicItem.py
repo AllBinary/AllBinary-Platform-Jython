@@ -18,6 +18,7 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import math
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
@@ -41,6 +42,8 @@ class LinesGraphicItem(GraphicItemInterface):
         from ab.org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.string.CommonStrings import CommonStrings
+        from ab.org.allbinary.thread.SynchObject import SynchObject
+        self.lockObject = SynchObject()
         self.logUtil = LogUtil.getInstance()
         self.commonStrings = CommonStrings.getInstance()
         self.gameInputStrings = GameInputStrings.getInstance()
@@ -164,11 +167,6 @@ class LinesGraphicItem(GraphicItemInterface):
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @java_hints(pointNodes="NodeList")
     def addPoint_j1_1(self, pointNodes):
-        with self._lock:
-            return LinesGraphicItem.__dict__["_addPoint_j1_1_unlocked"].__get__(self, LinesGraphicItem)(pointNodes)
-
-    @java_hints(pointNodes="NodeList")
-    def _addPoint_j1_1_unlocked(self, pointNodes):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.dom.DomHelper import DomHelper
         from ab.org.allbinary.graphics.GPoint import GPoint
@@ -177,30 +175,27 @@ class LinesGraphicItem(GraphicItemInterface):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.w3c.dom.Node import Node
         from ab.org.w3c.dom.NodeList import NodeList
-        list_ = DomHelper.getInstance().getWithoutTextNodes(pointNodes)
-        xNode = DomHelper.getInstance().searchNodeList(PositionStrings.getInstance().X, list_)
-        xTextNode = xNode.getFirstChild()
-        xInteger = int(xTextNode.getNodeValue())
-        yNode = DomHelper.getInstance().searchNodeList(PositionStrings.getInstance().Y, list_)
-        yTextNode = yNode.getFirstChild()
-        yInteger = int(yTextNode.getNodeValue())
-        point = PointFactory.getInstance().createXY(int(xInteger), int(yInteger))
-        (getattr(self, "addPoint_j1_2", self.addPoint) if type(self).__name__ == "LinesGraphicItem" else self.addPoint)(point)
+        with java_monitor(self.lockObject):
+            list_ = DomHelper.getInstance().getWithoutTextNodes(pointNodes)
+            xNode = DomHelper.getInstance().searchNodeList(PositionStrings.getInstance().X, list_)
+            xTextNode = xNode.getFirstChild()
+            xInteger = int(xTextNode.getNodeValue())
+            yNode = DomHelper.getInstance().searchNodeList(PositionStrings.getInstance().Y, list_)
+            yTextNode = yNode.getFirstChild()
+            yInteger = int(yTextNode.getNodeValue())
+            point = PointFactory.getInstance().createXY(int(xInteger), int(yInteger))
+            (getattr(self, "addPoint_j1_2", self.addPoint) if type(self).__name__ == "LinesGraphicItem" else self.addPoint)(point)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @java_hints(point="GPoint")
     def addPoint_j1_2(self, point):
-        with self._lock:
-            return LinesGraphicItem.__dict__["_addPoint_j1_2_unlocked"].__get__(self, LinesGraphicItem)(point)
-
-    @java_hints(point="GPoint")
-    def _addPoint_j1_2_unlocked(self, point):
         from ab.org.allbinary.graphics.GPoint import GPoint
-        self.points.getPoints().add(point)
-        self.logUtil.putF(unicode(point), self, "addPoint")
-        self.pointTreeNodeVector.add(DefaultMutableTreeNode(unicode(point)))
-        self.treeNode.add(self.pointTreeNodeVector.get((_jw if [_jw for _jw in (self.pointTreeNodeVector.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+        with java_monitor(self.lockObject):
+            self.points.getPoints().add(point)
+            self.logUtil.putF(unicode(point), self, "addPoint")
+            self.pointTreeNodeVector.add(DefaultMutableTreeNode(unicode(point)))
+            self.treeNode.add(self.pointTreeNodeVector.get((_jw if [_jw for _jw in (self.pointTreeNodeVector.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
 
     def addPoint(self, *args):
         if len(args) == 1 and True and (args[0] is None or any(base.__name__ == "NodeList" for base in type(args[0]).__mro__)):
@@ -213,20 +208,17 @@ class LinesGraphicItem(GraphicItemInterface):
     
 
     def removePoint(self):
-        with self._lock:
-            return LinesGraphicItem.__dict__["_removePoint_unlocked"].__get__(self, LinesGraphicItem)()
-
-    def _removePoint_unlocked(self):
         from ab.org.allbinary.graphics.GPoint import GPoint
-        point = None
-        if self.points.getSize() > 0:
-            lastPoint = self.points.getSize() - 1
-            point = self.points.getPoints().removeAt(lastPoint)
-            index = (_jw if [_jw for _jw in (self.pointTreeNodeVector.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-            if index > 0:
-                self.treeNode.remove(self.pointTreeNodeVector.get(index))
-                self.pointTreeNodeVector.remove(index)
-        return point
+        with java_monitor(self.lockObject):
+            point = None
+            if self.points.getSize() > 0:
+                lastPoint = self.points.getSize() - 1
+                point = self.points.getPoints().removeAt(lastPoint)
+                index = (_jw if [_jw for _jw in (self.pointTreeNodeVector.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                if index > 0:
+                    self.treeNode.remove(self.pointTreeNodeVector.get(index))
+                    self.pointTreeNodeVector.remove(index)
+            return point
     
 
     def isActive(self):
@@ -440,6 +432,7 @@ class LinesGraphicItem(GraphicItemInterface):
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil
 # from org.allbinary.math.PositionStrings import PositionStrings
 # from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.thread.SynchObject import SynchObject
 # from org.allbinary.util.BasicArrayList import BasicArrayList
 # from org.w3c.dom.Node import Node
 # from org.w3c.dom.NodeList import NodeList

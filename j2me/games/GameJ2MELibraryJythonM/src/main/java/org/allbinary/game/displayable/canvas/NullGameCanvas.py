@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
@@ -82,11 +83,8 @@ class NullGameCanvas(AllBinaryGameCanvas):
     
 
     def isGameOver(self):
-        with self._lock:
-            return NullGameCanvas.__dict__["_isGameOver_unlocked"].__get__(self, NullGameCanvas)()
-
-    def _isGameOver_unlocked(self):
-        return False
+        with java_monitor(self.lockObject):
+            return False
     
 
     @java_hints(running="bool")
@@ -95,27 +93,18 @@ class NullGameCanvas(AllBinaryGameCanvas):
     
 
     def isRunning(self):
-        with self._lock:
-            return NullGameCanvas.__dict__["_isRunning_unlocked"].__get__(self, NullGameCanvas)()
-
-    def _isRunning_unlocked(self):
-        return self.runningNull
+        with java_monitor(self.lockObject):
+            return self.runningNull
     
 
     def pause(self):
-        with self._lock:
-            return NullGameCanvas.__dict__["_pause_unlocked"].__get__(self, NullGameCanvas)()
-
-    def _pause_unlocked(self):
-        self.setPaused(True)
+        with java_monitor(self.lockObject):
+            self.setPaused(True)
     
 
     def unPause(self):
-        with self._lock:
-            return NullGameCanvas.__dict__["_unPause_unlocked"].__get__(self, NullGameCanvas)()
-
-    def _unPause_unlocked(self):
-        self.setPaused(False)
+        with java_monitor(self.lockObject):
+            self.setPaused(False)
     
 
     @java_hints(cmdListener="CommandListener")

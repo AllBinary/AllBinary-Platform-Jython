@@ -99,10 +99,10 @@ class GLUtil(object):
             rv = (du * sinA + dv * cosA) + pivotV
             uvs[i] = ru
             uvs[i + 1] = rv
-# from java.nio.Buffer import Buffer
-# from java.nio.ByteBuffer import ByteBuffer
-# from java.nio.ByteOrder import ByteOrder
-# from java.nio.FloatBuffer import FloatBuffer
+from java.nio import Buffer
+from java.nio import ByteBuffer
+from java.nio import ByteOrder
+from java.nio import FloatBuffer
 
 
 def _GLUtil_instance():

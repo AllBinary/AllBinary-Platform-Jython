@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
@@ -73,124 +74,112 @@ class AbSqlRow(AbSqlColumn):
 
     @java_hints(value="str")
     def getValue(self, value):
-        with self._lock:
-            return AbSqlRow.__dict__["_getValue_unlocked"].__get__(self, AbSqlRow)(value)
-
-    @java_hints(value="str")
-    def _getValue_unlocked(self, value):
         from ab.org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        if StringValidationUtil.getInstance().isEmpty(value):
-            return self.stringUtil.EMPTY_STRING
-        else:
-            return value
+        with java_monitor(self.lockObject):
+            if StringValidationUtil.getInstance().isEmpty(value):
+                return self.stringUtil.EMPTY_STRING
+            else:
+                return value
     
 
     @java_hints(key="str", value="str", updatedKeyValuePairs="HashMap")
     def updateWhere_j3(self, key, value, updatedKeyValuePairs):
-        with self._lock:
-            return AbSqlRow.__dict__["_updateWhere_j3_unlocked"].__get__(self, AbSqlRow)(key, value, updatedKeyValuePairs)
-
-    @java_hints(key="str", value="str", updatedKeyValuePairs="HashMap")
-    def _updateWhere_j3_unlocked(self, key, value, updatedKeyValuePairs):
         from ab.java.util.HashMap import HashMap
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.logic.string.regex.replace.Replace import Replace
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        stringBuffer = StringMaker()
-        stringBuffer.append(self.sqlStrings.UPDATE)
-        stringBuffer.append(self.getTableName())
-        stringBuffer.append(self.sqlStrings.SET)
-        try:
-            keyArray = updatedKeyValuePairs.keySet().toArray()
-            size = len(keyArray)
-            for i in range(0, size):
-                columnName = unicode(keyArray[i])
-                stringBuffer.append(self.commonSeps.SPACE)
-                stringBuffer.append(columnName)
-                stringBuffer.append(self.EQUAL_QUOTE)
-                columnValue = updatedKeyValuePairs.get(columnName)
-                if columnValue is None:
-                    columnValue = self.stringUtil.EMPTY_STRING
-                else:
-                    columnValue = Replace(self.sqlStrings.CLOSE_QUOTE, self.ESCAPE_QUOTES).all(columnValue)
-                stringBuffer.append(self.getValue(columnValue))
+        with java_monitor(self.lockObject):
+            stringBuffer = StringMaker()
+            stringBuffer.append(self.sqlStrings.UPDATE)
+            stringBuffer.append(self.getTableName())
+            stringBuffer.append(self.sqlStrings.SET)
+            try:
+                keyArray = updatedKeyValuePairs.keySet().toArray()
+                size = len(keyArray)
+                for i in range(0, size):
+                    columnName = unicode(keyArray[i])
+                    stringBuffer.append(self.commonSeps.SPACE)
+                    stringBuffer.append(columnName)
+                    stringBuffer.append(self.EQUAL_QUOTE)
+                    columnValue = updatedKeyValuePairs.get(columnName)
+                    if columnValue is None:
+                        columnValue = self.stringUtil.EMPTY_STRING
+                    else:
+                        columnValue = Replace(self.sqlStrings.CLOSE_QUOTE, self.ESCAPE_QUOTES).all(columnValue)
+                    stringBuffer.append(self.getValue(columnValue))
+                    stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
+                    if i < (_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
+                        stringBuffer.append(self.commonSeps.COMMA)
+                stringBuffer.append(self.sqlStrings.WHERE)
+                stringBuffer.append(key)
+                stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
+                stringBuffer.append(self.getValue(value))
                 stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-                if i < (_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
-                    stringBuffer.append(self.commonSeps.COMMA)
-            stringBuffer.append(self.sqlStrings.WHERE)
-            stringBuffer.append(key)
-            stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
-            stringBuffer.append(self.getValue(value))
-            stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-            sqlStatement = unicode(stringBuffer)
-            self.executeSQLStatement(sqlStatement)
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF((self.SUCCESS_SQL_STATEMENT if self.SUCCESS_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_UPDATE_WHERE)
-        except Exception as e:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + java_str(stringBuffer), self, self.METHOD_UPDATE_WHERE, e)
+                sqlStatement = unicode(stringBuffer)
+                self.executeSQLStatement(sqlStatement)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                    self.logUtil.putF((self.SUCCESS_SQL_STATEMENT if self.SUCCESS_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_UPDATE_WHERE)
+            except Exception as e:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                    self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + java_str(stringBuffer), self, self.METHOD_UPDATE_WHERE, e)
     
 
     # throws Exception
     @java_hints(whereKeyValuePairs="HashMap", updatedKeyValuePairs="HashMap")
     def updateWhere_j2(self, whereKeyValuePairs, updatedKeyValuePairs):
-        with self._lock:
-            return AbSqlRow.__dict__["_updateWhere_j2_unlocked"].__get__(self, AbSqlRow)(whereKeyValuePairs, updatedKeyValuePairs)
-
-    @java_hints(whereKeyValuePairs="HashMap", updatedKeyValuePairs="HashMap")
-    def _updateWhere_j2_unlocked(self, whereKeyValuePairs, updatedKeyValuePairs):
         from ab.java.util.HashMap import HashMap
         from ab.java.util.Set import Set
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.logic.string.regex.replace.Replace import Replace
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        stringBuffer = StringMaker()
-        stringBuffer.append(self.sqlStrings.UPDATE)
-        stringBuffer.append(self.getTableName())
-        stringBuffer.append(self.sqlStrings.SET)
-        try:
-            keyArray = updatedKeyValuePairs.keySet().toArray()
-            size = len(keyArray)
-            for i in range(0, size):
-                columnName = unicode(keyArray[i])
-                stringBuffer.append(self.commonSeps.SPACE)
-                stringBuffer.append(columnName)
-                stringBuffer.append(self.EQUAL_QUOTE)
-                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF((self.COLUMN_NAME_LABEL if self.COLUMN_NAME_LABEL is not None else "null") + (columnName if columnName is not None else "null"), self, self.METHOD_UPDATE_WHERE)
-                columnValue = updatedKeyValuePairs.get(columnName)
-                if columnValue is None:
-                    columnValue = self.stringUtil.EMPTY_STRING
-                else:
-                    columnValue = Replace(self.sqlStrings.CLOSE_QUOTE, self.ESCAPE_QUOTES).all(columnValue)
-                stringBuffer.append(self.getValue(columnValue))
-                stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-                if i < (_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
-                    stringBuffer.append(self.commonSeps.COMMA)
-            stringBuffer.append(self.sqlStrings.WHERE)
-            set = whereKeyValuePairs.keySet()
-            keyArray2 = set.toArray()
-            size2 = len(keyArray2)
-            for i in range(0, size2):
-                key = keyArray2[i]
-                value = whereKeyValuePairs.get(key)
-                if True:
-                    stringBuffer.append(key)
-                    stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
-                    stringBuffer.append(self.getValue(value))
+        with java_monitor(self.lockObject):
+            stringBuffer = StringMaker()
+            stringBuffer.append(self.sqlStrings.UPDATE)
+            stringBuffer.append(self.getTableName())
+            stringBuffer.append(self.sqlStrings.SET)
+            try:
+                keyArray = updatedKeyValuePairs.keySet().toArray()
+                size = len(keyArray)
+                for i in range(0, size):
+                    columnName = unicode(keyArray[i])
+                    stringBuffer.append(self.commonSeps.SPACE)
+                    stringBuffer.append(columnName)
+                    stringBuffer.append(self.EQUAL_QUOTE)
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                        self.logUtil.putF((self.COLUMN_NAME_LABEL if self.COLUMN_NAME_LABEL is not None else "null") + (columnName if columnName is not None else "null"), self, self.METHOD_UPDATE_WHERE)
+                    columnValue = updatedKeyValuePairs.get(columnName)
+                    if columnValue is None:
+                        columnValue = self.stringUtil.EMPTY_STRING
+                    else:
+                        columnValue = Replace(self.sqlStrings.CLOSE_QUOTE, self.ESCAPE_QUOTES).all(columnValue)
+                    stringBuffer.append(self.getValue(columnValue))
                     stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-                    if i < (_jw if [_jw for _jw in (size2 - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
-                        stringBuffer.append(self.sqlStrings.AND)
-            sqlStatement = unicode(stringBuffer)
-            self.executeSQLStatement(sqlStatement)
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF((self.SUCCESS_SQL_STATEMENT if self.SUCCESS_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_UPDATE_WHERE)
-        except Exception as e:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + java_str(stringBuffer), self, self.METHOD_UPDATE_WHERE, e)
-            raise e
+                    if i < (_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
+                        stringBuffer.append(self.commonSeps.COMMA)
+                stringBuffer.append(self.sqlStrings.WHERE)
+                set = whereKeyValuePairs.keySet()
+                keyArray2 = set.toArray()
+                size2 = len(keyArray2)
+                for i in range(0, size2):
+                    key = keyArray2[i]
+                    value = whereKeyValuePairs.get(key)
+                    if True:
+                        stringBuffer.append(key)
+                        stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
+                        stringBuffer.append(self.getValue(value))
+                        stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
+                        if i < (_jw if [_jw for _jw in (size2 - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
+                            stringBuffer.append(self.sqlStrings.AND)
+                sqlStatement = unicode(stringBuffer)
+                self.executeSQLStatement(sqlStatement)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                    self.logUtil.putF((self.SUCCESS_SQL_STATEMENT if self.SUCCESS_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_UPDATE_WHERE)
+            except Exception as e:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                    self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + java_str(stringBuffer), self, self.METHOD_UPDATE_WHERE, e)
+                raise e
 
     def updateWhere(self, *args):
         implementation = AbSqlRow.__dict__.get("updateWhere_j" + unicode(len(args)))
@@ -200,70 +189,62 @@ class AbSqlRow(AbSqlColumn):
 
     @java_hints(key="str", value="str")
     def deleteWhere_j2(self, key, value):
-        with self._lock:
-            return AbSqlRow.__dict__["_deleteWhere_j2_unlocked"].__get__(self, AbSqlRow)(key, value)
-
-    @java_hints(key="str", value="str")
-    def _deleteWhere_j2_unlocked(self, key, value):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        stringBuffer = StringMaker()
-        stringBuffer.append(self.sqlStrings.DELETE)
-        stringBuffer.append(self.sqlStrings.FROM)
-        stringBuffer.append(self.getTableName())
-        stringBuffer.append(self.sqlStrings.WHERE)
-        stringBuffer.append(key)
-        stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
-        stringBuffer.append(value)
-        stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-        try:
-            sqlStatement = unicode(stringBuffer)
-            self.executeSQLStatement(sqlStatement)
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF((self.SUCCESS_SQL_STATEMENT if self.SUCCESS_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_DELETE_WHERE)
-        except Exception as e:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + (_js if [_js for _js in (unicode(stringBuffer),)][0] is not None else "null"), self, self.METHOD_DELETE_WHERE, e)
+        with java_monitor(self.lockObject):
+            stringBuffer = StringMaker()
+            stringBuffer.append(self.sqlStrings.DELETE)
+            stringBuffer.append(self.sqlStrings.FROM)
+            stringBuffer.append(self.getTableName())
+            stringBuffer.append(self.sqlStrings.WHERE)
+            stringBuffer.append(key)
+            stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
+            stringBuffer.append(value)
+            stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
+            try:
+                sqlStatement = unicode(stringBuffer)
+                self.executeSQLStatement(sqlStatement)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                    self.logUtil.putF((self.SUCCESS_SQL_STATEMENT if self.SUCCESS_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_DELETE_WHERE)
+            except Exception as e:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                    self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + (_js if [_js for _js in (unicode(stringBuffer),)][0] is not None else "null"), self, self.METHOD_DELETE_WHERE, e)
     
 
     @java_hints(keysAndValues="HashMap")
     def deleteWhere_j1(self, keysAndValues):
-        with self._lock:
-            return AbSqlRow.__dict__["_deleteWhere_j1_unlocked"].__get__(self, AbSqlRow)(keysAndValues)
-
-    @java_hints(keysAndValues="HashMap")
-    def _deleteWhere_j1_unlocked(self, keysAndValues):
         from ab.java.util.HashMap import HashMap
         from ab.java.util.Set import Set
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        stringBuffer = StringMaker()
-        stringBuffer.append(self.sqlStrings.DELETE)
-        stringBuffer.append(self.sqlStrings.FROM)
-        stringBuffer.append(self.getTableName())
-        stringBuffer.append(self.sqlStrings.WHERE)
-        try:
-            set = keysAndValues.keySet()
-            keyArray = set.toArray()
-            size = len(keyArray)
-            for i in range(0, size):
-                key = keyArray[i]
-                value = java_new_string(keysAndValues.get(key))
-                stringBuffer.append(key)
-                stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
-                stringBuffer.append(self.getValue(value))
-                stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-                if i < (_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
-                    stringBuffer.append(self.sqlStrings.AND)
-            sqlStatement = unicode(stringBuffer)
-            self.executeSQLStatement(sqlStatement)
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF((self.SUCCESS_SQL_STATEMENT if self.SUCCESS_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_DELETE_WHERE)
-        except Exception as e:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + (_js if [_js for _js in (unicode(stringBuffer),)][0] is not None else "null"), self, self.METHOD_DELETE_WHERE, e)
+        with java_monitor(self.lockObject):
+            stringBuffer = StringMaker()
+            stringBuffer.append(self.sqlStrings.DELETE)
+            stringBuffer.append(self.sqlStrings.FROM)
+            stringBuffer.append(self.getTableName())
+            stringBuffer.append(self.sqlStrings.WHERE)
+            try:
+                set = keysAndValues.keySet()
+                keyArray = set.toArray()
+                size = len(keyArray)
+                for i in range(0, size):
+                    key = keyArray[i]
+                    value = java_new_string(keysAndValues.get(key))
+                    stringBuffer.append(key)
+                    stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
+                    stringBuffer.append(self.getValue(value))
+                    stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
+                    if i < (_jw if [_jw for _jw in (size - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
+                        stringBuffer.append(self.sqlStrings.AND)
+                sqlStatement = unicode(stringBuffer)
+                self.executeSQLStatement(sqlStatement)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                    self.logUtil.putF((self.SUCCESS_SQL_STATEMENT if self.SUCCESS_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_DELETE_WHERE)
+            except Exception as e:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                    self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + (_js if [_js for _js in (unicode(stringBuffer),)][0] is not None else "null"), self, self.METHOD_DELETE_WHERE, e)
 
     def deleteWhere(self, *args):
         implementation = AbSqlRow.__dict__.get("deleteWhere_j" + unicode(len(args)))

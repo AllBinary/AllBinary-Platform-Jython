@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
@@ -33,6 +34,8 @@ class Category(CategoryInterface):
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.string.CommonStrings import CommonStrings
+        from ab.org.allbinary.thread.SynchObject import SynchObject
+        self.lockObject = SynchObject()
         self.logUtil = LogUtil.getInstance()
         self.commonStrings = CommonStrings.getInstance()
         if "categoryHierarchyInterface" not in vars(self): self.categoryHierarchyInterface = None
@@ -128,35 +131,27 @@ class Category(CategoryInterface):
 
     @java_hints(categoryPropertiesInterface="CategoryPropertiesInterface")
     def addChildProperty(self, categoryPropertiesInterface):
-        with self._lock:
-            return Category.__dict__["_addChildProperty_unlocked"].__get__(self, Category)(categoryPropertiesInterface)
-
-    @java_hints(categoryPropertiesInterface="CategoryPropertiesInterface")
-    def _addChildProperty_unlocked(self, categoryPropertiesInterface):
         from ab.org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        self.typeVector.add(self.PROPERTIES)
-        return self.childCategoryVector.add(categoryPropertiesInterface)
+        with java_monitor(self.lockObject):
+            self.typeVector.add(self.PROPERTIES)
+            return self.childCategoryVector.add(categoryPropertiesInterface)
     
 
     @java_hints(categoryInterface="CategoryInterface")
     def addChild(self, categoryInterface):
-        with self._lock:
-            return Category.__dict__["_addChild_unlocked"].__get__(self, Category)(categoryInterface)
-
-    @java_hints(categoryInterface="CategoryInterface")
-    def _addChild_unlocked(self, categoryInterface):
         from ab.org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        self.removeDuplicateChild(categoryInterface)
-        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
-            self.logUtil.putF("adding", self, "addChild")
-        childCategoryHierarchyInterface = categoryInterface.getHierarchy()
-        childCategoryHierarchyInterface.setParent(self)
-        childCategoryHierarchyInterface.setRoot(self.getHierarchy().getRoot())
-        categoryInterface.setHierarchy(childCategoryHierarchyInterface)
-        self.typeVector.add(self.CATEGORY)
-        return self.childCategoryVector.add(categoryInterface)
+        with java_monitor(self.lockObject):
+            self.removeDuplicateChild(categoryInterface)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+                self.logUtil.putF("adding", self, "addChild")
+            childCategoryHierarchyInterface = categoryInterface.getHierarchy()
+            childCategoryHierarchyInterface.setParent(self)
+            childCategoryHierarchyInterface.setRoot(self.getHierarchy().getRoot())
+            categoryInterface.setHierarchy(childCategoryHierarchyInterface)
+            self.typeVector.add(self.CATEGORY)
+            return self.childCategoryVector.add(categoryInterface)
     
 
     def getChildNodes(self):
@@ -166,25 +161,21 @@ class Category(CategoryInterface):
 
     @java_hints(categoryInterface="CategoryInterface")
     def removeChild(self, categoryInterface):
-        with self._lock:
-            return Category.__dict__["_removeChild_unlocked"].__get__(self, Category)(categoryInterface)
-
-    @java_hints(categoryInterface="CategoryInterface")
-    def _removeChild_unlocked(self, categoryInterface):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
-        removalVector = BasicArrayListD()
-        bool_return = False
-        size = self.childCategoryVector.size()
-        for index in range(0, size):
-            if self.CATEGORY == self.typeVector.get(index):
-                anyType = self.childCategoryVector.get(index)
-                currentCategoryInterface = anyType
-                if java_compare_to(currentCategoryInterface.getProperties().getValue(), categoryInterface.getProperties().getValue()) == 0:
-                    removalVector.add(currentCategoryInterface)
-                    bool_return = True
-        self.removal(removalVector)
-        return bool_return
+        with java_monitor(self.lockObject):
+            removalVector = BasicArrayListD()
+            bool_return = False
+            size = self.childCategoryVector.size()
+            for index in range(0, size):
+                if self.CATEGORY == self.typeVector.get(index):
+                    anyType = self.childCategoryVector.get(index)
+                    currentCategoryInterface = anyType
+                    if java_compare_to(currentCategoryInterface.getProperties().getValue(), categoryInterface.getProperties().getValue()) == 0:
+                        removalVector.add(currentCategoryInterface)
+                        bool_return = True
+            self.removal(removalVector)
+            return bool_return
     
 
     @java_hints(removalVector="BasicArrayList")
@@ -200,34 +191,30 @@ class Category(CategoryInterface):
 
     @java_hints(categoryInterface="CategoryInterface")
     def removeDuplicateChild(self, categoryInterface):
-        with self._lock:
-            return Category.__dict__["_removeDuplicateChild_unlocked"].__get__(self, Category)(categoryInterface)
-
-    @java_hints(categoryInterface="CategoryInterface")
-    def _removeDuplicateChild_unlocked(self, categoryInterface):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
         from ab.org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        removalVector = BasicArrayListD()
-        bool_return = False
-        size = self.childCategoryVector.size()
-        for index in range(0, size):
-            anyType = self.childCategoryVector.get(index)
-            if self.PROPERTIES == self.typeVector.get(index):
-                categoryPropertiesInterface = anyType
-                if java_compare_to(categoryInterface.getProperties().getValue(), categoryPropertiesInterface.getValue()) == 0:
-                    removalVector.add(categoryPropertiesInterface)
-                    bool_return = True
-                    break
-            elif self.CATEGORY == self.typeVector.get(index):
-                existingCategoryInterface = anyType
-                categoryPropertiesInterface = existingCategoryInterface.getProperties()
-                if java_compare_to(categoryInterface.getProperties().getValue(), categoryPropertiesInterface.getValue()) == 0:
-                    removalVector.add(existingCategoryInterface)
-                    bool_return = True
-                    break
-        self.removal(removalVector)
-        return bool_return
+        with java_monitor(self.lockObject):
+            removalVector = BasicArrayListD()
+            bool_return = False
+            size = self.childCategoryVector.size()
+            for index in range(0, size):
+                anyType = self.childCategoryVector.get(index)
+                if self.PROPERTIES == self.typeVector.get(index):
+                    categoryPropertiesInterface = anyType
+                    if java_compare_to(categoryInterface.getProperties().getValue(), categoryPropertiesInterface.getValue()) == 0:
+                        removalVector.add(categoryPropertiesInterface)
+                        bool_return = True
+                        break
+                elif self.CATEGORY == self.typeVector.get(index):
+                    existingCategoryInterface = anyType
+                    categoryPropertiesInterface = existingCategoryInterface.getProperties()
+                    if java_compare_to(categoryInterface.getProperties().getValue(), categoryPropertiesInterface.getValue()) == 0:
+                        removalVector.add(existingCategoryInterface)
+                        bool_return = True
+                        break
+            self.removal(removalVector)
+            return bool_return
     
 
     # throws Exception
@@ -264,25 +251,22 @@ class Category(CategoryInterface):
 
     # throws Exception
     def isValid(self):
-        with self._lock:
-            return Category.__dict__["_isValid_unlocked"].__get__(self, Category)()
-
-    def _isValid_unlocked(self):
         from ab.org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        if not (java_predicate(self.categoryPropertiesInterface, "isValid")):
-            return False
-        size = self.childCategoryVector.size()
-        for index in range(0, size):
-            anyType = self.childCategoryVector.get(index)
-            if self.PROPERTIES == self.typeVector.get(index):
-                categoryPropertiesInterface = anyType
-                if not (java_predicate(categoryPropertiesInterface, "isValid")):
-                    return False
-            elif self.CATEGORY == self.typeVector.get(index):
-                categoryInterface = anyType
-                if not (java_predicate(categoryInterface, "isValid")):
-                    return False
-        return True
+        with java_monitor(self.lockObject):
+            if not (java_predicate(self.categoryPropertiesInterface, "isValid")):
+                return False
+            size = self.childCategoryVector.size()
+            for index in range(0, size):
+                anyType = self.childCategoryVector.get(index)
+                if self.PROPERTIES == self.typeVector.get(index):
+                    categoryPropertiesInterface = anyType
+                    if not (java_predicate(categoryPropertiesInterface, "isValid")):
+                        return False
+                elif self.CATEGORY == self.typeVector.get(index):
+                    categoryInterface = anyType
+                    if not (java_predicate(categoryInterface, "isValid")):
+                        return False
+            return True
     
 
     # throws Exception
@@ -351,5 +335,6 @@ class Category(CategoryInterface):
 # from org.w3c.dom.Node import Node
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+# from org.allbinary.thread.SynchObject import SynchObject
 
 

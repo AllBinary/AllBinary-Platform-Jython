@@ -48,7 +48,7 @@ class ExceptionUtil(object):
         if e is not None:
             byteArrayOutputStream = ByteArrayOutputStream()
             printStream = PrintStream(byteArrayOutputStream)
-            printStream.print("".join(traceback.format_exception(e)))
+            printStream.print("".join((lambda _jt: traceback.format_exception(type(_jt), _jt, None))(e)))
             output = unicode(byteArrayOutputStream)
             return java_new_string(output)
         return self.NONE

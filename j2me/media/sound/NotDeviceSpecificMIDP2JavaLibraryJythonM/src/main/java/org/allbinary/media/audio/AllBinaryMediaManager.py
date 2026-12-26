@@ -17,12 +17,15 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
+from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
 #NotDeviceSpecificMIDP2JavaLibrary
 class AllBinaryMediaManager(object):
+    CLASS_LOCK_OBJECT = None
     THIS = "AllBinaryMediaManagerNoMIPD2"
     _lock = threading.RLock()
     
@@ -102,18 +105,13 @@ class AllBinaryMediaManager(object):
     @staticmethod
     @java_hints(frequency="int", time="int", volume="int")
     def playTone(frequency, time, volume):
-        with AllBinaryMediaManager._lock:
-            return AllBinaryMediaManager._playTone_unlocked(frequency, time, volume)
-
-    @staticmethod
-    @java_hints(frequency="int", time="int", volume="int")
-    def _playTone_unlocked(frequency, time, volume):
         from ab.javax.microedition.media.Manager import Manager
         from ab.javax.microedition.media.MediaException import MediaException
         from ab.org.allbinary.game.configuration.feature.Features import Features
         from ab.org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
-        if Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND):
-            Manager.playTone(frequency, time, volume)
+        with java_monitor(AllBinaryMediaManager.CLASS_LOCK_OBJECT):
+            if Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND):
+                Manager.playTone(frequency, time, volume)
 # from java.io.InputStream import InputStream
 # from javax.microedition.media.Manager import Manager
 # from javax.microedition.media.MediaException import MediaException
@@ -127,5 +125,12 @@ class AllBinaryMediaManager(object):
 # from org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil
 # from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.thread.SynchObject import SynchObject
 
+
+def _AllBinaryMediaManager_CLASS_LOCK_OBJECT():
+    from ab.org.allbinary.thread.SynchObject import SynchObject
+    return SynchObject()
+
+lazy_static(AllBinaryMediaManager, "CLASS_LOCK_OBJECT", _AllBinaryMediaManager_CLASS_LOCK_OBJECT)
 

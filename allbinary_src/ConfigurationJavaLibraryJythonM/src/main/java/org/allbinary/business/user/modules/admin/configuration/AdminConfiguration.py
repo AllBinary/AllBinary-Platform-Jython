@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.org.allbinary.business.user.modules.admin.configuration.AdminConfigurationInterface import AdminConfigurationInterface
@@ -28,6 +29,8 @@ class AdminConfiguration(AdminConfigurationInterface):
     def _init_fields(self):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.string.CommonStrings import CommonStrings
+        from ab.org.allbinary.thread.SynchObject import SynchObject
+        self.lockObject = SynchObject()
         self.logUtil = LogUtil.getInstance()
         self.commonStrings = CommonStrings.getInstance()
         if "contextConfigurationInterface" not in vars(self): self.contextConfigurationInterface = None
@@ -81,18 +84,15 @@ class AdminConfiguration(AdminConfigurationInterface):
 
     # throws Exception
     def write(self):
-        with self._lock:
-            return AdminConfiguration.__dict__["_write_unlocked"].__get__(self, AdminConfiguration)()
-
-    def _write_unlocked(self):
         from ab.org.allbinary.business.user.modules.admin.configuration.AdminConfigurationData import AdminConfigurationData
         from ab.org.allbinary.business.context.configuration.ContextConfigurationData import ContextConfigurationData
         from ab.org.allbinary.business.context.configuration.ContextConfigurationDomDocumentMapping import ContextConfigurationDomDocumentMapping
         from ab.org.allbinary.business.context.configuration.ContextConfigurationPathUtil import ContextConfigurationPathUtil
         from ab.org.allbinary.logic.control.crypt.file.CryptFileWriter import CryptFileWriter
-        contextConfigurationDomDocumentMapping = ContextConfigurationDomDocumentMapping(self.getContextConfigurationInterface())
-        cryptFileWriter = CryptFileWriter(ContextConfigurationData.getInstance().UNCRYPTED_EXTENSION, ContextConfigurationData.getInstance().ENCRYPTED_EXTENSION)
-        cryptFileWriter.write(ContextConfigurationPathUtil.getAbPath(AdminConfigurationData.CONTEXTNAME), contextConfigurationDomDocumentMapping.toXmlDoc())
+        with java_monitor(self.lockObject):
+            contextConfigurationDomDocumentMapping = ContextConfigurationDomDocumentMapping(self.getContextConfigurationInterface())
+            cryptFileWriter = CryptFileWriter(ContextConfigurationData.getInstance().UNCRYPTED_EXTENSION, ContextConfigurationData.getInstance().ENCRYPTED_EXTENSION)
+            cryptFileWriter.write(ContextConfigurationPathUtil.getAbPath(AdminConfigurationData.CONTEXTNAME), contextConfigurationDomDocumentMapping.toXmlDoc())
     
 
     def getContextConfigurationInterface(self):
@@ -116,5 +116,6 @@ class AdminConfiguration(AdminConfigurationInterface):
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil
 # from org.allbinary.logic.control.crypt.file.CryptFileWriter import CryptFileWriter
 # from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.thread.SynchObject import SynchObject
 
 

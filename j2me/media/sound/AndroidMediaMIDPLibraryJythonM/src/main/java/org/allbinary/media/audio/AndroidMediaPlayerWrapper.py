@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
@@ -89,13 +90,9 @@ class AndroidMediaPlayerWrapper(BasicPlayer):
 
     @java_hints(playerListener="PlayerListener")
     def addPlayerListener(self, playerListener):
-        with self._lock:
-            return AndroidMediaPlayerWrapper.__dict__["_addPlayerListener_unlocked"].__get__(self, AndroidMediaPlayerWrapper)(playerListener)
-
-    @java_hints(playerListener="PlayerListener")
-    def _addPlayerListener_unlocked(self, playerListener):
         from ab.javax.microedition.media.PlayerListener import PlayerListener
-        java_super_call(super(AndroidMediaPlayerWrapper, self), "addPlayerListener", playerListener)
+        with java_monitor(self.lockObject):
+            java_super_call(super(AndroidMediaPlayerWrapper, self), "addPlayerListener", playerListener)
     
 
     @java_hints(playerListener="PlayerListener")
@@ -123,34 +120,28 @@ class AndroidMediaPlayerWrapper(BasicPlayer):
 
     # throws MediaException
     def start(self):
-        with self._lock:
-            return AndroidMediaPlayerWrapper.__dict__["_start_unlocked"].__get__(self, AndroidMediaPlayerWrapper)()
-
-    def _start_unlocked(self):
         from ab.javax.microedition.media.MediaException import MediaException
-        try:
-            if java_predicate(self.mediaPlayer, "isPlaying"):
-                self.mediaPlayer.pause()
-                self.mediaPlayer.seekTo(0)
-            self.mediaPlayer.start()
-            java_super_call(super(AndroidMediaPlayerWrapper, self), "start")
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.START_METHOD_NAME, e)
+        with java_monitor(self.lockObject):
+            try:
+                if java_predicate(self.mediaPlayer, "isPlaying"):
+                    self.mediaPlayer.pause()
+                    self.mediaPlayer.seekTo(0)
+                self.mediaPlayer.start()
+                java_super_call(super(AndroidMediaPlayerWrapper, self), "start")
+            except Exception as e:
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.START_METHOD_NAME, e)
     
 
     # throws MediaException
     def stop(self):
-        with self._lock:
-            return AndroidMediaPlayerWrapper.__dict__["_stop_unlocked"].__get__(self, AndroidMediaPlayerWrapper)()
-
-    def _stop_unlocked(self):
         from ab.javax.microedition.media.MediaException import MediaException
-        try:
-            self.mediaPlayer.stop()
-            self.mediaPlayer.prepare()
-            java_super_call(super(AndroidMediaPlayerWrapper, self), "stop")
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "stop", e)
+        with java_monitor(self.lockObject):
+            try:
+                self.mediaPlayer.stop()
+                self.mediaPlayer.prepare()
+                java_super_call(super(AndroidMediaPlayerWrapper, self), "stop")
+            except Exception as e:
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, "stop", e)
     
 
     @java_hints(event="str")

@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
@@ -27,9 +28,11 @@ from ab.java.io.InputStream import InputStream
 class AbFileInputStream(InputStream):
     _lock = threading.RLock()
     def _java_defaults(self):
+        vars(self).setdefault("lockObject", None)
         vars(self).setdefault("fileInputStream", None)
 
     def _init_fields(self):
+        self.lockObject = object()
         if "fileInputStream" not in vars(self): self.fileInputStream = None
     
 
@@ -54,11 +57,8 @@ class AbFileInputStream(InputStream):
 
     # throws IOException
     def reset(self):
-        with self._lock:
-            return AbFileInputStream.__dict__["_reset_unlocked"].__get__(self, AbFileInputStream)()
-
-    def _reset_unlocked(self):
-        self.fileInputStream.reset()
+        with java_monitor(self.lockObject):
+            self.fileInputStream.reset()
     
 
     # throws IOException

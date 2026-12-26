@@ -15,14 +15,17 @@
 # package org.allbinary.logic.communication.log.config.type
 
 from __future__ import absolute_import, division, print_function, unicode_literals
+from ab.java.lang.JavaRuntimeStatic import java_static_block
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
 class LogConfigTypes(object):
+    CLASS_LOCK_OBJECT = None
     JSP_ERROR_NO_FUNCTION = "in JSP Not In Function"
     LOGGING = None
     _lock = threading.RLock()
@@ -39,27 +42,23 @@ class LogConfigTypes(object):
 
     @staticmethod
     def init():
-        with LogConfigTypes._lock:
-            return LogConfigTypes._init_unlocked()
-
-    @staticmethod
-    def _init_unlocked():
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from ab.org.allbinary.logic.communication.log.config.LoggingInitInfo import LoggingInitInfo
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
-        try:
-            PreLogUtil.put("Initialize LogconfigTypes", "LogConfigTypes", "init()")
-            LogConfigTypeFactory.getInstance()
-            loggingInitInfo = LoggingInitInfo()
-            logConfigTypeVector = loggingInitInfo.getTypeList()
-            PreLogUtil.put("Number Of Log Configs: " + java_str(loggingInitInfo.getNumberOfLogConfigs()), "LogConfigTypes", "init()")
-            PreLogUtil.put("Number Of Log Config Type Names: " + unicode(logConfigTypeVector.size()), "LogConfigTypes", "init()")
-            LogConfigTypes.LOGGING.addAllList(logConfigTypeVector)
-            LogConfigTypes.LOGGING.add(LogConfigTypeFactory.getInstance().NETBEANS_MODULE)
-        except Exception as e:
-            PreLogUtil.putSE("Unable to initialize LogConfigTypes", "LogConfigTypes", "init()", e)
+        with java_monitor(LogConfigTypes.CLASS_LOCK_OBJECT):
+            try:
+                PreLogUtil.put("Initialize LogconfigTypes", "LogConfigTypes", "init()")
+                LogConfigTypeFactory.getInstance()
+                loggingInitInfo = LoggingInitInfo()
+                logConfigTypeVector = loggingInitInfo.getTypeList()
+                PreLogUtil.put("Number Of Log Configs: " + java_str(loggingInitInfo.getNumberOfLogConfigs()), "LogConfigTypes", "init()")
+                PreLogUtil.put("Number Of Log Config Type Names: " + unicode(logConfigTypeVector.size()), "LogConfigTypes", "init()")
+                LogConfigTypes.LOGGING.addAllList(logConfigTypeVector)
+                LogConfigTypes.LOGGING.add(LogConfigTypeFactory.getInstance().NETBEANS_MODULE)
+            except Exception as e:
+                PreLogUtil.putSE("Unable to initialize LogConfigTypes", "LogConfigTypes", "init()", e)
     
 
     # throws Exception
@@ -95,6 +94,11 @@ class LogConfigTypes(object):
 # from org.w3c.dom.Node import Node
 
 
+def _LogConfigTypes_CLASS_LOCK_OBJECT():
+    return object()
+
+lazy_static(LogConfigTypes, "CLASS_LOCK_OBJECT", _LogConfigTypes_CLASS_LOCK_OBJECT)
+
 def _LogConfigTypes_LOGGING():
     from ab.org.allbinary.util.BasicArrayList import BasicArrayList
     from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
@@ -102,5 +106,5 @@ def _LogConfigTypes_LOGGING():
 
 lazy_static(LogConfigTypes, "LOGGING", _LogConfigTypes_LOGGING)
 
-LogConfigTypes._static_init()
+java_static_block(LogConfigTypes)
 

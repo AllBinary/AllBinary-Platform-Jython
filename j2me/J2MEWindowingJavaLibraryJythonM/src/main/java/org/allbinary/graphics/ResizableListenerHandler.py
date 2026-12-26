@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
@@ -25,6 +26,12 @@ from ab.java.lang.JavaRuntimeStatic import lazy_static
 class ResizableListenerHandler(object):
     instance = None
     _lock = threading.RLock()
+
+    def _init_fields(self):
+        self.lockObject = object()
+
+    def __init__(self):
+        ResizableListenerHandler._init_fields(self)
     
 
     @staticmethod
@@ -45,12 +52,8 @@ class ResizableListenerHandler(object):
     # throws Exception
     @java_hints(value="bool")
     def fireEvent(self, value):
-        with self._lock:
-            return ResizableListenerHandler.__dict__["_fireEvent_unlocked"].__get__(self, ResizableListenerHandler)(value)
-
-    @java_hints(value="bool")
-    def _fireEvent_unlocked(self, value):
-        pass
+        with java_monitor(self.lockObject):
+            pass
 
 
 def _ResizableListenerHandler_instance():

@@ -16,6 +16,7 @@
 
 from __future__ import absolute_import, division, print_function, unicode_literals
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
@@ -28,9 +29,12 @@ class TestModuleFactory(AbstractInputAutomationFactory):
     NAME = None
     _lock = threading.RLock()
     def _java_defaults(self):
+        vars(self).setdefault("lockObject", None)
         vars(self).setdefault("blankModuleConfigurationJPanel", None)
 
     def _init_fields(self):
+        from ab.org.allbinary.thread.SynchObject import SynchObject
+        self.lockObject = SynchObject()
         if "blankModuleConfigurationJPanel" not in vars(self): self.blankModuleConfigurationJPanel = None
     
 
@@ -51,16 +55,14 @@ class TestModuleFactory(AbstractInputAutomationFactory):
 
     # throws Exception
     def getInstance(self):
-        with self._lock:
-            return TestModuleFactory.__dict__["_getInstance_unlocked"].__get__(self, TestModuleFactory)()
-
-    def _getInstance_unlocked(self):
         from ab.org.allbinary.thread.RunnableInterface import RunnableInterface
-        return None
+        with java_monitor(self.lockObject):
+            return None
 # from javax.swing.JPanel import JPanel
 # from org.allbinary.input.automation.module.InputAutomationModuleData import InputAutomationModuleData
 # from org.allbinary.input.automation.module.configuration.BlankModuleConfigurationJPanel import BlankModuleConfigurationJPanel
 # from org.allbinary.thread.RunnableInterface import RunnableInterface
+# from org.allbinary.thread.SynchObject import SynchObject
 
 
 def _TestModuleFactory_NAME():

@@ -16,12 +16,14 @@
 
 from __future__ import absolute_import, division, print_function, unicode_literals
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
 class FinalPositionRaceTrackFactory(object):
+    CLASS_LOCK_OBJECT = None
     FIRST_POSITION = 1
     index = None
     _lock = threading.RLock()
@@ -33,23 +35,22 @@ class FinalPositionRaceTrackFactory(object):
 
     @staticmethod
     def getInstance():
-        with FinalPositionRaceTrackFactory._lock:
-            return FinalPositionRaceTrackFactory._getInstance_unlocked()
-
-    @staticmethod
-    def _getInstance_unlocked():
-        return (setattr(FinalPositionRaceTrackFactory, "index", _jo0 + 1 if [_jo0 for _jo0 in (FinalPositionRaceTrackFactory.index,)][0] < 1073741823 else (_jo0 + 1 if _jo0 != 2147483647 else -2147483648)) or _jo0)
+        with java_monitor(FinalPositionRaceTrackFactory.CLASS_LOCK_OBJECT):
+            return (setattr(FinalPositionRaceTrackFactory, "index", _jo0 + 1 if [_jo0 for _jo0 in (FinalPositionRaceTrackFactory.index,)][0] < 1073741823 else (_jo0 + 1 if _jo0 != 2147483647 else -2147483648)) or _jo0)
     
 
     @staticmethod
     def reset():
-        with FinalPositionRaceTrackFactory._lock:
-            return FinalPositionRaceTrackFactory._reset_unlocked()
+        with java_monitor(FinalPositionRaceTrackFactory.CLASS_LOCK_OBJECT):
+            FinalPositionRaceTrackFactory.index = FinalPositionRaceTrackFactory.FIRST_POSITION
+# from org.allbinary.thread.SynchObject import SynchObject
 
-    @staticmethod
-    def _reset_unlocked():
-        FinalPositionRaceTrackFactory.index = FinalPositionRaceTrackFactory.FIRST_POSITION
 
+def _FinalPositionRaceTrackFactory_CLASS_LOCK_OBJECT():
+    from ab.org.allbinary.thread.SynchObject import SynchObject
+    return SynchObject()
+
+lazy_static(FinalPositionRaceTrackFactory, "CLASS_LOCK_OBJECT", _FinalPositionRaceTrackFactory_CLASS_LOCK_OBJECT)
 
 def _FinalPositionRaceTrackFactory_index():
     return FinalPositionRaceTrackFactory.FIRST_POSITION

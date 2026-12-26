@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
@@ -32,6 +33,7 @@ class MyCanvas(object):
     __metaclass__ = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_with_bases"]).java_class_with_bases(java_bases(Canvas, DisplayableInterface, MyCommandInterface))
     _lock = threading.RLock()
     def _java_defaults(self):
+        vars(self).setdefault("lockObject", None)
         vars(self).setdefault("logUtil", None)
         vars(self).setdefault("commonStrings", None)
         vars(self).setdefault("canvasStrings", None)
@@ -50,6 +52,8 @@ class MyCanvas(object):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         from ab.org.allbinary.string.CommonStrings import CommonStrings
+        from ab.org.allbinary.thread.SynchObject import SynchObject
+        self.lockObject = SynchObject()
         self.logUtil = LogUtil.getInstance()
         self.commonStrings = CommonStrings.getInstance()
         self.canvasStrings = CanvasStrings.getInstance()
@@ -107,49 +111,34 @@ class MyCanvas(object):
 
     @java_hints(command="Command")
     def isCommand(self, command):
-        with self._lock:
-            return MyCanvas.__dict__["_isCommand_unlocked"].__get__(self, MyCanvas)(command)
-
-    @java_hints(command="Command")
-    def _isCommand_unlocked(self, command):
         from ab.javax.microedition.lcdui.Command import Command
-        return self.commandStack.contains(command)
+        with java_monitor(self.lockObject):
+            return self.commandStack.contains(command)
     
 
     @java_hints(command="Command")
     def addCommand(self, command):
-        with self._lock:
-            return MyCanvas.__dict__["_addCommand_unlocked"].__get__(self, MyCanvas)(command)
-
-    @java_hints(command="Command")
-    def _addCommand_unlocked(self, command):
         from ab.javax.microedition.lcdui.Command import Command
-        if not (self.commandStack.contains(command)):
-            self.commandStack.push(command)
-            java_super_call(super(MyCanvas, self), "addCommand", command)
+        with java_monitor(self.lockObject):
+            if not (self.commandStack.contains(command)):
+                self.commandStack.push(command)
+                java_super_call(super(MyCanvas, self), "addCommand", command)
     
 
     @java_hints(command="Command")
     def removeCommand(self, command):
-        with self._lock:
-            return MyCanvas.__dict__["_removeCommand_unlocked"].__get__(self, MyCanvas)(command)
-
-    @java_hints(command="Command")
-    def _removeCommand_unlocked(self, command):
         from ab.javax.microedition.lcdui.Command import Command
-        self.commandStack.removeElement(command)
-        java_super_call(super(MyCanvas, self), "removeCommand", command)
+        with java_monitor(self.lockObject):
+            self.commandStack.removeElement(command)
+            java_super_call(super(MyCanvas, self), "removeCommand", command)
     
 
     def removeAllCommands(self):
-        with self._lock:
-            return MyCanvas.__dict__["_removeAllCommands_unlocked"].__get__(self, MyCanvas)()
-
-    def _removeAllCommands_unlocked(self):
         from ab.javax.microedition.lcdui.Command import Command
-        size = self.commandStack.size()
-        for index in range(0, size):
-            java_super_call(super(MyCanvas, self), "removeCommand", self.commandStack.pop())
+        with java_monitor(self.lockObject):
+            size = self.commandStack.size()
+            for index in range(0, size):
+                java_super_call(super(MyCanvas, self), "removeCommand", self.commandStack.pop())
     
 
     @java_hints(l="CommandListener")
@@ -165,11 +154,8 @@ class MyCanvas(object):
     
 
     def isPaused(self):
-        with self._lock:
-            return MyCanvas.__dict__["_isPaused_unlocked"].__get__(self, MyCanvas)()
-
-    def _isPaused_unlocked(self):
-        return self.paused
+        with java_monitor(self.lockObject):
+            return self.paused
     
 
     def removePauseCommand(self):
@@ -178,27 +164,21 @@ class MyCanvas(object):
     
 
     def pause(self):
-        with self._lock:
-            return MyCanvas.__dict__["_pause_unlocked"].__get__(self, MyCanvas)()
-
-    def _pause_unlocked(self):
         from ab.org.allbinary.graphics.displayable.command.MyCommandsFactory import MyCommandsFactory
-        self.logUtil.putF(self.commonStrings.START, self, self.canvasStrings.PAUSE)
-        self.removePauseCommand()
-        self.addCommand(MyCommandsFactory.getInstance().RESUME_COMMAND)
-        self.setPaused(True)
+        with java_monitor(self.lockObject):
+            self.logUtil.putF(self.commonStrings.START, self, self.canvasStrings.PAUSE)
+            self.removePauseCommand()
+            self.addCommand(MyCommandsFactory.getInstance().RESUME_COMMAND)
+            self.setPaused(True)
     
 
     def unPause(self):
-        with self._lock:
-            return MyCanvas.__dict__["_unPause_unlocked"].__get__(self, MyCanvas)()
-
-    def _unPause_unlocked(self):
         from ab.org.allbinary.graphics.displayable.command.MyCommandsFactory import MyCommandsFactory
-        self.logUtil.putF(self.commonStrings.START, self, self.canvasStrings.UN_PAUSE)
-        self.removeCommand(MyCommandsFactory.getInstance().RESUME_COMMAND)
-        self.addCommand(MyCommandsFactory.getInstance().PAUSE_COMMAND)
-        self.setPaused(False)
+        with java_monitor(self.lockObject):
+            self.logUtil.putF(self.commonStrings.START, self, self.canvasStrings.UN_PAUSE)
+            self.removeCommand(MyCommandsFactory.getInstance().RESUME_COMMAND)
+            self.addCommand(MyCommandsFactory.getInstance().PAUSE_COMMAND)
+            self.setPaused(False)
     
 
     # throws Exception
@@ -278,6 +258,7 @@ class MyCanvas(object):
 # from org.allbinary.string.CommonStrings import CommonStrings
 # from org.allbinary.util.BasicArrayList import BasicArrayList
 # from org.allbinary.logic.StdUtil import StdUtil
+# from org.allbinary.thread.SynchObject import SynchObject
 # from org.allbinary.util.ABStack import ABStack
 from ab.org.allbinary.graphics.displayable.CanvasStrings import CanvasStrings
 from ab.org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton

@@ -18,6 +18,7 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import time
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.org.allbinary.media.image.comparison.motion.MotionRectanglesResultsListener import MotionRectanglesResultsListener
@@ -29,6 +30,8 @@ class TestInputForMotionRectanglesResultsWorker(MotionRectanglesResultsListener)
     def _init_fields(self):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.string.CommonStrings import CommonStrings
+        from ab.org.allbinary.thread.SynchObject import SynchObject
+        self.lockObject = SynchObject()
         self.logUtil = LogUtil.getInstance()
         self.commonStrings = CommonStrings.getInstance()
         if "index" not in vars(self): self.index = 0
@@ -60,21 +63,14 @@ class TestInputForMotionRectanglesResultsWorker(MotionRectanglesResultsListener)
     
 
     def isRunning(self):
-        with self._lock:
-            return TestInputForMotionRectanglesResultsWorker.__dict__["_isRunning_unlocked"].__get__(self, TestInputForMotionRectanglesResultsWorker)()
-
-    def _isRunning_unlocked(self):
-        return self.running
+        with java_monitor(self.lockObject):
+            return self.running
     
 
     @java_hints(running="bool")
     def setRunning(self, running):
-        with self._lock:
-            return TestInputForMotionRectanglesResultsWorker.__dict__["_setRunning_unlocked"].__get__(self, TestInputForMotionRectanglesResultsWorker)(running)
-
-    @java_hints(running="bool")
-    def _setRunning_unlocked(self, running):
-        self.running = running
+        with java_monitor(self.lockObject):
+            self.running = running
     
 
     def run(self):
@@ -144,6 +140,7 @@ class TestInputForMotionRectanglesResultsWorker(MotionRectanglesResultsListener)
 # from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
 # from org.allbinary.string.CommonLabels import CommonLabels
 # from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.thread.SynchObject import SynchObject
 # from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
 # from org.allbinary.util.ABHashtable import ABHashtable
 

@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
@@ -54,38 +55,26 @@ class HighScoresCanvasInputProcessor(PlayerGameInput):
 
     @java_hints(gameKeyEvent="GameKeyEvent")
     def onPressGameKeyEvent(self, gameKeyEvent):
-        with self._lock:
-            return HighScoresCanvasInputProcessor.__dict__["_onPressGameKeyEvent_unlocked"].__get__(self, HighScoresCanvasInputProcessor)(gameKeyEvent)
-
-    @java_hints(gameKeyEvent="GameKeyEvent")
-    def _onPressGameKeyEvent_unlocked(self, gameKeyEvent):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
-        java_super_call(super(HighScoresCanvasInputProcessor, self), "onPressGameKeyEvent", gameKeyEvent)
-        self.update()
+        with java_monitor(self.lockObject):
+            java_super_call(super(HighScoresCanvasInputProcessor, self), "onPressGameKeyEvent", gameKeyEvent)
+            self.update()
     
 
     @java_hints(gameKeyEvent="GameKeyEvent")
     def onDownGameKeyEvent(self, gameKeyEvent):
-        with self._lock:
-            return HighScoresCanvasInputProcessor.__dict__["_onDownGameKeyEvent_unlocked"].__get__(self, HighScoresCanvasInputProcessor)(gameKeyEvent)
-
-    @java_hints(gameKeyEvent="GameKeyEvent")
-    def _onDownGameKeyEvent_unlocked(self, gameKeyEvent):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
-        java_super_call(super(HighScoresCanvasInputProcessor, self), "onDownGameKeyEvent", gameKeyEvent)
-        self.update()
+        with java_monitor(self.lockObject):
+            java_super_call(super(HighScoresCanvasInputProcessor, self), "onDownGameKeyEvent", gameKeyEvent)
+            self.update()
     
 
     @java_hints(gameKeyEvent="GameKeyEvent")
     def onUpGameKeyEvent(self, gameKeyEvent):
-        with self._lock:
-            return HighScoresCanvasInputProcessor.__dict__["_onUpGameKeyEvent_unlocked"].__get__(self, HighScoresCanvasInputProcessor)(gameKeyEvent)
-
-    @java_hints(gameKeyEvent="GameKeyEvent")
-    def _onUpGameKeyEvent_unlocked(self, gameKeyEvent):
         from ab.org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
-        java_super_call(super(HighScoresCanvasInputProcessor, self), "onUpGameKeyEvent", gameKeyEvent)
-        self.update()
+        with java_monitor(self.lockObject):
+            java_super_call(super(HighScoresCanvasInputProcessor, self), "onUpGameKeyEvent", gameKeyEvent)
+            self.update()
     
 
     @java_hints(graphics="Graphics")

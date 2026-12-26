@@ -17,12 +17,14 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
 class UserEmailEventNameData(object):
+    CLASS_LOCK_OBJECT = None
     userNameEvenNameHashMap = None
     nextId = 0
     INSTALLER = None
@@ -52,6 +54,7 @@ class UserEmailEventNameData(object):
     _lock = threading.RLock()
 
     def _init_fields(self):
+        self.lockObject = object()
         if "eventNameId" not in vars(self): self.eventNameId = 0
         if "eventHandlerName" not in vars(self): self.eventHandlerName = None
     
@@ -65,12 +68,9 @@ class UserEmailEventNameData(object):
     
 
     def initNextId(self):
-        with self._lock:
-            return UserEmailEventNameData.__dict__["_initNextId_unlocked"].__get__(self, UserEmailEventNameData)()
-
-    def _initNextId_unlocked(self):
-        self.eventNameId = UserEmailEventNameData.nextId
-        UserEmailEventNameData.nextId = UserEmailEventNameData.nextId + 1 if UserEmailEventNameData.nextId != 2147483647 else -2147483648
+        with java_monitor(self.lockObject):
+            self.eventNameId = UserEmailEventNameData.nextId
+            UserEmailEventNameData.nextId = UserEmailEventNameData.nextId + 1 if UserEmailEventNameData.nextId != 2147483647 else -2147483648
     
 
     @java_hints(userEmailEventNameString="str")
@@ -82,17 +82,12 @@ class UserEmailEventNameData(object):
     @staticmethod
     @java_hints(userEmailEventNameString="str")
     def getInstance(userEmailEventNameString):
-        with UserEmailEventNameData._lock:
-            return UserEmailEventNameData._getInstance_unlocked(userEmailEventNameString)
-
-    @staticmethod
-    @java_hints(userEmailEventNameString="str")
-    def _getInstance_unlocked(userEmailEventNameString):
-        userEmailEventNameData = UserEmailEventNameData.userNameEvenNameHashMap.get(userEmailEventNameString)
-        if userEmailEventNameData is None:
-            raise Exception()
-        else:
-            return userEmailEventNameData
+        with java_monitor(UserEmailEventNameData.CLASS_LOCK_OBJECT):
+            userEmailEventNameData = UserEmailEventNameData.userNameEvenNameHashMap.get(userEmailEventNameString)
+            if userEmailEventNameData is None:
+                raise Exception()
+            else:
+                return userEmailEventNameData
     
 
     def toString(self):
@@ -104,6 +99,11 @@ class UserEmailEventNameData(object):
 # from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
 # from org.allbinary.logic.StdUtil import StdUtil
 
+
+def _UserEmailEventNameData_CLASS_LOCK_OBJECT():
+    return object()
+
+lazy_static(UserEmailEventNameData, "CLASS_LOCK_OBJECT", _UserEmailEventNameData_CLASS_LOCK_OBJECT)
 
 def _UserEmailEventNameData_userNameEvenNameHashMap():
     from ab.java.util.HashMap import HashMap

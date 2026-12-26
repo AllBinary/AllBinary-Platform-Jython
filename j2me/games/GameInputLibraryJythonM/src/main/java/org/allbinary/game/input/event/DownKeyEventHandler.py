@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
@@ -76,15 +77,11 @@ class DownKeyEventHandler(DownKeyEventHandlerBase):
 
     @java_hints(eventListenerInterface="EventListenerInterface")
     def removeListener(self, eventListenerInterface):
-        with self._lock:
-            return DownKeyEventHandler.__dict__["_removeListener_unlocked"].__get__(self, DownKeyEventHandler)(eventListenerInterface)
-
-    @java_hints(eventListenerInterface="EventListenerInterface")
-    def _removeListener_unlocked(self, eventListenerInterface):
         from ab.org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
-        java_super_call(super(DownKeyEventHandler, self), "removeListener", eventListenerInterface)
-        for index in range((_jw if [_jw for _jw in (len(DownKeyEventHandler.instanceArray) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
-            DownKeyEventHandler.instanceArray[index].removeListener(eventListenerInterface)
+        with java_monitor(self.lockObject):
+            java_super_call(super(DownKeyEventHandler, self), "removeListener", eventListenerInterface)
+            for index in range((_jw if [_jw for _jw in (len(DownKeyEventHandler.instanceArray) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
+                DownKeyEventHandler.instanceArray[index].removeListener(eventListenerInterface)
 # from org.allbinary.game.input.LocalPlayerInputIdFactory import LocalPlayerInputIdFactory
 # from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
 

@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.System import System
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
@@ -26,6 +27,7 @@ from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
 class FileLog(object):
+    CLASS_LOCK_OBJECT = None
     stringUtil = None
     logLength = 33000000
     logPath = "g:\\log\\"
@@ -47,158 +49,130 @@ class FileLog(object):
 
     @staticmethod
     def createLogFile():
-        with FileLog._lock:
-            return FileLog._createLogFile_unlocked()
-
-    @staticmethod
-    def _createLogFile_unlocked():
         from ab.java.io.File import File
         from ab.java.io.FileWriter import FileWriter
-        try:
-            FileLog.logFile = File(FileLog.logPath, FileLog.fileName)
-            if not (FileLog.firstTime):
-                FileLog.fileOut = BufferedWriter(FileWriter(FileLog.logFile))
-            else:
-                FileLog.firstTime = False
-                raFile = RandomAccessFile(FileLog.logFile, "rw")
-                raFile.seek(raFile.length())
-                FileLog.fileOut = BufferedWriter(FileWriter(raFile.getFD()))
-            canWrite = FileLog.logFile.canWrite()
-            return canWrite
-        except Exception as e:
-            print("Error Creating Log: " + java_str(e))
-            return False
+        with java_monitor(FileLog.CLASS_LOCK_OBJECT):
+            try:
+                FileLog.logFile = File(FileLog.logPath, FileLog.fileName)
+                if not (FileLog.firstTime):
+                    FileLog.fileOut = BufferedWriter(FileWriter(FileLog.logFile))
+                else:
+                    FileLog.firstTime = False
+                    raFile = RandomAccessFile(FileLog.logFile, "rw")
+                    raFile.seek(raFile.length())
+                    FileLog.fileOut = BufferedWriter(FileWriter(raFile.getFD()))
+                canWrite = FileLog.logFile.canWrite()
+                return canWrite
+            except Exception as e:
+                print("Error Creating Log: " + java_str(e))
+                return False
     
 
     @staticmethod
     def createLogFileBackup():
-        with FileLog._lock:
-            return FileLog._createLogFileBackup_unlocked()
-
-    @staticmethod
-    def _createLogFileBackup_unlocked():
         from ab.java.io.BufferedReader import BufferedReader
         from ab.java.io.File import File
         from ab.java.io.FileWriter import FileWriter
         from ab.org.allbinary.string.CommonSeps import CommonSeps
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
-        try:
-            stringMaker = StringMaker()
-            FileLog.logFileBak = File(FileLog.logPath, unicode(stringMaker.append(FileLog.backupFileName).append(CommonSeps.getInstance().PERIOD).appendint(FileLog.backupIndex)))
-            while java_predicate(FileLog.logFileBak, "isFile"):
-                FileLog.backupIndex = FileLog.backupIndex + 1 if FileLog.backupIndex != 2147483647 else -2147483648
-                stringMaker.delete(0, stringMaker.length())
+        with java_monitor(FileLog.CLASS_LOCK_OBJECT):
+            try:
+                stringMaker = StringMaker()
                 FileLog.logFileBak = File(FileLog.logPath, unicode(stringMaker.append(FileLog.backupFileName).append(CommonSeps.getInstance().PERIOD).appendint(FileLog.backupIndex)))
-            line = ""
-            tmpOut = BufferedWriter(FileWriter(FileLog.logFileBak))
-            tmpIn = BufferedReader(FileReader(FileLog.logFile))
-            while tmpIn.ready():
-                line = tmpIn.readLine()
-                tmpOut.write(line, 0, len(line))
-                tmpOut.newLine()
-            tmpOut.flush()
-            tmpOut.close()
-            tmpIn.close()
-            FileLog.logFile.delete()
-            return True
-        except Exception as e:
-            print("Error Creating Backup: " + java_str(e))
-            return False
+                while java_predicate(FileLog.logFileBak, "isFile"):
+                    FileLog.backupIndex = FileLog.backupIndex + 1 if FileLog.backupIndex != 2147483647 else -2147483648
+                    stringMaker.delete(0, stringMaker.length())
+                    FileLog.logFileBak = File(FileLog.logPath, unicode(stringMaker.append(FileLog.backupFileName).append(CommonSeps.getInstance().PERIOD).appendint(FileLog.backupIndex)))
+                line = ""
+                tmpOut = BufferedWriter(FileWriter(FileLog.logFileBak))
+                tmpIn = BufferedReader(FileReader(FileLog.logFile))
+                while tmpIn.ready():
+                    line = tmpIn.readLine()
+                    tmpOut.write(line, 0, len(line))
+                    tmpOut.newLine()
+                tmpOut.flush()
+                tmpOut.close()
+                tmpIn.close()
+                FileLog.logFile.delete()
+                return True
+            except Exception as e:
+                print("Error Creating Backup: " + java_str(e))
+                return False
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
     @java_hints(specialMessage="str", anyType="object", functionName="str")
     def put_j3_1(specialMessage, anyType, functionName):
-        with FileLog._lock:
-            return FileLog._put_j3_1_unlocked(specialMessage, anyType, functionName)
-
-    @staticmethod
-    @java_hints(specialMessage="str", anyType="object", functionName="str")
-    def _put_j3_1_unlocked(specialMessage, anyType, functionName):
-        return getattr(FileLog, "put_j4_1", FileLog.put)(specialMessage, anyType, functionName, None)
+        with java_monitor(FileLog.CLASS_LOCK_OBJECT):
+            return getattr(FileLog, "put_j4_1", FileLog.put)(specialMessage, anyType, functionName, None)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
     @java_hints(specialMessage="str", anyType="object", functionName="str", exception="BaseException")
     def put_j4_1(specialMessage, anyType, functionName, exception):
-        with FileLog._lock:
-            return FileLog._put_j4_1_unlocked(specialMessage, anyType, functionName, exception)
-
-    @staticmethod
-    @java_hints(specialMessage="str", anyType="object", functionName="str", exception="BaseException")
-    def _put_j4_1_unlocked(specialMessage, anyType, functionName, exception):
         from ab.org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
-        try:
-            if FileLog.firstTime == True:
-                FileLog.createLogFileBackup()
-                if FileLog.createLogFile() == False:
-                    return unicode("Log File Creation Error")
-            length = FileLog.logFile.length()
-            if length > FileLog.logLength:
-                if not (FileLog.createLogFileBackup()) or FileLog.createLogFile() == False:
-                    return unicode("Couldn't Create a Backup file")
-            className = java_new_string(FileLog.stringUtil.NULL_STRING)
-            if functionName is None:
-                functionName = java_new_string(FileLog.stringUtil.NULL_STRING)
-            if specialMessage is None:
-                specialMessage = java_new_string(FileLog.stringUtil.NULL_STRING)
-            if __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType)) is not None:
-                className = java_new_string(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType)))
-            message = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-            FileLog.fileOut.write(message, 0, len(message))
-            FileLog.fileOut.newLine()
-            FileLog.fileOut.flush()
-            return java_new_string((FileLog.ORG_ALLBINARY if FileLog.ORG_ALLBINARY is not None else "null") + (message if message is not None else "null"))
-        except Exception as e:
-            return java_new_string("Error: " + java_str(e))
+        with java_monitor(FileLog.CLASS_LOCK_OBJECT):
+            try:
+                if FileLog.firstTime == True:
+                    FileLog.createLogFileBackup()
+                    if FileLog.createLogFile() == False:
+                        return unicode("Log File Creation Error")
+                length = FileLog.logFile.length()
+                if length > FileLog.logLength:
+                    if not (FileLog.createLogFileBackup()) or FileLog.createLogFile() == False:
+                        return unicode("Couldn't Create a Backup file")
+                className = java_new_string(FileLog.stringUtil.NULL_STRING)
+                if functionName is None:
+                    functionName = java_new_string(FileLog.stringUtil.NULL_STRING)
+                if specialMessage is None:
+                    specialMessage = java_new_string(FileLog.stringUtil.NULL_STRING)
+                if __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType)) is not None:
+                    className = java_new_string(__import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType)))
+                message = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
+                FileLog.fileOut.write(message, 0, len(message))
+                FileLog.fileOut.newLine()
+                FileLog.fileOut.flush()
+                return java_new_string((FileLog.ORG_ALLBINARY if FileLog.ORG_ALLBINARY is not None else "null") + (message if message is not None else "null"))
+            except Exception as e:
+                return java_new_string("Error: " + java_str(e))
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
     @java_hints(specialMessage="str", className="str", functionName="str")
     def put_j3_2(specialMessage, className, functionName):
-        with FileLog._lock:
-            return FileLog._put_j3_2_unlocked(specialMessage, className, functionName)
-
-    @staticmethod
-    @java_hints(specialMessage="str", className="str", functionName="str")
-    def _put_j3_2_unlocked(specialMessage, className, functionName):
-        return FileLog.put(specialMessage, className, functionName, None)
+        with java_monitor(FileLog.CLASS_LOCK_OBJECT):
+            return FileLog.put(specialMessage, className, functionName, None)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @staticmethod
     @java_hints(specialMessage="str", className="str", functionName="str", exception="Exception")
     def put_j4_2(specialMessage, className, functionName, exception):
-        with FileLog._lock:
-            return FileLog._put_j4_2_unlocked(specialMessage, className, functionName, exception)
-
-    @staticmethod
-    @java_hints(specialMessage="str", className="str", functionName="str", exception="Exception")
-    def _put_j4_2_unlocked(specialMessage, className, functionName, exception):
         from ab.org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
-        try:
-            if FileLog.firstTime == True:
-                FileLog.createLogFileBackup()
-                if FileLog.createLogFile() == False:
-                    return unicode("Log File Creation Error")
-            length = FileLog.logFile.length()
-            if length > FileLog.logLength:
-                if not (FileLog.createLogFileBackup()) or FileLog.createLogFile() == False:
-                    return unicode("Couldn't Create a Backup file")
-            if functionName is None:
-                functionName = java_new_string(FileLog.stringUtil.NULL_STRING)
-            if specialMessage is None:
-                specialMessage = java_new_string(FileLog.stringUtil.NULL_STRING)
-            message = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-            FileLog.fileOut.write(message, 0, len(message))
-            FileLog.fileOut.newLine()
-            FileLog.fileOut.flush()
-            return java_new_string((FileLog.ORG_ALLBINARY if FileLog.ORG_ALLBINARY is not None else "null") + (message if message is not None else "null"))
-        except Exception as e:
-            return java_new_string("Error: " + java_str(e))
+        with java_monitor(FileLog.CLASS_LOCK_OBJECT):
+            try:
+                if FileLog.firstTime == True:
+                    FileLog.createLogFileBackup()
+                    if FileLog.createLogFile() == False:
+                        return unicode("Log File Creation Error")
+                length = FileLog.logFile.length()
+                if length > FileLog.logLength:
+                    if not (FileLog.createLogFileBackup()) or FileLog.createLogFile() == False:
+                        return unicode("Couldn't Create a Backup file")
+                if functionName is None:
+                    functionName = java_new_string(FileLog.stringUtil.NULL_STRING)
+                if specialMessage is None:
+                    specialMessage = java_new_string(FileLog.stringUtil.NULL_STRING)
+                message = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
+                FileLog.fileOut.write(message, 0, len(message))
+                FileLog.fileOut.newLine()
+                FileLog.fileOut.flush()
+                return java_new_string((FileLog.ORG_ALLBINARY if FileLog.ORG_ALLBINARY is not None else "null") + (message if message is not None else "null"))
+            except Exception as e:
+                return java_new_string("Error: " + java_str(e))
 
     @staticmethod
     def put(*args):
@@ -227,6 +201,11 @@ class FileLog(object):
 # from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
 # from org.allbinary.logic.string.StringMaker import StringMaker
 
+
+def _FileLog_CLASS_LOCK_OBJECT():
+    return object()
+
+lazy_static(FileLog, "CLASS_LOCK_OBJECT", _FileLog_CLASS_LOCK_OBJECT)
 
 def _FileLog_stringUtil():
     from ab.org.allbinary.logic.string.StringUtil import StringUtil

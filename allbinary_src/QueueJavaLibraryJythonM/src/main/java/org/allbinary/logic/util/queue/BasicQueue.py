@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 
@@ -26,6 +27,7 @@ class BasicQueue(object):
 
     def _init_fields(self):
         from ab.org.allbinary.util.BasicArrayListD import BasicArrayListD
+        self.lockObject = object()
         self.queueVector = BasicArrayListD()
     
 
@@ -36,33 +38,22 @@ class BasicQueue(object):
     # throws Exception
     @java_hints(anyType="object")
     def offer(self, anyType):
-        with self._lock:
-            return BasicQueue.__dict__["_offer_unlocked"].__get__(self, BasicQueue)(anyType)
-
-    @java_hints(anyType="object")
-    def _offer_unlocked(self, anyType):
-        self.queueVector.add(anyType)
-        return True
+        with java_monitor(self.lockObject):
+            self.queueVector.add(anyType)
+            return True
     
 
     @java_hints(anyType="object")
     def remove(self, anyType):
-        with self._lock:
-            return BasicQueue.__dict__["_remove_unlocked"].__get__(self, BasicQueue)(anyType)
-
-    @java_hints(anyType="object")
-    def _remove_unlocked(self, anyType):
-        self.queueVector.remove(anyType)
+        with java_monitor(self.lockObject):
+            self.queueVector.remove(anyType)
     
 
     def removeLast(self):
-        with self._lock:
-            return BasicQueue.__dict__["_removeLast_unlocked"].__get__(self, BasicQueue)()
-
-    def _removeLast_unlocked(self):
-        anyType = self.queueVector.get((_jw if [_jw for _jw in (self.queueVector.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
-        self.queueVector.remove(anyType)
-        return anyType
+        with java_monitor(self.lockObject):
+            anyType = self.queueVector.get((_jw if [_jw for _jw in (self.queueVector.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            self.queueVector.remove(anyType)
+            return anyType
 # from org.allbinary.util.BasicArrayList import BasicArrayList
 # from org.allbinary.util.BasicArrayListD import BasicArrayListD
 

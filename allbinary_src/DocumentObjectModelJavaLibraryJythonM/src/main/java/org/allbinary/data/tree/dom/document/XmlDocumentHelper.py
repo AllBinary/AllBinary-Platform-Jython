@@ -30,6 +30,7 @@ class XmlDocumentHelper(object):
 
     def _init_fields(self):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.lockObject = object()
         self.logUtil = LogUtil.getInstance()
         self.INDENT_NUMBER = "indent-number"
         if "indent" not in vars(self): self.indent = 0
@@ -48,13 +49,9 @@ class XmlDocumentHelper(object):
 
     @java_hints(indent="int", ignoreDeclaration="bool")
     def init(self, indent, ignoreDeclaration):
-        with self._lock:
-            return XmlDocumentHelper.__dict__["_init_unlocked"].__get__(self, XmlDocumentHelper)(indent, ignoreDeclaration)
-
-    @java_hints(indent="int", ignoreDeclaration="bool")
-    def _init_unlocked(self, indent, ignoreDeclaration):
-        self.indent = indent
-        self.ignoreDeclaration = ignoreDeclaration
+        with java_monitor(self.lockObject):
+            self.indent = indent
+            self.ignoreDeclaration = ignoreDeclaration
     
 
     # throws TransformerConfigurationException
@@ -80,7 +77,7 @@ class XmlDocumentHelper(object):
     def createTransformer_j0(self):
         currentIndent = 0
         currentIgnoreDeclaration = False
-        with java_monitor(self):
+        with java_monitor(self.lockObject):
             currentIndent = self.indent
             currentIgnoreDeclaration = self.ignoreDeclaration
         return self.createTransformer(currentIndent, currentIgnoreDeclaration)

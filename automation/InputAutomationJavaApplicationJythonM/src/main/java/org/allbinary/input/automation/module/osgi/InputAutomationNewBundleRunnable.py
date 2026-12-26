@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.System import System
 from ab.java.lang.JavaThread import JavaThread
 from ab.java.lang.JavaRuntimeStatic import java_predicate
@@ -39,6 +40,8 @@ class InputAutomationNewBundleRunnable(RunnableInterface):
     def _init_fields(self):
         from ab.org.allbinary.logic.communication.log.LogUtil import LogUtil
         from ab.org.allbinary.string.CommonStrings import CommonStrings
+        from ab.org.allbinary.thread.SynchObject import SynchObject
+        self.lockObject = SynchObject()
         self.logUtil = LogUtil.getInstance()
         self.commonStrings = CommonStrings.getInstance()
         if "inputAutomationBundleActivator" not in vars(self): self.inputAutomationBundleActivator = None
@@ -62,21 +65,14 @@ class InputAutomationNewBundleRunnable(RunnableInterface):
     
 
     def isRunning(self):
-        with self._lock:
-            return InputAutomationNewBundleRunnable.__dict__["_isRunning_unlocked"].__get__(self, InputAutomationNewBundleRunnable)()
-
-    def _isRunning_unlocked(self):
-        return self.running
+        with java_monitor(self.lockObject):
+            return self.running
     
 
     @java_hints(running="bool")
     def setRunning(self, running):
-        with self._lock:
-            return InputAutomationNewBundleRunnable.__dict__["_setRunning_unlocked"].__get__(self, InputAutomationNewBundleRunnable)(running)
-
-    @java_hints(running="bool")
-    def _setRunning_unlocked(self, running):
-        self.running = running
+        with java_monitor(self.lockObject):
+            self.running = running
     
 
     # throws Exception
@@ -246,6 +242,7 @@ class InputAutomationNewBundleRunnable(RunnableInterface):
 # from org.allbinary.logic.io.file.filter.BasicFileFilterUtil import BasicFileFilterUtil
 # from org.allbinary.string.CommonLabels import CommonLabels
 # from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.thread.SynchObject import SynchObject
 # from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
 # from org.allbinary.util.BasicArrayList import BasicArrayList
 # from org.allbinary.util.BasicArrayListD import BasicArrayListD

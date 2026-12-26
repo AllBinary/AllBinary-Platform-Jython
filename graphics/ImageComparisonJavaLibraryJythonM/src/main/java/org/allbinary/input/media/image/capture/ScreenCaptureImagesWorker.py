@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaThread import JavaThread
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
@@ -58,21 +59,14 @@ class ScreenCaptureImagesWorker(object):
     
 
     def isRunning(self):
-        with self._lock:
-            return ScreenCaptureImagesWorker.__dict__["_isRunning_unlocked"].__get__(self, ScreenCaptureImagesWorker)()
-
-    def _isRunning_unlocked(self):
-        return self.running
+        with java_monitor(self.lockObject):
+            return self.running
     
 
     @java_hints(running="bool")
     def setRunning(self, running):
-        with self._lock:
-            return ScreenCaptureImagesWorker.__dict__["_setRunning_unlocked"].__get__(self, ScreenCaptureImagesWorker)(running)
-
-    @java_hints(running="bool")
-    def _setRunning_unlocked(self, running):
-        self.running = running
+        with java_monitor(self.lockObject):
+            self.running = running
     
 
     # throws Exception

@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
@@ -34,6 +35,7 @@ class PlayerComposite(object):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         from ab.org.allbinary.time.GameTickTimeDelayHelperFactory import GameTickTimeDelayHelperFactory
         from ab.org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+        self.lockObject = object()
         self.logUtil = LogUtil.getInstance()
         self.commonStrings = CommonStrings.getInstance()
         if "player" not in vars(self): self.player = None
@@ -50,13 +52,9 @@ class PlayerComposite(object):
 
     @java_hints(playerListener="PlayerListener")
     def addPlayerListener(self, playerListener):
-        with self._lock:
-            return PlayerComposite.__dict__["_addPlayerListener_unlocked"].__get__(self, PlayerComposite)(playerListener)
-
-    @java_hints(playerListener="PlayerListener")
-    def _addPlayerListener_unlocked(self, playerListener):
         from ab.javax.microedition.media.PlayerListener import PlayerListener
-        self.player.addPlayerListener(playerListener)
+        with java_monitor(self.lockObject):
+            self.player.addPlayerListener(playerListener)
     
 
     @java_hints(playerListener="PlayerListener")

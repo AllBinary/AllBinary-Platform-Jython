@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from ab.java.lang.ClassLoader import ClassLoader
@@ -24,6 +25,7 @@ from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
 class WebappClassLoaderInfo(object):
+    CLASS_LOCK_OBJECT = None
     classLoader = None
     _lock = threading.RLock()
     
@@ -35,25 +37,23 @@ class WebappClassLoaderInfo(object):
     @staticmethod
     @java_hints(classLoader="ClassLoader")
     def setLoader(classLoader):
-        with WebappClassLoaderInfo._lock:
-            return WebappClassLoaderInfo._setLoader_unlocked(classLoader)
-
-    @staticmethod
-    @java_hints(classLoader="ClassLoader")
-    def _setLoader_unlocked(classLoader):
-        WebappClassLoaderInfo.classLoader = classLoader
+        with java_monitor(WebappClassLoaderInfo.CLASS_LOCK_OBJECT):
+            WebappClassLoaderInfo.classLoader = classLoader
     
 
     @staticmethod
     def getLoader():
-        with WebappClassLoaderInfo._lock:
-            return WebappClassLoaderInfo._getLoader_unlocked()
-
-    @staticmethod
-    def _getLoader_unlocked():
-        return WebappClassLoaderInfo.classLoader
+        with java_monitor(WebappClassLoaderInfo.CLASS_LOCK_OBJECT):
+            return WebappClassLoaderInfo.classLoader
 # from org.allbinary.logic.NullUtil import NullUtil
+# from org.allbinary.thread.SynchObject import SynchObject
 
+
+def _WebappClassLoaderInfo_CLASS_LOCK_OBJECT():
+    from ab.org.allbinary.thread.SynchObject import SynchObject
+    return SynchObject()
+
+lazy_static(WebappClassLoaderInfo, "CLASS_LOCK_OBJECT", _WebappClassLoaderInfo_CLASS_LOCK_OBJECT)
 
 def _WebappClassLoaderInfo_classLoader():
     from ab.org.allbinary.logic.NullUtil import NullUtil

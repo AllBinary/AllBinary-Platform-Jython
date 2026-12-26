@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
@@ -52,12 +53,8 @@ class ImageThreadPool(ThreadPool):
 
     @java_hints(task="object")
     def runTask(self, task):
-        with self._lock:
-            return ImageThreadPool.__dict__["_runTask_unlocked"].__get__(self, ImageThreadPool)(task)
-
-    @java_hints(task="object")
-    def _runTask_unlocked(self, task):
-        java_super_call(super(ImageThreadPool, self), "runTask", task)
+        with java_monitor(self.lockObject):
+            java_super_call(super(ImageThreadPool, self), "runTask", task)
     
 
     @java_hints(task="object")

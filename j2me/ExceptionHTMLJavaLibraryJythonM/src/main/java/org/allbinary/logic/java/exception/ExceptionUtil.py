@@ -43,7 +43,7 @@ class ExceptionUtil(object):
     @java_hints(e="BaseException")
     def getStackTrace(self, e):
         if e is not None:
-            traceback.print_exception(e)
+            (lambda _jt: traceback.print_exception(type(_jt), _jt, None))(e)
         return self.NONE
 # from jsinterop.annotations.JsType import JsType
 

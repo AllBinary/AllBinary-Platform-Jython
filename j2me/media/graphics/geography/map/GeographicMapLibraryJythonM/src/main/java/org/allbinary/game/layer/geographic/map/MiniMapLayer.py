@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaMonitor import java_monitor, java_wait
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
@@ -31,6 +32,7 @@ class MiniMapLayer(object):
     __metaclass__ = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_with_bases"]).java_class_with_bases(java_bases(AllBinaryLayer, GeographicMapCellPositionEventListenerInterface))
     _lock = threading.RLock()
     def _java_defaults(self):
+        vars(self).setdefault("lockObject", None)
         vars(self).setdefault("allBinaryTiledLayer", None)
         vars(self).setdefault("geographicMapCellPositionFactory", None)
         vars(self).setdefault("list_", None)
@@ -39,6 +41,8 @@ class MiniMapLayer(object):
         vars(self).setdefault("animationInterface", None)
 
     def _init_fields(self):
+        from ab.org.allbinary.thread.SynchObject import SynchObject
+        self.lockObject = SynchObject()
         if "allBinaryTiledLayer" not in vars(self): self.allBinaryTiledLayer = None
         if "geographicMapCellPositionFactory" not in vars(self): self.geographicMapCellPositionFactory = None
         if "list_" not in vars(self): self.list_ = None
@@ -87,53 +91,45 @@ class MiniMapLayer(object):
     # throws Exception
     @java_hints(geographicMapCellPositionEvent="GeographicMapCellPositionEvent")
     def onRemoveGeographicMapCellPositionEvent(self, geographicMapCellPositionEvent):
-        with self._lock:
-            return MiniMapLayer.__dict__["_onRemoveGeographicMapCellPositionEvent_unlocked"].__get__(self, MiniMapLayer)(geographicMapCellPositionEvent)
-
-    @java_hints(geographicMapCellPositionEvent="GeographicMapCellPositionEvent")
-    def _onRemoveGeographicMapCellPositionEvent_unlocked(self, geographicMapCellPositionEvent):
         from ab.org.allbinary.graphics.color.ColorCompositeInterface import ColorCompositeInterface
         from ab.org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEvent import GeographicMapCellPositionEvent
-        colorCompositeInterface = geographicMapCellPositionEvent.getSource()
-        index = self.list_.indexOf(colorCompositeInterface)
-        if index >= 0:
-            self.list_.removeAt(index)
-            self.basicColorList.removeAt(index)
-            self.positionList.removeAt(index)
+        with java_monitor(self.lockObject):
+            colorCompositeInterface = geographicMapCellPositionEvent.getSource()
+            index = self.list_.indexOf(colorCompositeInterface)
+            if index >= 0:
+                self.list_.removeAt(index)
+                self.basicColorList.removeAt(index)
+                self.positionList.removeAt(index)
     
 
     # throws Exception
     @java_hints(geographicMapCellPositionEvent="GeographicMapCellPositionEvent")
     def onGeographicMapCellPositionEvent(self, geographicMapCellPositionEvent):
-        with self._lock:
-            return MiniMapLayer.__dict__["_onGeographicMapCellPositionEvent_unlocked"].__get__(self, MiniMapLayer)(geographicMapCellPositionEvent)
-
-    @java_hints(geographicMapCellPositionEvent="GeographicMapCellPositionEvent")
-    def _onGeographicMapCellPositionEvent_unlocked(self, geographicMapCellPositionEvent):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         from ab.org.allbinary.graphics.color.ColorCompositeInterface import ColorCompositeInterface
         from ab.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
         from ab.org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEvent import GeographicMapCellPositionEvent
-        colorCompositeInterface = geographicMapCellPositionEvent.getSource()
-        layerIndex = -1
-        size = self.list_.size()
-        nextColorCompositeInterface = None
-        for index in range(0, size):
-            nextColorCompositeInterface = self.list_.get(index)
-            if nextColorCompositeInterface is colorCompositeInterface:
-                layerIndex = index
-                break
-        geographicMapCellPosition = self.geographicMapCellPositionFactory.getInstance(geographicMapCellPositionEvent.getGeographicMapCellPosition())
-        point = geographicMapCellPosition.getPoint()
-        if layerIndex == -1:
-            self.list_.add(colorCompositeInterface)
-            basicColor = colorCompositeInterface.getBasicColorP()
-            self.basicColorList.add(basicColor)
-            self.positionList.add(point)
-            layerIndex = (_jw if [_jw for _jw in (self.basicColorList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-        else:
-            self.positionList.set(layerIndex, point)
+        with java_monitor(self.lockObject):
+            colorCompositeInterface = geographicMapCellPositionEvent.getSource()
+            layerIndex = -1
+            size = self.list_.size()
+            nextColorCompositeInterface = None
+            for index in range(0, size):
+                nextColorCompositeInterface = self.list_.get(index)
+                if nextColorCompositeInterface is colorCompositeInterface:
+                    layerIndex = index
+                    break
+            geographicMapCellPosition = self.geographicMapCellPositionFactory.getInstance(geographicMapCellPositionEvent.getGeographicMapCellPosition())
+            point = geographicMapCellPosition.getPoint()
+            if layerIndex == -1:
+                self.list_.add(colorCompositeInterface)
+                basicColor = colorCompositeInterface.getBasicColorP()
+                self.basicColorList.add(basicColor)
+                self.positionList.add(point)
+                layerIndex = (_jw if [_jw for _jw in (self.basicColorList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            else:
+                self.positionList.set(layerIndex, point)
     
 
     @java_hints(graphics="Graphics")
@@ -181,6 +177,7 @@ class MiniMapLayer(object):
 # from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
 # from org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEvent import GeographicMapCellPositionEvent
 # from org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventHandler import GeographicMapCellPositionEventHandler
+# from org.allbinary.thread.SynchObject import SynchObject
 # from org.allbinary.view.ViewPositionBase import ViewPositionBase
 
 

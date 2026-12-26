@@ -102,7 +102,7 @@ class LogUtil(object):
                     XmlRpcRemoteLogClient(self.abeClientInformation).get(hashtable)
                 except BaseException as e:
                     print("Exception")
-                    traceback.print_exception(e)
+                    (lambda _jt: traceback.print_exception(type(_jt), _jt, None))(e)
 # from java.io.IOException import IOException
 # from org.apache.xmlrpc.XmlRpcException import XmlRpcException
 # from org.allbinary.string.CommonSeps import CommonSeps
