@@ -59,7 +59,7 @@ class ItemView(object):
             name = nameArray[index]
             value = hashMap.get(name)
             value = stringUtil.getNonNull(value)
-            node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
+            node.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, name, value))
         shippingAddressNode = document.createElement(StreetAddressData.NAME)
         shippingAddressNode.appendChild(self.itemInterface.getShippingAddress().toXmlNode(document))
         return node

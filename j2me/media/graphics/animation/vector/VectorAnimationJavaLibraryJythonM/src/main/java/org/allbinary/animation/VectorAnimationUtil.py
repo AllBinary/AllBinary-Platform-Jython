@@ -71,7 +71,7 @@ class VectorAnimationUtil(object):
     def toFrameArrayFromPointBasicArrayList(self, list_):
         from ab.org.allbinary.graphics.GPoint import GPoint
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
-        points = [[0] * (2) for _ in range(list_.size())]
+        points = (lambda _jd1, _jd2: [[0] * _jd2 for _ in range(_jd1)])(list_.size(), 2)
         size = list_.size()
         for index in range(0, size):
             nextPoint = list_.objectArray[index]

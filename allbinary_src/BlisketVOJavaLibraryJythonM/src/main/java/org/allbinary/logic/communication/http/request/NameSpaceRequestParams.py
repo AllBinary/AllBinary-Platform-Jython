@@ -20,6 +20,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 from ab.org.allbinary.logic.communication.http.request.RequestParams import RequestParams
 
 
@@ -118,7 +119,7 @@ class NameSpaceRequestParams(RequestParams):
             selectedValue = propertyValue
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
             self.logUtil.putF("\nAppending Multinode Element: " + (multiElementPackage if multiElementPackage is not None else "null") + "[" + (indexValue if indexValue is not None else "null") + "] " + (selectedValue if selectedValue is not None else "null"), self, "createPackageMultiNode")
-        nextNode = ModDomHelper.createNameValueNodes(document, multiElementPackage, selectedValue)
+        nextNode = getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, multiElementPackage, selectedValue)
         indexNode = ModDomHelper.createTextNode(document, DomData.INDEX, indexValue)
         nextNode.appendChild(indexNode)
         return nextNode
@@ -340,7 +341,7 @@ class NameSpaceRequestParams(RequestParams):
                     hashMap.put(java_new_string(key), java_new_string(value))
                 else:
                     document = self.addNameSpace(java_new_string(key), java_new_string(value), document)
-            elif isinstance(self.getMap().get(key), list):
+            elif (type(self.getMap().get(key)) is list):
                 values = self.getMap().get(key)
                 if key.find(NameSpaceRequestParamData.NAME) < 0:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):

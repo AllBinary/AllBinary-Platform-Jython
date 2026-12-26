@@ -117,7 +117,7 @@ class PaymentTypeUtil(object):
             stringBuffer.append(self.PAYMENTGATEWAYFILEPATHSTRING)
             abPath = AbPath(unicode(stringBuffer), self.SHIPPINGMETHODSFILENAME)
             data = CryptFileReader(TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(abPath)
-            document = DomDocumentHelper.create(data)
+            document = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(data)
             nodeList = document.getElementsByTagName(PaymentGatewaysData.NAME)
             index = 0
             while index < nodeList.getLength():

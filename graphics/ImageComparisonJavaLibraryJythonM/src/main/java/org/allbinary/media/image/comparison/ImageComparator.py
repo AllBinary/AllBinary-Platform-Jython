@@ -19,6 +19,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 
 import math
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 
 
 class ImageComparator(object):
@@ -41,7 +42,7 @@ class ImageComparator(object):
         from ab.org.allbinary.graphics.color.ColorCacheable import ColorCacheable
         from ab.org.allbinary.logic.util.cache.AutomaticCacheInterface import AutomaticCacheInterface
         from ab.org.allbinary.media.image.comparison.pixel.PixelDeltaFactory import PixelDeltaFactory
-        isCollsionWithAvoidRectangles = self.imageComparatorConstraintsInterface.isCollisionWithAvoidRectangles(point)
+        isCollsionWithAvoidRectangles = (getattr(self.imageComparatorConstraintsInterface, "isCollisionWithAvoidRectangles_j1_2", self.imageComparatorConstraintsInterface.isCollisionWithAvoidRectangles) if type(self.imageComparatorConstraintsInterface).__name__ == "ImageComparatorConstraintsInterface" else self.imageComparatorConstraintsInterface.isCollisionWithAvoidRectangles)(point)
         if not (isCollsionWithAvoidRectangles):
             rgb1 = imageComparisonInfo.getBufferedImages()[0].getRGB(point.getX(), point.getY())
             rgb2 = imageComparisonInfo.getBufferedImages()[1].getRGB(point.getX(), point.getY())

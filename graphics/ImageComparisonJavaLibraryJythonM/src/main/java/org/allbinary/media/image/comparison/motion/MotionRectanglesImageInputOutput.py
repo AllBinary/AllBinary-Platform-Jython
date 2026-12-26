@@ -117,10 +117,10 @@ class MotionRectanglesImageInputOutput(ImageIOInterface):
                 bufferedImageGraphicsArray[index].drawRect(rectangle.x, rectangle.y, rectangle.width, rectangle.height)
         imagePersistanceUtil = ImagePersistanceUtil.getInstance()
         if self.NUMBER_OF_IMAGES > 1:
-            imagePersistanceUtil.saveWithImageIO(unicode(filePathStringBuffer1), bufferedImageCacheables[1].getBufferedImage())
-        imagePersistanceUtil.saveWithImageIO(unicode(filePathStringBuffer2), bufferedImageCacheables[0].getBufferedImage())
+            (getattr(imagePersistanceUtil, "saveWithImageIO_j2_1", imagePersistanceUtil.saveWithImageIO) if type(imagePersistanceUtil).__name__ == "ImagePersistanceUtil" else imagePersistanceUtil.saveWithImageIO)(unicode(filePathStringBuffer1), bufferedImageCacheables[1].getBufferedImage())
+        (getattr(imagePersistanceUtil, "saveWithImageIO_j2_1", imagePersistanceUtil.saveWithImageIO) if type(imagePersistanceUtil).__name__ == "ImagePersistanceUtil" else imagePersistanceUtil.saveWithImageIO)(unicode(filePathStringBuffer2), bufferedImageCacheables[0].getBufferedImage())
         if self.NUMBER_OF_IMAGES > 2:
-            imagePersistanceUtil.saveWithImageIO(unicode(filePathStringBuffer3), bufferedImageCacheables[2].getBufferedImage())
+            (getattr(imagePersistanceUtil, "saveWithImageIO_j2_1", imagePersistanceUtil.saveWithImageIO) if type(imagePersistanceUtil).__name__ == "ImagePersistanceUtil" else imagePersistanceUtil.saveWithImageIO)(unicode(filePathStringBuffer3), bufferedImageCacheables[2].getBufferedImage())
 
     def save(self, *args):
         implementation = MotionRectanglesImageInputOutput.__dict__.get("save_j" + unicode(len(args)))

@@ -61,7 +61,7 @@ class AbFileUploadFactory(object):
             items = ArrayList()
             while java_predicate(iterator, "hasNext"):
                 fileItemStream = iterator.next()
-                HttpFileUploadUtil.log(fileItemStream)
+                getattr(HttpFileUploadUtil, "log_j1_1", HttpFileUploadUtil.log)(fileItemStream)
                 fileItem = AbFileItem(fileItemStream.getName(), fileItemStream.getFieldName(), FileItemUtil.getInstance().getBytes(fileItemStream))
                 items.add(fileItem)
             return items
@@ -83,7 +83,7 @@ class AbFileUploadFactory(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             abFileUpload = AbFileUpload(AbFileItemFactory())
-            return abFileUpload.parseRequest(httpServletRequest)
+            return (getattr(abFileUpload, "parseRequest_j1_1", abFileUpload.parseRequest) if type(abFileUpload).__name__ == "AbFileUpload" else abFileUpload.parseRequest)(httpServletRequest)
         except Exception as e:
             commonStrings = CommonStrings.getInstance()
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPERROR):

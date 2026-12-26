@@ -47,7 +47,7 @@ class LogoImageFileUtil(object):
         from ab.org.apache.commons.fileupload.FileItem import FileItem
         if self.fileName is None:
             raise Exception("Image File Name Was Null")
-        if not (self.directory.create(self.imageFileAbPath)):
+        if not ((getattr(self.directory, "create_j1_1", self.directory.create) if type(self.directory).__name__ == "Directory" else self.directory.create)(self.imageFileAbPath)):
             raise Exception("Unable to save file to non creatable directory")
         originalImageFile = AbFile.createAbFile((_js if [_js for _js in (unicode(self.imageFileAbPath),)][0] is not None else "null") + (self.fileName if self.fileName is not None else "null"))
         originalImageFile.createNewFile()

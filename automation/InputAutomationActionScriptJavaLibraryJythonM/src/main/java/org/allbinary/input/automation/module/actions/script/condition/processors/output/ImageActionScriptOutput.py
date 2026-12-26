@@ -125,7 +125,7 @@ class ImageActionScriptOutput(object):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
         node = java_super_call(super(ImageActionScriptOutput, self), "toXmlNode", document)
-        newNode = ModDomHelper.createNodeWithValueNodes(document, ImageActionScriptOutputData.NAME, self.toHashMap())
+        newNode = getattr(ModDomHelper, "createNodeWithValueNodes_j3_1", ModDomHelper.createNodeWithValueNodes)(document, ImageActionScriptOutputData.NAME, self.toHashMap())
         newNode.appendChild(self.getImageTypes().toXmlNode(document))
         node.appendChild(newNode)
         return node

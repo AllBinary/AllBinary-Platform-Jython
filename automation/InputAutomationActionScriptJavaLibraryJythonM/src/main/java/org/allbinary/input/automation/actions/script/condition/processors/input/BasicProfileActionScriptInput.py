@@ -21,6 +21,7 @@ from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.input.automation.actions.script.condition.processors.BasicProfileActionScriptProcessor import BasicProfileActionScriptProcessor
 from ab.org.allbinary.input.automation.actions.script.condition.processors.input.ProfileActionScriptInputInterface import ProfileActionScriptInputInterface
@@ -116,7 +117,7 @@ class BasicProfileActionScriptInput(object):
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
-        node = ModDomHelper.createNodeWithValueNodes(document, GenericProfileActionScriptInputData.NAME, self.BasicProfileActionScriptInput_toHashMap())
+        node = getattr(ModDomHelper, "createNodeWithValueNodes_j3_1", ModDomHelper.createNodeWithValueNodes)(document, GenericProfileActionScriptInputData.NAME, self.BasicProfileActionScriptInput_toHashMap())
         return node
     
 

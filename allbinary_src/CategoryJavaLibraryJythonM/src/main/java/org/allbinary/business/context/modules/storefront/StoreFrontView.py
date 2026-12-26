@@ -57,7 +57,7 @@ class StoreFrontView(DomNodeInterface):
         hashMap.put(storeFrontData.CURRENTHOSTNAME, self.storeFrontInterface.getCurrentHostName())
         hashMap.put(storeFrontData.CURRENTHOSTNAMEPATH, self.storeFrontInterface.getCurrentHostNamePath())
         hashMap.put(BasketData.NAME, self.storeFrontInterface.getBasketName())
-        node = ModDomHelper.createNameValueNodes(document, storeFrontData.NAME, hashMap)
+        node = getattr(ModDomHelper, "createNameValueNodes_j3_2", ModDomHelper.createNameValueNodes)(document, storeFrontData.NAME, hashMap)
         return node
 # from java.util.HashMap import HashMap
 # from org.allbinary.business.user.commerce.inventory.basket.BasketData import BasketData

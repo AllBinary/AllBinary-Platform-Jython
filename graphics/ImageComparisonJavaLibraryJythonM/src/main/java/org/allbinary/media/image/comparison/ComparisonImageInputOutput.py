@@ -85,8 +85,8 @@ class ComparisonImageInputOutput(ImageIOInterface):
         bufferedImageArray[0] = bufferedImageCacheables[0].getBufferedImage()
         bufferedImageArray[1] = bufferedImageCacheables[1].getBufferedImage()
         imagePersistanceUtil = ImagePersistanceUtil.getInstance()
-        imagePersistanceUtil.saveWithImageIO(filePath1, bufferedImageArray[0])
-        imagePersistanceUtil.saveWithImageIO(filePath2, bufferedImageArray[1])
+        (getattr(imagePersistanceUtil, "saveWithImageIO_j2_1", imagePersistanceUtil.saveWithImageIO) if type(imagePersistanceUtil).__name__ == "ImagePersistanceUtil" else imagePersistanceUtil.saveWithImageIO)(filePath1, bufferedImageArray[0])
+        (getattr(imagePersistanceUtil, "saveWithImageIO_j2_1", imagePersistanceUtil.saveWithImageIO) if type(imagePersistanceUtil).__name__ == "ImagePersistanceUtil" else imagePersistanceUtil.saveWithImageIO)(filePath2, bufferedImageArray[1])
 
     def save(self, *args):
         implementation = ComparisonImageInputOutput.__dict__.get("save_j" + unicode(len(args)))

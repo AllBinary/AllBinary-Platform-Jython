@@ -225,7 +225,7 @@ class SVGAsJSONSimpleLoader(object):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         if pointVector.size() == 0:
             return self.EMPTY_POINTS
-        points = [[0] * (2) for _ in range(pointVector.size())]
+        points = (lambda _jd1, _jd2: [[0] * _jd2 for _ in range(_jd1)])(pointVector.size(), 2)
         for index in range(0, pointVector.size()):
             point = pointVector.get(index)
             points[index] = point

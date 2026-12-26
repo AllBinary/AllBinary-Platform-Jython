@@ -43,7 +43,7 @@ class TransformInfoHttpStore(object):
             TransformInfoHttpStore.__jconstructor3(self, *args)
 
     def __jconstructor3(self, *args):
-        if True and not isinstance(args[0], (basestring, list, int, long, float)) and not isinstance(args[1], (basestring, list, int, long, float)) and (args[2] is None or any(base.__name__ == "PageContext" for base in type(args[2]).__mro__)):
+        if True and (args[0] is None or any(base.__name__ == "HashMap" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "HashMap" for base in type(args[1]).__mro__)) and (args[2] is None or any(base.__name__ == "PageContext" for base in type(args[2]).__mro__)):
             TransformInfoHttpStore._constructor3_1(self, *args)
         else:
             TransformInfoHttpStore._constructor3_2(self, *args)

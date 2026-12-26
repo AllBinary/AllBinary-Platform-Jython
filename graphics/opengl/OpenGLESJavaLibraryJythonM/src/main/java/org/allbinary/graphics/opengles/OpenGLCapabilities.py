@@ -20,6 +20,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -110,7 +111,7 @@ class OpenGLCapabilities(object):
                     startIndex = self.glShaderVersionString.rfind(' ')
                     if startIndex >= 0:
                         self.glShaderVersionString = java_substring(self.glShaderVersionString, (_jw if [_jw for _jw in (startIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
-                    self.shaderVersion = int(self.glShaderVersionString.replace(CommonSeps.getInstance().PERIOD, StringUtil.getInstance().EMPTY_STRING))
+                    self.shaderVersion = java_parse_int(self.glShaderVersionString.replace(CommonSeps.getInstance().PERIOD, StringUtil.getInstance().EMPTY_STRING), 10)
             except Exception as e:
                 commonStrings = CommonStrings.getInstance()
                 self.logUtil.put(commonStrings.EXCEPTION, self, METHOD_NAME, e)

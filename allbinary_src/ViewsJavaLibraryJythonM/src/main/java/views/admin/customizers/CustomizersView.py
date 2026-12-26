@@ -20,6 +20,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 from ab.views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
@@ -80,7 +81,7 @@ class CustomizersView(object):
             Arrays.sort(objectArray, StringComparator())
             for index in range(0, len(objectArray)):
                 viewName = objectArray[index]
-                viewNameNode = ModDomHelper.createNameValueNodes(document, TransformTemplateCustomizerData.NAME, viewName, TransformTemplateCustomizerUtil.getInstance().getPageNameHack(viewName, self.getWeblisketSession().getStoreName()))
+                viewNameNode = getattr(ModDomHelper, "createNameValueNodes_j4_1", ModDomHelper.createNameValueNodes)(document, TransformTemplateCustomizerData.NAME, viewName, TransformTemplateCustomizerUtil.getInstance().getPageNameHack(viewName, self.getWeblisketSession().getStoreName()))
                 node.appendChild(viewNameNode)
             return node
         except Exception as e:

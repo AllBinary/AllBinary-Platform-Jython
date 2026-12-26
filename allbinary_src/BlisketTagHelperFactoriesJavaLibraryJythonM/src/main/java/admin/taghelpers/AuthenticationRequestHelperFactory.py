@@ -72,7 +72,7 @@ class AuthenticationRequestHelperFactory(TagHelperFactory):
             return None
 
     def getInstance(self, *args):
-        if len(args) == 2 and True and not isinstance(args[0], (basestring, list, int, long, float)) and (args[1] is None or any(base.__name__ == "PageContext" for base in type(args[1]).__mro__)):
+        if len(args) == 2 and True and (args[0] is None or any(base.__name__ == "HashMap" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "PageContext" for base in type(args[1]).__mro__)):
             return AuthenticationRequestHelperFactory.__dict__["getInstance_j2_1"].__get__(self, AuthenticationRequestHelperFactory)(*args)
         if len(args) == 2:
             return AuthenticationRequestHelperFactory.__dict__["getInstance_j2_2"].__get__(self, AuthenticationRequestHelperFactory)(*args)

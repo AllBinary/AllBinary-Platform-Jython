@@ -61,8 +61,8 @@ class ContextConfigurationInterfaceFactory(object):
         abPath = ContextConfigurationPathUtil.getAbPath(contextName)
         contextConfigurationData = ContextConfigurationData.getInstance()
         documentString = CryptFileReader(contextConfigurationData.UNCRYPTED_EXTENSION, contextConfigurationData.ENCRYPTED_EXTENSION).get(abPath)
-        document = DomDocumentHelper.create(documentString)
-        return self.getInstance(document)
+        document = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(documentString)
+        return (getattr(self, "getInstance_j1_1", self.getInstance) if type(self).__name__ == "ContextConfigurationInterfaceFactory" else self.getInstance)(document)
 
     def getInstance(self=None, *args):
         if self is None and not args: return ContextConfigurationInterfaceFactory.getInstance_j0()

@@ -75,7 +75,7 @@ class StylesValidationFactory(object):
                 cssElementStyleNodeList = DomSearchHelper.getAllNodes(CssElementData.getInstance().NAME, styleNode.getChildNodes())
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                     self.logUtil.putF("Number Of Element Nodes Present: " + unicode(cssElementStyleNodeList.size()), self, commonStrings.GET_INSTANCE)
-                return CssElementsValidationFactory.getInstance(cssElementStyleNodeList)
+                return getattr(CssElementsValidationFactory, "getInstance_j1_1", CssElementsValidationFactory.getInstance)(cssElementStyleNodeList)
                 styleNodesIndex += 1
             index += 1
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):

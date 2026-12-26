@@ -21,6 +21,7 @@ from ab.java.lang.System import System
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 from ab.java.lang.JavaRuntimeStatic import JavaLambda
 import os
 import platform
@@ -69,7 +70,7 @@ class XslHelper(object):
 
         @staticmethod
         def newQuiXsltFactory():
-            factoryClass = System.getProperty(XslHelper.Processor.QUIXSLT_FACTORY_PROPERTY, "").trim()
+            factoryClass = java_trim(System.getProperty(XslHelper.Processor.QUIXSLT_FACTORY_PROPERTY, ""))
             if java_predicate(factoryClass, "isEmpty"):
                 raise TransformerFactoryConfigurationError("QuiXSLT requires a JAXP adapter on the classpath. Set " + (XslHelper.Processor.QUIXSLT_FACTORY_PROPERTY if XslHelper.Processor.QUIXSLT_FACTORY_PROPERTY is not None else "null") + " to its TransformerFactory class name.")
             return XslHelper.loadFactory(factoryClass)
@@ -192,7 +193,7 @@ class XslHelper(object):
         from ab.org.w3c.dom.Document import Document
         try:
             outputStream = ByteArrayOutputStream()
-            return unicode(self.translate(xsltStreamSource, StreamSource(StringBufferInputStream(XmlDocumentHelper.toString(xmlDocument))), StreamResult(outputStream)))
+            return unicode((getattr(self, "translate_j3_1", self.translate) if type(self).__name__ == "XslHelper" else self.translate)(xsltStreamSource, StreamSource(StringBufferInputStream(XmlDocumentHelper.toString(xmlDocument))), StreamResult(outputStream)))
         except Exception as e:
             raise e
     
@@ -204,7 +205,7 @@ class XslHelper(object):
         from ab.java.io.ByteArrayOutputStream import ByteArrayOutputStream
         try:
             outputStream = ByteArrayOutputStream()
-            return unicode(self.translate(xsltStreamSource, xmlStreamSource, StreamResult(outputStream)))
+            return unicode((getattr(self, "translate_j3_1", self.translate) if type(self).__name__ == "XslHelper" else self.translate)(xsltStreamSource, xmlStreamSource, StreamResult(outputStream)))
         except Exception as e:
             raise e
     
@@ -223,12 +224,12 @@ class XslHelper(object):
     def translate(self, *args):
         if len(args) == 3 and True and (args[0] is None or any(base.__name__ == "StreamSource" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "StreamSource" for base in type(args[1]).__mro__)) and (args[2] is None or any(base.__name__ == "StreamResult" for base in type(args[2]).__mro__)):
             return XslHelper.__dict__["translate_j3_1"].__get__(self, XslHelper)(*args)
+        if len(args) == 3:
+            return XslHelper.__dict__["translate_j3_2"].__get__(self, XslHelper)(*args)
         if len(args) == 2 and True and (args[0] is None or any(base.__name__ == "StreamSource" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "Document" for base in type(args[1]).__mro__)):
             return XslHelper.__dict__["translate_j2_1"].__get__(self, XslHelper)(*args)
         if len(args) == 2:
             return XslHelper.__dict__["translate_j2_2"].__get__(self, XslHelper)(*args)
-        if len(args) == 3:
-            return XslHelper.__dict__["translate_j3_2"].__get__(self, XslHelper)(*args)
         implementation = XslHelper.__dict__.get("translate_j" + unicode(len(args)))
         if implementation is not None: return implementation.__get__(self, XslHelper)(*args)
         return super(XslHelper, self).translate(*args)
@@ -242,7 +243,7 @@ class XslHelper(object):
         from ab.org.w3c.dom.Document import Document
         try:
             outputFile.createNewFile()
-            self.translate(StreamSource(xsltFilePath), StreamSource(StringBufferInputStream(XmlDocumentHelper.toString(xmlDocument))), StreamResult(outputFile))
+            (getattr(self, "translate_j3_1", self.translate) if type(self).__name__ == "XslHelper" else self.translate)(StreamSource(xsltFilePath), StreamSource(StringBufferInputStream(XmlDocumentHelper.toString(xmlDocument))), StreamResult(outputFile))
         except Exception as e:
             raise e
 # from java.io.ByteArrayOutputStream import ByteArrayOutputStream

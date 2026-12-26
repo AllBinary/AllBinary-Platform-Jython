@@ -95,7 +95,7 @@ class WorkAreaJTreeJPanel(JPanel):
         basicArrayList = BasicArrayListD()
         if treePathArray is not None:
             for index in range(0, len(treePathArray)):
-                basicArrayList.add(self.getNode(treePathArray[index]))
+                basicArrayList.add((getattr(self, "getNode_j1_2", self.getNode) if type(self).__name__ == "WorkAreaJTreeJPanel" else self.getNode)(treePathArray[index]))
         return basicArrayList
     
 
@@ -164,7 +164,7 @@ class WorkAreaJTreeJPanel(JPanel):
     @java_hints(treePath="TreePath")
     def remove(self, treePath):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.CanvasTreeLabel import CanvasTreeLabel
-        node = self.getNode(treePath)
+        node = (getattr(self, "getNode_j1_2", self.getNode) if type(self).__name__ == "WorkAreaJTreeJPanel" else self.getNode)(treePath)
         if node is not None:
             if isinstance(node.getUserObject(), CanvasTreeLabel):
                 self.removeCanvas(node)
@@ -193,7 +193,7 @@ class WorkAreaJTreeJPanel(JPanel):
         from ab.org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent import MyGraphicItemEvent
         from ab.org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventService import MyGraphicItemEventService
         from ab.org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventSource import MyGraphicItemEventSource
-        node = self.getNode(treePath)
+        node = (getattr(self, "getNode_j1_2", self.getNode) if type(self).__name__ == "WorkAreaJTreeJPanel" else self.getNode)(treePath)
         if node is not None:
             if isinstance(node.getUserObject(), CanvasTreeLabel):
                 MyCanvasEventService.fire(MyCanvasEvent(MyCanvasEventSource(MyCanvasEventService.DUPLICATE, node)))
@@ -216,7 +216,7 @@ class WorkAreaJTreeJPanel(JPanel):
         from ab.org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent import MyGraphicItemEvent
         from ab.org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventService import MyGraphicItemEventService
         from ab.org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventSource import MyGraphicItemEventSource
-        node = self.getNode(treePath)
+        node = (getattr(self, "getNode_j1_2", self.getNode) if type(self).__name__ == "WorkAreaJTreeJPanel" else self.getNode)(treePath)
         if node is not None:
             if isinstance(node.getUserObject(), CanvasTreeLabel):
                 MyCanvasEventService.fire(MyCanvasEvent(MyCanvasEventSource(MyCanvasEventService.ROTATE, angle, node)))
@@ -343,7 +343,7 @@ class WorkAreaJTreeJPanel(JPanel):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         try:
             selectedTreePathArray = self.workAreaJTree.getSelectionPaths()
-            list_ = self.getNode(selectedTreePathArray)
+            list_ = (getattr(self, "getNode_j1_1", self.getNode) if type(self).__name__ == "WorkAreaJTreeJPanel" else self.getNode)(selectedTreePathArray)
             if list_.size() > 0:
                 if (evt.getModifiers() & evt.BUTTON3_MASK) == evt.BUTTON3_MASK:
                     for index in range(0, len(selectedTreePathArray)):

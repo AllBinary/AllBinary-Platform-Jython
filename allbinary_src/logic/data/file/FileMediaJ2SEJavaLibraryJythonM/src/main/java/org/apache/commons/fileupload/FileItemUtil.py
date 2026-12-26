@@ -32,7 +32,7 @@ class FileItemUtil(object):
     # Java overloaded method with the same parameter count: Python keeps the last definition
     @java_hints(byteArray="list[int]")
     def getString_j1_1(self, byteArray):
-        return bytes(byteArray, self.DEFAULT_CHARSET).decode()
+        return java_new_string(byteArray, self.DEFAULT_CHARSET)
     
 
     # throws Exception
@@ -42,7 +42,7 @@ class FileItemUtil(object):
         return unicode(self.getBytes(fileItem), self.DEFAULT_CHARSET)
 
     def getString(self, *args):
-        if len(args) == 1 and True and (args[0] is None or isinstance(args[0], list)):
+        if len(args) == 1 and True and (args[0] is None or (isinstance(args[0], list) and (len(args[0]) == 0 or not isinstance(args[0][0], (basestring, float))))):
             return FileItemUtil.__dict__["getString_j1_1"].__get__(self, FileItemUtil)(*args)
         if len(args) == 1:
             return FileItemUtil.__dict__["getString_j1_2"].__get__(self, FileItemUtil)(*args)

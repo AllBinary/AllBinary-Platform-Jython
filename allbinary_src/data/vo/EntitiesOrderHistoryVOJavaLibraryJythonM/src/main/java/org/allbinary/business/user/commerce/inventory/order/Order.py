@@ -237,7 +237,7 @@ class Order(object):
             name = keyArray[i]
             value = hashMap.get(name)
             value = StringUtil.getInstance().getNonNull(value)
-            node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
+            node.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, name, value))
         return node
 # from java.util.HashMap import HashMap
 # from java.util.Set import Set

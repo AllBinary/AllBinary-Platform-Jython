@@ -90,7 +90,7 @@ class InventoryUploadMediaUtil(object):
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
             self.logUtil.putF("Saving Original Image: " + java_str(originalImageFile), self, "saveFiles()")
         originalImageFile.createNewFile()
-        fileUtil.write(ByteArrayInputStream(byteArray), originalImageFile)
+        (getattr(fileUtil, "write_j2_1", fileUtil.write) if type(fileUtil).__name__ == "FileUtil" else fileUtil.write)(ByteArrayInputStream(byteArray), originalImageFile)
         uploadMedia = UploadMediaSingleton.getInstance()
         isMediaSupported = uploadMedia.isWriterSupported(mediaData.getName()) or uploadMedia.isReaderSupported(mediaData.getName())
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
@@ -139,13 +139,13 @@ class InventoryUploadMediaUtil(object):
                 else:
                     smallImageFile = AbFile.createAbFile(self.itemInterface.getSmallImage())
                     smallImageFile.createNewFile()
-                    fileUtil.write(ByteArrayInputStream(byteArray), smallImageFile)
+                    (getattr(fileUtil, "write_j2_1", fileUtil.write) if type(fileUtil).__name__ == "FileUtil" else fileUtil.write)(ByteArrayInputStream(byteArray), smallImageFile)
                     mediumImageFile = AbFile.createAbFile(self.itemInterface.getMediumImage())
                     smallImageFile.createNewFile()
-                    fileUtil.write(ByteArrayInputStream(byteArray), mediumImageFile)
+                    (getattr(fileUtil, "write_j2_1", fileUtil.write) if type(fileUtil).__name__ == "FileUtil" else fileUtil.write)(ByteArrayInputStream(byteArray), mediumImageFile)
                     largeImageFile = AbFile.createAbFile(self.itemInterface.getSmallImage())
                     largeImageFile.createNewFile()
-                    fileUtil.write(ByteArrayInputStream(byteArray), largeImageFile)
+                    (getattr(fileUtil, "write_j2_1", fileUtil.write) if type(fileUtil).__name__ == "FileUtil" else fileUtil.write)(ByteArrayInputStream(byteArray), largeImageFile)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
             commonStrings = CommonStrings.getInstance()
             self.logUtil.putF(commonStrings.END, self, "saveFiles()")

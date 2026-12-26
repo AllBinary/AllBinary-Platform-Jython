@@ -100,7 +100,7 @@ class RequestParams(object):
                 stringBuffer.append(self.VALUE)
                 stringBuffer.append(values[0])
                 self.logUtil.putF(unicode(stringBuffer), self, "toXmlNode(document)")
-                node.appendChild(ModDomHelper.createNameValueNodes(document, RequestData.PARAMETER, java_new_string(key), java_new_string(values[0])))
+                node.appendChild(getattr(ModDomHelper, "createNameValueNodes_j4_1", ModDomHelper.createNameValueNodes)(document, RequestData.PARAMETER, java_new_string(key), java_new_string(values[0])))
             return node
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "toXmlNode(document)", e)

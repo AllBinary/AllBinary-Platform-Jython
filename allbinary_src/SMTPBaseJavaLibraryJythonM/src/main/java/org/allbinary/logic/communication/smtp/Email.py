@@ -204,7 +204,7 @@ class Email(EmailInterface):
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
-        node = ModDomHelper.createNameValueNodes(document, EmailData.NAME, self.toHashMap())
+        node = getattr(ModDomHelper, "createNameValueNodes_j3_2", ModDomHelper.createNameValueNodes)(document, EmailData.NAME, self.toHashMap())
         return node
     
 

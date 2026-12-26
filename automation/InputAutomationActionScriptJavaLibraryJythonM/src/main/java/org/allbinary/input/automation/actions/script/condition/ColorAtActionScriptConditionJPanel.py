@@ -20,6 +20,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 # from javax.swing.JPanel import JPanel
 
 
@@ -119,10 +120,10 @@ class ColorAtActionScriptConditionJPanel(JPanel):
         colorRangeInterface.setMaxBlue(int(int(self.getMaxBlueJTextField().getText())))
         xString = self.getColorAtXJTextField().getText()
         if not (StringValidationUtil.getInstance().isEmpty(xString)) and StringValidationUtil.getInstance().isNumber(xString):
-            setattr([_jt0 for _jt0 in (self.colorAtActionScriptConditionInterface.getPoint(),)][0], "x", int(xString))
+            setattr([_jt0 for _jt0 in (self.colorAtActionScriptConditionInterface.getPoint(),)][0], "x", java_parse_int(xString, 10))
         yString = self.getColorAtYJTextField().getText()
         if not (StringValidationUtil.getInstance().isEmpty(yString)) and StringValidationUtil.getInstance().isNumber(yString):
-            setattr([_jt0 for _jt0 in (self.colorAtActionScriptConditionInterface.getPoint(),)][0], "y", int(xString))
+            setattr([_jt0 for _jt0 in (self.colorAtActionScriptConditionInterface.getPoint(),)][0], "y", java_parse_int(xString, 10))
         self.colorAtActionScriptConditionInterface.log()
     
 

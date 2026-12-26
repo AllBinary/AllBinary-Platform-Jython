@@ -40,13 +40,13 @@ class InitInfo2(object):
     @java_hints(value="AbPath")
     def isTestHtmlPathValid(self, value):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
-        return self.directory.create(value)
+        return (getattr(self.directory, "create_j1_1", self.directory.create) if type(self.directory).__name__ == "Directory" else self.directory.create)(value)
     
 
     @java_hints(value="AbPath")
     def isMainPathValid(self, value):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
-        return self.directory.create(value)
+        return (getattr(self.directory, "create_j1_1", self.directory.create) if type(self.directory).__name__ == "Directory" else self.directory.create)(value)
 # from org.allbinary.logic.io.file.directory.Directory import Directory
 # from org.allbinary.logic.io.path.AbPath import AbPath
 

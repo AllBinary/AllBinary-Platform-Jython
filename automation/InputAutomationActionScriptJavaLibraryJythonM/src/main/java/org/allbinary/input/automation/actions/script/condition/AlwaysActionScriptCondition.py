@@ -118,7 +118,7 @@ class AlwaysActionScriptCondition(object):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
         node = java_super_call(super(AlwaysActionScriptCondition, self), "toXmlNode", document)
-        node.appendChild(ModDomHelper.createNodeWithValueNodes(document, AlwaysActionScriptConditionData.NAME, self.toHashMap()))
+        node.appendChild(getattr(ModDomHelper, "createNodeWithValueNodes_j3_1", ModDomHelper.createNodeWithValueNodes)(document, AlwaysActionScriptConditionData.NAME, self.toHashMap()))
         return node
     
 

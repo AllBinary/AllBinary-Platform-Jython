@@ -145,7 +145,7 @@ class SearchParams(object):
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
-        paramsNode = ModDomHelper.createNameValueNodes(document, SearchData.PARAMS, SearchData.PARAMS)
+        paramsNode = getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, SearchData.PARAMS, SearchData.PARAMS)
         paramsNode.appendChild(self.getFieldsNode(document))
         paramsNode.appendChild(self.getOrderNode(document))
         paramsNode.appendChild(self.getSortByNode(document))
@@ -163,14 +163,14 @@ class SearchParams(object):
         from ab.org.allbinary.data.tree.dom.ToDomHelper import ToDomHelper
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
-        fieldsNode = ModDomHelper.createNameValueNodes(document, SearchData.FIELDS, unicode(int(self.columnsAndSearchValues.size())))
+        fieldsNode = getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, SearchData.FIELDS, unicode(int(self.columnsAndSearchValues.size())))
         set = self.columnsAndSearchValues.keySet()
         searchValueArray = set.toArray()
         size = len(searchValueArray)
         for index in range(0, size):
             key = searchValueArray[index]
             searchValue = self.columnsAndSearchValues.get(key)
-            fieldsNode.appendChild(ModDomHelper.createNameValueNodes(document, SearchData.FIELD, key, ToDomHelper.convertNull(searchValue)))
+            fieldsNode.appendChild(getattr(ModDomHelper, "createNameValueNodes_j4_1", ModDomHelper.createNameValueNodes)(document, SearchData.FIELD, key, ToDomHelper.convertNull(searchValue)))
         return fieldsNode
     
 
@@ -182,7 +182,7 @@ class SearchParams(object):
         from ab.org.allbinary.data.tree.dom.ToDomHelper import ToDomHelper
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
-        return ModDomHelper.createNameValueNodes(document, SearchData.ORDER, ToDomHelper.convertNull(self.getOrder()))
+        return getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, SearchData.ORDER, ToDomHelper.convertNull(self.getOrder()))
     
 
     # throws Exception
@@ -193,7 +193,7 @@ class SearchParams(object):
         from ab.org.allbinary.data.tree.dom.ToDomHelper import ToDomHelper
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
-        return ModDomHelper.createNameValueNodes(document, SearchData.SORTBY, ToDomHelper.convertNull(self.getSortBy()))
+        return getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, SearchData.SORTBY, ToDomHelper.convertNull(self.getSortBy()))
     
 
     # throws Exception
@@ -204,7 +204,7 @@ class SearchParams(object):
         from ab.org.allbinary.data.tree.dom.ToDomHelper import ToDomHelper
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
-        return ModDomHelper.createNameValueNodes(document, SearchData.LENGTH, ToDomHelper.convertNull(self.getLength()))
+        return getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, SearchData.LENGTH, ToDomHelper.convertNull(self.getLength()))
 # from java.util.HashMap import HashMap
 # from java.util.Set import Set
 # from javax.servlet.http.HttpServletRequest import HttpServletRequest

@@ -21,6 +21,7 @@ from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.input.automation.actions.script.condition.processors.input.BasicProfileActionScriptInput import BasicProfileActionScriptInput
 from ab.org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputInterface import MouseActionScriptInputInterface
@@ -147,12 +148,12 @@ class MouseActionScriptInput(object):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
         node = java_super_call(super(MouseActionScriptInput, self), "toXmlNode", document)
-        mouseNode = ModDomHelper.createNodeWithValueNodes(document, MouseActionScriptInputData.NAME, self.toHashMap())
+        mouseNode = getattr(ModDomHelper, "createNodeWithValueNodes_j3_1", ModDomHelper.createNodeWithValueNodes)(document, MouseActionScriptInputData.NAME, self.toHashMap())
         node.appendChild(mouseNode)
         hashMap = StdUtil.getInstance().createHashMap()
         hashMap.put(MouseActionScriptInputData.MOVE_X, java_str(self.getPoint().x))
         hashMap.put(MouseActionScriptInputData.MOVE_Y, java_str(self.getPoint().y))
-        mouseNode.appendChild(ModDomHelper.createNodeWithValueNodes(document, MouseActionScriptInputData.MOVE, hashMap))
+        mouseNode.appendChild(getattr(ModDomHelper, "createNodeWithValueNodes_j3_1", ModDomHelper.createNodeWithValueNodes)(document, MouseActionScriptInputData.MOVE, hashMap))
         return node
     
 

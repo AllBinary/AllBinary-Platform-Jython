@@ -154,7 +154,7 @@ class GenericBodyValidation(object):
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
-        node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance().NAME, self.body)
+        node = getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, BodyData.getInstance().NAME, self.body)
         return node
 # from java.util.HashMap import HashMap
 # from org.allbinary.data.tree.dom.DomData import DomData

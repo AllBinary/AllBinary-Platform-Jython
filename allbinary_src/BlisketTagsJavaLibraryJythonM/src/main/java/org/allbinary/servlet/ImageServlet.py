@@ -61,7 +61,7 @@ class ImageServlet(HttpServlet):
             outputStream = ByteArrayOutputStream(8000)
             byteArray = StreamUtil.getInstance().getByteArray(inputStream, outputStream, [0] * (16384))
             response.setContentType("image/jpeg;charset=utf-8")
-            response.getOutputStream().write(byteArray)
+            (lambda _jvr: getattr(_jvr, "write_j1_2", _jvr.write) if type(_jvr).__name__ == "ByteArrayOutputStream" else _jvr.write)(response.getOutputStream())(byteArray)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, "processRequest()", e)

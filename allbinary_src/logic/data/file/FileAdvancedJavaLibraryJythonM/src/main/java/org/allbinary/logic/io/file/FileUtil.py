@@ -21,6 +21,7 @@ from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 import os
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
@@ -64,7 +65,7 @@ class FileUtil(object):
         from ab.org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
         from ab.org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
         dataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(file)
-        self.write(inputStream, dataOutputStream)
+        (getattr(self, "write_j2_2", self.write) if type(self).__name__ == "FileUtil" else self.write)(inputStream, dataOutputStream)
     
 
     # throws Exception
@@ -119,7 +120,7 @@ class FileUtil(object):
         endIndex = file.getPath().find(file.getName())
         fixedPathString = (_js if [_js for _js in (realPath.toFileSystemString(),)][0] is not None else "null") + (_js if [_js for _js in (java_substring(file.getPath(), beginIndex, endIndex),)][0] is not None else "null")
         fixedPath = AbPath(fixedPathString, StringUtil.getInstance().EMPTY_STRING)
-        self.directory.create(fixedPath)
+        (getattr(self.directory, "create_j1_1", self.directory.create) if type(self.directory).__name__ == "Directory" else self.directory.create)(fixedPath)
         string = fixedPath.toFileSystemString()
         if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
             self.logUtil.putF(string, self, "fixPath")
@@ -162,7 +163,7 @@ class FileUtil(object):
                     self.logUtil.putF(unicode(stringBuffer), FileUtil.getInstance(), "copyToCloud")
             dataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(outFile)
             fileInputStream = AbFileLocalInputStream(file)
-            self.copy(fileInputStream, dataOutputStream)
+            (getattr(self, "copy_j2_1", self.copy) if type(self).__name__ == "FileUtil" else self.copy)(fileInputStream, dataOutputStream)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILEERROR):
                 stringBuffer = StringMaker()
@@ -176,7 +177,7 @@ class FileUtil(object):
     # throws Exception
     @java_hints(file="AbFile", outFile="AbFile")
     def copyToCloud_j2(self, file, outFile):
-        self.copyToCloud(file, outFile, False, False)
+        (getattr(self, "copyToCloud_j4_2", self.copyToCloud) if type(self).__name__ == "FileUtil" else self.copyToCloud)(file, outFile, False, False)
     
 
     # throws Exception
@@ -204,7 +205,7 @@ class FileUtil(object):
                     self.logUtil.putF(unicode(stringBuffer), FileUtil.getInstance(), "copyToCloud")
             dataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(outFile)
             fileInputStream = AbFileLocalInputStream(file)
-            self.copy(fileInputStream, dataOutputStream)
+            (getattr(self, "copy_j2_1", self.copy) if type(self).__name__ == "FileUtil" else self.copy)(fileInputStream, dataOutputStream)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILEERROR):
                 stringBuffer = StringMaker()
@@ -296,7 +297,7 @@ class FileUtil(object):
                 return
             dataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(toFile)
             fileInputStream = AbFileInputStream.createFromAbFile(fromFile)
-            self.copy(fileInputStream, dataOutputStream)
+            (getattr(self, "copy_j2_1", self.copy) if type(self).__name__ == "FileUtil" else self.copy)(fileInputStream, dataOutputStream)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILEERROR):
                 stringBuffer = StringMaker()
@@ -344,7 +345,7 @@ class FileUtil(object):
         file = AbFile.createAbFileFromAbPath(fromDirectoryAbPath)
         if not (java_predicate(file, "isDirectory")):
             raise Exception("Not a directory: " + (_js if [_js for _js in (file.getPath(),)][0] is not None else "null"))
-        fileList = self.directory.search(file, True)
+        fileList = (getattr(self.directory, "search_j2_2", self.directory.search) if type(self.directory).__name__ == "Directory" else self.directory.search)(file, True)
         size = fileList.size()
         stringBuffer = StringMaker()
         stringBuffer.append("Searched: ")
@@ -398,7 +399,7 @@ class FileUtil(object):
                 self.logUtil.putF(unicode(stringBuffer), FileUtil.getInstance(), "copyDirectory")
             newDirectory = FileUtil.getNewDirectory(fromFile)
             newDirectoryAbPath = AbPath((_js if [_js for _js in (to.getPath(),)][0] is not None else "null") + (_js if [_js for _js in (AbPathData.getInstance().SEPARATOR,)][0] is not None else "null") + (newDirectory if newDirectory is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
-            if not (self.directory.create(newDirectoryAbPath)):
+            if not ((getattr(self.directory, "create_j1_1", self.directory.create) if type(self.directory).__name__ == "Directory" else self.directory.create)(newDirectoryAbPath)):
                 raise Exception("Failed to create directory: " + java_str(newDirectoryAbPath))
             fileArray = FileWrapperUtil.wrapFiles(fromFile.listFiles())
             size = len(fileArray)

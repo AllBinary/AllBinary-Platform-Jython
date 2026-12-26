@@ -24,7 +24,7 @@ class PGUtil(object):
         fixedPoint = FixedPoint.getInstance()
         steps = 10
         for i in range(1, steps + 1):
-            t = fixedPoint.div(fixedPoint.toFixed(float(i)), fixedPoint.toFixed(steps))
+            t = fixedPoint.div((getattr(fixedPoint, "toFixed_j1_1", fixedPoint.toFixed) if type(fixedPoint).__name__ == "FixedPoint" else fixedPoint.toFixed)(float(i)), (getattr(fixedPoint, "toFixed_j1_2", fixedPoint.toFixed) if type(fixedPoint).__name__ == "FixedPoint" else fixedPoint.toFixed)(float(steps)))
             mt = (_jw if [_jw for _jw in (fixedPoint.ONE - t,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             mt3 = fixedPoint.mul(fixedPoint.mul(mt, mt), mt)
             mt2t3 = 3 * fixedPoint.mul(fixedPoint.mul(mt, mt), t)

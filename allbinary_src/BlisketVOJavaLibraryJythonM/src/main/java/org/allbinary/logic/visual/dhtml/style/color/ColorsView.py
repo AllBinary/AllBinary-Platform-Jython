@@ -55,7 +55,7 @@ class ColorsView(DomNodeInterface):
         if blueIndex < self.HEXRADIX:
             hexColorStringBuffer.append(self.commonPhoneStrings.ZERO)
         hexColorStringBuffer.append(java_int_to_string(blueIndex, self.HEXRADIX))
-        colorNode = ModDomHelper.createNameValueNodes(document, ColorData.getInstance().NAME, unicode(hexColorStringBuffer))
+        colorNode = getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, ColorData.getInstance().NAME, unicode(hexColorStringBuffer))
         return colorNode
     
 
@@ -70,8 +70,8 @@ class ColorsView(DomNodeInterface):
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
-        node = ModDomHelper.createNameValueNodes(document, ColorsData.getInstance().NAME, "RGB Colors In Hex")
-        blackNode = ModDomHelper.createNameValueNodes(document, ColorData.getInstance().NAME, "000000")
+        node = getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, ColorsData.getInstance().NAME, "RGB Colors In Hex")
+        blackNode = getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, ColorData.getInstance().NAME, "000000")
         node.appendChild(blackNode)
         for index in range(0, self.MAX, self.delta):
             hexColorStringBuffer = StringMaker()
@@ -84,9 +84,9 @@ class ColorsView(DomNodeInterface):
             if index < self.HEXRADIX:
                 hexColorStringBuffer.append(self.commonPhoneStrings.ZERO)
             hexColorStringBuffer.append(java_int_to_string(index, self.HEXRADIX))
-            colorNode = ModDomHelper.createNameValueNodes(document, ColorData.getInstance().NAME, unicode(hexColorStringBuffer))
+            colorNode = getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, ColorData.getInstance().NAME, unicode(hexColorStringBuffer))
             node.appendChild(colorNode)
-        whiteNode = ModDomHelper.createNameValueNodes(document, ColorData.getInstance().NAME, "FFFFFF")
+        whiteNode = getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, ColorData.getInstance().NAME, "FFFFFF")
         node.appendChild(whiteNode)
         for blueIndex in range(java_idiv(self.MAX, 2), self.MAX, self.delta):
             for greenIndex in range(0, java_idiv(self.MAX, 2), self.delta):

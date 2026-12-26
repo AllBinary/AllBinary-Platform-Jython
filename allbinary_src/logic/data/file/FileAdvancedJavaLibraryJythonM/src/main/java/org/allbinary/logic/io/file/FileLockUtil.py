@@ -47,7 +47,7 @@ class FileLockUtil(object):
         size = vector.size()
         for index in range(0, size):
             file = vector.get(index)
-            fileLock = self.getLock(file)
+            fileLock = (getattr(self, "getLock_j1_1", self.getLock) if type(self).__name__ == "FileLockUtil" else self.getLock)(file)
             if fileLock is not None:
                 self.logUtil.putF("File Lock Obtained: " + (_js if [_js for _js in (file.getAbsolutePath(),)][0] is not None else "null"), self, "getAll")
                 fileLockVector.add(fileLock)
@@ -83,7 +83,7 @@ class FileLockUtil(object):
     def getLock_j1_1(self, file):
         from ab.org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
         try:
-            return self.getLock(AbFileOutputStream.createFromAbFileAppend(file, True))
+            return (getattr(self, "getLock_j1_2", self.getLock) if type(self).__name__ == "FileLockUtil" else self.getLock)(AbFileOutputStream.createFromAbFileAppend(file, True))
         except Exception as e:
             self.logUtil.put("Exception returns null", self, "getLock", e)
             return None
@@ -98,7 +98,7 @@ class FileLockUtil(object):
         from ab.org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
         from ab.org.allbinary.logic.io.StreamUtil import StreamUtil
         try:
-            fileLock = self.getLock(fileOutputStream.getChannel())
+            fileLock = (getattr(self, "getLock_j1_3", self.getLock) if type(self).__name__ == "FileLockUtil" else self.getLock)(fileOutputStream.getChannel())
             return fileLock
         except Exception as e:
             self.logUtil.put("Exception returns null", self, "getLock", e)

@@ -67,7 +67,7 @@ class BasicWorkFlow(object):
         self.storeName = weblisketSession.getStoreName()
         requestHashMap = RequestParams(pageContext).toHashMap()
         self.workFlowName = requestHashMap.get(WorkFlowData.getInstance().NAME)
-        self.workFlowDoc = DomDocumentHelper.create(requestHashMap.get(WorkFlowData.getInstance().DATA))
+        self.workFlowDoc = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(requestHashMap.get(WorkFlowData.getInstance().DATA))
     
 
     @java_hints(hashMap="HashMap")
@@ -79,7 +79,7 @@ class BasicWorkFlow(object):
         BasicWorkFlow._init_fields(self)
         self.workFlowName = hashMap.get(WorkFlowData.getInstance().NAME)
         self.storeName = hashMap.get(StoreFrontData.getInstance().NAME)
-        self.workFlowDoc = DomDocumentHelper.create(hashMap.get(WorkFlowData.getInstance().DATA))
+        self.workFlowDoc = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(hashMap.get(WorkFlowData.getInstance().DATA))
     
 
     def getName(self):
@@ -147,7 +147,7 @@ class BasicWorkFlow(object):
             for index in range(0, size):
                 name = nameArray[index]
                 value = hashMap.get(name)
-                node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
+                node.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, name, value))
             return node
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):

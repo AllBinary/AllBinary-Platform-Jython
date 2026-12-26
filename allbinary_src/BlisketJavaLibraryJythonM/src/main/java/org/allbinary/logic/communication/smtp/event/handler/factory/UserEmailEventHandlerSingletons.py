@@ -66,8 +66,8 @@ class UserEmailEventHandlerSingletons(object):
                 self.logUtil.putF("Creating New Named UserEmailEventHandler", self, self.commonStrings.GET_INSTANCE)
             newUserEmailEventHandler = UserEmailEventHandler()
             vector = EmailEventHandlerUtil.getUserEmailEventListenerVector(abeClientInformation, userEmailEventNameData, userInterface)
-            newUserEmailEventHandler.addListener(vector)
-            newUserEmailEventHandler.addListener(LogUserEmailEventListenerModule())
+            (getattr(newUserEmailEventHandler, "addListener_j1_1", newUserEmailEventHandler.addListener) if type(newUserEmailEventHandler).__name__ == "UserEmailEventHandler" else newUserEmailEventHandler.addListener)(vector)
+            (getattr(newUserEmailEventHandler, "addListener_j1_2", newUserEmailEventHandler.addListener) if type(newUserEmailEventHandler).__name__ == "UserEmailEventHandler" else newUserEmailEventHandler.addListener)(LogUserEmailEventListenerModule())
             self.userEmailEventHandlerHashMap.put(userEmailEventNameData, newUserEmailEventHandler)
             return newUserEmailEventHandler
         else:

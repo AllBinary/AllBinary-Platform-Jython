@@ -72,8 +72,8 @@ class NoShippingModuleView(object):
         from ab.org.w3c.dom.Document import Document
         try:
             shippingMethodNode = document.createElement(ShippingMethodData.NAME)
-            shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodData.NAME, self.getName()))
-            shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodData.DESCRIPTION, self.getDescription()))
+            shippingMethodNode.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, ShippingMethodData.NAME, self.getName()))
+            shippingMethodNode.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, ShippingMethodData.DESCRIPTION, self.getDescription()))
             return shippingMethodNode
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):

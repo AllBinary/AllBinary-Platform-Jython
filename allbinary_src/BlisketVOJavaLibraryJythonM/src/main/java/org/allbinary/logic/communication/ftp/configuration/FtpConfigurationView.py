@@ -77,7 +77,7 @@ class FtpConfigurationView(DomNodeInterface):
         from ab.org.w3c.dom.Node import Node
         ftpConfigurationMapping = FtpConfigurationMapping(self.getFtpConfigurationInterface())
         hashMap = ftpConfigurationMapping.toHashMap()
-        node = ModDomHelper.createNameValueNodes(document, FtpConfigurationData.NAME, hashMap)
+        node = getattr(ModDomHelper, "createNameValueNodes_j3_2", ModDomHelper.createNameValueNodes)(document, FtpConfigurationData.NAME, hashMap)
         return node
     
 

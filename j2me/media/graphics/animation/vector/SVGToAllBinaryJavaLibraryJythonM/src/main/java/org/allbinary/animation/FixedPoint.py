@@ -38,9 +38,9 @@ class FixedPoint(object):
 
     def toFixed(self, *args):
         if len(args) == 1 and True and isinstance(args[0], (int, long, float)) and not isinstance(args[0], bool):
-            return FixedPoint.__dict__["toFixed_j1_1"].__get__(self, FixedPoint)(*args)
-        if len(args) == 1:
             return FixedPoint.__dict__["toFixed_j1_2"].__get__(self, FixedPoint)(*args)
+        if len(args) == 1:
+            return FixedPoint.__dict__["toFixed_j1_1"].__get__(self, FixedPoint)(*args)
         implementation = FixedPoint.__dict__.get("toFixed_j" + unicode(len(args)))
         if implementation is not None: return implementation.__get__(self, FixedPoint)(*args)
         return super(FixedPoint, self).toFixed(*args)

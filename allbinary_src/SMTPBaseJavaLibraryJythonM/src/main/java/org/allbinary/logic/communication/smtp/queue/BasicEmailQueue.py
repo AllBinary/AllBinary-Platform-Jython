@@ -107,7 +107,7 @@ class BasicEmailQueue(object):
     def _post_unlocked(self, emailInterface):
         from ab.org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
         if self.send(emailInterface):
-            self.remove(emailInterface)
+            (getattr(self, "remove_j1", self.remove) if type(self).__name__ == "BasicEmailQueue" else self.remove)(emailInterface)
             self.processAllUnsent()
     
 
@@ -122,7 +122,7 @@ class BasicEmailQueue(object):
         for index in range(0, size):
             emailInterface = self.queueVector.get(index)
             if self.send(emailInterface):
-                self.remove(emailInterface)
+                (getattr(self, "remove_j1", self.remove) if type(self).__name__ == "BasicEmailQueue" else self.remove)(emailInterface)
                 self.processAllUnsent()
     
 

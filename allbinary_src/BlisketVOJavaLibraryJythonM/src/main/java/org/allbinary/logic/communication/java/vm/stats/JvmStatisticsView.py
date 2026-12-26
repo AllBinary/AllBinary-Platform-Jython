@@ -42,7 +42,7 @@ class JvmStatisticsView(object):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
         hashMap = self.toHashMap()
-        node = ModDomHelper.createNameValueNodes(document, JvmStatisticsData.NAME, hashMap)
+        node = getattr(ModDomHelper, "createNameValueNodes_j3_2", ModDomHelper.createNameValueNodes)(document, JvmStatisticsData.NAME, hashMap)
         return node
 # from java.util.HashMap import HashMap
 # from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper

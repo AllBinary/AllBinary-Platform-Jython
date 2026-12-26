@@ -109,7 +109,7 @@ class AbFileOutputStream(OutputStream):
         self.fileOutputStream.write(b)
 
     def write(self, *args):
-        if len(args) == 1 and True and (args[0] is None or isinstance(args[0], list)):
+        if len(args) == 1 and True and (args[0] is None or (isinstance(args[0], list) and (len(args[0]) == 0 or not isinstance(args[0][0], (basestring, float))))):
             return AbFileOutputStream.__dict__["write_j1_1"].__get__(self, AbFileOutputStream)(*args)
         if len(args) == 1:
             return AbFileOutputStream.__dict__["write_j1_2"].__get__(self, AbFileOutputStream)(*args)

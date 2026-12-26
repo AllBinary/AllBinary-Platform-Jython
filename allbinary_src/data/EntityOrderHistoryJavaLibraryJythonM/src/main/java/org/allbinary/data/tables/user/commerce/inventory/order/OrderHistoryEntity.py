@@ -90,11 +90,11 @@ class OrderHistoryEntity(object):
             taxRate = TaxFactory.getInstance().getInstance(abeClientInformation, storeFrontInterface).getTaxRate(shippingAddress, storeFrontInterface)
             tax = Money()
             total = Money()
-            total.add(unicode(shippingCost))
-            total.add(unicode(subTotal))
-            tax.add(unicode(total))
-            tax.multiply(taxRate)
-            total.add(unicode(tax))
+            (getattr(total, "add_j1_2", total.add) if type(total).__name__ == "Money" else total.add)(unicode(shippingCost))
+            (getattr(total, "add_j1_2", total.add) if type(total).__name__ == "Money" else total.add)(unicode(subTotal))
+            (getattr(tax, "add_j1_2", tax.add) if type(tax).__name__ == "Money" else tax.add)(unicode(total))
+            (getattr(tax, "multiply_j1_1", tax.multiply) if type(tax).__name__ == "Money" else tax.multiply)(taxRate)
+            (getattr(total, "add_j1_2", total.add) if type(total).__name__ == "Money" else total.add)(unicode(tax))
             empty = StringUtil.getInstance().EMPTY_STRING
             vector.add(OrderHistoryIdGenerator().getNext())
             ZERO = TableDataFactory.getInstance().ZERO_STRING

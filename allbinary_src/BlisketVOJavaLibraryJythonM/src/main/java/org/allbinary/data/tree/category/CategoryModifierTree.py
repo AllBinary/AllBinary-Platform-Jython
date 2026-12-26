@@ -75,7 +75,7 @@ class CategoryModifierTree(object):
             if java_predicate(parentCategoryInterface, "isValid"):
                 parentCategoryInterface.addChild(newChildCategoryInterface)
                 directoryToBeCreatedAbPath = AbPath((_js if [_js for _js in (unicode(newChildCategoryInterface.getRootFilePath()),)][0] is not None else "null") + (_js if [_js for _js in (unicode(newChildCategoryInterface.getPath()),)][0] is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
-                self.directory.create(directoryToBeCreatedAbPath)
+                (getattr(self.directory, "create_j1_1", self.directory.create) if type(self.directory).__name__ == "Directory" else self.directory.create)(directoryToBeCreatedAbPath)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
                     self.logUtil.putF("Saving", self, "insert()")
                 self.save(parentCategoryInterface)
@@ -106,7 +106,7 @@ class CategoryModifierTree(object):
                 self.delete(existingChildCategoryInterface)
                 parentCategoryInterface.removeChild(existingChildCategoryInterface)
                 self.save(parentCategoryInterface)
-                self.directory.remove(directoryToBeDeletedAbPath)
+                (getattr(self.directory, "remove_j1_1", self.directory.remove) if type(self.directory).__name__ == "Directory" else self.directory.remove)(directoryToBeDeletedAbPath)
             else:
                 raise Exception("Will Not Add Null Category")
         except Exception as e:

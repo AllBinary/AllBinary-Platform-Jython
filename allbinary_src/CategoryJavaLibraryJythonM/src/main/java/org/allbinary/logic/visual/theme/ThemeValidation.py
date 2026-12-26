@@ -50,7 +50,7 @@ class ThemeValidation(object):
             ThemeValidation.__jconstructor2(self, *args)
 
     def __jconstructor2(self, *args):
-        if True and (args[0] is None or any(base.__name__ == "TransformInfoInterface" for base in type(args[0]).__mro__)) and not isinstance(args[1], (basestring, list, int, long, float)):
+        if True and (args[0] is None or any(base.__name__ == "TransformInfoInterface" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "HashMap" for base in type(args[1]).__mro__)):
             ThemeValidation._constructor2_1(self, *args)
         else:
             ThemeValidation._constructor2_2(self, *args)
@@ -187,7 +187,7 @@ class ThemeValidation(object):
         if self.styleValidationInterface is None:
             cssStyleFileAbPath = AbPath(unicode(self.fileAbPath), (self.themeName if self.themeName is not None else "null") + (_js if [_js for _js in (AbPathData.getInstance().EXTENSION_SEP,)][0] is not None else "null") + (_js if [_js for _js in (CategoryData.getInstance().UNCRYPTED_EXTENSION,)][0] is not None else "null"))
             cryptFileReader = CryptFileReader(CategoryData.getInstance().UNCRYPTED_EXTENSION, CategoryData.getInstance().ENCRYPTED_EXTENSION)
-            document = DomDocumentHelper.create(cryptFileReader.get(cssStyleFileAbPath))
+            document = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(cryptFileReader.get(cssStyleFileAbPath))
             self.styleValidationInterface = CssStyleValidation(document)
         return self.styleValidationInterface
     
@@ -277,7 +277,7 @@ class ThemeValidation(object):
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
-        node = ModDomHelper.createNameValueNodes(document, ThemeData.getInstance().NAME, self.toHashMap())
+        node = getattr(ModDomHelper, "createNameValueNodes_j3_2", ModDomHelper.createNameValueNodes)(document, ThemeData.getInstance().NAME, self.toHashMap())
         domNodeInterface = self.getCssStyleValidation()
         node.appendChild(domNodeInterface.toXmlNode(document))
         return node

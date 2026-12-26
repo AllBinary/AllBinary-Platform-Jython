@@ -88,7 +88,7 @@ class GenericProfileAction(DomNodeInterface):
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
-        node = ModDomHelper.createNodeWithValueNodes(document, GenericProfileActionData.NAME, self.toHashMap())
+        node = getattr(ModDomHelper, "createNodeWithValueNodes_j3_1", ModDomHelper.createNodeWithValueNodes)(document, GenericProfileActionData.NAME, self.toHashMap())
         node.appendChild(self.getGenericProfileActionScript().toXmlNode(document))
         return node
     

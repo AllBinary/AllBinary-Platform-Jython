@@ -53,7 +53,7 @@ class TransformInfoObjectConfigNoManipulationFactory(object):
         try:
             transformInfoObjectConfigData = TransformInfoObjectConfigData.getInstance()
             data = CryptFileReader(transformInfoObjectConfigData.UNCRYPTED_EXTENSION, transformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(objectConfigFileAbPath)
-            return TransformInfoObjectConfig(transformInfoInterface, DomDocumentHelper.create(data))
+            return TransformInfoObjectConfig(transformInfoInterface, getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(data))
         except Exception as e:
             commonStrings = CommonStrings.getInstance()
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):

@@ -168,7 +168,7 @@ class HelperFactory(object):
 
     @staticmethod
     def getInstance(*args):
-        if len(args) == 5 and True and (args[0] is None or any(base.__name__ == "AbeClientInformationInterface" for base in type(args[0]).__mro__)) and (args[1] is None or isinstance(args[1], basestring)) and (args[2] is None or isinstance(args[2], basestring)) and not isinstance(args[3], (basestring, list, int, long, float)) and (args[4] is None or any(base.__name__ == "HttpServletRequest" for base in type(args[4]).__mro__)):
+        if len(args) == 5 and True and (args[0] is None or any(base.__name__ == "AbeClientInformationInterface" for base in type(args[0]).__mro__)) and (args[1] is None or isinstance(args[1], basestring)) and (args[2] is None or isinstance(args[2], basestring)) and (args[3] is None or any(base.__name__ == "HashMap" for base in type(args[3]).__mro__)) and (args[4] is None or any(base.__name__ == "HttpServletRequest" for base in type(args[4]).__mro__)):
             return HelperFactory.getInstance_j5_1(*args)
         if len(args) == 5:
             return HelperFactory.getInstance_j5_2(*args)

@@ -45,7 +45,7 @@ class SimpleTransform(object):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.w3c.dom.Document import Document
         inputStream = AbFileLocalInputStream(AbFile.createAbFileFromAbPath(self.xsltFilePath))
-        document = DomDocumentHelper.create(AbFileLocalInputStream(AbFile.createAbFileFromAbPath(self.dataFilePath)))
+        document = getattr(DomDocumentHelper, "create_j1_1", DomDocumentHelper.create)(AbFileLocalInputStream(AbFile.createAbFileFromAbPath(self.dataFilePath)))
         result = XslHelper.getInstance().translate(StreamSource(inputStream), StreamSource(StringBufferInputStream(XmlDocumentHelper.toString(document))))
         return result
 # from java.io.StringBufferInputStream import StringBufferInputStream

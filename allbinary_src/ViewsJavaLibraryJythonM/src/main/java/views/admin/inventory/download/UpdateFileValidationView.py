@@ -102,7 +102,7 @@ class UpdateFileValidationView(object):
                 fileItem = downloadableFileObject
                 fileName = fileItem.getName()
                 size = fileItem.getSize()
-                HttpFileUploadUtil.log(fileItem)
+                getattr(HttpFileUploadUtil, "log_j1_2", HttpFileUploadUtil.log)(fileItem)
                 if self.isValid(fileName, size) == False:
                     return False
                 else:
@@ -115,7 +115,7 @@ class UpdateFileValidationView(object):
                 fileItem = licenseFileObject
                 fileName = fileItem.getName()
                 size = fileItem.getSize()
-                HttpFileUploadUtil.log(fileItem)
+                getattr(HttpFileUploadUtil, "log_j1_2", HttpFileUploadUtil.log)(fileItem)
                 if self.isValid(fileName, size) == False:
                     pass
                 else:
@@ -127,7 +127,7 @@ class UpdateFileValidationView(object):
                 fileItem = extraFilesObject
                 fileName = fileItem.getName()
                 size = fileItem.getSize()
-                HttpFileUploadUtil.log(fileItem)
+                getattr(HttpFileUploadUtil, "log_j1_2", HttpFileUploadUtil.log)(fileItem)
                 if self.isValid(fileName, size) == False:
                     pass
                 else:

@@ -71,7 +71,7 @@ class PaymentGatewaysView(object):
                 paymentType = self.paymentGatewayVector.get(index)
                 hashMap = paymentType.toHashMap()
                 hashMap.put(EntryData.getInstance().DEFAULT, PaymentTypeUtil.getInstance().getDefault(storeName).getBasicPaymentType().getName())
-                paymentGatewayNode = ModDomHelper.createNodeWithValueNodes(document, unicode(PaymentGatewayData.NAME), hashMap)
+                paymentGatewayNode = getattr(ModDomHelper, "createNodeWithValueNodes_j3_1", ModDomHelper.createNodeWithValueNodes)(document, unicode(PaymentGatewayData.NAME), hashMap)
                 paymentGatewaysNode.appendChild(paymentGatewayNode)
             return paymentGatewaysNode
         except Exception as e:

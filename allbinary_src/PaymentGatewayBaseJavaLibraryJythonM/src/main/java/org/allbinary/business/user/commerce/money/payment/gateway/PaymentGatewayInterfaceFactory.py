@@ -45,7 +45,7 @@ class PaymentGatewayInterfaceFactory(PaymentGatewayInterfaceFactoryInterface):
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT):
                 self.logUtil.putF("Getting", self, commonStrings.GET_INSTANCE)
-            return self.getInstance(RequestParams(httpServletRequest).toHashMap())
+            return (getattr(self, "getInstance_j1_3", self.getInstance) if type(self).__name__ == "PaymentGatewayInterfaceFactory" else self.getInstance)(RequestParams(httpServletRequest).toHashMap())
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENTERROR):
                 self.logUtil.put(commonStrings.EXCEPTION, self, "getInstance(HttpServletRequest)", e)
@@ -62,7 +62,7 @@ class PaymentGatewayInterfaceFactory(PaymentGatewayInterfaceFactoryInterface):
         from ab.org.allbinary.logic.StdUtil import StdUtil
         hashMap = StdUtil.getInstance().createHashMap()
         hashMap.put(unicode(PaymentGatewayData.NAME), paymentType.getName())
-        return self.getInstance(hashMap)
+        return (getattr(self, "getInstance_j1_3", self.getInstance) if type(self).__name__ == "PaymentGatewayInterfaceFactory" else self.getInstance)(hashMap)
     
 
     # throws Exception

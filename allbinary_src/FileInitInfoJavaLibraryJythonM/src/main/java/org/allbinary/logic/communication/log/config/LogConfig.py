@@ -126,7 +126,7 @@ class LogConfig(object):
         stringBuffer.append(PATH_GLOBALS.getInstance().INIT_PATH)
         stringBuffer.append(self.getFileName())
         file = AbFile.createAbFile(unicode(stringBuffer))
-        document = DomDocumentHelper.create(AbFileLocalInputStream(file))
+        document = getattr(DomDocumentHelper, "create_j1_1", DomDocumentHelper.create)(AbFileLocalInputStream(file))
         return document
     
 

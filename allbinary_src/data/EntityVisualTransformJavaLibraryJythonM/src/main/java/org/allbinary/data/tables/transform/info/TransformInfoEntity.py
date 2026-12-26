@@ -133,7 +133,7 @@ class TransformInfoEntity(object):
         for i in range(0, size):
             objectConfigString = objectConfigColumnVector.get(i)
             objectConfigString = java_new_string(Encoder.decode(objectConfigString))
-            objectConfigVector.add(self.transformInfoObjectConfigAndManipulatorFactoryInterface.getInstance(self.abeClientInformation, self, DomDocumentHelper.create(objectConfigString)))
+            objectConfigVector.add((getattr(self.transformInfoObjectConfigAndManipulatorFactoryInterface, "getInstance_j3_2", self.transformInfoObjectConfigAndManipulatorFactoryInterface.getInstance) if type(self.transformInfoObjectConfigAndManipulatorFactoryInterface).__name__ == "TransformInfoObjectConfigAndManipulatorFactoryBase" else self.transformInfoObjectConfigAndManipulatorFactoryInterface.getInstance)(self.abeClientInformation, self, getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(objectConfigString)))
         return objectConfigVector
     
 

@@ -85,7 +85,7 @@ class AbFileSystem(object):
             closeable = idFile
             size = idFile.read(bytes)
             if size > 0:
-                return bytes(bytes, 0, size).decode()
+                return java_new_string(bytes, 0, size)
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "readAsString", e)
         finally:

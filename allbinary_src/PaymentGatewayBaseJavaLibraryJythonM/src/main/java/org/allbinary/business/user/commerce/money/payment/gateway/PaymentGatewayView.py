@@ -66,7 +66,7 @@ class PaymentGatewayView(DomNodeInterface):
                 self.logUtil.putF(self.commonStrings.START, self, "toXmlNode")
             hashMap = PaymentGatewayMapping(self.paymentGatewayInterface).toHashMap()
             hashMap.putAll(self.toHashMap())
-            paymentGatewayNode = ModDomHelper.createNodeWithValueNodes(document, unicode(PaymentGatewayData.NAME), hashMap)
+            paymentGatewayNode = getattr(ModDomHelper, "createNodeWithValueNodes_j3_1", ModDomHelper.createNodeWithValueNodes)(document, unicode(PaymentGatewayData.NAME), hashMap)
             return paymentGatewayNode
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR):

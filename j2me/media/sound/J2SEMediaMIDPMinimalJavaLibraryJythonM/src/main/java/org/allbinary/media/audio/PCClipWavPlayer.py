@@ -25,6 +25,7 @@ from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_fmax, java_fmin
 import threading
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.javax.microedition.media.control.RateControl import RateControl
@@ -178,7 +179,7 @@ class PCClipWavPlayer(object):
             self.clip = replacement
             self.rate = next
             previous.close()
-            self.setVolumeF(min(1.0, volume))
+            self.setVolumeF(java_fmin(1.0, volume))
             self.setMediaTime(position)
             if active:
                 self.nextStartMicros = 0
@@ -310,7 +311,7 @@ class PCClipWavPlayer(object):
             raise ValueError("Volume: " + java_float_str(volume))
         masterGainFloatControl = self.clip.getControl(FloatControl.Type.MASTER_GAIN)
         gain = (masterGainFloatControl.getMinimum() if volume == 0.0 else 20.0 * math.log10(volume))
-        masterGainFloatControl.setValue(max(masterGainFloatControl.getMinimum(), min(gain, masterGainFloatControl.getMaximum())))
+        masterGainFloatControl.setValue(max(masterGainFloatControl.getMinimum(), java_fmin(gain, masterGainFloatControl.getMaximum())))
     
 
     def getDuration(self):

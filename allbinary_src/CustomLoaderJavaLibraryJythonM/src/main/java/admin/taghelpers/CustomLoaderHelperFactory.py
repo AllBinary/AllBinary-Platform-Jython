@@ -39,7 +39,7 @@ class CustomLoaderHelperFactory(TagHelperFactoryInterface):
         from ab.org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
         from ab.org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
         abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
-        return HelperFactory.getInstance(abeClientInformation, CustomLoaderHelperFactory.FACTORYNAME, CustomLoaderHelperFactory.CLASSNAME, hashMap, pageContext)
+        return getattr(HelperFactory, "getInstance_j5_2", HelperFactory.getInstance)(abeClientInformation, CustomLoaderHelperFactory.FACTORYNAME, CustomLoaderHelperFactory.CLASSNAME, hashMap, pageContext)
     
 
     # throws LicensingException

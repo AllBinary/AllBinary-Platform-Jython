@@ -37,7 +37,7 @@ class DomDocumentFileHelper(object):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.w3c.dom.Document import Document
         try:
-            return DomDocumentHelper.create(AbFileInputStream.createFromAbFile(xmlFile))
+            return getattr(DomDocumentHelper, "create_j1_1", DomDocumentHelper.create)(AbFileInputStream.createFromAbFile(xmlFile))
         except Exception as e:
             raise e
     

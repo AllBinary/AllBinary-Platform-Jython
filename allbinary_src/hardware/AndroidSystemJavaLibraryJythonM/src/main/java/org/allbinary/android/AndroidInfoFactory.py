@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -25,7 +26,7 @@ class AndroidInfoFactory(object):
 
     def _init_fields(self):
         from ab.android.os.Build import Build
-        self.version = int(Build.VERSION.SDK)
+        self.version = java_parse_int(Build.VERSION.SDK, 10)
 
     def __init__(self):
         AndroidInfoFactory._init_fields(self)

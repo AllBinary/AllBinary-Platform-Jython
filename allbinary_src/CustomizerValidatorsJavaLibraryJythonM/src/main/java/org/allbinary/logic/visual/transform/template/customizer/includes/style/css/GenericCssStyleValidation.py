@@ -130,7 +130,7 @@ class GenericCssStyleValidation(object):
         from ab.org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
-        node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance().NAME, StringUtil.getInstance().EMPTY_STRING)
+        node = getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, BodyData.getInstance().NAME, StringUtil.getInstance().EMPTY_STRING)
         return node
 # from java.util.HashMap import HashMap
 # from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper

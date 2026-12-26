@@ -246,7 +246,7 @@ class WorkAreaJPanel(object):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
         if newCanvasJPanel is not None:
             self.canvasJPanelList.add(newCanvasJPanel)
-            self.select((_jw if [_jw for _jw in (self.canvasJPanelList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            (getattr(self, "select_j1_1", self.select) if type(self).__name__ == "WorkAreaJPanel" else self.select)((_jw if [_jw for _jw in (self.canvasJPanelList.size() - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
     # throws Exception
@@ -327,7 +327,7 @@ class WorkAreaJPanel(object):
         canvasJPanelHashMap = self.getCanvasHashMap()
         frameInteger = canvasJPanelHashMap.get(treeNode)
         if frameInteger is not None:
-            self.select(int(frameInteger))
+            (getattr(self, "select_j1_1", self.select) if type(self).__name__ == "WorkAreaJPanel" else self.select)(int(frameInteger))
     
 
     @staticmethod
@@ -429,7 +429,7 @@ class WorkAreaJPanel(object):
             self.canvasHolderJPanel.removeAll()
             frameInt = canvasJPanelHashMap.get(evt.getTreeNode())
             self.canvasJPanelList.remove(int(frameInt))
-            self.select(int(frameInt))
+            (getattr(self, "select_j1_1", self.select) if type(self).__name__ == "WorkAreaJPanel" else self.select)(int(frameInt))
     
 
     # throws Exception
@@ -437,7 +437,7 @@ class WorkAreaJPanel(object):
     @java_hints(evt="MyCanvasEvent")
     def duplicate_j1_2(self, evt):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
-        self.duplicate(evt.getTreeNode())
+        (getattr(self, "duplicate_j1_1", self.duplicate) if type(self).__name__ == "WorkAreaJPanel" else self.duplicate)(evt.getTreeNode())
 
     def duplicate(self, *args):
         if len(args) == 1 and True and (args[0] is None or any(base.__name__ == "MutableTreeNode" for base in type(args[0]).__mro__)):
@@ -454,7 +454,7 @@ class WorkAreaJPanel(object):
     def select_j1_3(self, evt):
         from ab.org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         from ab.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
-        self.select(evt.getTreeNode())
+        (getattr(self, "select_j1_2", self.select) if type(self).__name__ == "WorkAreaJPanel" else self.select)(evt.getTreeNode())
         StatusFactory.getInstance().setStatus("Frame Selected")
 
     def select(self, *args):
@@ -481,7 +481,7 @@ class WorkAreaJPanel(object):
         canvasJPanel = self.canvasJPanelList.get(int(frameInt))
         if canvasJPanel is not None:
             canvasJPanel.addAngle(evt.getAngle())
-            self.select(int(frameInt))
+            (getattr(self, "select_j1_1", self.select) if type(self).__name__ == "WorkAreaJPanel" else self.select)(int(frameInt))
         StatusFactory.getInstance().setStatus("Canvas Rotated")
     
 
@@ -530,7 +530,7 @@ class WorkAreaJPanel(object):
                     for index in range(0, size):
                         if not (java_predicate(self, "isPlaying")):
                             break
-                        self.select(index)
+                        (getattr(self, "select_j1_1", self.select) if type(self).__name__ == "WorkAreaJPanel" else self.select)(index)
                         time.sleep((100) / 1000)
                 else:
                     time.sleep((500) / 1000)

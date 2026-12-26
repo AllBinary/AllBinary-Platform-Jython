@@ -61,7 +61,7 @@ class GenericProfiles(object):
             length = idFile.read(bytes)
             data = java_new_string(bytes)
             endIndex = data.rfind('>')
-            document = DomDocumentHelper.create(java_substring(data, 0, (_jw if [_jw for _jw in (endIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+            document = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(java_substring(data, 0, (_jw if [_jw for _jw in (endIndex + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
             nodeList = document.getElementsByTagName(GenericProfilesData.NAME)
             self.logUtil.putF("Number Of Profiles Specified: " + java_str(nodeList.getLength()), self, "Contructor")
             if nodeList is not None:

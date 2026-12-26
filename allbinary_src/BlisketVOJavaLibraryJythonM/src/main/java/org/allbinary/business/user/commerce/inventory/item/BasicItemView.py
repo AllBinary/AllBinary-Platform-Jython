@@ -67,8 +67,8 @@ class BasicItemView(DomNodeInterface):
             name = nameArray[index]
             value = hashMap.get(name)
             value = stringUtil.getNonNull(value)
-            node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
-        totalNode = ModDomHelper.createNameValueNodes(document, self.basicItemData.TOTAL, unicode(self.itemInterface.getTotal()))
+            node.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, name, value))
+        totalNode = getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, self.basicItemData.TOTAL, unicode(self.itemInterface.getTotal()))
         node.appendChild(totalNode)
         size = self.vector.size()
         for index in range(0, size):

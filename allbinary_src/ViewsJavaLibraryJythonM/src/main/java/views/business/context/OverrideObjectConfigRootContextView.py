@@ -20,6 +20,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 from ab.views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
 
 
@@ -80,9 +81,9 @@ class OverrideObjectConfigRootContextView(HttpStoreComponentView):
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                 self.logUtil.putF("Retrieved OverrideObjectConfig: " + (_js if [_js for _js in (XmlDocumentHelper.toString(overrideObjectConfigDocument),)][0] is not None else "null"), self, "view()")
             transformFactory = TransformFactory.getInstance()
-            rootComponentInterface = transformFactory.getInstance(self.abeClientInformation, rootTransformInfoInterface.getName(), rootTransformInfoInterface)
+            rootComponentInterface = (getattr(transformFactory, "getInstance_j3_1", transformFactory.getInstance) if type(transformFactory).__name__ == "TransformFactory" else transformFactory.getInstance)(self.abeClientInformation, rootTransformInfoInterface.getName(), rootTransformInfoInterface)
             transformTemplateInterface = rootComponentInterface
-            componentInterface = transformFactory.getInstance(self.abeClientInformation, transformTemplateInterface.getName(), rootComponentInterface.getTransformInfoInterface())
+            componentInterface = (getattr(transformFactory, "getInstance_j3_1", transformFactory.getInstance) if type(transformFactory).__name__ == "TransformFactory" else transformFactory.getInstance)(self.abeClientInformation, transformTemplateInterface.getName(), rootComponentInterface.getTransformInfoInterface())
             transformInfoObjectConfigInterface = TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(self.abeClientInformation, componentInterface.getTransformInfoInterface(), overrideObjectConfigDocument)
             componentInterface.getTransformInfoInterface().setObjectConfigInterface(transformInfoObjectConfigInterface)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):

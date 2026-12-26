@@ -7,6 +7,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 from ab.java.lang.StringBuffer import StringBuffer
 
 
@@ -59,8 +60,8 @@ class PathParser(object):
             tok = tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]
             cmd = tok[0]
             if cmd == 'M' or cmd == 'm':
-                x = fixedPoint.toFixed(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
-                y = fixedPoint.toFixed(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
+                x = (getattr(fixedPoint, "toFixed_j1_1", fixedPoint.toFixed) if type(fixedPoint).__name__ == "FixedPoint" else fixedPoint.toFixed)(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
+                y = (getattr(fixedPoint, "toFixed_j1_1", fixedPoint.toFixed) if type(fixedPoint).__name__ == "FixedPoint" else fixedPoint.toFixed)(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
                 if cmd == 'm':
                     x = (_jw if [_jw for _jw in (x + curX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     y = (_jw if [_jw for _jw in (y + curY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -72,8 +73,8 @@ class PathParser(object):
                 outY[count[0]] = curY
                 count[0] = count[0] + 1 if count[0] != 2147483647 else -2147483648
             elif cmd == 'L' or cmd == 'l':
-                x = fixedPoint.toFixed(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
-                y = fixedPoint.toFixed(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
+                x = (getattr(fixedPoint, "toFixed_j1_1", fixedPoint.toFixed) if type(fixedPoint).__name__ == "FixedPoint" else fixedPoint.toFixed)(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
+                y = (getattr(fixedPoint, "toFixed_j1_1", fixedPoint.toFixed) if type(fixedPoint).__name__ == "FixedPoint" else fixedPoint.toFixed)(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
                 if cmd == 'l':
                     x = (_jw if [_jw for _jw in (x + curX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     y = (_jw if [_jw for _jw in (y + curY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -83,7 +84,7 @@ class PathParser(object):
                 outY[count[0]] = curY
                 count[0] = count[0] + 1 if count[0] != 2147483647 else -2147483648
             elif cmd == 'V' or cmd == 'v':
-                y = fixedPoint.toFixed(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
+                y = (getattr(fixedPoint, "toFixed_j1_1", fixedPoint.toFixed) if type(fixedPoint).__name__ == "FixedPoint" else fixedPoint.toFixed)(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
                 if cmd == 'v':
                     y = (_jw if [_jw for _jw in (y + curY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 curY = y
@@ -91,12 +92,12 @@ class PathParser(object):
                 outY[count[0]] = curY
                 count[0] = count[0] + 1 if count[0] != 2147483647 else -2147483648
             elif cmd == 'C' or cmd == 'c':
-                x1 = fixedPoint.toFixed(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
-                y1 = fixedPoint.toFixed(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
-                x2 = fixedPoint.toFixed(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
-                y2 = fixedPoint.toFixed(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
-                x3 = fixedPoint.toFixed(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
-                y3 = fixedPoint.toFixed(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
+                x1 = (getattr(fixedPoint, "toFixed_j1_1", fixedPoint.toFixed) if type(fixedPoint).__name__ == "FixedPoint" else fixedPoint.toFixed)(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
+                y1 = (getattr(fixedPoint, "toFixed_j1_1", fixedPoint.toFixed) if type(fixedPoint).__name__ == "FixedPoint" else fixedPoint.toFixed)(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
+                x2 = (getattr(fixedPoint, "toFixed_j1_1", fixedPoint.toFixed) if type(fixedPoint).__name__ == "FixedPoint" else fixedPoint.toFixed)(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
+                y2 = (getattr(fixedPoint, "toFixed_j1_1", fixedPoint.toFixed) if type(fixedPoint).__name__ == "FixedPoint" else fixedPoint.toFixed)(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
+                x3 = (getattr(fixedPoint, "toFixed_j1_1", fixedPoint.toFixed) if type(fixedPoint).__name__ == "FixedPoint" else fixedPoint.toFixed)(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
+                y3 = (getattr(fixedPoint, "toFixed_j1_1", fixedPoint.toFixed) if type(fixedPoint).__name__ == "FixedPoint" else fixedPoint.toFixed)(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
                 if cmd == 'c':
                     x1 = (_jw if [_jw for _jw in (x1 + curX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     y1 = (_jw if [_jw for _jw in (y1 + curY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -115,8 +116,8 @@ class PathParser(object):
                 count[0] = count[0] + 1 if count[0] != 2147483647 else -2147483648
             while idx < len(tokens) and not (PathParser.isCommand(tokens[idx])):
                 if cmd == 'M' or cmd == 'm' or cmd == 'L' or cmd == 'l':
-                    x = fixedPoint.toFixed(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
-                    y = fixedPoint.toFixed(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
+                    x = (getattr(fixedPoint, "toFixed_j1_1", fixedPoint.toFixed) if type(fixedPoint).__name__ == "FixedPoint" else fixedPoint.toFixed)(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
+                    y = (getattr(fixedPoint, "toFixed_j1_1", fixedPoint.toFixed) if type(fixedPoint).__name__ == "FixedPoint" else fixedPoint.toFixed)(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
                     if cmd == 'm' or cmd == 'l':
                         x = (_jw if [_jw for _jw in (x + curX,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                         y = (_jw if [_jw for _jw in (y + curY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -126,7 +127,7 @@ class PathParser(object):
                     outY[count[0]] = curY
                     count[0] = count[0] + 1 if count[0] != 2147483647 else -2147483648
                 elif cmd == 'V' or cmd == 'v':
-                    y = fixedPoint.toFixed(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
+                    y = (getattr(fixedPoint, "toFixed_j1_1", fixedPoint.toFixed) if type(fixedPoint).__name__ == "FixedPoint" else fixedPoint.toFixed)(float(tokens[([idx for idx in (idx + 1,)][0] - 1 if idx < 1073741823 else ([idx for idx in (idx + 1,)][0] - 1 if idx != 2147483647 else [idx for idx in (-2147483648,)][0] + 4294967295))]))
                     if cmd == 'v':
                         y = (_jw if [_jw for _jw in (y + curY,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     curY = y

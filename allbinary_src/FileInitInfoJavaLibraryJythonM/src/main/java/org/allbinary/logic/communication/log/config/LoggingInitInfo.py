@@ -53,7 +53,7 @@ class LoggingInitInfo(object):
         path = (_js if [_js for _js in (URLGLOBALS.getWebappPath(),)][0] is not None else "null") + (LoggingInitInfo.PACKAGE if LoggingInitInfo.PACKAGE is not None else "null")
         FILEABPATH = AbPath(path, LoggingInitInfo.INITFILENAME)
         file = AbFile.createAbFileFromAbPath(FILEABPATH)
-        document = DomDocumentHelper.create(AbFileLocalInputStream(file))
+        document = getattr(DomDocumentHelper, "create_j1_1", DomDocumentHelper.create)(AbFileLocalInputStream(file))
         return document
     
 

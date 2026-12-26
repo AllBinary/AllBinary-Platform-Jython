@@ -82,7 +82,7 @@ class ShippingMethodsFactory(object):
         stringBuffer.append(ShippingMethodsFactory.SHIPPINGMETHODSFILEPATHSTRING)
         abPath = AbPath(unicode(stringBuffer), ShippingMethodsFactory.SHIPPINGMETHODSFILENAME)
         data = CryptFileReader(TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(abPath)
-        self.document = DomDocumentHelper.create(data)
+        self.document = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(data)
         self.shippingVector = BasicArrayListD()
         nodeList = self.document.getElementsByTagName(ShippingMethodsData.NAME)
         index = 0

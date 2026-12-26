@@ -19,6 +19,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -69,7 +70,7 @@ class GitProcessHelper(object):
         relativePath = None
         for index in range(0, len(output)):
             if output[index] == 0:
-                relativePath = bytes(output, start, (_jw if [_jw for _jw in (index - start,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), StandardCharsets.UTF_8).decode()
+                relativePath = java_new_string(output, start, (_jw if [_jw for _jw in (index - start,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), StandardCharsets.UTF_8)
                 if relativePath.endswith(suffix):
                     files.add(relativePath)
                 start = (_jw if [_jw for _jw in (index + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)

@@ -207,7 +207,7 @@ class LogoValidation(object):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
         hashMap = self.toHashMap()
-        return ModDomHelper.createNameValueNodes(document, LogoData.getInstance().NAME, hashMap)
+        return getattr(ModDomHelper, "createNameValueNodes_j3_2", ModDomHelper.createNameValueNodes)(document, LogoData.getInstance().NAME, hashMap)
     
 
     # throws Exception

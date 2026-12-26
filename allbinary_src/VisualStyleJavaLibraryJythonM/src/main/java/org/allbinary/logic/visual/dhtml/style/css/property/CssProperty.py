@@ -94,7 +94,7 @@ class CssProperty(DomNodeInterface):
         hashMap = self.toHashMap()
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             self.logUtil.putF("CssView HashMap: " + (_js if [_js for _js in (unicode(hashMap),)][0] is not None else "null"), self, "toXmlNode()")
-        node = ModDomHelper.createNameValueNodes(document, CssPropertyData.getInstance().NAME, self.propertyName)
+        node = getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, CssPropertyData.getInstance().NAME, self.propertyName)
         node.appendChild(self.cssPropertyValues.toXmlNode(document))
         return node
 # from java.util.HashMap import HashMap

@@ -50,7 +50,7 @@ class UserDomNode(DomNodeInterface):
         hashMap.put(EntryData.getInstance().LASTMODIFIED, EMPTY_STRING)
         hashMap.put(EntryData.getInstance().ENCRYPTION, EMPTY_STRING)
         hashMap.put(UserData.PASSWORD, EMPTY_STRING)
-        return ModDomHelper.createNameValueNodes(document, UserData.NAME, hashMap)
+        return getattr(ModDomHelper, "createNameValueNodes_j3_2", ModDomHelper.createNameValueNodes)(document, UserData.NAME, hashMap)
     
 
     # throws Exception

@@ -77,7 +77,7 @@ class CategoryLoader(object):
                         self.save(categoryInterface)
                 fileAbPath = categoryInterface.getFilePath()
                 cryptFileReader = CryptFileReader(CategoryData.getInstance().UNCRYPTED_EXTENSION, CategoryData.getInstance().ENCRYPTED_EXTENSION)
-                document = DomDocumentHelper.create(cryptFileReader.get(fileAbPath))
+                document = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(cryptFileReader.get(fileAbPath))
                 return document
             else:
                 raise Exception("Null Category")
@@ -164,7 +164,7 @@ class CategoryLoader(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             document = self.getDoc(categoryInterface)
-            return self.getAll(document)
+            return (getattr(self, "getAll_j1_2", self.getAll) if type(self).__name__ == "CategoryLoader" else self.getAll)(document)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.GET, e)
@@ -215,7 +215,7 @@ class CategoryLoader(object):
                 while index < categoryNodeList.getLength():
                     categoryNode = categoryNodeList.item(index)
                     if categoryNode is not None and java_compare_to(categoryNode.getNodeName(), CategoryData.getInstance().NAME) == 0:
-                        categoryInterface = self.categoryFactoryInterface.getInstance(parentCategoryInterface.getHierarchy().getRoot(), parentCategoryInterface, categoryNode)
+                        categoryInterface = (getattr(self.categoryFactoryInterface, "getInstance_j3_2", self.categoryFactoryInterface.getInstance) if type(self.categoryFactoryInterface).__name__ == "CategoryFactoryInterface" else self.categoryFactoryInterface.getInstance)(parentCategoryInterface.getHierarchy().getRoot(), parentCategoryInterface, categoryNode)
                         parentCategoryInterface.addChild(categoryInterface)
                     index += 1
             return parentCategoryInterface

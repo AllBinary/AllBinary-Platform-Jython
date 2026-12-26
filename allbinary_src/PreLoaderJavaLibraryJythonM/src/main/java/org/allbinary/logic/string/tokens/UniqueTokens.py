@@ -18,6 +18,7 @@ from __future__ import absolute_import, division, print_function, unicode_litera
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 
 
 class UniqueTokens(object):
@@ -79,7 +80,7 @@ class UniqueTokens(object):
                 forIndex = 0
                 while forIndex < keywordVector.size():
                     cleanString = keywordVector.get(forIndex)
-                    cleanString = cleanString.strip()
+                    cleanString = java_trim(cleanString)
                     if cleanString.find('-') != -1:
                         cleanString = Replace("-", commonSeps.SPACE).all(cleanString)
                     hashSet.add(cleanString)
@@ -102,7 +103,7 @@ class UniqueTokens(object):
     @java_hints(subCleaningString="str")
     def numberOnly(self, subCleaningString):
         try:
-            int(subCleaningString)
+            java_parse_int(subCleaningString, 10)
             return True
         except ValueError as e:
             return False

@@ -20,6 +20,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 from ab.org.allbinary.logic.control.validate.ValidatorBase import ValidatorBase
 
 
@@ -70,7 +71,7 @@ class NumberTextFieldItemValidator(ValidatorBase):
         textLength = len(string)
         if textLength > 0 and textLength < self.maxChars:
             try:
-                int(self.textFieldItem.getString())
+                java_parse_int(self.textFieldItem.getString(), 10)
             except ValueError as e:
                 result = BooleanFactory.getInstance().FALSE
         else:
@@ -95,7 +96,7 @@ class NumberTextFieldItemValidator(ValidatorBase):
         stringMaker = StringMaker()
         if textLength > 0 and textLength < self.maxChars:
             try:
-                number = smallIntegerSingletonFactory.createInstance(int(self.textFieldItem.getString()))
+                number = smallIntegerSingletonFactory.createInstance(java_parse_int(self.textFieldItem.getString(), 10))
                 if int(number) > self.min:
                     stringMaker.delete(0, stringMaker.length())
                     list_.add(unicode(stringMaker.append(name).append(" is to small")))

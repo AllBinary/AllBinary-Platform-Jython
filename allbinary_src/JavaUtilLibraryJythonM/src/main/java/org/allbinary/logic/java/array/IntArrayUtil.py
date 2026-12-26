@@ -83,7 +83,7 @@ class IntArrayUtil(object):
 
     @staticmethod
     def toString(*args):
-        if len(args) == 1 and True and (args[0] is None or isinstance(args[0], list)):
+        if len(args) == 1 and True and (args[0] is None or (isinstance(args[0], list) and (len(args[0]) == 0 or not isinstance(args[0][0], (basestring, float))))):
             return IntArrayUtil.toString_j1_1(*args)
         if len(args) == 1 and True and (args[0] is None or isinstance(args[0], list)):
             return IntArrayUtil.toString_j1_2(*args)

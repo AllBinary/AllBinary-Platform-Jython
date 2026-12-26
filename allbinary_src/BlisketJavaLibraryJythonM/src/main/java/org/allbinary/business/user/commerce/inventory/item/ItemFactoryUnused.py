@@ -52,7 +52,7 @@ class ItemFactoryUnused(object):
 
     @staticmethod
     def getInstance(*args):
-        if len(args) == 1 and True and not isinstance(args[0], (basestring, list, int, long, float)):
+        if len(args) == 1 and True and (args[0] is None or any(base.__name__ == "HashMap" for base in type(args[0]).__mro__)):
             return ItemFactoryUnused.getInstance_j1_1(*args)
         if len(args) == 1:
             return ItemFactoryUnused.getInstance_j1_2(*args)

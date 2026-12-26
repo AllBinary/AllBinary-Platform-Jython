@@ -65,7 +65,7 @@ class GenericBodyCustomizerView(object):
         pageName = TransformTemplateCustomizerUtil.getInstance().getPageNameHack(self.getTransformInfoInterface().getName(), self.getWeblisketSession().getStoreName())
         if StringValidationUtil.getInstance().isEmpty(pageName):
             pageName = GenericBodyCustomizerView.NAME
-        return ModDomHelper.createNameValueNodes(document, PageData.getInstance().NAME, pageName)
+        return getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, PageData.getInstance().NAME, pageName)
     
 
     # throws Exception

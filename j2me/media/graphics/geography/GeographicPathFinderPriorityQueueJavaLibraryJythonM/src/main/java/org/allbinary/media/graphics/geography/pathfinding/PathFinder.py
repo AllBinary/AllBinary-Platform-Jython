@@ -69,7 +69,7 @@ class PathFinder(GeographicPathFinderBase):
         from ab.org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType import RaceTrackGeographicMapCellType
         self.geographicMapInterface = geographicMapInterface
         tiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        self.costArray = [[None] * (tiledLayer.getRows()) for _ in range(tiledLayer.getColumns())]
+        self.costArray = (lambda _jd1, _jd2: [[None] * _jd2 for _ in range(_jd1)])(tiledLayer.getColumns(), tiledLayer.getRows())
         basicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
         node = None
         sizeX = len(self.costArray)

@@ -20,6 +20,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.game.score.HighScores import HighScores
@@ -132,7 +133,7 @@ class RemoteHighScores(HighScores):
                 highScoreVector = vector.get(index)
                 displayName = highScoreVector.get(0)
                 score = highScoreVector.get(1)
-                longScore = int(score)
+                longScore = java_parse_int(score, 10, 64)
                 highScore = HighScore(-1, displayName, None, longScore)
                 self.getList().add(highScore)
         else:

@@ -95,7 +95,7 @@ class NoTemplateTransformInfoObjectConfig(TransformInfoObjectConfig):
         pageName = TransformTemplateCustomizerUtil.getInstance().getPageNameHack(self.getTransformInfoInterface().getName(), self.getTransformInfoInterface().getStoreName())
         hashMap.put((VARKEY if VARKEY is not None else "null") + (_js if [_js for _js in (TransformInfoData.getInstance().PARTIAL,)][0] is not None else "null"), pageName)
         replace = Replace(hashMap)
-        newObjectConfigDocument = DomDocumentHelper.create(replace.all(docString))
+        newObjectConfigDocument = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(replace.all(docString))
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             self.logUtil.putF("Final ObjectConfig: " + (_js if [_js for _js in (XmlDocumentHelper.toString(newObjectConfigDocument),)][0] is not None else "null"), self, "generate()")
         return newObjectConfigDocument

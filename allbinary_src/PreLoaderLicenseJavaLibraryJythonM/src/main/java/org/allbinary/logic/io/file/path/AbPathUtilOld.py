@@ -19,6 +19,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
@@ -52,7 +53,7 @@ class AbPathUtilOld(object):
     @java_hints(abFilePath="AbFilePath")
     def getExtension_j1_1(self, abFilePath):
         from ab.org.allbinary.logic.io.path.AbFilePath import AbFilePath
-        return self.getExtension(unicode(abFilePath))
+        return (getattr(self, "getExtension_j1_3", self.getExtension) if type(self).__name__ == "AbPathUtilOld" else self.getExtension)(unicode(abFilePath))
     
 
     # throws Exception
@@ -60,7 +61,7 @@ class AbPathUtilOld(object):
     @java_hints(abPath="AbPath")
     def getExtension_j1_2(self, abPath):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
-        return self.getExtension(unicode(abPath))
+        return (getattr(self, "getExtension_j1_3", self.getExtension) if type(self).__name__ == "AbPathUtilOld" else self.getExtension)(unicode(abPath))
     
 
     # throws Exception
@@ -80,10 +81,10 @@ class AbPathUtilOld(object):
     def getExtension(self, *args):
         if len(args) == 1 and True and (args[0] is None or any(base.__name__ == "AbFilePath" for base in type(args[0]).__mro__)):
             return AbPathUtilOld.__dict__["getExtension_j1_1"].__get__(self, AbPathUtilOld)(*args)
-        if len(args) == 1 and True and (args[0] is None or any(base.__name__ == "AbPath" for base in type(args[0]).__mro__)):
-            return AbPathUtilOld.__dict__["getExtension_j1_2"].__get__(self, AbPathUtilOld)(*args)
-        if len(args) == 1:
+        if len(args) == 1 and True and (args[0] is None or isinstance(args[0], basestring)):
             return AbPathUtilOld.__dict__["getExtension_j1_3"].__get__(self, AbPathUtilOld)(*args)
+        if len(args) == 1:
+            return AbPathUtilOld.__dict__["getExtension_j1_2"].__get__(self, AbPathUtilOld)(*args)
         implementation = AbPathUtilOld.__dict__.get("getExtension_j" + unicode(len(args)))
         if implementation is not None: return implementation.__get__(self, AbPathUtilOld)(*args)
         return super(AbPathUtilOld, self).getExtension(*args)
@@ -94,7 +95,7 @@ class AbPathUtilOld(object):
     @java_hints(abFilePath="AbFilePath")
     def getWithoutExtension_j1_1(self, abFilePath):
         from ab.org.allbinary.logic.io.path.AbFilePath import AbFilePath
-        return self.getWithoutExtension(unicode(abFilePath))
+        return (getattr(self, "getWithoutExtension_j1_3", self.getWithoutExtension) if type(self).__name__ == "AbPathUtilOld" else self.getWithoutExtension)(unicode(abFilePath))
     
 
     # throws Exception
@@ -102,7 +103,7 @@ class AbPathUtilOld(object):
     @java_hints(abPath="AbPath")
     def getWithoutExtension_j1_2(self, abPath):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
-        return self.getWithoutExtension(unicode(abPath))
+        return (getattr(self, "getWithoutExtension_j1_3", self.getWithoutExtension) if type(self).__name__ == "AbPathUtilOld" else self.getWithoutExtension)(unicode(abPath))
     
 
     # throws Exception
@@ -122,10 +123,10 @@ class AbPathUtilOld(object):
     def getWithoutExtension(self, *args):
         if len(args) == 1 and True and (args[0] is None or any(base.__name__ == "AbFilePath" for base in type(args[0]).__mro__)):
             return AbPathUtilOld.__dict__["getWithoutExtension_j1_1"].__get__(self, AbPathUtilOld)(*args)
-        if len(args) == 1 and True and (args[0] is None or any(base.__name__ == "AbPath" for base in type(args[0]).__mro__)):
-            return AbPathUtilOld.__dict__["getWithoutExtension_j1_2"].__get__(self, AbPathUtilOld)(*args)
-        if len(args) == 1:
+        if len(args) == 1 and True and (args[0] is None or isinstance(args[0], basestring)):
             return AbPathUtilOld.__dict__["getWithoutExtension_j1_3"].__get__(self, AbPathUtilOld)(*args)
+        if len(args) == 1:
+            return AbPathUtilOld.__dict__["getWithoutExtension_j1_2"].__get__(self, AbPathUtilOld)(*args)
         implementation = AbPathUtilOld.__dict__.get("getWithoutExtension_j" + unicode(len(args)))
         if implementation is not None: return implementation.__get__(self, AbPathUtilOld)(*args)
         return super(AbPathUtilOld, self).getWithoutExtension(*args)

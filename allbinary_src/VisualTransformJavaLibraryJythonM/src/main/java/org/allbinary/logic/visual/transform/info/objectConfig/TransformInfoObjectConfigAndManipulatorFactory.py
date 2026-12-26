@@ -60,7 +60,7 @@ class TransformInfoObjectConfigAndManipulatorFactory(TransformInfoObjectConfigAn
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             data = CryptFileReader(TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(objectConfigFileAbPath)
-            return self.getInstance(abeClientInformation, transformInfoInterface, DomDocumentHelper.create(data))
+            return (getattr(self, "getInstance_j3_2", self.getInstance) if type(self).__name__ == "TransformInfoObjectConfigAndManipulatorFactory" else self.getInstance)(abeClientInformation, transformInfoInterface, getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(data))
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
                 self.logUtil.put("Could Not Load Object Config", TransformInfoObjectConfigAndManipulatorFactory.getInstance_j0()

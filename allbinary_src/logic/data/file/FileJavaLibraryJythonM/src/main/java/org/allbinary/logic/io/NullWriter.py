@@ -61,10 +61,10 @@ class NullWriter(Writer):
     def write(self, *args):
         if len(args) == 1 and True and isinstance(args[0], (int, long)) and not isinstance(args[0], bool):
             return NullWriter.__dict__["write_j1_1"].__get__(self, NullWriter)(*args)
-        if len(args) == 3 and True and (args[0] is None or isinstance(args[0], list)) and isinstance(args[1], (int, long)) and not isinstance(args[1], bool) and isinstance(args[2], (int, long)) and not isinstance(args[2], bool):
-            return NullWriter.__dict__["write_j3_1"].__get__(self, NullWriter)(*args)
         if len(args) == 1:
             return NullWriter.__dict__["write_j1_2"].__get__(self, NullWriter)(*args)
+        if len(args) == 3 and True and (args[0] is None or (isinstance(args[0], list) and (len(args[0]) == 0 or isinstance(args[0][0], basestring)))) and isinstance(args[1], (int, long)) and not isinstance(args[1], bool) and isinstance(args[2], (int, long)) and not isinstance(args[2], bool):
+            return NullWriter.__dict__["write_j3_1"].__get__(self, NullWriter)(*args)
         if len(args) == 3:
             return NullWriter.__dict__["write_j3_2"].__get__(self, NullWriter)(*args)
         implementation = NullWriter.__dict__.get("write_j" + unicode(len(args)))

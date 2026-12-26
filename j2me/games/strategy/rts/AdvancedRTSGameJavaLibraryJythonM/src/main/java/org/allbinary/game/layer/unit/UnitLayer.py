@@ -594,7 +594,7 @@ class UnitLayer(object):
         else:
             if nextUnvisitedPathGeographicMapCellPosition is not SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
                 if self.steeringInsideGeographicMapCellPosition is not nextUnvisitedPathGeographicMapCellPosition:
-                    if abs(dx) > abs(dy) and dy != 0:
+                    if (dx if dx == -2147483648 else abs(dx)) > (dy if dy == -2147483648 else abs(dy)) and dy != 0:
                         self.handleDeltalY(dx, dy)
                     elif dx != 0:
                         self.handleDeltalX(dx, dy)

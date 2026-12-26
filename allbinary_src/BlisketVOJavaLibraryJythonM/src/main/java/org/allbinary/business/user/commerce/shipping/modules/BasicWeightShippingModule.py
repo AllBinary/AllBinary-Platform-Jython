@@ -41,9 +41,9 @@ class BasicWeightShippingModule(ShippingInterface):
         from ab.org.allbinary.business.user.commerce.money.Money import Money
         basket = order.getBasket()
         money = Money()
-        money.add(basket.getTotalWeight())
-        money.multiply(1)
-        money.add("3.50")
+        (getattr(money, "add_j1_2", money.add) if type(money).__name__ == "Money" else money.add)(basket.getTotalWeight())
+        (getattr(money, "multiply_j1_2", money.multiply) if type(money).__name__ == "Money" else money.multiply)(1)
+        (getattr(money, "add_j1_2", money.add) if type(money).__name__ == "Money" else money.add)("3.50")
         return money
     
 

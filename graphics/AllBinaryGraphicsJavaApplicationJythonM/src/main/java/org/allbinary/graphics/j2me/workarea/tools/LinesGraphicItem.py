@@ -90,10 +90,10 @@ class LinesGraphicItem(GraphicItemInterface):
             lineNode = lineNodes.get(index)
             pointNodes = DomHelper.getInstance().getWithoutTextNodes(lineNode.getChildNodes())
             pointOneNode = DomHelper.getInstance().searchNodeList(PointsDomUtil.getInstance().POINTONE, pointNodes)
-            self.addPoint(pointOneNode.getChildNodes())
+            (getattr(self, "addPoint_j1_1", self.addPoint) if type(self).__name__ == "LinesGraphicItem" else self.addPoint)(pointOneNode.getChildNodes())
             if index == (_jw if [_jw for _jw in (numberOfLines - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                 pointTwoNode = DomHelper.getInstance().searchNodeList(PointsDomUtil.getInstance().POINTTWO, pointNodes)
-                self.addPoint(pointTwoNode.getChildNodes())
+                (getattr(self, "addPoint_j1_1", self.addPoint) if type(self).__name__ == "LinesGraphicItem" else self.addPoint)(pointTwoNode.getChildNodes())
         if numberOfLines == 0:
             raise Exception("Lines node does not contain a line")
     
@@ -185,7 +185,7 @@ class LinesGraphicItem(GraphicItemInterface):
         yTextNode = yNode.getFirstChild()
         yInteger = int(yTextNode.getNodeValue())
         point = PointFactory.getInstance().createXY(int(xInteger), int(yInteger))
-        self.addPoint(point)
+        (getattr(self, "addPoint_j1_2", self.addPoint) if type(self).__name__ == "LinesGraphicItem" else self.addPoint)(point)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
@@ -345,7 +345,7 @@ class LinesGraphicItem(GraphicItemInterface):
             if (mouseEvent.getModifiers() & mouseEvent.BUTTON1_MASK) == mouseEvent.BUTTON1_MASK:
                 point = PointFactory.getInstance().createXY(java_divide(mousePoint.getX(), x), java_divide(mousePoint.getY(), y))
                 StatusFactory.getInstance().setStatus("Line Point Added: " + (_js if [_js for _js in (unicode(point),)][0] is not None else "null"))
-                self.addPoint(point)
+                (getattr(self, "addPoint_j1_2", self.addPoint) if type(self).__name__ == "LinesGraphicItem" else self.addPoint)(point)
             elif (mouseEvent.getModifiers() & mouseEvent.BUTTON3_MASK) == mouseEvent.BUTTON3_MASK:
                 StatusFactory.getInstance().setStatus("Line Point Removed")
                 self.removePoint()

@@ -53,10 +53,10 @@ class StoreFrontOrdersHistoryStatistics(StoreFrontOrdersHistoryStatisticsInterfa
         for index in range(0, size):
             orderHistoryInterface = orderHistoryInterfaceVector.get(index)
             numberOfOrders = (_jw if [_jw for _jw in (numberOfOrders + 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
-            self.subTotalMoney.add(orderHistoryInterface.getSubTotal())
-            self.shippingCostMoney.add(orderHistoryInterface.getShippingCost())
-            self.taxesMoney.add(orderHistoryInterface.getTaxes())
-            self.totalMoney.add(orderHistoryInterface.getTotal())
+            (getattr(self.subTotalMoney, "add_j1_1", self.subTotalMoney.add) if type(self.subTotalMoney).__name__ == "Money" else self.subTotalMoney.add)(orderHistoryInterface.getSubTotal())
+            (getattr(self.shippingCostMoney, "add_j1_1", self.shippingCostMoney.add) if type(self.shippingCostMoney).__name__ == "Money" else self.shippingCostMoney.add)(orderHistoryInterface.getShippingCost())
+            (getattr(self.taxesMoney, "add_j1_1", self.taxesMoney.add) if type(self.taxesMoney).__name__ == "Money" else self.taxesMoney.add)(orderHistoryInterface.getTaxes())
+            (getattr(self.totalMoney, "add_j1_1", self.totalMoney.add) if type(self.totalMoney).__name__ == "Money" else self.totalMoney.add)(orderHistoryInterface.getTotal())
         self.numberOfOrdersLong = int(numberOfOrders)
     
 

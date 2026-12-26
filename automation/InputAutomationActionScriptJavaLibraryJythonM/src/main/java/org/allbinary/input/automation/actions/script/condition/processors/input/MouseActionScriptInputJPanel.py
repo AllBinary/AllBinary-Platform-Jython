@@ -21,6 +21,7 @@ from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 # from javax.swing.JPanel import JPanel
 
 
@@ -143,10 +144,10 @@ class MouseActionScriptInputJPanel(JPanel):
                 self.logUtil.putF("Button 2 Deselected: " + java_str(self.mouseActionScriptInputInterface.getButtonClicks()), self, "update")
         mouseXString = self.mouseXJTextField.getText()
         if not (StringValidationUtil.getInstance().isEmpty(mouseXString)) and StringValidationUtil.getInstance().isNumber(mouseXString):
-            setattr([_jt0 for _jt0 in (self.mouseActionScriptInputInterface.getPoint(),)][0], "x", int(mouseXString))
+            setattr([_jt0 for _jt0 in (self.mouseActionScriptInputInterface.getPoint(),)][0], "x", java_parse_int(mouseXString, 10))
         mouseYString = self.mouseYJTextField.getText()
         if not (StringValidationUtil.getInstance().isEmpty(mouseYString)) and StringValidationUtil.getInstance().isNumber(mouseYString):
-            setattr([_jt0 for _jt0 in (self.mouseActionScriptInputInterface.getPoint(),)][0], "y", int(mouseYString))
+            setattr([_jt0 for _jt0 in (self.mouseActionScriptInputInterface.getPoint(),)][0], "y", java_parse_int(mouseYString, 10))
         self.mouseActionScriptInputInterface.log()
     
 

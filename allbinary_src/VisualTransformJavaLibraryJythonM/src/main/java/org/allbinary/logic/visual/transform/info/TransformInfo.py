@@ -260,7 +260,7 @@ class TransformInfo(TransformInfoInterface):
         from ab.org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
         from ab.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory import TransformInfoObjectConfigAndManipulatorFactory
         from ab.org.w3c.dom.Document import Document
-        document = DomDocumentHelper.create(value)
+        document = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(value)
         self.setObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(self.abeClientInformation, self, document))
     
 
@@ -343,7 +343,7 @@ class TransformInfo(TransformInfoInterface):
         try:
             if not (stringValidationUtil.isEmpty(self.data)):
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
-                    self.logUtil.putF("Data: " + (_js if [_js for _js in (XmlDocumentHelper.toString(DomDocumentHelper.create(self.data)),)][0] is not None else "null"), self, "getData()")
+                    self.logUtil.putF("Data: " + (_js if [_js for _js in (XmlDocumentHelper.toString(getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(self.data)),)][0] is not None else "null"), self, "getData()")
             else:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
                     stringBuffer = StringMaker()
@@ -375,7 +375,7 @@ class TransformInfo(TransformInfoInterface):
                 self.logUtil.putF("No Data So Creating New Document", self, "getDataDocument()")
             return DomDocumentHelper.create()
         else:
-            document = DomDocumentHelper.create(localData)
+            document = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(localData)
             return document
     
 

@@ -62,7 +62,7 @@ class VectorMirrorGenerator(object):
                     pointBasicArrayList.add(pointFactory.createXY(nextPoints[index][0], nextPoints[index][1]))
                 pointsBasicArrayList.add(pointBasicArrayList)
             for index in range(0, len(points)):
-                pointsBasicArrayList.add(self.getInstance(pointsBasicArrayList.objectArray[index], width))
+                pointsBasicArrayList.add((getattr(self, "getInstance_j2_2", self.getInstance) if type(self).__name__ == "VectorMirrorGenerator" else self.getInstance)(pointsBasicArrayList.objectArray[index], width))
             newPoints = self.vectorAnimationUtil.toAnimationArrayFromListOfPointList(pointsBasicArrayList)
             return newPoints
         except Exception as e:

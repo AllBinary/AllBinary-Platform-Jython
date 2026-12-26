@@ -118,7 +118,7 @@ class StoreFront(StoreFrontInterface):
         self.getFormData(hashMap)
         domDocumentString = hashMap.get(StoreFrontData.getInstance().CONFIGURATION)
         if domDocumentString is None:
-            document = DomDocumentHelper.create(domDocumentString)
+            document = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(domDocumentString)
             self.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance().getInstance(document))
     
 
@@ -722,11 +722,11 @@ class StoreFront(StoreFrontInterface):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         storeAbPath = AbPath((_js if [_js for _js in (URLGLOBALS.getWebappPath(),)][0] is not None else "null") + (_js if [_js for _js in (self.getCurrentHomeHostNamePath(),)][0] is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
-        if not (self.directory.create(storeAbPath)):
+        if not ((getattr(self.directory, "create_j1_1", self.directory.create) if type(self.directory).__name__ == "Directory" else self.directory.create)(storeAbPath)):
             return False
-        if not (self.directory.create(AbPath(java_str(storeAbPath) + (_js if [_js for _js in (self.getCategoryPath(),)][0] is not None else "null"), StringUtil.getInstance().EMPTY_STRING))):
+        if not ((getattr(self.directory, "create_j1_1", self.directory.create) if type(self.directory).__name__ == "Directory" else self.directory.create)(AbPath(java_str(storeAbPath) + (_js if [_js for _js in (self.getCategoryPath(),)][0] is not None else "null"), StringUtil.getInstance().EMPTY_STRING))):
             return False
-        if not (self.directory.create(AbPath(java_str(storeAbPath) + (_js if [_js for _js in (self.getStaticPath(),)][0] is not None else "null"), StringUtil.getInstance().EMPTY_STRING))):
+        if not ((getattr(self.directory, "create_j1_1", self.directory.create) if type(self.directory).__name__ == "Directory" else self.directory.create)(AbPath(java_str(storeAbPath) + (_js if [_js for _js in (self.getStaticPath(),)][0] is not None else "null"), StringUtil.getInstance().EMPTY_STRING))):
             return False
         return True
     
@@ -766,7 +766,7 @@ class StoreFront(StoreFrontInterface):
             stringBuffer.append(AbPathData.getInstance().SEPARATOR)
             toDirectoryAbPath = AbPath(unicode(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
             if current == 0:
-                if not (self.directory.create(toDirectoryAbPath)):
+                if not ((getattr(self.directory, "create_j1_1", self.directory.create) if type(self.directory).__name__ == "Directory" else self.directory.create)(toDirectoryAbPath)):
                     raise Exception("Unable to create store view directory: " + (_js if [_js for _js in (unicode(toDirectoryAbPath),)][0] is not None else "null"))
             viewTotal = java_idiv(((_jw if [_jw for _jw in (total * 85,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), 100)
             installTotal = java_idiv(((_jw if [_jw for _jw in (total * 93,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), 100)

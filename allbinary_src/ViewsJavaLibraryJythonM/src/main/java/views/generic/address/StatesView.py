@@ -52,7 +52,7 @@ class StatesView(DomNodeInterface):
             lineReader = LineReader(statesFile)
             while java_predicate(lineReader, "hasNext"):
                 option = lineReader.next()
-                node.appendChild(ModDomHelper.createNameValueNodes(document, StreetAddressData.STATE, option))
+                node.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, StreetAddressData.STATE, option))
             return node
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):

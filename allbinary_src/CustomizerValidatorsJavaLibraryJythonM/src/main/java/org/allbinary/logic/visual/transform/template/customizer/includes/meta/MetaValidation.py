@@ -134,7 +134,7 @@ class MetaValidation(object):
         from ab.org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaData import HtmlMetaData
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
-        node = ModDomHelper.createNameValueNodes(document, HtmlMetaData.getInstance().NAME, self.toHashMap())
+        node = getattr(ModDomHelper, "createNameValueNodes_j3_2", ModDomHelper.createNameValueNodes)(document, HtmlMetaData.getInstance().NAME, self.toHashMap())
         return node
 # from java.util.HashMap import HashMap
 # from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper

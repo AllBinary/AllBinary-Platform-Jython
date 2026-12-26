@@ -91,7 +91,7 @@ class CanvasJPanel(object):
             self.setCanvasSize(x, y)
         except Exception as e:
             if LOGGING.contains(LOGGING.GRAPHICSCREATION):
-                self.guiLog.put("Constructor Error", self, "contructor", e)
+                (getattr(self.guiLog, "put_j4_1", self.guiLog.put) if type(self.guiLog).__name__ == "GuiLog" else self.guiLog.put)("Constructor Error", self, "contructor", e)
     
 
     @java_hints(workAreaJTreeJPanel="WorkAreaJTreeJPanel", dimension="Dimension", canvasDom="CanvasDom")
@@ -122,7 +122,7 @@ class CanvasJPanel(object):
             self.workAreaJTreeJPanel.repaint()
         except Exception as e:
             if LOGGING.contains(LOGGING.GRAPHICSCREATION):
-                self.guiLog.put("Constructor Error", self, "contructor", e)
+                (getattr(self.guiLog, "put_j4_1", self.guiLog.put) if type(self.guiLog).__name__ == "GuiLog" else self.guiLog.put)("Constructor Error", self, "contructor", e)
     
 
     # throws Exception

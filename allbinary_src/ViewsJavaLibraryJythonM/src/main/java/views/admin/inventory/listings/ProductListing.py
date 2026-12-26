@@ -149,7 +149,7 @@ class ProductListing(ProductListingInterface):
             stringBuffer.append(AbPathData.getInstance().EXTENSION_SEP)
             stringBuffer.append(InputOutputTypeData.getInstance().DEFAULT)
             file = unicode(stringBuffer)
-            if not (self.directory.create(staticPath)):
+            if not ((getattr(self.directory, "create_j1_1", self.directory.create) if type(self.directory).__name__ == "Directory" else self.directory.create)(staticPath)):
                 raise Exception("Could Not Create Directory: " + java_str(staticPath))
             self.savePage(file, productListingPages[index])
     

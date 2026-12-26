@@ -58,12 +58,12 @@ class EmailEventHandlerUtil(object):
             stringBuffer.append(" users.")
             self.logUtil.putF(unicode(stringBuffer), self, "getEventHandler")
         userEmailEventHandler = UserEmailEventHandler()
-        userEmailEventHandler.addListener(LogUserEmailEventListenerModule())
+        (getattr(userEmailEventHandler, "addListener_j1_2", userEmailEventHandler.addListener) if type(userEmailEventHandler).__name__ == "UserEmailEventHandler" else userEmailEventHandler.addListener)(LogUserEmailEventListenerModule())
         size = userVector.size()
         for index in range(0, size):
             userInterface = userVector.get(index)
             vector = EmailEventHandlerUtil.getUserEmailEventListenerVector(abeClientInformation, userEmailEventNameData, userInterface)
-            userEmailEventHandler.addListener(vector)
+            (getattr(userEmailEventHandler, "addListener_j1_1", userEmailEventHandler.addListener) if type(userEmailEventHandler).__name__ == "UserEmailEventHandler" else userEmailEventHandler.addListener)(vector)
         return userEmailEventHandler
     
 

@@ -20,6 +20,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 import datetime
 from ab.java.util.Calendar import Calendar
 from ab.org.allbinary.business.user.UserInterface import UserInterface
@@ -82,7 +83,7 @@ class User(UserInterface):
         from ab.org.allbinary.logic.communication.http.request.RequestParams import RequestParams
         User._init_fields(self)
         self.getFormData(RequestParams(request).toHashMap())
-        self.userConfigurationInterface = UserConfigurationInterfaceFactory.getInstance(self.getRole())
+        self.userConfigurationInterface = getattr(UserConfigurationInterfaceFactory, "getInstance_j1_2", UserConfigurationInterfaceFactory.getInstance)(self.getRole())
     
 
     @java_hints(userHashMap="HashMap")
@@ -91,7 +92,7 @@ class User(UserInterface):
         from ab.org.allbinary.business.user.modules.configuration.UserConfigurationInterfaceFactory import UserConfigurationInterfaceFactory
         User._init_fields(self)
         self.getFormData(userHashMap)
-        self.userConfigurationInterface = UserConfigurationInterfaceFactory.getInstance(self.getRole())
+        self.userConfigurationInterface = getattr(UserConfigurationInterfaceFactory, "getInstance_j1_2", UserConfigurationInterfaceFactory.getInstance)(self.getRole())
     
 
     # throws Exception

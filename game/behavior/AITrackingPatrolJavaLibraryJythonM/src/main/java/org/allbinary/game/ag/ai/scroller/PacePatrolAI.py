@@ -104,8 +104,8 @@ class PacePatrolAI(object):
             y = lastTrackingLayerInterface.getYP()
             yDistance = ownerLayerInterface.getYP() - y - ownerLayerInterface.getHeight()
             xDistance = ownerLayerInterface.getXP() - x - ownerLayerInterface.getWidth()
-            absXDistance = abs(xDistance)
-            absYDistance = abs(yDistance)
+            absXDistance = (xDistance if xDistance == -2147483648 else abs(xDistance))
+            absYDistance = (yDistance if yDistance == -2147483648 else abs(yDistance))
             if absYDistance <= 100:
                 if absXDistance < java_idiv(self.getFiringDistance(), 2):
                     directionCompositeInterface = self.getOwnerLayerInterface()

@@ -54,7 +54,7 @@ class ImagePersistanceUtil(object):
     @java_hints(filePath="str", bufferedImage="BufferedImage")
     def saveWithImageIO_j2_1(self, filePath, bufferedImage):
         from ab.java.io.File import File
-        self.saveWithImageIO(File(filePath), bufferedImage)
+        (getattr(self, "saveWithImageIO_j2_2", self.saveWithImageIO) if type(self).__name__ == "ImagePersistanceUtil" else self.saveWithImageIO)(File(filePath), bufferedImage)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition

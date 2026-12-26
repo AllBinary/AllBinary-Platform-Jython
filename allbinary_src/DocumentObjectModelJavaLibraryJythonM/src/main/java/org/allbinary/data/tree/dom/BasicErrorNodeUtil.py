@@ -37,7 +37,7 @@ class BasicErrorNodeUtil(object):
         from ab.org.w3c.dom.Node import Node
         try:
             node = document.createElement(ErrorData.getInstance().NAME)
-            node.appendChild(ModDomHelper.createNameValueNodes(document, ErrorData.getInstance().TEXT, errorText))
+            node.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, ErrorData.getInstance().TEXT, errorText))
             return node
         except Exception as e:
             raise Exception("Error Node Creation Failure")

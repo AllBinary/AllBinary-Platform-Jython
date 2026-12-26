@@ -107,7 +107,7 @@ class SearchRequest(AbContext):
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
-        return ModDomHelper.createNameValueNodes(document, SearchData.FILENAME, self.getFileBaseName())
+        return getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, SearchData.FILENAME, self.getFileBaseName())
 # from java.util.HashMap import HashMap
 # from javax.servlet.jsp.PageContext import PageContext
 # from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface

@@ -90,7 +90,7 @@ class ModDomHelper(object):
     def createNameValueNodes_j3_1(document, elementNameAndNameText, valueText):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
-        newNode = ModDomHelper.createNameValueNodes(document, elementNameAndNameText, elementNameAndNameText, valueText)
+        newNode = getattr(ModDomHelper, "createNameValueNodes_j4_1", ModDomHelper.createNameValueNodes)(document, elementNameAndNameText, elementNameAndNameText, valueText)
         return newNode
     
 
@@ -101,7 +101,7 @@ class ModDomHelper(object):
     def createNameValueIndexNodes_j4_1(document, elementNameAndNameText, index, valueText):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
-        newNode = ModDomHelper.createNameValueNodes(document, elementNameAndNameText, valueText)
+        newNode = getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, elementNameAndNameText, valueText)
         newNode.appendChild(ModDomHelper.createIndexNode(document, index))
         return newNode
     
@@ -115,7 +115,7 @@ class ModDomHelper(object):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
         node = document.createElement(rootNode)
-        return ModDomHelper.createNameValueNodes(document, node, hashMap)
+        return getattr(ModDomHelper, "createNameValueNodes_j3_3", ModDomHelper.createNameValueNodes)(document, node, hashMap)
     
 
     # throws Exception
@@ -140,12 +140,12 @@ class ModDomHelper(object):
             anyType = hashMap.get(objectKey)
             if anyType is None:
                 value = stringUtil.EMPTY_STRING
-                node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
+                node.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, name, value))
             elif isinstance(anyType, basestring):
                 value = stringUtil.getNonNull(anyType)
-                node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
+                node.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, name, value))
             elif isinstance(anyType, HashMap):
-                node.appendChild(ModDomHelper.createNameValueNodes(document, name, hashMap))
+                node.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_2", ModDomHelper.createNameValueNodes)(document, name, hashMap))
             else:
                 raise Exception("HashMap value is the wrong instance and is: " + java_str(ClassUtil.viewAll(anyType, CommonSeps.getInstance().NEW_LINE)))
         return node
@@ -165,21 +165,21 @@ class ModDomHelper(object):
         size = valueVector.size()
         for i in range(0, size):
             value = stringUtil.getNonNull(valueVector.get(i))
-            node.appendChild(ModDomHelper.createNameValueNodes(document, duplicateNodeName, value))
+            node.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, duplicateNodeName, value))
         return node
 
     @staticmethod
     def createNameValueNodes(*args):
         if len(args) == 4 and True and (args[0] is None or any(base.__name__ == "Document" for base in type(args[0]).__mro__)) and (args[1] is None or isinstance(args[1], basestring)) and (args[2] is None or isinstance(args[2], basestring)) and (args[3] is None or isinstance(args[3], basestring)):
             return ModDomHelper.createNameValueNodes_j4_1(*args)
+        if len(args) == 4:
+            return ModDomHelper.createNameValueNodes_j4_2(*args)
         if len(args) == 3 and True and (args[0] is None or any(base.__name__ == "Document" for base in type(args[0]).__mro__)) and (args[1] is None or isinstance(args[1], basestring)) and (args[2] is None or isinstance(args[2], basestring)):
             return ModDomHelper.createNameValueNodes_j3_1(*args)
-        if len(args) == 3 and True and (args[0] is None or any(base.__name__ == "Document" for base in type(args[0]).__mro__)) and (args[1] is None or isinstance(args[1], basestring)) and not isinstance(args[2], (basestring, list, int, long, float)):
+        if len(args) == 3 and True and (args[0] is None or any(base.__name__ == "Document" for base in type(args[0]).__mro__)) and (args[1] is None or isinstance(args[1], basestring)) and (args[2] is None or any(base.__name__ == "HashMap" for base in type(args[2]).__mro__)):
             return ModDomHelper.createNameValueNodes_j3_2(*args)
         if len(args) == 3:
             return ModDomHelper.createNameValueNodes_j3_3(*args)
-        if len(args) == 4:
-            return ModDomHelper.createNameValueNodes_j4_2(*args)
         return getattr(ModDomHelper, "createNameValueNodes_j" + unicode(len(args)))(*args)
     
 
@@ -197,7 +197,7 @@ class ModDomHelper(object):
         size = valueVector.size()
         for index in range(0, size):
             value = stringUtil.getNonNull(valueVector.get(index))
-            node.appendChild(ModDomHelper.createNameValueIndexNodes(document, duplicateNodeName, index, value))
+            node.appendChild(getattr(ModDomHelper, "createNameValueIndexNodes_j4_1", ModDomHelper.createNameValueIndexNodes)(document, duplicateNodeName, index, value))
         return node
 
     @staticmethod
@@ -218,7 +218,7 @@ class ModDomHelper(object):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
         node = document.createElement(rootNode)
-        return ModDomHelper.createNodeWithValueNodes(document, node, hashMap)
+        return getattr(ModDomHelper, "createNodeWithValueNodes_j3_2", ModDomHelper.createNodeWithValueNodes)(document, node, hashMap)
     
 
     # throws Exception
@@ -244,7 +244,7 @@ class ModDomHelper(object):
 
     @staticmethod
     def createNodeWithValueNodes(*args):
-        if len(args) == 3 and True and (args[0] is None or any(base.__name__ == "Document" for base in type(args[0]).__mro__)) and (args[1] is None or isinstance(args[1], basestring)) and not isinstance(args[2], (basestring, list, int, long, float)):
+        if len(args) == 3 and True and (args[0] is None or any(base.__name__ == "Document" for base in type(args[0]).__mro__)) and (args[1] is None or isinstance(args[1], basestring)) and (args[2] is None or any(base.__name__ == "HashMap" for base in type(args[2]).__mro__)):
             return ModDomHelper.createNodeWithValueNodes_j3_1(*args)
         if len(args) == 3:
             return ModDomHelper.createNodeWithValueNodes_j3_2(*args)

@@ -51,7 +51,7 @@ class JavaHelpUtil(object):
         try:
             helpSetURI = File(filePath).toURI()
             helpSetURL = helpSetURI.toURL()
-            return self.getHelpSet(helpSetURL)
+            return (getattr(self, "getHelpSet_j1_2", self.getHelpSet) if type(self).__name__ == "JavaHelpUtil" else self.getHelpSet)(helpSetURL)
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, JavaHelpUtil.getInstance(), "set", e)
             return None
@@ -94,7 +94,7 @@ class JavaHelpUtil(object):
     def main(args):
         try:
             javaHelpUtil = JavaHelpUtil.getInstance()
-            javaHelpUtil.show(javaHelpUtil.getHelpSet("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"))
+            javaHelpUtil.show((getattr(javaHelpUtil, "getHelpSet_j1_1", javaHelpUtil.getHelpSet) if type(javaHelpUtil).__name__ == "JavaHelpUtil" else javaHelpUtil.getHelpSet)("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"))
         except Exception as e:
             pass
 # from java.awt.Point import Point

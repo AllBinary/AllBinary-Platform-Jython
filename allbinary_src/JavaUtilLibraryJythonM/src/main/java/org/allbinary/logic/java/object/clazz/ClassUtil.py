@@ -74,10 +74,10 @@ class ClassUtil(object):
 
     @staticmethod
     def viewAll(*args):
-        if len(args) == 2 and True and (args[1] is None or isinstance(args[1], basestring)):
-            return ClassUtil.viewAll_j2_1(*args)
-        if len(args) == 2:
+        if len(args) == 2 and True and not isinstance(args[0], (basestring, list, int, long, float)) and (args[1] is None or isinstance(args[1], basestring)):
             return ClassUtil.viewAll_j2_2(*args)
+        if len(args) == 2:
+            return ClassUtil.viewAll_j2_1(*args)
         return getattr(ClassUtil, "viewAll_j" + unicode(len(args)))(*args)
 # from org.allbinary.logic.java.anyType.ConstructorUtil import ConstructorUtil
 # from org.allbinary.logic.java.anyType.InterfaceUtil import InterfaceUtil

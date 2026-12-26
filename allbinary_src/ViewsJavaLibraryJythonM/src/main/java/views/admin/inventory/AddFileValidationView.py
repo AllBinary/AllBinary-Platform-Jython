@@ -101,7 +101,7 @@ class AddFileValidationView(object):
                 fileItem = imageFileItemObject
                 fileName = fileItem.getName()
                 size = fileItem.getSize()
-                HttpFileUploadUtil.log(fileItem)
+                getattr(HttpFileUploadUtil, "log_j1_2", HttpFileUploadUtil.log)(fileItem)
                 if self.isValid(fileName, size) == False:
                     return False
             return True

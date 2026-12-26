@@ -64,7 +64,7 @@ class UserEmailEventHandler(object):
         size = vector.size()
         for index in range(0, size):
             userEmailEventListenerInterface = vector.get(index)
-            self.addListener(userEmailEventListenerInterface)
+            (getattr(self, "addListener_j1_2", self.addListener) if type(self).__name__ == "UserEmailEventHandler" else self.addListener)(userEmailEventListenerInterface)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition

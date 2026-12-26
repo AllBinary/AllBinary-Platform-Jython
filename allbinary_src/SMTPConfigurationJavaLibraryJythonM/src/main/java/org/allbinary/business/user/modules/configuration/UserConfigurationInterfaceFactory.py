@@ -61,8 +61,8 @@ class UserConfigurationInterfaceFactory(object):
         from ab.org.w3c.dom.Document import Document
         abPath = AbPath((_js if [_js for _js in (URLGLOBALS.getMainPath(),)][0] is not None else "null") + (_js if [_js for _js in (FREEBLISKET_PATH_GLOBALS.getInstance().USERCONFIGURATIONPATH,)][0] is not None else "null"), (UserConfigurationInterfaceFactory.configurationName if UserConfigurationInterfaceFactory.configurationName is not None else "null") + (_js if [_js for _js in (unicode(userRole),)][0] is not None else "null") + (_js if [_js for _js in (AbPathData.getInstance().EXTENSION_SEP,)][0] is not None else "null") + (UserConfigurationData.UNCRYPTED_EXTENSION if UserConfigurationData.UNCRYPTED_EXTENSION is not None else "null"))
         documentString = CryptFileReader(UserConfigurationData.UNCRYPTED_EXTENSION, UserConfigurationData.ENCRYPTED_EXTENSION).get(abPath)
-        document = DomDocumentHelper.create(documentString)
-        return UserConfigurationInterfaceFactory.getInstance(document)
+        document = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(documentString)
+        return getattr(UserConfigurationInterfaceFactory, "getInstance_j1_1", UserConfigurationInterfaceFactory.getInstance)(document)
     
 
     # throws Exception

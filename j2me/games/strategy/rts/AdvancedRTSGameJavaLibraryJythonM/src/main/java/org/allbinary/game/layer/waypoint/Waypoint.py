@@ -71,7 +71,7 @@ class Waypoint(object):
         if self.paths is not self.basicArrayListUtil.NULL_ARRAY_OF_ARRAY:
             raise RuntimeError()
         self.endList = self.ownerLayer.getEndGeographicMapCellPositionList()
-        self.paths = [[None] * (tiledLayer.getRows()) for _ in range(tiledLayer.getColumns())]
+        self.paths = (lambda _jd1, _jd2: [[None] * _jd2 for _ in range(_jd1)])(tiledLayer.getColumns(), tiledLayer.getRows())
         self.clearPaths()
     
 

@@ -21,6 +21,7 @@ from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 from ab.org.allbinary.emulator.device.TrueTypeFontUtilBase import TrueTypeFontUtilBase
 
@@ -119,7 +120,7 @@ class TrueTypeFontUtil(TrueTypeFontUtilBase):
         for index in range(0, len(pixels)):
             pixels[index] &= 0xFFFFFF
         for row in range(0, height):
-            imageData.setPixels(0, row, width, pixels, (_jw if [_jw for _jw in (row * width,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            getattr(imageData, "setPixels_j5_2", imageData.setPixels)(0, row, width, pixels, (_jw if [_jw for _jw in (row * width,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         imageData.transparentPixel = imageData.getPixel(0, 0)
         imageLoader.data = [imageData]
         imageLoader.save((_js if [_js for _js in (CommonSeps.getInstance().PERIOD,)][0] is not None else "null") + (_js if [_js for _js in (CanvasStrings.getInstance().FONT_ATLAS,)][0] is not None else "null"), SWT.IMAGE_PNG)

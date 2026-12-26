@@ -96,7 +96,7 @@ class TableSearchRequest(object):
         from ab.org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
-        return ModDomHelper.createNameValueNodes(document, SearchData.FILENAME, self.getFileBaseName())
+        return getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, SearchData.FILENAME, self.getFileBaseName())
 # from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
 # from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
 # from org.allbinary.globals.URLGLOBALS import URLGLOBALS

@@ -52,7 +52,7 @@ class BlisketBackupFactory(object):
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
         path = AbPath(pathString, self.stringUtil.EMPTY_STRING)
         file = AbFile.createAbFileFromAbPath(path)
-        return self.directory.search(file, True)
+        return (getattr(self.directory, "search_j2_2", self.directory.search) if type(self.directory).__name__ == "Directory" else self.directory.search)(file, True)
     
 
     def backup_j0(self):

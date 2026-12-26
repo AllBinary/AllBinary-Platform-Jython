@@ -74,7 +74,7 @@ class GuiLog(object):
 
     @java_hints(specialMessage="str", anyType="object", functionName="str")
     def _put_j3_1_unlocked(self, specialMessage, anyType, functionName):
-        return self.put(specialMessage, anyType, functionName, None)
+        return (getattr(self, "put_j4_1", self.put) if type(self).__name__ == "GuiLog" else self.put)(specialMessage, anyType, functionName, None)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
@@ -104,7 +104,7 @@ class GuiLog(object):
 
     @java_hints(specialMessage="str", className="str", functionName="str")
     def _put_j3_2_unlocked(self, specialMessage, className, functionName):
-        return self.put(specialMessage, className, functionName, None)
+        return (getattr(self, "put_j4_2", self.put) if type(self).__name__ == "GuiLog" else self.put)(specialMessage, className, functionName, None)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
@@ -126,14 +126,14 @@ class GuiLog(object):
             return "Logging Error"
 
     def put(self, *args):
-        if len(args) == 3 and True and (args[0] is None or isinstance(args[0], basestring)) and (args[2] is None or isinstance(args[2], basestring)):
-            return GuiLog.__dict__["put_j3_1"].__get__(self, GuiLog)(*args)
-        if len(args) == 4 and True and (args[0] is None or isinstance(args[0], basestring)) and (args[2] is None or isinstance(args[2], basestring)) and not isinstance(args[3], (basestring, list, int, long, float)):
-            return GuiLog.__dict__["put_j4_1"].__get__(self, GuiLog)(*args)
-        if len(args) == 3:
+        if len(args) == 3 and True and (args[0] is None or isinstance(args[0], basestring)) and (args[1] is None or isinstance(args[1], basestring)) and (args[2] is None or isinstance(args[2], basestring)):
             return GuiLog.__dict__["put_j3_2"].__get__(self, GuiLog)(*args)
-        if len(args) == 4:
+        if len(args) == 3:
+            return GuiLog.__dict__["put_j3_1"].__get__(self, GuiLog)(*args)
+        if len(args) == 4 and True and (args[0] is None or isinstance(args[0], basestring)) and (args[1] is None or isinstance(args[1], basestring)) and (args[2] is None or isinstance(args[2], basestring)) and not isinstance(args[3], (basestring, list, int, long, float)):
             return GuiLog.__dict__["put_j4_2"].__get__(self, GuiLog)(*args)
+        if len(args) == 4:
+            return GuiLog.__dict__["put_j4_1"].__get__(self, GuiLog)(*args)
         implementation = GuiLog.__dict__.get("put_j" + unicode(len(args)))
         if implementation is not None: return implementation.__get__(self, GuiLog)(*args)
         return super(GuiLog, self).put(*args)

@@ -19,6 +19,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 
 
 class LineReader(object):
@@ -54,7 +55,7 @@ class LineReader(object):
     def hasNext(self):
         from ab.org.allbinary.string.CommonSeps import CommonSeps
         try:
-            nextIndex = self.string.find(CommonSeps.getInstance().NEW_LINE, self.index)
+            nextIndex = java_index_of(self.string, CommonSeps.getInstance().NEW_LINE, self.index)
             if nextIndex == -1:
                 return False
             return True
@@ -69,7 +70,7 @@ class LineReader(object):
     def next(self):
         from ab.org.allbinary.string.CommonSeps import CommonSeps
         try:
-            nextIndex = self.string.find(CommonSeps.getInstance().NEW_LINE, self.index)
+            nextIndex = java_index_of(self.string, CommonSeps.getInstance().NEW_LINE, self.index)
             if nextIndex == -1:
                 raise Exception("next() should have been called first")
             temp = java_substring(self.string, self.index, nextIndex)

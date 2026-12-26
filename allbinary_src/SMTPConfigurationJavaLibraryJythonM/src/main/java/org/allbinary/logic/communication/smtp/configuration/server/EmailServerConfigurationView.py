@@ -75,7 +75,7 @@ class EmailServerConfigurationView(DomNodeInterface):
         from ab.org.w3c.dom.Node import Node
         emailConfigurationMapping = EmailServerConfigurationMapping(self.emailServerConfigurationInterface)
         hashMap = emailConfigurationMapping.toHashMap()
-        node = ModDomHelper.createNodeWithValueNodes(document, EmailServerConfigurationData.NAME, hashMap)
+        node = getattr(ModDomHelper, "createNodeWithValueNodes_j3_1", ModDomHelper.createNodeWithValueNodes)(document, EmailServerConfigurationData.NAME, hashMap)
         return node
 # from java.util.HashMap import HashMap
 # from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper

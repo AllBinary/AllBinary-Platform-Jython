@@ -87,7 +87,7 @@ class DbInitInfo(DbConnectionInfo):
         from ab.org.allbinary.logic.system.security.crypt.DatabaseEncoder import DatabaseEncoder
         from ab.org.allbinary.logic.system.security.crypt.WeakCrypt import WeakCrypt
         PATH = AbPath((_js if [_js for _js in (URLGLOBALS.getWebappPath(),)][0] is not None else "null") + (self.PACKAGE if self.PACKAGE is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
-        self.directory.create(PATH)
+        (getattr(self.directory, "create_j1_1", self.directory.create) if type(self.directory).__name__ == "Directory" else self.directory.create)(PATH)
         FILEABPATH = AbPath((_js if [_js for _js in (URLGLOBALS.getWebappPath(),)][0] is not None else "null") + (self.PACKAGE if self.PACKAGE is not None else "null"), self.initFileName)
         try:
             newFile = AbFile.createAbFileFromAbPath(FILEABPATH)

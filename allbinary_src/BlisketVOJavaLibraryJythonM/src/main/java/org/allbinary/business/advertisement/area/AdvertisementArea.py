@@ -47,7 +47,7 @@ class AdvertisementArea(AdvertisementAreaInterface):
         self.storeName = hashMap.get(StoreFrontData.getInstance().NAME)
         self.description = hashMap.get(AdvertisementAreaData.getInstance().DESCRIPTION)
         constraintsDomString = hashMap.get(AdvertisementAreaData.getInstance().CONSTRAINTS)
-        document = DomDocumentHelper.create(constraintsDomString)
+        document = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(constraintsDomString)
         self.advertisementAreaConstraintsInterface = AdvertisementAreaConstraints(document)
         self.campaign = hashMap.get(AdvertisementCampaignData.getInstance().NAME)
     

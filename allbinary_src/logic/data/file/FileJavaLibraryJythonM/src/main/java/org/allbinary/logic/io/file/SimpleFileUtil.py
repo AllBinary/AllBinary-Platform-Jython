@@ -106,7 +106,7 @@ class SimpleFileUtil(object):
                     returnLine = 1
                 else:
                     returnLine = 0
-            s = bytes(byteArray, startIndex, ((_jw if [_jw for _jw in (index + includeReturnLine - returnLine - startIndex,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).decode()
+            s = java_new_string(byteArray, startIndex, ((_jw if [_jw for _jw in (index + includeReturnLine - returnLine - startIndex,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
             stringList.add(s)
             index = index + 1 if index != 2147483647 else -2147483648
         return stringList

@@ -70,10 +70,10 @@ class AbDatabaseManagement(AbSqlBean):
             AbDatabaseManagement.__jconstructor1(self, *args)
 
     def __jconstructor1(self, *args):
-        if True and (args[0] is None or any(base.__name__ == "DatabaseConnectionInfoInterface" for base in type(args[0]).__mro__)):
-            AbDatabaseManagement._constructor1_1(self, *args)
-        else:
+        if True and (args[0] is None or any(base.__name__ == "DbConnectionInfo" for base in type(args[0]).__mro__)):
             AbDatabaseManagement._constructor1_2(self, *args)
+        else:
+            AbDatabaseManagement._constructor1_1(self, *args)
     
 
     @java_hints(databaseConnectionInfoInterface="DatabaseConnectionInfoInterface")

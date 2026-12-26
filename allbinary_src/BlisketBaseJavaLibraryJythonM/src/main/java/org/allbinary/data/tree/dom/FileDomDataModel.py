@@ -45,7 +45,7 @@ class FileDomDataModel(DomNodeInterface):
         from ab.org.w3c.dom.Node import Node
         tableMappingInterface = FileTableMapping(self.file)
         hashMap = tableMappingInterface.toHashMap()
-        return ModDomHelper.createNodeWithValueNodes(document, "file", hashMap)
+        return getattr(ModDomHelper, "createNodeWithValueNodes_j3_1", ModDomHelper.createNodeWithValueNodes)(document, "file", hashMap)
 # from java.util.HashMap import HashMap
 # from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
 # from org.allbinary.logic.io.file.AbFile import AbFile

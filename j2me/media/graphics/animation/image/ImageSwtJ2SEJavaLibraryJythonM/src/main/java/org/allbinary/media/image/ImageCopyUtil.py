@@ -20,6 +20,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_divide
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -130,7 +131,7 @@ class ImageCopyUtil(object):
             if originalMutableImage.getImage() is not None:
                 imageData2 = originalMutableImage.image.getImageData()
                 imageData = imageData2.scaledTo(width, height)
-                image = SwtMutableImage(SwtDeviceComponent.createImage(imageData))
+                image = SwtMutableImage(getattr(SwtDeviceComponent, "createImage_j1_2", SwtDeviceComponent.createImage)(imageData))
             else:
                 image = SwtMutableImage(originalMutableImage.getName(), PostLoadSwtMutableImageProcessor(originalMutableImage))
         else:
@@ -139,7 +140,7 @@ class ImageCopyUtil(object):
                 imageData2 = originalImmutableImage.image.getImageData()
                 if width > 0 and height > 0:
                     imageData = imageData2.scaledTo(width, height)
-                    image = SwtImmutableImage(originalImage.getName(), SwtDeviceComponent.createImage(imageData))
+                    image = SwtImmutableImage(originalImage.getName(), getattr(SwtDeviceComponent, "createImage_j1_2", SwtDeviceComponent.createImage)(imageData))
                 else:
                     self.logUtil.putF(self.UNABLE, self, self.commonStrings.CONSTRUCTOR)
                     image = SwtImmutableImage(originalImmutableImage.getName(), PostLoadSwtImmutableImageProcessor(originalImmutableImage))
@@ -221,7 +222,7 @@ class ImageCopyUtil(object):
                 if originalMutableImage.getImage() is not None:
                     imageData2 = originalMutableImage.image.getImageData()
                     imageData = imageData2.scaledTo(width, height)
-                    image = SwtMutableImage(SwtDeviceComponent.createImage(imageData))
+                    image = SwtMutableImage(getattr(SwtDeviceComponent, "createImage_j1_2", SwtDeviceComponent.createImage)(imageData))
                 else:
                     image = SwtMutableImage(originalMutableImage.getName(), PostLoadSwtMutableImageProcessor(originalMutableImage))
             else:
@@ -229,7 +230,7 @@ class ImageCopyUtil(object):
                 if originalImmutableImage.getImage() is not None:
                     imageData2 = originalImmutableImage.image.getImageData()
                     imageData = imageData2.scaledTo(width, height)
-                    image = SwtImmutableImage(originalImage.getName(), SwtDeviceComponent.createImage(imageData))
+                    image = SwtImmutableImage(originalImage.getName(), getattr(SwtDeviceComponent, "createImage_j1_2", SwtDeviceComponent.createImage)(imageData))
                 else:
                     image = SwtImmutableImage(originalImmutableImage.getName(), PostLoadSwtImmutableImageProcessor(originalImmutableImage))
             image = SwtOpenGLESImageBridge.addImage(self.openGLUtil, image)
@@ -264,11 +265,11 @@ class ImageCopyUtil(object):
             width = originalImage.getWidth()
             height = originalImage.getHeight()
             for i in range(0, height):
-                originalImageData.getPixels(0, i, width, originalPixelArray, ((_jw if [_jw for _jw in (i * width,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+                getattr(originalImageData, "getPixels_j5_2", originalImageData.getPixels)(0, i, width, originalPixelArray, ((_jw if [_jw for _jw in (i * width,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
             for index in range(halfWidthDelta, width):
                 for index2 in range(halfHeightDelta, height):
                     newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)]
-            (mutableImage2.getImage()).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0)
+            (lambda _jvr: getattr(_jvr, "setPixels_j5_2", _jvr.setPixels) if type(_jvr).__name__ == "ImageData" else _jvr.setPixels)((mutableImage2.getImage()).getImageData())(0, 0, image.getWidth(), newPixelArray, 0)
             return image
         else:
             originalImmutableImage = image
@@ -280,11 +281,11 @@ class ImageCopyUtil(object):
             width = originalImage.getWidth()
             height = originalImage.getHeight()
             for i in range(0, height):
-                originalImageData.getPixels(0, i, width, originalPixelArray, ((_jw if [_jw for _jw in (i * width,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+                getattr(originalImageData, "getPixels_j5_2", originalImageData.getPixels)(0, i, width, originalPixelArray, ((_jw if [_jw for _jw in (i * width,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
             for index in range(halfWidthDelta, width):
                 for index2 in range(halfHeightDelta, height):
                     newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)]
-            (originalImmutableImage.getImage()).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0)
+            (lambda _jvr: getattr(_jvr, "setPixels_j5_2", _jvr.setPixels) if type(_jvr).__name__ == "ImageData" else _jvr.setPixels)((originalImmutableImage.getImage()).getImageData())(0, 0, image.getWidth(), newPixelArray, 0)
             return image
 # from javax.microedition.lcdui.Image import Image
 # from org.allbinary.game.configuration.feature.Features import Features

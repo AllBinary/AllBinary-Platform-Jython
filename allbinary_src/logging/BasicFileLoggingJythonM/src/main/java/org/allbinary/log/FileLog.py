@@ -116,7 +116,7 @@ class FileLog(object):
     @staticmethod
     @java_hints(specialMessage="str", anyType="object", functionName="str")
     def _put_j3_1_unlocked(specialMessage, anyType, functionName):
-        return FileLog.put(specialMessage, anyType, functionName, None)
+        return getattr(FileLog, "put_j4_1", FileLog.put)(specialMessage, anyType, functionName, None)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
@@ -202,12 +202,12 @@ class FileLog(object):
 
     @staticmethod
     def put(*args):
-        if len(args) == 3 and True and (args[0] is None or isinstance(args[0], basestring)) and (args[2] is None or isinstance(args[2], basestring)):
+        if len(args) == 3 and True and (args[0] is None or isinstance(args[0], basestring)) and (args[1] is None or isinstance(args[1], basestring)) and (args[2] is None or isinstance(args[2], basestring)):
+            return FileLog.put_j3_2(*args)
+        if len(args) == 3:
             return FileLog.put_j3_1(*args)
         if len(args) == 4 and True and (args[0] is None or isinstance(args[0], basestring)) and (args[2] is None or isinstance(args[2], basestring)) and not isinstance(args[3], (basestring, list, int, long, float)):
             return FileLog.put_j4_1(*args)
-        if len(args) == 3:
-            return FileLog.put_j3_2(*args)
         if len(args) == 4:
             return FileLog.put_j4_2(*args)
         return getattr(FileLog, "put_j" + unicode(len(args)))(*args)

@@ -353,7 +353,7 @@ class StreetAddress(object):
         for i in range(0, size):
             name = keyArray[i]
             value = stringUtil.getNonNull(hashMap.get(name))
-            node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
+            node.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, name, value))
         return node
 # from java.util.HashMap import HashMap
 # from java.util.Set import Set

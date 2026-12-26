@@ -189,7 +189,7 @@ class TitleBodyValidation(object):
         from ab.org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             self.logUtil.putF("Title Body: " + (self.body if self.body is not None else "null"), self, "toXmlNode(document)")
-        node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance().NAME, self.body)
+        node = getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, BodyData.getInstance().NAME, self.body)
         node.appendChild(self.titleValidation.toXmlNode(document))
         return node
 # from java.util.HashMap import HashMap

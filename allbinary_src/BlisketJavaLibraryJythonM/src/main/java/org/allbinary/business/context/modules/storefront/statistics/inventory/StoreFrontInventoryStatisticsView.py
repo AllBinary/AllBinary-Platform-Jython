@@ -42,7 +42,7 @@ class StoreFrontInventoryStatisticsView(DomNodeInterface):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
         hashMap = self.storeFrontInventoryStatisticsInterface.toHashMap()
-        node = ModDomHelper.createNameValueNodes(document, StoreFrontInventoryStatisticsData.getInstance().NAME, hashMap)
+        node = getattr(ModDomHelper, "createNameValueNodes_j3_2", ModDomHelper.createNameValueNodes)(document, StoreFrontInventoryStatisticsData.getInstance().NAME, hashMap)
         return node
 # from java.util.HashMap import HashMap
 # from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper

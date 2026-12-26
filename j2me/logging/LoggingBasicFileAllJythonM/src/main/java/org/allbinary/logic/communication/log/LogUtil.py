@@ -47,19 +47,19 @@ class LogUtil(object):
     @java_hints(specialMessage="str", anyType="object", functionName="str")
     def putF(self, specialMessage, anyType, functionName):
         from ab.org.allbinary.log.FileLog import FileLog
-        FileLog.put(specialMessage, anyType, functionName)
+        getattr(FileLog, "put_j3_1", FileLog.put)(specialMessage, anyType, functionName)
     
 
     @java_hints(specialMessage="str", className="str", functionName="str")
     def putFS(self, specialMessage, className, functionName):
         from ab.org.allbinary.log.FileLog import FileLog
-        FileLog.put(specialMessage, className, functionName)
+        getattr(FileLog, "put_j3_2", FileLog.put)(specialMessage, className, functionName)
     
 
     @java_hints(specialMessage="str", anyType="object", functionName="str", exception="object")
     def put(self, specialMessage, anyType, functionName, exception):
         from ab.org.allbinary.log.FileLog import FileLog
-        FileLog.put(specialMessage, anyType, functionName, exception)
+        getattr(FileLog, "put_j4_1", FileLog.put)(specialMessage, anyType, functionName, exception)
 # from org.allbinary.log.FileLog import FileLog
 # from org.allbinary.string.CommonSeps import CommonSeps
 # from org.allbinary.string.CommonStrings import CommonStrings

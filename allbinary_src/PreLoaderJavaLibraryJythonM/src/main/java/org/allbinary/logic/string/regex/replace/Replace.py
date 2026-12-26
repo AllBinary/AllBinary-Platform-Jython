@@ -20,6 +20,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 from ab.java.lang.System import System
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 
 
 class Replace(object):
@@ -96,7 +97,7 @@ class Replace(object):
             nextSecondKey = None
             begin2 = 0
             while index < len(replace):
-                begin = replace.find(keys[0], index)
+                begin = java_index_of(replace, keys[0], index)
                 if begin != -1:
                     foundTotal = foundTotal + 1 if foundTotal != 9223372036854775807 else -9223372036854775808
                     if (foundTotal % 100 if foundTotal >= 0 else -(-foundTotal % 100)) == 0:
@@ -111,7 +112,7 @@ class Replace(object):
                     replace = unicode(newStringBuffer)
                     if len(keys) > 1:
                         nextSecondKey = keys[1]
-                        begin2 = replace.find(nextSecondKey, index)
+                        begin2 = java_index_of(replace, nextSecondKey, index)
                         if begin2 != -1:
                             end2 = (_jw if [_jw for _jw in (begin2 + len(nextSecondKey),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                             newStringBuffer.delete(0, newStringBuffer.length())
@@ -148,10 +149,10 @@ class Replace(object):
             index = 0
             while index < len(replace):
                 newStringBuffer.delete(0, newStringBuffer.length())
-                begin = replace.find(key, index)
+                begin = java_index_of(replace, key, index)
                 if begin != -1:
                     print((self.FOUND_KEY if self.FOUND_KEY is not None else "null"))
-                    end = replace.find('\n', (_jw if [_jw for _jw in (begin + len(key),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 1
+                    end = java_index_of(replace, '\n', (_jw if [_jw for _jw in (begin + len(key),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 1
                     if end >= 0:
                         newStringBuffer.append(java_substring(replace, 0, begin))
                         index = newStringBuffer.length()

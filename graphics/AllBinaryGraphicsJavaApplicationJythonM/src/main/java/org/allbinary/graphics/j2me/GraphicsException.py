@@ -38,10 +38,10 @@ class GraphicsException(Exception):
             GraphicsException.__jconstructor3(self, *args)
 
     def __jconstructor3(self, *args):
-        if True and (args[0] is None or isinstance(args[0], basestring)) and (args[2] is None or isinstance(args[2], basestring)):
-            GraphicsException._constructor3_1(self, *args)
-        else:
+        if True and (args[0] is None or isinstance(args[0], basestring)) and (args[1] is None or isinstance(args[1], basestring)) and (args[2] is None or isinstance(args[2], basestring)):
             GraphicsException._constructor3_2(self, *args)
+        else:
+            GraphicsException._constructor3_1(self, *args)
     
 
     @java_hints(msg="str", obj="object", method="str")

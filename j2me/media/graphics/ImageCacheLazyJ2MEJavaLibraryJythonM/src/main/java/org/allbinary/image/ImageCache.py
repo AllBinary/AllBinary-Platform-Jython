@@ -73,7 +73,7 @@ class ImageCache(ImageCacheBase):
             elif self._java_outer.totalLoaded > java_idiv(size, 12):
                 progressCanvas = ProgressCanvasFactory.getInstance()
                 progressCanvas.endIfPaintedSinceStart()
-                self._java_outer.endProcessor = java_new_inner(self, ImageCache.NotHTMLEndProcessor)
+                self._java_outer.endProcessor = java_new_inner(self._java_outer, ImageCache.NotHTMLEndProcessor)
     @java_inherited_overloads
     class FirstProcessor(Processor):
 

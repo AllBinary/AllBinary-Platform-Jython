@@ -19,6 +19,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -39,7 +40,7 @@ class Directory(object):
     @java_hints(directoryAbPath="AbPath")
     def create_j1_1(self, directoryAbPath):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
-        return self.create(directoryAbPath.toFileSystemString())
+        return (getattr(self, "create_j1_2", self.create) if type(self).__name__ == "Directory" else self.create)(directoryAbPath.toFileSystemString())
     
 
     # throws Exception
@@ -47,7 +48,7 @@ class Directory(object):
     @java_hints(existingDirectoryAbPath="AbPath")
     def remove_j1_1(self, existingDirectoryAbPath):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
-        self.remove(existingDirectoryAbPath.toFileSystemString())
+        (getattr(self, "remove_j1_2", self.remove) if type(self).__name__ == "Directory" else self.remove)(existingDirectoryAbPath.toFileSystemString())
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
@@ -108,7 +109,7 @@ class Directory(object):
     def search_j2_1(self, fileFilter, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.search(fileFilter, file, False)
+        return (getattr(self, "search_j3_1", self.search) if type(self).__name__ == "Directory" else self.search)(fileFilter, file, False)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
@@ -131,7 +132,7 @@ class Directory(object):
             for index in range(0, size):
                 fileList.add(files[index])
                 if isRecursiveSearch:
-                    recursiveFileList = self.search(fileFilter, files[index], isRecursiveSearch)
+                    recursiveFileList = (getattr(self, "search_j3_1", self.search) if type(self).__name__ == "Directory" else self.search)(fileFilter, files[index], isRecursiveSearch)
                     fileList.addAllList(recursiveFileList)
         return fileList
     
@@ -140,7 +141,7 @@ class Directory(object):
     def search_j1(self, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.search(file, False)
+        return (getattr(self, "search_j2_2", self.search) if type(self).__name__ == "Directory" else self.search)(file, False)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
@@ -162,7 +163,7 @@ class Directory(object):
             for index in range(0, len(files)):
                 fileList.add(files[index])
                 if isRecursiveSearch:
-                    recursiveFileList = self.search(files[index], isRecursiveSearch)
+                    recursiveFileList = (getattr(self, "search_j2_2", self.search) if type(self).__name__ == "Directory" else self.search)(files[index], isRecursiveSearch)
                     fileList.addAllList(recursiveFileList)
         return fileList
     
@@ -172,7 +173,7 @@ class Directory(object):
     def search_j2_3(self, searchValue, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.search(searchValue, file, False)
+        return (getattr(self, "search_j3_2", self.search) if type(self).__name__ == "Directory" else self.search)(searchValue, file, False)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
@@ -195,7 +196,7 @@ class Directory(object):
                 if files[index].getPath().find(searchValue) >= 0:
                     fileList.add(files[index])
                 if isRecursiveSearch:
-                    recursiveFileList = self.search(searchValue, files[index], isRecursiveSearch)
+                    recursiveFileList = (getattr(self, "search_j3_2", self.search) if type(self).__name__ == "Directory" else self.search)(searchValue, files[index], isRecursiveSearch)
                     fileList.addAllList(recursiveFileList)
         return fileList
     
@@ -205,7 +206,7 @@ class Directory(object):
     def search_j2_4(self, level, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.search(level, file, False)
+        return (getattr(self, "search_j3_3", self.search) if type(self).__name__ == "Directory" else self.search)(level, file, False)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
@@ -228,23 +229,23 @@ class Directory(object):
                 fileList.add(files[index])
                 if level <= 0:
                     return fileList
-                recursiveFileList = self.search((_jw if [_jw for _jw in (level - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), files[index], isRecursiveSearch)
+                recursiveFileList = (getattr(self, "search_j3_3", self.search) if type(self).__name__ == "Directory" else self.search)((_jw if [_jw for _jw in (level - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), files[index], isRecursiveSearch)
                 fileList.addAllList(recursiveFileList)
         return fileList
 
     def search(self, *args):
         if len(args) == 2 and True and (args[0] is None or any(base.__name__ == "FileFilter" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "AbFile" for base in type(args[1]).__mro__)):
             return Directory.__dict__["search_j2_1"].__get__(self, Directory)(*args)
-        if len(args) == 3 and True and (args[0] is None or any(base.__name__ == "FileFilter" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "AbFile" for base in type(args[1]).__mro__)) and isinstance(args[2], bool):
-            return Directory.__dict__["search_j3_1"].__get__(self, Directory)(*args)
         if len(args) == 2 and True and (args[0] is None or any(base.__name__ == "AbFile" for base in type(args[0]).__mro__)) and isinstance(args[1], bool):
             return Directory.__dict__["search_j2_2"].__get__(self, Directory)(*args)
         if len(args) == 2 and True and (args[0] is None or isinstance(args[0], basestring)) and (args[1] is None or any(base.__name__ == "AbFile" for base in type(args[1]).__mro__)):
             return Directory.__dict__["search_j2_3"].__get__(self, Directory)(*args)
-        if len(args) == 3 and True and (args[0] is None or isinstance(args[0], basestring)) and (args[1] is None or any(base.__name__ == "AbFile" for base in type(args[1]).__mro__)) and isinstance(args[2], bool):
-            return Directory.__dict__["search_j3_2"].__get__(self, Directory)(*args)
         if len(args) == 2:
             return Directory.__dict__["search_j2_4"].__get__(self, Directory)(*args)
+        if len(args) == 3 and True and (args[0] is None or any(base.__name__ == "FileFilter" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "AbFile" for base in type(args[1]).__mro__)) and isinstance(args[2], bool):
+            return Directory.__dict__["search_j3_1"].__get__(self, Directory)(*args)
+        if len(args) == 3 and True and (args[0] is None or isinstance(args[0], basestring)) and (args[1] is None or any(base.__name__ == "AbFile" for base in type(args[1]).__mro__)) and isinstance(args[2], bool):
+            return Directory.__dict__["search_j3_2"].__get__(self, Directory)(*args)
         if len(args) == 3:
             return Directory.__dict__["search_j3_3"].__get__(self, Directory)(*args)
         implementation = Directory.__dict__.get("search_j" + unicode(len(args)))

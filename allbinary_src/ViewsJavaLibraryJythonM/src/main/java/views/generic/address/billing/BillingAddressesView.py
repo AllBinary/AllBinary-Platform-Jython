@@ -72,7 +72,7 @@ class BillingAddressesView(object):
             for index in range(0, size):
                 streetAddress = self.streetAddresses.get(index)
                 billingAddressesNode.appendChild(streetAddress.toXmlNode(document))
-            billingAddressesNode.appendChild(ModDomHelper.createNameValueNodes(document, StreetAddressData.NUMBEROFADDRESSES, unicode(int(self.streetAddresses.size()))))
+            billingAddressesNode.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, StreetAddressData.NUMBEROFADDRESSES, unicode(int(self.streetAddresses.size()))))
             return billingAddressesNode
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR):

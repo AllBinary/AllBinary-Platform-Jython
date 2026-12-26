@@ -43,14 +43,14 @@ class SubDirectory(object):
     def search_j2_1(self, fileFilter, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.directory.search(fileFilter, file, True)
+        return (getattr(self.directory, "search_j3_1", self.directory.search) if type(self.directory).__name__ == "Directory" else self.directory.search)(fileFilter, file, True)
     
 
     @java_hints(file="AbFile")
     def search_j1(self, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.directory.search(file, True)
+        return (getattr(self.directory, "search_j2_2", self.directory.search) if type(self.directory).__name__ == "Directory" else self.directory.search)(file, True)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
@@ -58,7 +58,7 @@ class SubDirectory(object):
     def search_j2_2(self, searchValue, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.directory.search(searchValue, file, True)
+        return (getattr(self.directory, "search_j3_2", self.directory.search) if type(self.directory).__name__ == "Directory" else self.directory.search)(searchValue, file, True)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
@@ -66,7 +66,7 @@ class SubDirectory(object):
     def search_j2_3(self, level, file):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
         from ab.org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.directory.search(level, file, True)
+        return (getattr(self.directory, "search_j3_3", self.directory.search) if type(self.directory).__name__ == "Directory" else self.directory.search)(level, file, True)
 
     def search(self, *args):
         if len(args) == 2 and True and (args[0] is None or any(base.__name__ == "FileFilter" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "AbFile" for base in type(args[1]).__mro__)):

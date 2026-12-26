@@ -68,7 +68,7 @@ class InventoryView(object):
             inventoryEntityInterface = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
             inventoryNode = document.createElement(InventoryData.INVENTORY)
             itemVector = inventoryEntityInterface.getItems(StoreFrontFactory.getInstance(self.getTransformInfoInterface().getStoreName()))
-            inventoryNode.appendChild(ModDomHelper.createNameValueNodes(document, SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, unicode(int(itemVector.size()))))
+            inventoryNode.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, unicode(int(itemVector.size()))))
             size = itemVector.size()
             for index in range(0, size):
                 itemInterface = itemVector.get(index)

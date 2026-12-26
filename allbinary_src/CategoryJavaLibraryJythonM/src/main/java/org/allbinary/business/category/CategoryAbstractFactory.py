@@ -155,10 +155,10 @@ class CategoryAbstractFactory(CategoryFactoryInterface):
     def getInstance(self, *args):
         if len(args) == 1 and True and (args[0] is None or isinstance(args[0], basestring)):
             return CategoryAbstractFactory.__dict__["getInstance_j1_1"].__get__(self, CategoryAbstractFactory)(*args)
-        if len(args) == 3 and True and (args[0] is None or any(base.__name__ == "CategoryInterface" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "CategoryInterface" for base in type(args[1]).__mro__)) and (args[2] is None or isinstance(args[2], basestring)):
-            return CategoryAbstractFactory.__dict__["getInstance_j3_1"].__get__(self, CategoryAbstractFactory)(*args)
         if len(args) == 1:
             return CategoryAbstractFactory.__dict__["getInstance_j1_2"].__get__(self, CategoryAbstractFactory)(*args)
+        if len(args) == 3 and True and (args[0] is None or any(base.__name__ == "CategoryInterface" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "CategoryInterface" for base in type(args[1]).__mro__)) and (args[2] is None or isinstance(args[2], basestring)):
+            return CategoryAbstractFactory.__dict__["getInstance_j3_1"].__get__(self, CategoryAbstractFactory)(*args)
         if len(args) == 3 and True and (args[0] is None or any(base.__name__ == "CategoryInterface" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "CategoryInterface" for base in type(args[1]).__mro__)) and (args[2] is None or any(base.__name__ == "Node" for base in type(args[2]).__mro__)):
             return CategoryAbstractFactory.__dict__["getInstance_j3_2"].__get__(self, CategoryAbstractFactory)(*args)
         if len(args) == 3:

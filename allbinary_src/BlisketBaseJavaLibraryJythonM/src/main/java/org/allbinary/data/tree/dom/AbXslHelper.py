@@ -36,7 +36,7 @@ class AbXslHelper(object):
     @java_hints(xslFile="AbFile", xmlFile="AbFile")
     def translate_j2_1(self, xslFile, xmlFile):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
-        return self.translate(xslFile.getAbsolutePath(), xmlFile.getAbsolutePath())
+        return (getattr(self, "translate_j2_3", self.translate) if type(self).__name__ == "AbXslHelper" else self.translate)(xslFile.getAbsolutePath(), xmlFile.getAbsolutePath())
     
 
     # throws Exception
@@ -44,7 +44,7 @@ class AbXslHelper(object):
     @java_hints(xslPath="AbPath", xmlPath="AbPath")
     def translate_j2_2(self, xslPath, xmlPath):
         from ab.org.allbinary.logic.io.path.AbPath import AbPath
-        return self.translate(xslPath.getPath(), xmlPath.getPath())
+        return (getattr(self, "translate_j2_3", self.translate) if type(self).__name__ == "AbXslHelper" else self.translate)(xslPath.getPath(), xmlPath.getPath())
     
 
     # throws Exception

@@ -19,6 +19,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 
 
 class Tokenizer(object):
@@ -57,9 +58,9 @@ class Tokenizer(object):
         index = 0
         size = len(string)
         while index < size:
-            index = string.find(self.sep, index)
+            index = java_index_of(string, self.sep, index)
             if index != -1:
-                end = string.find(self.endSep, (_jw if [_jw for _jw in (index + len(self.sep),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                end = java_index_of(string, self.endSep, (_jw if [_jw for _jw in (index + len(self.sep),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 if end != -1:
                     tokenList.add(java_substring(string, (_jw if [_jw for _jw in (index + len(self.sep),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (end - (len(self.endSep) - 1),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
                     index = (_jw if [_jw for _jw in (end + len(self.endSep),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -76,7 +77,7 @@ class Tokenizer(object):
         index = 0
         end = 0
         while index < len(string):
-            end = string.find(self.sep, index)
+            end = java_index_of(string, self.sep, index)
             if end != -1:
                 tokenVector.add(java_substring(string, index, end))
                 index = (_jw if [_jw for _jw in (end + len(self.sep),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)

@@ -46,9 +46,9 @@ class TransformInfoHttp(object):
             TransformInfoHttp._constructor1(self, *args)
 
     def __jconstructor3(self, *args):
-        if True and not isinstance(args[0], (basestring, list, int, long, float)) and (args[1] is None or any(base.__name__ == "PageContext" for base in type(args[1]).__mro__)) and isinstance(args[2], bool):
+        if True and (args[0] is None or any(base.__name__ == "HashMap" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "PageContext" for base in type(args[1]).__mro__)) and isinstance(args[2], bool):
             TransformInfoHttp._constructor3_1(self, *args)
-        elif True and (args[0] is None or any(base.__name__ == "HttpServletRequest" for base in type(args[0]).__mro__)) and not isinstance(args[1], (basestring, list, int, long, float)) and (args[2] is None or any(base.__name__ == "PageContext" for base in type(args[2]).__mro__)):
+        elif True and (args[0] is None or any(base.__name__ == "HttpServletRequest" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "HashMap" for base in type(args[1]).__mro__)) and (args[2] is None or any(base.__name__ == "PageContext" for base in type(args[2]).__mro__)):
             TransformInfoHttp._constructor3_2(self, *args)
         else:
             TransformInfoHttp._constructor3_3(self, *args)

@@ -76,7 +76,7 @@ class CssStyleValidation(object):
         from ab.org.allbinary.logic.visual.dhtml.style.StylesValidationFactory import StylesValidationFactory
         super(CssStyleValidation, self).__init__()
         CssStyleValidation._init_fields(self)
-        self.cssStyleElementVector = StylesValidationFactory.getInstance(hashMap)
+        self.cssStyleElementVector = getattr(StylesValidationFactory, "getInstance_j1_2", StylesValidationFactory.getInstance)(hashMap)
     
 
     def isValid(self):

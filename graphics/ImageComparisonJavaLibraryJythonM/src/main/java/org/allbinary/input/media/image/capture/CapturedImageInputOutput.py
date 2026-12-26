@@ -63,7 +63,7 @@ class CapturedImageInputOutput(ImageIOInterface):
         filePath = unicode(filePathStringBuffer)
         self.logUtil.putF(("Image File Path: " + (filePath if filePath is not None else "null") + (_js if [_js for _js in (imageUtil.toString(bufferedImage),)][0] is not None else "null")), self, commonStrings.SAVE)
         imagePersistanceUtil = ImagePersistanceUtil.getInstance()
-        imagePersistanceUtil.saveWithImageIO(filePath, bufferedImage)
+        (getattr(imagePersistanceUtil, "saveWithImageIO_j2_1", imagePersistanceUtil.saveWithImageIO) if type(imagePersistanceUtil).__name__ == "ImagePersistanceUtil" else imagePersistanceUtil.saveWithImageIO)(filePath, bufferedImage)
 
     def save(self, *args):
         implementation = CapturedImageInputOutput.__dict__.get("save_j" + unicode(len(args)))

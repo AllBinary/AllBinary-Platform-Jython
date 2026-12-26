@@ -20,6 +20,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 from ab.java.lang.JavaRuntimeStatic import java_bases
 from ab.org.allbinary.gui.dialog.FileJDialogListenerInterface import FileJDialogListenerInterface
 # from javax.swing.JFrame import JFrame
@@ -414,7 +415,7 @@ class ImageToolJFrame(object):
                         start = name.rfind('_') + 1
                         end = name.rfind('.')
                         number = java_substring(name, start, end)
-                        i = int(number)
+                        i = java_parse_int(number, 10)
                     except Exception as e:
                         i = 0
                     return i

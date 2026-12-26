@@ -53,7 +53,7 @@ class Payment(object):
             Payment._constructor0(self, *args)
 
     def __jconstructor1(self, *args):
-        if True and not isinstance(args[0], (basestring, list, int, long, float)):
+        if True and (args[0] is None or any(base.__name__ == "HashMap" for base in type(args[0]).__mro__)):
             Payment._constructor1_1(self, *args)
         else:
             Payment._constructor1_2(self, *args)
@@ -348,7 +348,7 @@ class Payment(object):
         from ab.org.w3c.dom.Document import Document
         from ab.org.w3c.dom.Node import Node
         hashMap = self.toHashMap()
-        node = ModDomHelper.createNameValueNodes(document, PaymentData.PAYMENT, hashMap)
+        node = getattr(ModDomHelper, "createNameValueNodes_j3_2", ModDomHelper.createNameValueNodes)(document, PaymentData.PAYMENT, hashMap)
         return node
     
 

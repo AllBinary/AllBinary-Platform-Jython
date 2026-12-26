@@ -41,7 +41,7 @@ class UrlGlobalsView(DomNodeInterface):
         from ab.org.w3c.dom.Node import Node
         hashMap = StdUtil.getInstance().createHashMap()
         hashMap.put(UrlGlobalsData.WEBAPPPATH, URLGLOBALS.getWebappPath())
-        node = ModDomHelper.createNameValueNodes(document, UrlGlobalsData.NAME, hashMap)
+        node = getattr(ModDomHelper, "createNameValueNodes_j3_2", ModDomHelper.createNameValueNodes)(document, UrlGlobalsData.NAME, hashMap)
         return node
 # from java.util.HashMap import HashMap
 # from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper

@@ -96,7 +96,7 @@ class JOGL11(object):
 
     @java_hints(size="int", type_="int", stride="int", offset="int")
     def glColorPointer(self, size, type_, stride, offset):
-        self.gl11.glColorPointer(size, type_, stride, offset)
+        (getattr(self.gl11, "glColorPointer_j4_2", self.gl11.glColorPointer) if type(self.gl11).__name__ == "GL2" else self.gl11.glColorPointer)(size, type_, stride, offset)
     
 
     @java_hints(n="int", buffers="list[int]", offset="int")
@@ -271,7 +271,7 @@ class JOGL11(object):
 
     @java_hints(type_="int", stride="int", offset="int")
     def glNormalPointer(self, type_, stride, offset):
-        self.gl11.glNormalPointer(type_, stride, offset)
+        (getattr(self.gl11, "glNormalPointer_j3_2", self.gl11.glNormalPointer) if type(self.gl11).__name__ == "GL2" else self.gl11.glNormalPointer)(type_, stride, offset)
     
 
     @java_hints(pname="int", param="float")
@@ -296,7 +296,7 @@ class JOGL11(object):
 
     @java_hints(size="int", type_="int", stride="int", offset="int")
     def glTexCoordPointer(self, size, type_, stride, offset):
-        self.gl11.glTexCoordPointer(size, type_, stride, offset)
+        (getattr(self.gl11, "glTexCoordPointer_j4_2", self.gl11.glTexCoordPointer) if type(self.gl11).__name__ == "GL2" else self.gl11.glTexCoordPointer)(size, type_, stride, offset)
     
 
     @java_hints(target="int", pname="int", param="int")
@@ -361,7 +361,7 @@ class JOGL11(object):
 
     @java_hints(size="int", type_="int", stride="int", offset="int")
     def glVertexPointer(self, size, type_, stride, offset):
-        self.gl11.glVertexPointer(size, type_, stride, offset)
+        (getattr(self.gl11, "glVertexPointer_j4_2", self.gl11.glVertexPointer) if type(self.gl11).__name__ == "GL2" else self.gl11.glVertexPointer)(size, type_, stride, offset)
 # from com.jogamp.opengl.GL import GL
 # from com.jogamp.opengl.GL2 import GL2
 # from java.nio.Buffer import Buffer

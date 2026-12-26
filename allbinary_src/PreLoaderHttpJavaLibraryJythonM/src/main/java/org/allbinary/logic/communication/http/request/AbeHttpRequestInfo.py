@@ -20,6 +20,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 
 
 class AbeHttpRequestInfo(object):
@@ -41,7 +42,7 @@ class AbeHttpRequestInfo(object):
             AbeHttpRequestInfo.__jconstructor1(self, *args)
 
     def __jconstructor1(self, *args):
-        if True and not isinstance(args[0], (basestring, list, int, long, float)):
+        if True and (args[0] is None or any(base.__name__ == "HashMap" for base in type(args[0]).__mro__)):
             AbeHttpRequestInfo._constructor1_1(self, *args)
         else:
             AbeHttpRequestInfo._constructor1_2(self, *args)

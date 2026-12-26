@@ -116,17 +116,17 @@ class JOGL10(GL10):
 
     @java_hints(size="int", type_="int", stride="int", pointer="Buffer")
     def glColorPointer(self, size, type_, stride, pointer):
-        self.gl10.glColorPointer(size, type_, stride, pointer)
+        (getattr(self.gl10, "glColorPointer_j4_1", self.gl10.glColorPointer) if type(self.gl10).__name__ == "GL2" else self.gl10.glColorPointer)(size, type_, stride, pointer)
     
 
     @java_hints(target="int", level="int", internalformat="int", width="int", height="int", border="int", imageSize="int", data="Buffer")
     def glCompressedTexImage2D(self, target, level, internalformat, width, height, border, imageSize, data):
-        self.gl10.glCompressedTexImage2D(target, level, internalformat, width, height, border, imageSize, data)
+        (getattr(self.gl10, "glCompressedTexImage2D_j8_1", self.gl10.glCompressedTexImage2D) if type(self.gl10).__name__ == "GL2" else self.gl10.glCompressedTexImage2D)(target, level, internalformat, width, height, border, imageSize, data)
     
 
     @java_hints(target="int", level="int", xoffset="int", yoffset="int", width="int", height="int", format="int", imageSize="int", data="Buffer")
     def glCompressedTexSubImage2D(self, target, level, xoffset, yoffset, width, height, format, imageSize, data):
-        self.gl10.glCompressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, imageSize, data)
+        (getattr(self.gl10, "glCompressedTexSubImage2D_j9_1", self.gl10.glCompressedTexSubImage2D) if type(self.gl10).__name__ == "GL2" else self.gl10.glCompressedTexSubImage2D)(target, level, xoffset, yoffset, width, height, format, imageSize, data)
     
 
     @java_hints(target="int", level="int", internalformat="int", x="int", y="int", width="int", height="int", border="int")
@@ -407,7 +407,7 @@ class JOGL10(GL10):
 
     @java_hints(type_="int", stride="int", pointer="Buffer")
     def glNormalPointer(self, type_, stride, pointer):
-        self.gl10.glNormalPointer(type_, stride, pointer)
+        (getattr(self.gl10, "glNormalPointer_j3_1", self.gl10.glNormalPointer) if type(self.gl10).__name__ == "GL2" else self.gl10.glNormalPointer)(type_, stride, pointer)
     
 
     @java_hints(left="float", right="float", bottom="float", top="float", zNear="float", zFar="float")
@@ -440,7 +440,7 @@ class JOGL10(GL10):
 
     @java_hints(x="int", y="int", width="int", height="int", format="int", type_="int", pixels="Buffer")
     def glReadPixels(self, x, y, width, height, format, type_, pixels):
-        self.gl10.glReadPixels(x, y, width, height, format, type_, pixels)
+        (getattr(self.gl10, "glReadPixels_j7_1", self.gl10.glReadPixels) if type(self.gl10).__name__ == "GL2" else self.gl10.glReadPixels)(x, y, width, height, format, type_, pixels)
     
 
     @java_hints(angle="float", x="float", y="float", z="float")
@@ -495,7 +495,7 @@ class JOGL10(GL10):
 
     @java_hints(size="int", type_="int", stride="int", pointer="Buffer")
     def glTexCoordPointer(self, size, type_, stride, pointer):
-        self.gl10.glTexCoordPointer(size, type_, stride, pointer)
+        (getattr(self.gl10, "glTexCoordPointer_j4_1", self.gl10.glTexCoordPointer) if type(self.gl10).__name__ == "GL2" else self.gl10.glTexCoordPointer)(size, type_, stride, pointer)
     
 
     @java_hints(target="int", pname="int", param="float")
@@ -520,7 +520,7 @@ class JOGL10(GL10):
 
     @java_hints(target="int", level="int", internalformat="int", width="int", height="int", border="int", format="int", type_="int", pixels="Buffer")
     def glTexImage2D(self, target, level, internalformat, width, height, border, format, type_, pixels):
-        self.gl10.glTexImage2D(target, level, internalformat, width, height, border, format, type_, pixels)
+        (getattr(self.gl10, "glTexImage2D_j9_1", self.gl10.glTexImage2D) if type(self.gl10).__name__ == "GL2" else self.gl10.glTexImage2D)(target, level, internalformat, width, height, border, format, type_, pixels)
     
 
     @java_hints(target="int", pname="int", param="float")
@@ -535,7 +535,7 @@ class JOGL10(GL10):
 
     @java_hints(target="int", level="int", xoffset="int", yoffset="int", width="int", height="int", format="int", type_="int", pixels="Buffer")
     def glTexSubImage2D(self, target, level, xoffset, yoffset, width, height, format, type_, pixels):
-        self.gl10.glTexSubImage2D(target, level, xoffset, yoffset, width, height, format, type_, pixels)
+        (getattr(self.gl10, "glTexSubImage2D_j9_1", self.gl10.glTexSubImage2D) if type(self.gl10).__name__ == "GL2" else self.gl10.glTexSubImage2D)(target, level, xoffset, yoffset, width, height, format, type_, pixels)
     
 
     @java_hints(x="float", y="float", z="float")
@@ -545,7 +545,7 @@ class JOGL10(GL10):
 
     @java_hints(size="int", type_="int", stride="int", pointer="Buffer")
     def glVertexPointer(self, size, type_, stride, pointer):
-        self.gl10.glVertexPointer(size, type_, stride, pointer)
+        (getattr(self.gl10, "glVertexPointer_j4_1", self.gl10.glVertexPointer) if type(self.gl10).__name__ == "GL2" else self.gl10.glVertexPointer)(size, type_, stride, pointer)
     
 
     @java_hints(x="int", y="int", width="int", height="int")

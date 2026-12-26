@@ -21,6 +21,7 @@ from ab.java.lang.JavaThread import JavaThread
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 import sys
 import threading
 from ab.java.lang.JavaRuntimeStatic import lazy_static
@@ -698,7 +699,7 @@ class MyFrame(object):
             newDialog = NewWorkAreaJDialog(self, False, dim, newName)
         except Exception as e:
             if LOGGING.contains(LOGGING.MENUEVENT):
-                self.guiLog.put(self.commonStrings.EXCEPTION, self, "newJMenuItemActionPerformed", e)
+                (getattr(self.guiLog, "put_j4_1", self.guiLog.put) if type(self.guiLog).__name__ == "GuiLog" else self.guiLog.put)(self.commonStrings.EXCEPTION, self, "newJMenuItemActionPerformed", e)
     
 
     def openGraphics(self):
@@ -708,7 +709,7 @@ class MyFrame(object):
             self.fileJDialog.setVisible(True)
         except Exception as e:
             if LOGGING.contains(LOGGING.MENUEVENT):
-                self.guiLog.put(self.commonStrings.EXCEPTION, self, "open", e)
+                (getattr(self.guiLog, "put_j4_1", self.guiLog.put) if type(self.guiLog).__name__ == "GuiLog" else self.guiLog.put)(self.commonStrings.EXCEPTION, self, "open", e)
     
 
     def export(self):
@@ -725,7 +726,7 @@ class MyFrame(object):
             self.xslHelper.export(file, (MyFrame.TEMPLATE_EXPORT_PATH if MyFrame.TEMPLATE_EXPORT_PATH is not None else "null") + "/" + (self.JAVA_TEMPLATE if self.JAVA_TEMPLATE is not None else "null"), document)
         except Exception as e:
             if LOGGING.contains(LOGGING.MENUEVENT):
-                self.guiLog.put(self.commonStrings.EXCEPTION, self, "export", e)
+                (getattr(self.guiLog, "put_j4_1", self.guiLog.put) if type(self.guiLog).__name__ == "GuiLog" else self.guiLog.put)(self.commonStrings.EXCEPTION, self, "export", e)
     
 
     def save(self):
@@ -738,7 +739,7 @@ class MyFrame(object):
             DomHelper.getInstance().save(File((MyFrame.SAVE_PATH if MyFrame.SAVE_PATH is not None else "null") + "/" + (_js if [_js for _js in (workAreaJPanel.getName(),)][0] is not None else "null") + (self.SAVEEXTENSION if self.SAVEEXTENSION is not None else "null")), workAreaJPanel.toDocument())
         except Exception as e:
             if LOGGING.contains(LOGGING.MENUEVENT):
-                self.guiLog.put(self.commonStrings.EXCEPTION, self, self.commonStrings.SAVE, e)
+                (getattr(self.guiLog, "put_j4_1", self.guiLog.put) if type(self.guiLog).__name__ == "GuiLog" else self.guiLog.put)(self.commonStrings.EXCEPTION, self, self.commonStrings.SAVE, e)
     
 
     # throws Exception
@@ -782,7 +783,7 @@ class MyFrame(object):
             self.updateSelectedWorkArea()
         except Exception as e:
             if LOGGING.contains(LOGGING.GRAPHICSCREATION):
-                self.guiLog.put(self.commonStrings.EXCEPTION, self, "addNewCanvas", e)
+                (getattr(self.guiLog, "put_j4_1", self.guiLog.put) if type(self.guiLog).__name__ == "GuiLog" else self.guiLog.put)(self.commonStrings.EXCEPTION, self, "addNewCanvas", e)
     
 
     @java_hints(keyEvent="KeyEvent")

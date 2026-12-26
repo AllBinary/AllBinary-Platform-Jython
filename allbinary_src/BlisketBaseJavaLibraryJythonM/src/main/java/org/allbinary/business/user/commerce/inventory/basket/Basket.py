@@ -19,6 +19,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 from ab.java.lang.JavaRuntimeStatic import java_bases
 # from java.io.Serializable import Serializable
 from ab.org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
@@ -78,7 +79,7 @@ class Basket(object):
                 product = java_new_string(itemArray[index])
                 weightFloat = float(InventoryEntity().getWeight(product))
                 weightFloat = float(float(self.getNumberOf(product)) * float(weightFloat))
-                totalWeight.add(unicode(weightFloat))
+                (getattr(totalWeight, "add_j1_2", totalWeight.add) if type(totalWeight).__name__ == "Money" else totalWeight.add)(unicode(weightFloat))
         return unicode(totalWeight)
     
 
@@ -124,8 +125,8 @@ class Basket(object):
                 product = java_new_string(itemArray[index])
                 itemInterface = inventoryEntity.getItem(product)
                 productTotal = itemInterface.getPrice()
-                productTotal.multiply(int(self.getNumberOf(product)))
-                subTotal.add(unicode(productTotal))
+                (getattr(productTotal, "multiply_j1_2", productTotal.multiply) if type(productTotal).__name__ == "Money" else productTotal.multiply)(int(self.getNumberOf(product)))
+                (getattr(subTotal, "add_j1_2", subTotal.add) if type(subTotal).__name__ == "Money" else subTotal.add)(unicode(productTotal))
         return subTotal
 # from java.util.HashMap import HashMap
 # from java.util.Set import Set

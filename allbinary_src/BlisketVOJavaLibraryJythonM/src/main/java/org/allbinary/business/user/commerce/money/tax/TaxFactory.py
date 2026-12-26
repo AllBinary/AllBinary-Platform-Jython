@@ -79,7 +79,7 @@ class TaxFactory(object):
         abPath = AbPath(unicode(stringBuffer), self.TAXATIONFILENAME)
         transformInfoObjectConfigData = TransformInfoObjectConfigData.getInstance()
         data = CryptFileReader(transformInfoObjectConfigData.UNCRYPTED_EXTENSION, transformInfoObjectConfigData.ENCRYPTED_EXTENSION).get(abPath)
-        document = DomDocumentHelper.create(data)
+        document = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(data)
         taxNameNodeList = document.getElementsByTagName(TaxData.NAME)
         index = 0
         while index < taxNameNodeList.getLength():

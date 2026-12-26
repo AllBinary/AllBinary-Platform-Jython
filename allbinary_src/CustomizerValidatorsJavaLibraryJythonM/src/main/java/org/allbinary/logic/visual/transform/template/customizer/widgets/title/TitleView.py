@@ -117,7 +117,7 @@ class TitleView(DomNodeInterface):
         hashMap = self.toHashMap()
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             self.logUtil.putF("TitleView HashMap: " + (_js if [_js for _js in (unicode(hashMap),)][0] is not None else "null"), self, "toXmlNode()")
-        return ModDomHelper.createNameValueNodes(document, TitleData.getInstance().NAME, hashMap)
+        return getattr(ModDomHelper, "createNameValueNodes_j3_2", ModDomHelper.createNameValueNodes)(document, TitleData.getInstance().NAME, hashMap)
 # from java.util.HashMap import HashMap
 # from org.allbinary.data.tree.dom.DomData import DomData
 # from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper

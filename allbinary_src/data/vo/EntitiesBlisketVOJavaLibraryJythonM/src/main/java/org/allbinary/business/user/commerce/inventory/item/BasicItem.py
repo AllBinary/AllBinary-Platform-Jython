@@ -19,6 +19,7 @@ from ab.java.lang.JavaRuntimeStatic import java_hints
 
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 import datetime
 from ab.java.util.Calendar import Calendar
 from ab.org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
@@ -434,7 +435,7 @@ class BasicItem(ItemInterface):
     def getTotal(self):
         from ab.org.allbinary.business.user.commerce.money.Money import Money
         itemTotal = Money(self.price)
-        itemTotal.multiply(int(int(self.number)))
+        (getattr(itemTotal, "multiply_j1_2", itemTotal.multiply) if type(itemTotal).__name__ == "Money" else itemTotal.multiply)(int(int(self.number)))
         return itemTotal
     
 

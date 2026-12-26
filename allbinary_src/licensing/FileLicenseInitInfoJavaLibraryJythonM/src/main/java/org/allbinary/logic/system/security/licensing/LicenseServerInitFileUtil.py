@@ -70,7 +70,7 @@ class LicenseServerInitFileUtil(object):
                 b = inputStream.read()
                 if b == -1:
                     break
-                fileOutputStream.write(b)
+                (getattr(fileOutputStream, "write_j1_1", fileOutputStream.write) if type(fileOutputStream).__name__ == "OutputStream" else fileOutputStream.write)(b)
                 index = index + 1 if index != 2147483647 else -2147483648
             self.logUtil.putF("Wrote Bytes: " + unicode(index), self, self.commonStrings.INIT)
             fileOutputStream.flush()

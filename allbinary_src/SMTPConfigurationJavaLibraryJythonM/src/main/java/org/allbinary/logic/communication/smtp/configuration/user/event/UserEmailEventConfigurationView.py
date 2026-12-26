@@ -76,7 +76,7 @@ class UserEmailEventConfigurationView(DomNodeInterface):
         from ab.org.w3c.dom.Node import Node
         userEmailEventConfigurationMapping = UserEmailEventConfigurationMapping(self.getUserEmailEventConfigurationInterface())
         hashMap = userEmailEventConfigurationMapping.toHashMap()
-        node = ModDomHelper.createNameValueNodes(document, UserEmailEventConfigurationData.NAME, hashMap)
+        node = getattr(ModDomHelper, "createNameValueNodes_j3_2", ModDomHelper.createNameValueNodes)(document, UserEmailEventConfigurationData.NAME, hashMap)
         return node
     
 

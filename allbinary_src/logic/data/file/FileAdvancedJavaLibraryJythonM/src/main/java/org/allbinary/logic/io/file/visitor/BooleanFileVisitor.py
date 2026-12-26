@@ -43,7 +43,7 @@ class BooleanFileVisitor(VisitorInterface):
     @java_hints(anyType="object")
     def visit_j1_1(self, anyType):
         from ab.org.allbinary.logic.io.file.AbFile import AbFile
-        return self.visit(anyType)
+        return (getattr(self, "visit_j1_2", self.visit) if type(self).__name__ == "BooleanFileVisitor" else self.visit)(anyType)
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
@@ -78,10 +78,10 @@ class BooleanFileVisitor(VisitorInterface):
         return False
 
     def visit(self, *args):
-        if len(args) == 1 and True:
-            return BooleanFileVisitor.__dict__["visit_j1_1"].__get__(self, BooleanFileVisitor)(*args)
-        if len(args) == 1:
+        if len(args) == 1 and True and (args[0] is None or any(base.__name__ == "AbFile" for base in type(args[0]).__mro__)):
             return BooleanFileVisitor.__dict__["visit_j1_2"].__get__(self, BooleanFileVisitor)(*args)
+        if len(args) == 1:
+            return BooleanFileVisitor.__dict__["visit_j1_1"].__get__(self, BooleanFileVisitor)(*args)
         implementation = BooleanFileVisitor.__dict__.get("visit_j" + unicode(len(args)))
         if implementation is not None: return implementation.__get__(self, BooleanFileVisitor)(*args)
         return super(BooleanFileVisitor, self).visit(*args)

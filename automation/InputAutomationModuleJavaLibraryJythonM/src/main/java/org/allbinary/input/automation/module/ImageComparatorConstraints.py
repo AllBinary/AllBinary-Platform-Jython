@@ -60,7 +60,7 @@ class ImageComparatorConstraints(ImageComparatorConstraintsInterface):
         size = avoidVector.size()
         for index in range(0, size):
             avoidRectangle = avoidVector.get(index)
-            if RectangleCollisionUtil.isCollision(avoidRectangle, rectangle):
+            if getattr(RectangleCollisionUtil, "isCollision_j2_2", RectangleCollisionUtil.isCollision)(avoidRectangle, rectangle):
                 isCollsionWithAvoidRectangles = True
         return isCollsionWithAvoidRectangles
     
@@ -76,7 +76,7 @@ class ImageComparatorConstraints(ImageComparatorConstraintsInterface):
         size = avoidVector.size()
         for index in range(0, size):
             avoidRectangle = avoidVector.get(index)
-            if RectangleCollisionUtil.isCollision(avoidRectangle, point):
+            if getattr(RectangleCollisionUtil, "isCollision_j2_1", RectangleCollisionUtil.isCollision)(avoidRectangle, point):
                 isCollsionWithAvoidRectangles = True
                 break
         return isCollsionWithAvoidRectangles

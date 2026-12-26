@@ -90,9 +90,9 @@ class CssElementView(DomNodeInterface):
             cssElementStyleNodeVector = DomSearchHelper.getAllNodes(CssElementData.getInstance().NAME, node.getChildNodes())
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                 self.logUtil.putF("Child Css Elements: " + unicode(cssElementStyleNodeVector.size()), self, "CssElementView()")
-            self.cssElementVector = CssElementsValidationFactory.getInstance(cssElementStyleNodeVector)
+            self.cssElementVector = getattr(CssElementsValidationFactory, "getInstance_j1_1", CssElementsValidationFactory.getInstance)(cssElementStyleNodeVector)
             nodeList = node.getChildNodes()
-            self.cssPropertyVector = CssPropertiesValidationFactory.getInstance(nodeList)
+            self.cssPropertyVector = getattr(CssPropertiesValidationFactory, "getInstance_j1_1", CssPropertiesValidationFactory.getInstance)(nodeList)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
                 self.logUtil.put(unicode(StringMaker().append("Value: ").append(self.value).append("\nTitle: ").append(self.title).append("\nDescription: ").append(self.description)), self, self.commonStrings.CONSTRUCTOR, e)
@@ -127,7 +127,7 @@ class CssElementView(DomNodeInterface):
         hashMap = self.toHashMap()
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             self.logUtil.putF("CssView HashMap: " + (_js if [_js for _js in (unicode(hashMap),)][0] is not None else "null"), self, "toXmlNode")
-        node = ModDomHelper.createNodeWithValueNodes(document, CssElementData.getInstance().NAME, hashMap)
+        node = getattr(ModDomHelper, "createNodeWithValueNodes_j3_1", ModDomHelper.createNodeWithValueNodes)(document, CssElementData.getInstance().NAME, hashMap)
         size = self.cssPropertyVector.size()
         for index in range(0, size):
             cssPropertyDomNodeInterface = self.cssPropertyVector.get(index)

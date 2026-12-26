@@ -53,7 +53,7 @@ class AuthenticationHelper(TagHelper):
             AuthenticationHelper.__jconstructor2(self, *args)
 
     def __jconstructor2(self, *args):
-        if True and not isinstance(args[0], (basestring, list, int, long, float)) and (args[1] is None or any(base.__name__ == "PageContext" for base in type(args[1]).__mro__)):
+        if True and (args[0] is None or any(base.__name__ == "HashMap" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "PageContext" for base in type(args[1]).__mro__)):
             AuthenticationHelper._constructor2_1(self, *args)
         else:
             AuthenticationHelper._constructor2_2(self, *args)

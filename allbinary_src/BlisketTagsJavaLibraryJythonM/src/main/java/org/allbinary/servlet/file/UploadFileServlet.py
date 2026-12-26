@@ -21,6 +21,7 @@ from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+from ab.java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 # from javax.servlet.http.HttpServlet import HttpServlet
 
 
@@ -124,13 +125,13 @@ class UploadFileServlet(HttpServlet):
                     stringBuffer.append(" New File: ")
                     stringBuffer.append(file.getPath())
                     self.logUtil.putF(unicode(stringBuffer), self, "saveFile()")
-                HttpFileUploadUtil.log(fileItem)
+                getattr(HttpFileUploadUtil, "log_j1_2", HttpFileUploadUtil.log)(fileItem)
                 byteArray = fileItem.get()
                 if java_predicate(file, "isFile"):
                     file.delete()
                     file.createNewFile()
                 fileOutputStream = AbFileOutputStream.createFromAbFile(file)
-                fileOutputStream.write(byteArray)
+                (getattr(fileOutputStream, "write_j1_1", fileOutputStream.write) if type(fileOutputStream).__name__ == "AbFileOutputStream" else fileOutputStream.write)(byteArray)
         finally:
             if fileOutputStream is not None:
                 fileOutputStream.close()

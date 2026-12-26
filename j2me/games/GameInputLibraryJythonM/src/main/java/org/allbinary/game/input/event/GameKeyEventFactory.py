@@ -31,7 +31,7 @@ class GameKeyEventFactory(object):
         self.TOUCH_BUTTON_SOURCE_ID = 2
         self.MOTION_GESTURE_SOURCE_ID = 3
         self.MAX_SOURCES = 4
-        self.ARRAY = [[None] * (InputFactory.getInstance().MAX) for _ in range(self.MAX_SOURCES)]
+        self.ARRAY = (lambda _jd1, _jd2: [[None] * _jd2 for _ in range(_jd1)])(self.MAX_SOURCES, InputFactory.getInstance().MAX)
     
 
     @staticmethod

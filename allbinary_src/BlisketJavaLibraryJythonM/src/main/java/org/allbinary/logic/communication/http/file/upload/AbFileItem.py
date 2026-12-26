@@ -71,7 +71,7 @@ class AbFileItem(FileItem):
     # throws UnsupportedEncodingException
     @java_hints(encoding="str")
     def getString_j1(self, encoding):
-        return bytes(self.byteArray, encoding).decode()
+        return java_new_string(self.byteArray, encoding)
     
 
     def getString_j0(self):
