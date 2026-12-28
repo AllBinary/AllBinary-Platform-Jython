@@ -16,6 +16,7 @@
 
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
+from ab.java.lang.JavaRuntimeStatic import java_mixed_overload
 
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import lazy_static
@@ -65,7 +66,7 @@ class VectorMirrorGenerator(object):
                 pointsBasicArrayList.add((getattr(self, "getInstance_j2_2", self.getInstance) if type(self).__name__ == "VectorMirrorGenerator" else self.getInstance)(pointsBasicArrayList.objectArray[index], width))
             newPoints = self.vectorAnimationUtil.toAnimationArrayFromListOfPointList(pointsBasicArrayList)
             return newPoints
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
             return NullUtil.getInstance().NULL_INT_ARRAY_ARRAY_ARRAY
@@ -82,6 +83,7 @@ class VectorMirrorGenerator(object):
         graphicsPipe.mirror(width)
         return graphicsPipe.getMatrix()
 
+    @java_mixed_overload
     def getInstance(self=None, *args):
         if self is None and not args: return VectorMirrorGenerator.getInstance_j0()
         if len(args) == 2 and True and (args[0] is None or isinstance(args[0], list)) and isinstance(args[1], (int, long)) and not isinstance(args[1], bool):

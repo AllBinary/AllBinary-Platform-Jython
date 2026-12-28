@@ -16,6 +16,7 @@
 
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
+from ab.java.lang.JavaRuntimeStatic import java_mixed_overload
 
 from ab.java.lang.JavaRuntimeStatic import java_divide
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
@@ -47,6 +48,7 @@ class VectorRotationGenerator(object):
         from ab.org.allbinary.vector.VectorInfo import VectorInfo
         return self.getInstanceFrames(vectorRotationInfo.getWidth(), vectorRotationInfo.getHeight(), vectorRotationInfo.getPoints(), vectorRotationInfo.getTotalFrames())
 
+    @java_mixed_overload
     def getInstance(self=None, *args):
         if self is None and not args: return VectorRotationGenerator.getInstance_j0()
         implementation = VectorRotationGenerator.__dict__.get("getInstance_j" + unicode(len(args)))
@@ -76,7 +78,7 @@ class VectorRotationGenerator(object):
                 index = (_jw if [_jw for _jw in (index + angleIncrement,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             newPoints = self.vectorAnimationUtil.toAnimationArrayFromListOfPointListWithPointsPerFrame(pointsBasicArrayList, pointBasicArrayList.size())
             return newPoints
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
             return NullUtil.getInstance().NULL_INT_ARRAY_ARRAY_ARRAY

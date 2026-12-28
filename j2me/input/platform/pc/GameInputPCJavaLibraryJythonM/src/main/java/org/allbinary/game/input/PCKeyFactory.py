@@ -30,7 +30,7 @@ class PCKeyFactory(object):
         from ab.org.allbinary.string.CommonSeps import CommonSeps
         self.keyEventWrapper = ABKeyEventWrapper.getInstance()
         self.UNKNOWN = PCGameKey(self.keyEventWrapper.VK_UNDEFINED, "UNKNOWN")
-        self.ENTER = PCGameKey(5, "Enter")
+        self.ENTER = PCGameKey(self.keyEventWrapper.VK_ENTER, "Enter")
         self._A = PCGameKey(self.keyEventWrapper.VK_A, "A")
         self._B = PCGameKey(self.keyEventWrapper.VK_B, "B")
         self._C = PCGameKey(self.keyEventWrapper.VK_C, "C")

@@ -16,6 +16,7 @@
 
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
+from ab.java.lang.JavaRuntimeStatic import java_mixed_overload
 
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from ab.java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
@@ -51,10 +52,11 @@ class SystemHardwareFactory(object):
             if self.hardwareInterface is NoHardware.getInstance():
                 self.hardwareInterface = HardwareFactory.getInstance().getInstance(operatingSystemInterface)
             self.logUtil.putF("Found Hardware", self, self.commonStrings.CONSTRUCTOR)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
         return self.hardwareInterface
 
+    @java_mixed_overload
     def getInstance(self=None, *args):
         if self is None and not args: return SystemHardwareFactory.getInstance_j0()
         implementation = SystemHardwareFactory.__dict__.get("getInstance_j" + unicode(len(args)))

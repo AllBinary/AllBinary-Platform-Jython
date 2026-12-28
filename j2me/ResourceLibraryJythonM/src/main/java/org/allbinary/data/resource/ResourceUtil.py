@@ -85,7 +85,7 @@ class ResourceUtil(object):
         inputStream = classLoader.getResourceAsStream(resourcePath)
         if inputStream is not None:
             return inputStream
-        inputStream = threading.current_thread().getContextClassLoader().getResourceAsStream(resourcePath)
+        inputStream = getattr(threading.current_thread(), "getContextClassLoader", __import__("ab.java.lang.ClassLoader", fromlist=["ClassLoader"]).ClassLoader.getSystemClassLoader)().getResourceAsStream(resourcePath)
         if inputStream is not None:
             return inputStream
         return inputStream
