@@ -129,6 +129,7 @@ class ThreadPool(object):
             if self.isAlive:
                 self.isAlive = False
                 self.taskQueue.clear()
+                java_monitor(self.lockObject).notify_all()
     
 
     def join(self):

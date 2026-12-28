@@ -98,7 +98,7 @@ class ImageCache(ImageCacheBase):
         vars(self).setdefault("lock", None)
         vars(self).setdefault("firstTime", False)
         vars(self).setdefault("totalLoaded", 0)
-        vars(self).setdefault("progressEnded", False)
+        vars(self).setdefault("progressEnded_field", False)
         vars(self).setdefault("hasAnyLazyAnimationFactories", False)
         vars(self).setdefault("processor", None)
         vars(self).setdefault("endProcessor", None)
@@ -128,7 +128,7 @@ class ImageCache(ImageCacheBase):
         self.lock = SynchObject()
         self.firstTime = True
         self.totalLoaded = 0
-        self.progressEnded = False
+        self.progressEnded_field = False
         self.hasAnyLazyAnimationFactories = False
         self.processor = java_new_inner(self, ImageCache.FirstProcessor)
         self.endProcessor = Processor.getInstance()
@@ -170,7 +170,7 @@ class ImageCache(ImageCacheBase):
         if self.firstTime:
             abToGBUtil = ABToGBUtil.getInstance()
             abCanvas = abToGBUtil.abCanvas
-            while java_predicate(self.loadNowList, "isEmpty") and (not (java_predicate(abCanvas, "isInitialized")) or (java_predicate(abCanvas, "isInitialized") and self.hasAnyLazyAnimationFactories)) and not (self.progressEnded):
+            while java_predicate(self.loadNowList, "isEmpty") and (not (java_predicate(abCanvas, "isInitialized")) or (java_predicate(abCanvas, "isInitialized") and self.hasAnyLazyAnimationFactories)) and not (self.progressEnded_field):
                 time.sleep((120) / 1000)
             self.firstTime = False
     
@@ -448,7 +448,7 @@ class ImageCache(ImageCacheBase):
     
 
     def progressEnded(self):
-        self.progressEnded = True
+        self.progressEnded_field = True
     
 
     # throws Exception

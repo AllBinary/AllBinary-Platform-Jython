@@ -61,6 +61,8 @@ class PooledThread(JavaThread):
             task2 = self.threadObjectUtil.NULL_PRIORITY_RUNNABLE
             try:
                 task2 = self.threadPool.getTask()
+                if task2 is self.threadPool.NULL_RUNNABLE:
+                    return
                 self.threadPool.runningTask = True
                 self.threadPool.startTask(task2)
             except InterruptedError as ex:

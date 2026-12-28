@@ -24,8 +24,8 @@ class Grid(object):
 
     def _init_fields(self):
         if "grid" not in vars(self): self.grid = None
-        self.isGridOn = True
-        self.isGridPossible = False
+        self.isGridOn_field = True
+        self.isGridPossible_field = False
         self.zoom = 3
         self.isChanged = True
 
@@ -44,17 +44,17 @@ class Grid(object):
     def _constructor1(self, grid):
         Grid._init_fields(self)
         self.grid = grid.grid
-        self.showGrid(grid.isGridOn)
-        self.isGridPossible = grid.isGridPossible
+        self.showGrid(grid.isGridOn_field)
+        self.isGridPossible_field = grid.isGridPossible_field
         self.setZoom(grid.getZoom())
     
 
     def isGridOn(self):
-        return self.isGridOn
+        return self.isGridOn_field
     
 
     def isGridPossible(self):
-        return self.isGridPossible
+        return self.isGridPossible_field
     
 
     def getGrid(self):
@@ -68,7 +68,7 @@ class Grid(object):
 
     @java_hints(value="bool")
     def showGrid(self, value):
-        self.isGridOn = value
+        self.isGridOn_field = value
     
 
     @java_hints(zoom="int")

@@ -100,7 +100,7 @@ class CanvasDom(object):
             self.grid.showGrid(enableTextNode.getNodeValue())
             possibleNode = DomHelper.getInstance().searchNodeList(CanvasDom.POSSIBLE, gridNode.getChildNodes())
             possibleTextNode = possibleNode.getFirstChild()
-            setattr(self.grid, "isGridPossible", possibleTextNode.getNodeValue())
+            setattr(self.grid, "isGridPossible_field", possibleTextNode.getNodeValue())
             graphicItemNodeList = DomHelper.getInstance().getChildrenWithoutTextNodes(CanvasDom.GRAPHICITEMS, canvasNode.getChildNodes())
             if graphicItemNodeList is not None:
                 self.graphicItemHashMap = GraphicItemFactory.getInstance().getInstance(graphicItemNodeList)

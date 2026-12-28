@@ -159,17 +159,17 @@ class CanvasJPanel(object):
     def setCanvasSize(self, x, y):
         from ab.org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension import IntegerDimension
         from ab.org.allbinary.graphics.j2me.GraphicsException import GraphicsException
-        self.grid.isGridPossible = True
+        self.grid.isGridPossible_field = True
         if x <= 0:
-            self.grid.isGridPossible = False
+            self.grid.isGridPossible_field = False
             raise GraphicsException("X Size Error: " + unicode(x), self, "setWorkAreaSize")
         if y <= 0:
-            self.grid.isGridPossible = False
+            self.grid.isGridPossible_field = False
             raise GraphicsException("Y Size Error: " + unicode(y), self, "setWorkAreaSize")
         if x > self.getWidth():
-            self.grid.isGridPossible = False
+            self.grid.isGridPossible_field = False
         if y > self.getHeight():
-            self.grid.isGridPossible = False
+            self.grid.isGridPossible_field = False
         self.setCanvasDimension(IntegerDimension(x, y))
         self.grid.isChanged = True
     
@@ -400,7 +400,7 @@ class CanvasJPanel(object):
             if self.getGrid().isChanged:
                 graphics.setColor(CanvasJPanel.backgroundColor)
                 graphics.fillRect(0, 0, self.getWidth(), self.getHeight())
-                if self.getGrid().getZoom() > 2 and self.getGrid().isGridOn and self.getGrid().isGridPossible:
+                if self.getGrid().getZoom() > 2 and self.getGrid().isGridOn_field and self.getGrid().isGridPossible_field:
                     self.setDefaultGrid()
                     self.drawGrid(graphics)
                 self.drawItems(graphics)
