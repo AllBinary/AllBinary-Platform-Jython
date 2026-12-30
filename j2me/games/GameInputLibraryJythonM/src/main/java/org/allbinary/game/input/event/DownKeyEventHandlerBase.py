@@ -83,7 +83,7 @@ class DownKeyEventHandlerBase(BasicEventHandler):
             try:
                 playerGameInput = self.list_.objectArray[index]
                 playerGameInput.onDownKey(eventObject)
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
         index = 0
         eventListenerInterface = None
@@ -91,7 +91,7 @@ class DownKeyEventHandlerBase(BasicEventHandler):
             try:
                 eventListenerInterface = self.eventListenerInterfaceList.get(index)
                 self.processI(eventObject, eventListenerInterface)
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
             index = index + 1 if index != 2147483647 else -2147483648
     
@@ -108,7 +108,7 @@ class DownKeyEventHandlerBase(BasicEventHandler):
             try:
                 playerGameInput = self.list_.objectArray[index]
                 playerGameInput.onDownKeyEvent(eventObject)
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
         index = 0
         eventListenerInterface = None
@@ -116,7 +116,7 @@ class DownKeyEventHandlerBase(BasicEventHandler):
             try:
                 eventListenerInterface = self.eventListenerInterfaceList.get(index)
                 self.processEvent(eventObject, eventListenerInterface)
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
             index = index + 1 if index != 2147483647 else -2147483648
     
@@ -151,7 +151,7 @@ class DownKeyEventHandlerBase(BasicEventHandler):
                 eventListenerInterface = self.list_.get(index)
                 stringBuffer.append(DownKeyEventHandlerBase.LISTENER_LABEL)
                 stringBuffer.append(unicode(eventListenerInterface))
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.TOSTRING, e)
             index += 1
         return unicode(stringBuffer)

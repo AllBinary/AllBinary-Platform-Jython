@@ -88,7 +88,7 @@ class CheatGameInputProcessor(PlayerGameInput):
                         CheatGameInputProcessor.inputProcessor.special2(gameLayerManager, GameKeyEvent.NONE)
                         break
                 list_.clear()
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.UPDATE, e)
 # from org.allbinary.game.input.GameKeyFactory import GameKeyFactory
 # from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent

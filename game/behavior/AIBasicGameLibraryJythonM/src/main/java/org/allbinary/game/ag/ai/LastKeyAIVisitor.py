@@ -50,7 +50,7 @@ class LastKeyAIVisitor(Visitor):
             key = basicAI.getLastKey()
             if key != -1:
                 basicAI.processKeyAI(key)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.VISIT, e)
         return self.TRUE

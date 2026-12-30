@@ -77,7 +77,7 @@ class GameFeatureItemStateListener(ItemStateListener):
                     gameFeatureUtil.updateExclusiveForChoiceGroup(item)
                 else:
                     gameFeatureUtil.updateMultiple(item)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, "itemStateChanged", e)
 # from javax.microedition.lcdui.ChoiceGroup import ChoiceGroup

@@ -49,7 +49,7 @@ class ThrustAIVisitor(Visitor):
         try:
             basicAI = anyType
             basicAI.processKeyAI(Canvas.UP)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.VISIT, e)
         return self.TRUE

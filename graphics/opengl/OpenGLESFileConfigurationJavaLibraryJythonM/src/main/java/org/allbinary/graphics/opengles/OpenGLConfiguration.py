@@ -57,7 +57,7 @@ class OpenGLConfiguration(object):
                 self.read()
             else:
                 self.write()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
     
 
@@ -141,7 +141,7 @@ class OpenGLConfiguration(object):
             dataOutputStream.writeUTF(self.getImageColor().getName())
             dataOutputStream.writeUTF(self.getColor().getName())
             dataOutputStream.flush()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             raise e
         finally:
             StreamUtil.getInstance().close(closeable)

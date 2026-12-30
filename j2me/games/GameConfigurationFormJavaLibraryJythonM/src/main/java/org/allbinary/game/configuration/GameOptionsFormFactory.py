@@ -47,7 +47,7 @@ class GameOptionsFormFactory(object):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         try:
             return GameOptionsForm(commandListener, title, backgrounBasicColor, foregroundBasicColor)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.INIT, e)
             return CommandForm.getNullCommandForm()

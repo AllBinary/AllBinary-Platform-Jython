@@ -83,7 +83,7 @@ class UpKeyEventHandlerBase(BasicEventHandler):
             try:
                 playerGameInput = self.list_.objectArray[index]
                 playerGameInput.onUpKeyEvent(eventObject)
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
         index = 0
         eventListenerInterface = None
@@ -91,7 +91,7 @@ class UpKeyEventHandlerBase(BasicEventHandler):
             try:
                 eventListenerInterface = self.eventListenerInterfaceList.get(index)
                 self.processForInteger(eventObject, eventListenerInterface)
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
             index = index + 1 if index != 2147483647 else -2147483648
     
@@ -117,7 +117,7 @@ class UpKeyEventHandlerBase(BasicEventHandler):
                 eventListenerInterface = self.list_.get(index)
                 stringBuffer.append(UpKeyEventHandlerBase.LISTENER_LABEL)
                 stringBuffer.append(unicode(eventListenerInterface))
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.TOSTRING, e)
             index += 1
         return unicode(stringBuffer)

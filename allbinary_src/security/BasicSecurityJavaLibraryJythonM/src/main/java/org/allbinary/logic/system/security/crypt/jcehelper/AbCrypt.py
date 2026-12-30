@@ -47,7 +47,7 @@ class AbCrypt(CryptInterface):
         try:
             try:
                 Security.addProvider(BouncyCastleProvider())
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 PreLogUtil.putOE(commonStrings.EXCEPTION, self, commonStrings.INIT, e)
             key = self.tsUtil.getByteArray(keyAsString)
             keySpec = KeySpecFactory.getInstance().getInstance(self.algorithm, key)
@@ -55,7 +55,7 @@ class AbCrypt(CryptInterface):
             secretKey = keyFactory.generateSecret(keySpec)
             cipher = Cipher.getInstance(self.algorithm)
             self.secretComposite = SecretComposite(secretKey, cipher, key)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.putOE("init Failed", self, commonStrings.INIT, e)
     
 
@@ -65,7 +65,7 @@ class AbCrypt(CryptInterface):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         try:
             return self.secretComposite.encrypt(array)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.putOE("Encrypt Failed", self, "encrypt", e)
             return NullUtil.getInstance().NULL_BYTE_ARRAY
     
@@ -76,7 +76,7 @@ class AbCrypt(CryptInterface):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         try:
             return self.secretComposite.decrypt(array)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.putOE("decrypt Failed", self, "decrypt", e)
             return NullUtil.getInstance().NULL_BYTE_ARRAY
 # from java.security.Security import Security

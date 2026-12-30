@@ -74,7 +74,7 @@ class AnalogControllerConfigurationEventHandler(BasicEventHandler):
             try:
                 playerGameInput = self.list_.objectArray[index]
                 playerGameInput.onAnalogControllerConfigurationEvent(eventObject)
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
         java_super_call(super(AnalogControllerConfigurationEventHandler, self), "fireEvent", eventObject)
     

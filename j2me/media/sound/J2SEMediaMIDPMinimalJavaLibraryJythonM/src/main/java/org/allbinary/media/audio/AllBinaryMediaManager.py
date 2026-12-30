@@ -105,7 +105,7 @@ class AllBinaryMediaManager(object):
                 inputStream = ResourceUtil.getInstance().getResourceAsStream(resource)
                 bufferedInputStream = BufferedInputStream(inputStream)
                 return PCClipWavPlayer(bufferedInputStream)
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 logUtil = LogUtil.getInstance()
                 commonString = CommonStrings.getInstance()
                 logUtil.put(commonString.EXCEPTION, AllBinaryMediaManager.THIS, AllBinaryMediaManager.CREATE_PLAYER, e)

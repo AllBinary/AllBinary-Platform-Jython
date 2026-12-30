@@ -44,7 +44,7 @@ class PlayerQueue(object):
         try:
             if not (self.list_.contains(sound)):
                 self.list_.add(sound)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD)
     
 
@@ -64,7 +64,7 @@ class PlayerQueue(object):
                     self.list_.removeAt(0)
                 played = True
             return played
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             resource = StringUtil.getInstance().EMPTY_STRING
             if sound is not None:
                 resource = sound.getResource()

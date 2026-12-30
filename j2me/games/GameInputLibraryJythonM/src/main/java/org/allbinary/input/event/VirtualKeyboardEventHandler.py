@@ -62,7 +62,7 @@ class VirtualKeyboardEventHandler(BasicEventHandler):
         try:
             time.sleep((120) / 1000)
             self.fireEvent(self.SHOW_EVENT)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "open", e)
     
 
@@ -71,7 +71,7 @@ class VirtualKeyboardEventHandler(BasicEventHandler):
         try:
             time.sleep((120) / 1000)
             self.fireEvent(self.HIDE_EVENT)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CLOSE, e)
 # from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
 # from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject

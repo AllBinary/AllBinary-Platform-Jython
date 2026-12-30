@@ -72,7 +72,7 @@ class ScrollSelectionForm(PaintableForm):
                 logUtil = LogUtil.getInstance()
                 logUtil.putF(commonStrings.EXCEPTION, logUtil, commonStrings.EXCEPTION)
                 return PaintableForm.getNullPaintableForm()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             logUtil = LogUtil.getInstance()
             logUtil.put(commonStrings.EXCEPTION, logUtil, commonStrings.EXCEPTION, e)

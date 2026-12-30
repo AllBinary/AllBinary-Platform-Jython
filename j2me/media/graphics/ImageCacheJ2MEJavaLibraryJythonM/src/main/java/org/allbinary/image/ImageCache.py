@@ -110,7 +110,7 @@ class ImageCache(ImageCacheBase):
                 raise RuntimeError(unicode(StringMaker().append("Image resource is not available for key: ").append(StringUtil.getInstance().toString(key))))
             try:
                 image = self.createImageFromInputStream(key, resourceInputStream)
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put("Exception: Trying Again After GC", self, self.commonStrings.GET, e)
                 self.logUtil.putF(unicode(StringMaker().append("InputStream: ").append(StringUtil.getInstance().toString(resourceInputStream))), self, self.commonStrings.GET)
                 self.tsUtil.gc()

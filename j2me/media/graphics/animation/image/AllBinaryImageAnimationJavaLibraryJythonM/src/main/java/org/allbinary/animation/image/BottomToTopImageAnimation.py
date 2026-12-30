@@ -29,13 +29,13 @@ class BottomToTopImageAnimation(ImageSegmentAnimation):
     def _java_defaults(self):
         vars(self).setdefault("startHeight", 0)
         vars(self).setdefault("currentHeight", 0)
-        vars(self).setdefault("anchor", 0)
+        vars(self).setdefault("anchor_pBottomToTopImageAnimation", 0)
 
     def _init_fields(self):
         from ab.org.allbinary.graphics.Anchor import Anchor
         if "startHeight" not in vars(self): self.startHeight = 0
         if "currentHeight" not in vars(self): self.currentHeight = 0
-        self.anchor = Anchor.TOP_LEFT
+        self.anchor_pBottomToTopImageAnimation = Anchor.TOP_LEFT
     
 
     @java_hints(image="Image", animationBehavior="AnimationBehavior")
@@ -74,7 +74,7 @@ class BottomToTopImageAnimation(ImageSegmentAnimation):
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.javax.microedition.lcdui.game.Sprite import Sprite
-        graphics.drawRegion(self.getImage(), self.getStartX(), self.startHeight, self.getDrawWidth(), self.currentHeight, Sprite.TRANS_NONE, x, (_jw if [_jw for _jw in (y + self.startHeight,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
+        graphics.drawRegion(self.getImage(), self.getStartX(), self.startHeight, self.getDrawWidth(), self.currentHeight, Sprite.TRANS_NONE, x, (_jw if [_jw for _jw in (y + self.startHeight,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor_pBottomToTopImageAnimation)
 # from javax.microedition.lcdui.Graphics import Graphics
 # from javax.microedition.lcdui.Image import Image
 # from javax.microedition.lcdui.game.Sprite import Sprite

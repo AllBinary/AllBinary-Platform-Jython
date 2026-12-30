@@ -46,6 +46,7 @@ class SwtResourceFont(object):
 
     @java_hints(name="str", resource="str")
     def install(self, name, resource):
+        from ab.org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         from ab.org.eclipse.swt.widgets.Display import Display
         from ab.org.microemu.app.ui.swt.SwtDeviceComponent import SwtDeviceComponent
@@ -55,20 +56,21 @@ class SwtResourceFont(object):
             path = self.getFile(resource).getPath()
             loaded = [False]
             _java_listener_owner = self
-            class _JavaListenerN66238(object):
+            class _JavaListenerN66268(object):
             
                 
 
                 def run(self):
                     from ab.org.eclipse.swt.widgets.Display import Display
                     loaded[0] = Display.getCurrent().loadFont(path)
-            SwtDeviceComponent.syncExec(_JavaListenerN66238()
+            SwtDeviceComponent.syncExec(_JavaListenerN66268()
             )
             if not (loaded[0]):
                 raise Exception(path)
             SwtFontManager.setFaceName(name)
+            MyFontProcessor.getInstance().setFontLoaded(True)
             (DeviceFactory.getDevice().getFontManager()).init()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(CommonStrings.getInstance().EXCEPTION, self, self.INSTALL, e)
     
 
@@ -104,6 +106,7 @@ class SwtResourceFont(object):
 # from java.io.FileOutputStream import FileOutputStream
 # from java.io.InputStream import InputStream
 # from org.allbinary.data.resource.ResourceUtil import ResourceUtil
+# from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil
 # from org.allbinary.string.CommonStrings import CommonStrings
 # from org.eclipse.swt.widgets.Display import Display

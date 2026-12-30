@@ -291,7 +291,7 @@ class AllBinaryGameCanvas(object):
                 popupMenuInputProcessor = (self.getPopupMenuInputProcessor())
                 popupMenuInputProcessor.init(popupMenuRectangle)
             self.myFontProcessor = MyFontProcessor.getInstance()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.canvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
     
 
@@ -325,7 +325,7 @@ class AllBinaryGameCanvas(object):
             self.logUtil.putF(unicode(StringMaker().append(self.commonStrings.START).append(unicode(DisplayInfoSingleton.getInstance()))), self, self.canvasStrings.UPDATE_MEASUREMENT)
             self.myFontProcessor = self.updateMyFontProcessor
             self.menuBehavior.onDisplayChangeEvent(self, displayChangeEvent)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.canvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
     
 
@@ -377,7 +377,7 @@ class AllBinaryGameCanvas(object):
     def initMenu(self):
         try:
             self.menuBehavior.initMenu(self)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "initMenu", e)
     
 
@@ -421,7 +421,7 @@ class AllBinaryGameCanvas(object):
     def updateMenu(self):
         try:
             self.menuBehavior.updateMenu(self)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "initMenu", e)
     
 
@@ -524,6 +524,10 @@ class AllBinaryGameCanvas(object):
     def close(self):
         self.basicMotionGesturesHandler.removeListener(self.menuInputProcessor)
         self.gameKeyEventHandler.removeListener(self.menuInputProcessor)
+        popupMenuInputProcessor = self.getPopupMenuInputProcessor()
+        if popupMenuInputProcessor is not self.menuInputProcessor:
+            self.basicMotionGesturesHandler.removeListener(popupMenuInputProcessor)
+            self.gameKeyEventHandler.removeListener(popupMenuInputProcessor)
         self.primaryPlayerQueue.clear()
         self.secondaryPlayerQueue.clear()
     
@@ -753,7 +757,7 @@ class AllBinaryGameCanvas(object):
             self.updateTouch()
             self.updateScreenButtonPaintable()
             self.sensorGameUpdateProcessor.sendNotifications(self.gameLayerManager)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "itemStateChanged", e)
     
 
@@ -1234,7 +1238,7 @@ class AllBinaryGameCanvas(object):
             gameAdState.setGameIsReady(True)
             self.gameBehavior.run(self)
             self.logUtil.putF(self.commonStrings.END_RUNNABLE, self, self.commonStrings.RUN)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
     
 
@@ -1292,7 +1296,7 @@ class AllBinaryGameCanvas(object):
                         currentDisplayableFactory = CurrentDisplayableFactory.getInstance()
                         currentDisplayableFactory.clearRunnable()
                     self.end()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.SET_RUNNING, e)
     
 

@@ -114,7 +114,7 @@ class BasicEventHandler(BasicEventHandlerInterface):
             try:
                 eventListenerInterface = self.eventListenerInterfaceList.get(index)
                 self.process(eventObject, eventListenerInterface)
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.eventStrings.FIRE_EVENT, e)
             index = index + 1 if index != 2147483647 else -2147483648
     
@@ -148,7 +148,7 @@ class BasicEventHandler(BasicEventHandlerInterface):
                 eventListenerInterface = self.eventListenerInterfaceList.get(index)
                 stringBuffer.append(self.eventStrings.LISTENER_LABEL)
                 stringBuffer.append(unicode(eventListenerInterface))
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.TOSTRING, e)
             index = index + 1 if index != 2147483647 else -2147483648
         return unicode(stringBuffer)

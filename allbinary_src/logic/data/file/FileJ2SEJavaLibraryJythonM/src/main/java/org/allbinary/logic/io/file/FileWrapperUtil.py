@@ -34,7 +34,7 @@ class FileWrapperUtil(object):
             for index in range((_jw if [_jw for _jw in (len(files) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                 abFileArray[index] = AbFile(files[index])
             return abFileArray
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.putSE("Exception Wrapping Files", "FileWrapperUtil", "wrapFiles", e)
             return [None] * (0)
     
@@ -48,7 +48,7 @@ class FileWrapperUtil(object):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         try:
             return AbFile(file)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.putSE("Exception Wrapping File", "FileWrapperUtil", "wrapFile", e)
             return AbFile.NULL_FILE
 # from java.io.File import File

@@ -122,7 +122,7 @@ class RecordStoreHighScores(HighScores):
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
             except OSError as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
             finally:
                 try:
@@ -173,7 +173,7 @@ class RecordStoreHighScores(HighScores):
                 recordStore.deleteRecord(bestHighScore.getId())
         except RecordStoreException as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "removeLowestHighScore", e)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "removeLowestHighScore", e)
         finally:
             try:
@@ -236,7 +236,7 @@ class RecordStoreHighScores(HighScores):
             self.logUtil.put(self.commonStrings.UNKNOWN, self, self.commonStrings.LOAD, e)
         except OSError as e:
             self.logUtil.put(self.commonStrings.UNKNOWN, self, self.commonStrings.LOAD, e)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.UNKNOWN, self, self.commonStrings.LOAD, e)
         finally:
             try:
@@ -276,7 +276,7 @@ class RecordStoreHighScores(HighScores):
                             return True
                 self.logUtil.putF("Not a High Score", self, "isBestScore")
                 return False
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
                 raise e
     

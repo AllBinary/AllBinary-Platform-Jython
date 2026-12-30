@@ -184,7 +184,7 @@ class RunnableCanvas(object):
     def showNotify(self):
         try:
             self.stopWaiting()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "showNotify", e)
     _declared_showNotify = showNotify
     def showNotify(self, *args, **kwargs):

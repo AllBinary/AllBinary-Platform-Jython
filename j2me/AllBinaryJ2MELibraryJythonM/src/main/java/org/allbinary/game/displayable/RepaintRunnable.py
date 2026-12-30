@@ -47,7 +47,7 @@ class RepaintRunnable(ARunnable):
         try:
             self.canvas.repaint()
             DisplayInfoSingleton.getInstance().process()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             logUtil = LogUtil.getInstance()
             logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)

@@ -32,7 +32,7 @@ class PlayerGameNotificationHud(object):
     def _java_defaults(self):
         vars(self).setdefault("gameTickTimeDelayHelper", None)
         vars(self).setdefault("EMPTY_STRING", None)
-        vars(self).setdefault("displayInfo", None)
+        vars(self).setdefault("displayInfo_pPlayerGameNotificationHud", None)
         vars(self).setdefault("timeDelayHelper", None)
         vars(self).setdefault("circularIndexUtil", None)
         vars(self).setdefault("gameNotification", None)
@@ -56,7 +56,7 @@ class PlayerGameNotificationHud(object):
         from ab.org.allbinary.time.TimeDelayHelper import TimeDelayHelper
         self.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()
         self.EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING
-        self.displayInfo = DisplayInfoSingleton.getInstance()
+        self.displayInfo_pPlayerGameNotificationHud = DisplayInfoSingleton.getInstance()
         self.timeDelayHelper = TimeDelayHelper(0)
         if "circularIndexUtil" not in vars(self): self.circularIndexUtil = None
         self.gameNotification = GameNotification()
@@ -98,7 +98,7 @@ class PlayerGameNotificationHud(object):
             self.width = font.stringWidth(self.string)
             self.processor.process()
             self.processor = Processor.getInstance()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             logUtil = LogUtil.getInstance()
             commonStrings = CommonStrings.getInstance()
             logUtil.put(commonStrings.EXCEPTION, self, commonStrings.UPDATE, e)
@@ -156,7 +156,7 @@ class PlayerGameNotificationHud(object):
     # throws Exception
     def setAndRemoveProcess(self):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
-        self.setX((self.displayInfo.getLastWidth() - self.width) >> 1)
+        self.setX((self.displayInfo_pPlayerGameNotificationHud.getLastWidth() - self.width) >> 1)
         self.point.setX(self.getX())
         self.point.setY(self.getY())
         time = self.gameNotification.timeList.removeAt(0)
@@ -179,7 +179,7 @@ class PlayerGameNotificationHud(object):
     def setNextUnremoveableProcess(self):
         from ab.org.allbinary.graphics.color.BasicColor import BasicColor
         index = self.circularIndexUtil.getIndex()
-        self.setX((self.displayInfo.getLastWidth() - self.width) >> 1)
+        self.setX((self.displayInfo_pPlayerGameNotificationHud.getLastWidth() - self.width) >> 1)
         self.point.setX(self.getX())
         self.point.setY(self.getY())
         time = self.permanentGameNotification.timeList.objectArray[index]

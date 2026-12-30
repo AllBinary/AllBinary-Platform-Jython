@@ -41,7 +41,7 @@ class TouchScreenFactory(object):
         try:
             self.setTouch(True)
             self.setMultiTouch(False)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, TouchScreenFactory.SINGLETON, commonStrings.GET_INSTANCE, e)
     

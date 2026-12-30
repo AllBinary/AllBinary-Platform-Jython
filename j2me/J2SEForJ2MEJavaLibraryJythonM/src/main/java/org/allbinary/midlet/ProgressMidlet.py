@@ -58,11 +58,11 @@ class ProgressMidlet(AllBinaryMidlet):
             primaryThreadPool = PrimaryThreadPool.getInstance()
             runnable = ExitRunnable(self, processor, isProgress)
             primaryThreadPool.runTask(runnable)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "exit", e)
             try:
                 processor.process()
-            except Exception as e2:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e2:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, "exit", e)
 # from org.allbinary.canvas.Processor import Processor
 # from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface

@@ -17,6 +17,7 @@
 from __future__ import absolute_import, division, print_function, unicode_literals
 from ab.java.lang.JavaRuntimeStatic import java_hints
 
+from ab.java.lang.JavaRuntimeStatic import java_super_call
 from ab.java.lang.JavaRuntimeStatic import java_inherited_overloads
 from ab.java.lang.JavaRuntimeStatic import java_predicate
 from ab.java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
@@ -39,6 +40,7 @@ class TextAnimation(object):
         vars(self).setdefault("fontHeight", 0)
         vars(self).setdefault("offsetY", 0)
         vars(self).setdefault("textChangeListener", None)
+        vars(self).setdefault("hasTextAlpha", False)
 
     def _init_fields(self):
         from ab.org.allbinary.graphics.Anchor import Anchor
@@ -51,6 +53,7 @@ class TextAnimation(object):
         self.fontHeight = 0
         self.offsetY = 0
         self.textChangeListener = TextChangeListener.getInstance()
+        if "hasTextAlpha" not in vars(self): self.hasTextAlpha = False
     
 
     @staticmethod
@@ -101,10 +104,31 @@ class TextAnimation(object):
         self.paintXYNoUpdate(graphics, x, y)
     
 
+    @java_hints(alpha="int")
+    def setAlpha(self, alpha):
+        java_super_call(super(TextAnimation, self), "setAlpha", alpha)
+        self.hasTextAlpha = True
+    
+
     @java_hints(graphics="Graphics", x="int", y="int")
     def paintXYNoUpdate(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
-        self.basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
+        if not (self.hasTextAlpha) or self.alphaP >= 255:
+            self.basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
+            self.drawLines(graphics, x, y)
+        elif self.alphaP > 0:
+            previousColor = graphics.getColor()
+            try:
+                color = (((((self.alphaP) << ((24) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) | (self.getColor() & 0x00ffffff)
+                self.basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), color)
+                self.drawLines(graphics, x, y)
+            finally:
+                graphics.setColor(previousColor)
+    
+
+    @java_hints(graphics="Graphics", x="int", y="int")
+    def drawLines(self, graphics, x, y):
+        from ab.javax.microedition.lcdui.Graphics import Graphics
         size = len(self.textArrayP)
         for index in range(0, size):
             graphics.drawString(self.textArrayP[index], x, (_jw if [_jw for _jw in (y + self.offsetY + (index * self.fontHeight),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)

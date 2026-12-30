@@ -32,11 +32,13 @@ class CommandCurrentSelectionForm(object):
     __metaclass__ = __import__("ab.java.lang.JavaRuntimeStatic", fromlist=["java_class_with_bases"]).java_class_with_bases(java_bases(ScrollCurrentSelectionForm, UpdateMyFontInterface))
     BUTTON_GAP = 3
     def _java_defaults(self):
+        vars(self).setdefault("commandFormColors", None)
         vars(self).setdefault("selectedAnimationArray", None)
         vars(self).setdefault("unSelectedAnimationArray", None)
 
     def _init_fields(self):
         from ab.org.allbinary.animation.Animation import Animation
+        self.commandFormColors = CommandFormColors.getInstance()
         self.selectedAnimationArray = [None] * (16)
         self.unSelectedAnimationArray = [None] * (16)
     
@@ -230,10 +232,29 @@ class CommandCurrentSelectionForm(object):
     
 
     # throws Exception
+    @java_hints(graphics="Graphics", index="int", item="ABCustomItem", x="int", y="int", buttonBasicColor="BasicColor")
+    def paintButton(self, graphics, index, item, x, y, buttonBasicColor):
+        from ab.javax.microedition.lcdui.Graphics import Graphics
+        from ab.org.allbinary.graphics.color.BasicColor import BasicColor
+        from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+        offset = (_jw if [_jw for _jw in (self.halfBorder + CommandCurrentSelectionForm.BUTTON_GAP,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        width = item.getMinimumWidth() + self.border - CommandCurrentSelectionForm.BUTTON_GAP
+        height = item.getMinimumHeight() + self.border - CommandCurrentSelectionForm.BUTTON_GAP
+        graphics.setColor(int(buttonBasicColor))
+        graphics.fillRect((_jw if [_jw for _jw in (x - offset,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y - offset,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), width, height)
+        graphics.setColor(int(self.commandFormColors.getTextBasicColor()))
+        graphics.drawRect((_jw if [_jw for _jw in (x - offset,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if [_jw for _jw in (y - offset,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), width, height)
+        item.paintUnselected(graphics, (_jw if [_jw for _jw in (x - offset,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + ((width - graphics.getFont().stringWidth(item.getLabel())) >> 1), (_jw if [_jw for _jw in (y - offset,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + ((height - item.getMinimumHeight()) >> 1))
+        return self.scrollSelectionFormFormTypeItemIndexPaintable.paint(graphics, index, item, x, y)
+    
+
+    # throws Exception
     @java_hints(graphics="Graphics", index="int", item="ABCustomItem", x="int", y="int")
     def paintItem(self, graphics, index, item, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+        if java_predicate(self.commandFormColors, "isSet"):
+            return self.paintButton(graphics, index, item, x, y, self.commandFormColors.getSelectedButtonBasicColor())
         self.selectedAnimationArray[index].paintXY(graphics, x, y)
         return java_super_call(super(CommandCurrentSelectionForm, self), "paintItem", graphics, index, item, x, y)
     
@@ -243,6 +264,8 @@ class CommandCurrentSelectionForm(object):
     def paintUnselectedItem(self, graphics, index, item, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+        if java_predicate(self.commandFormColors, "isSet"):
+            return self.paintButton(graphics, index, item, x, y, self.commandFormColors.getButtonBasicColor())
         self.unSelectedAnimationArray[index].paintXY(graphics, x, y)
         return java_super_call(super(CommandCurrentSelectionForm, self), "paintUnselectedItem", graphics, index, item, x, y)
 # from javax.microedition.lcdui.Command import Command
@@ -256,5 +279,6 @@ class CommandCurrentSelectionForm(object):
 # from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
 # from org.allbinary.graphics.form.item.CommandTextItem import CommandTextItem
 # from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+from ab.org.allbinary.graphics.form.CommandFormColors import CommandFormColors
 
 

@@ -29,10 +29,10 @@ from ab.org.allbinary.game.displayable.RepaintBehavior import RepaintBehavior
 class AlwaysRepaintBehavior(RepaintBehavior):
     instanceC = None
     def _java_defaults(self):
-        vars(self).setdefault("NAME", None)
+        vars(self).setdefault("NAME_pAlwaysRepaintBehavior", None)
 
     def _init_fields(self):
-        self.NAME = "AlwaysRepaintBehavior"
+        self.NAME_pAlwaysRepaintBehavior = "AlwaysRepaintBehavior"
 
     def __init__(self):
         AlwaysRepaintBehavior._java_defaults(self)
@@ -57,7 +57,7 @@ class AlwaysRepaintBehavior(RepaintBehavior):
         if features.isFeature(openGLFeatureFactory.OPENGL):
             DisplayInfoSingleton.getInstance().process()
         else:
-            thread = JavaThread(target=RepaintRunnable(canvas).run, name=self.NAME)
+            thread = JavaThread(target=RepaintRunnable(canvas).run, name=self.NAME_pAlwaysRepaintBehavior)
             thread.start()
     
 

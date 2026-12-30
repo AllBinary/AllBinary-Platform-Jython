@@ -58,7 +58,7 @@ class PickupBehavior(PickupBehaviorInterface):
             healthInterfaceCompositeInterface = self.ownerLayerInterface
             if java_predicate(healthInterfaceCompositeInterface.getHealthInterface(), "isAlive"):
                 pickupProcessorInterface.process(self.ownerLayerInterface)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, "doPickup", e)
     
@@ -84,7 +84,7 @@ class PickupBehavior(PickupBehaviorInterface):
                 pickupProcessorInterface = pickedUpLayerInterfaceFactoryInterface
                 self.doPickup(pickupProcessorInterface)
             pickupLayerInterface.setPickedUp()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             PreLogUtil.putOE(commonStrings.EXCEPTION, self, "doPickup", e)
     

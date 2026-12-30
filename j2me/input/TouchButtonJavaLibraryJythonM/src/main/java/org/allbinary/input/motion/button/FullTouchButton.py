@@ -57,7 +57,7 @@ class FullTouchButton(TouchButton):
             self.animationX = point.getX() + self.xBorder
             self.animationY = point.getY() + self.yBorder
             self.hintAnimationY = self.animationY - self.rectangleP.getHeight() >> 1
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "updateRectangle", e)
 # from org.allbinary.animation.Animation import Animation
 # from org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory import FeaturedAnimationInterfaceFactoryInterfaceFactory

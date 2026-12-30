@@ -28,12 +28,12 @@ from ab.org.allbinary.animation.image.ImageSegmentAnimation import ImageSegmentA
 class TopToBottomImageAnimation(ImageSegmentAnimation):
     def _java_defaults(self):
         vars(self).setdefault("currentHeight", 0)
-        vars(self).setdefault("anchor", 0)
+        vars(self).setdefault("anchor_pTopToBottomImageAnimation", 0)
 
     def _init_fields(self):
         from ab.org.allbinary.graphics.Anchor import Anchor
         if "currentHeight" not in vars(self): self.currentHeight = 0
-        self.anchor = Anchor.TOP_LEFT
+        self.anchor_pTopToBottomImageAnimation = Anchor.TOP_LEFT
     
 
     @java_hints(image="Image", sequenceArray="list[int]", animationBehavior="AnimationBehavior")
@@ -78,7 +78,7 @@ class TopToBottomImageAnimation(ImageSegmentAnimation):
     def paintXY(self, graphics, x, y):
         from ab.javax.microedition.lcdui.Graphics import Graphics
         from ab.javax.microedition.lcdui.game.Sprite import Sprite
-        graphics.drawRegion(self.getImage(), self.getStartX(), self.getStartY(), self.getDrawWidth(), self.currentHeight, Sprite.TRANS_NONE, x, y, self.anchor)
+        graphics.drawRegion(self.getImage(), self.getStartX(), self.getStartY(), self.getDrawWidth(), self.currentHeight, Sprite.TRANS_NONE, x, y, self.anchor_pTopToBottomImageAnimation)
 # from javax.microedition.lcdui.Graphics import Graphics
 # from javax.microedition.lcdui.Image import Image
 # from javax.microedition.lcdui.game.Sprite import Sprite

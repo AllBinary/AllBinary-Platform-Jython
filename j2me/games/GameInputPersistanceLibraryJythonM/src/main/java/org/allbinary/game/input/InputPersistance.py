@@ -122,7 +122,7 @@ class InputPersistance(BasicPersitance):
                     self.idList.add(smallIntegerSingletonFactory.getAt(id))
                 else:
                     pass
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             raise e
         finally:
             if recordStore is not None:
@@ -172,7 +172,7 @@ class InputPersistance(BasicPersitance):
                     outputStream.writeUTF(inputIdAsString)
             savedGameBytes = byteArrayOutputStream.toByteArray()
             recordStore.addRecord(savedGameBytes, 0, len(savedGameBytes))
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             raise e
         finally:
             if recordStore is not None:

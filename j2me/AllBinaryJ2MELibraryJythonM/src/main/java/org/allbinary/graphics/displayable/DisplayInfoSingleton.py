@@ -206,7 +206,7 @@ class DisplayInfoSingleton(object):
             if self.list_.size() > 0:
                 self.processForced()
             self.list_.clear()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.FIRE_METHOD_NAME, e)
     
 
@@ -221,7 +221,7 @@ class DisplayInfoSingleton(object):
             DisplayChangeEventHandler.getInstance().fireEvent(self.displayChangeEvent)
             LastDisplayChangeEventHandler.getInstance().fireEvent(self.displayChangeEvent)
             swtJOGLProcessor.onSurfaceChanged()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.FIRE_METHOD_NAME, e)
     
 

@@ -35,7 +35,7 @@ class Life(LifeInterface):
     def createLife():
         try:
             return Life(((int(0) + 32768) % 65536 - 32768), ((int(0) + 32768) % 65536 - 32768))
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             raise RuntimeError()
     
 

@@ -89,7 +89,7 @@ class OperatingSystemFactory(object):
                     print((_js if [_js for _js in (unicode(log),)][0] is not None else "null"))
                     self.logUtil.putL(log)
                 return self.genericOperatingSystem
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
                     self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.GET_INSTANCE, e)
                 return NoOperatingSystem.NO_OPERATING_SYSTEM

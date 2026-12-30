@@ -58,7 +58,7 @@ class ImmediateCommandFormInputProcessor(CommandFormInputProcessor):
                 if java_predicate(self.timeHelper, "isTimeTNT"):
                     self.processInputList()
                     self.gameCommandCanvas.repaintBehavior.onChangeRepaint(self.getCanvas())
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.ON_PRESS_GAME_KEY, e)
     
 
@@ -71,7 +71,7 @@ class ImmediateCommandFormInputProcessor(CommandFormInputProcessor):
                 if java_predicate(self.timeHelper, "isTimeTNT"):
                     self.processInputList()
                     self.gameCommandCanvas.repaintBehavior.onChangeRepaint(self.getCanvas())
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.ON_DOWN_GAME_KEY, e)
     
 
@@ -84,7 +84,7 @@ class ImmediateCommandFormInputProcessor(CommandFormInputProcessor):
                 if java_predicate(self.timeHelper, "isTimeTNT"):
                     self.processInputList()
                     self.gameCommandCanvas.repaintBehavior.onChangeRepaint(self.getCanvas())
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.ON_UP_GAME_KEY, e)
     
 
@@ -96,7 +96,7 @@ class ImmediateCommandFormInputProcessor(CommandFormInputProcessor):
             if java_predicate(self.timeHelper, "isTimeTNT"):
                 self.processInputList()
                 self.gameCommandCanvas.repaintBehavior.onChangeRepaint(self.getCanvas())
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "onMotionGestureEvent", e)
 # from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
 # from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm

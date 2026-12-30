@@ -67,7 +67,7 @@ class GameKeyCompleteMotionGestureInputEvent(object):
         try:
             self.setGameKey(self.inputToGameKeyMapping.getInstance(self.getMotionGestureInput().getId()))
             self.setGameKeyEvent(self.gameKeyEventFactory.getInstanceForInput(self, self.getGameKey()))
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.UPDATE, e)
     

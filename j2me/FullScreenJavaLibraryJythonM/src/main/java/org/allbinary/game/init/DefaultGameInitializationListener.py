@@ -67,7 +67,7 @@ class DefaultGameInitializationListener(GameInitializedListenerInterface):
                 self.firstTime = False
             else:
                 self.swtJOGLProcessor.onSurfaceChanged()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(commonStrings.EXCEPTION, self, ON_GAME_INITIALIZED, e)
 # from org.allbinary.string.CommonStrings import CommonStrings
 # from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil

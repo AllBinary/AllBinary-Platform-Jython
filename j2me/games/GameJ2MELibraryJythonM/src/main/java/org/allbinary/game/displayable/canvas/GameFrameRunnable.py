@@ -58,7 +58,7 @@ class GameFrameRunnable(GameRunnable):
             allBinaryGameCanvas.processGame()
             if not (java_predicate(allBinaryGameCanvas, "isRunning")) or java_predicate(allBinaryGameCanvas, "isPaused"):
                 allBinaryGameCanvas.notifyDonePainting()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
 # from org.allbinary.graphics.displayable.GameTickDisplayInfoSingleton import GameTickDisplayInfoSingleton

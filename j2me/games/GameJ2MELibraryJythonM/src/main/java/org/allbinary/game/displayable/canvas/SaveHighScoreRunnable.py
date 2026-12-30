@@ -46,7 +46,7 @@ class SaveHighScoreRunnable(object):
                 self.textBox.submit()
             else:
                 self.textBox.saveHighScore()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             logUtil.put(commonStrings.EXCEPTION, self, "run", e)
             self.progressCanvas.end()

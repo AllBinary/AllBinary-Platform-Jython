@@ -56,7 +56,7 @@ class GameCanvasPauseRunnable(GameRunnable):
             isOpenGL = features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)
             if isOpenGL:
                 self.allBinaryGameCanvas.processSleep()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
 # from org.allbinary.AndroidUtil import AndroidUtil

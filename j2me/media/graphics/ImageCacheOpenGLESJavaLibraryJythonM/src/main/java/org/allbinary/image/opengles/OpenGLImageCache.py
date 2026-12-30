@@ -124,7 +124,7 @@ class OpenGLImageCache(ImageCache):
                     raise RuntimeError()
                 self.list_.add(image)
             self.renderer.add(image)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
 # from java.io.InputStream import InputStream
 # from javax.microedition.khronos.opengles.GL10 import GL10

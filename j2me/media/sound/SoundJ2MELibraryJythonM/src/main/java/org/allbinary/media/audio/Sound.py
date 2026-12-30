@@ -65,7 +65,7 @@ class Sound(object):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         try:
             self.player.start()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             PreLogUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN)
 # from javax.microedition.media.Player import Player

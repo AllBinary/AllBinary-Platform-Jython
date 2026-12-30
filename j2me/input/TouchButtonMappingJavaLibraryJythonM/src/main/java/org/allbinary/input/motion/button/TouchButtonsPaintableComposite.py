@@ -107,7 +107,7 @@ class TouchButtonsPaintableComposite(object):
             self.released = False
             self.logUtil.putF(unicode(StringMaker().append("GameKey: ").append(StringUtil.getInstance().toString(gameKey)).append(" MotionGestureInput: ").append(StringUtil.getInstance().toString(motionGestureInput))), self, self.METHOD_NAME)
             self.inputMappingInterface.processInputMapping(gameKey, motionGestureInput)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.METHOD_NAME, e)
     
 

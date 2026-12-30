@@ -47,7 +47,7 @@ class RunnableCanvasSingleThreadStartRunnable(GameRunnable):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         try:
             self.runnableCanvas.run()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
     

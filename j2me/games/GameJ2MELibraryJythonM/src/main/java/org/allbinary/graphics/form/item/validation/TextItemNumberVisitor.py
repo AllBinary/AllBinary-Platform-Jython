@@ -52,7 +52,7 @@ class TextItemNumberVisitor(Visitor):
             else:
                 try:
                     TextNotificationUtil.getInstance().fireError("Numbers Only")
-                except Exception as e:
+                except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                     commonStrings = CommonStrings.getInstance()
                     self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.VISIT, e)
                 return BooleanFactory.getInstance().FALSE

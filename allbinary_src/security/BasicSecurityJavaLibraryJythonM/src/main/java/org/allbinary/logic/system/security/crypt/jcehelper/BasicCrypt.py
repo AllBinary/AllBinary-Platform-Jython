@@ -39,7 +39,7 @@ class BasicCrypt(CryptInterface):
         key = NullUtil.getInstance().NULL_BYTE_ARRAY
         try:
             key = TsUtil.getInstance().getByteArray(keyAsString)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             PreLogUtil.putOE(commonStrings.EXCEPTION, self, "AbCrypt(alg,key)", e)
         self.key = key
@@ -51,7 +51,7 @@ class BasicCrypt(CryptInterface):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         try:
             return self.mutilate(array)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.putOE("Encrypt Failed", self, "encrypt", e)
             return NullUtil.getInstance().NULL_BYTE_ARRAY
     
@@ -62,7 +62,7 @@ class BasicCrypt(CryptInterface):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         try:
             return self.mutilate(array)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.putOE("decrypt Failed", self, "decrypt", e)
             return NullUtil.getInstance().NULL_BYTE_ARRAY
     

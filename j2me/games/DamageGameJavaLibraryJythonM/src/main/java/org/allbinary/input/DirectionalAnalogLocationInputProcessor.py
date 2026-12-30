@@ -69,7 +69,7 @@ class DirectionalAnalogLocationInputProcessor(object):
             self.downGameKeyEvent = GameKeyEventFactory.getInstance().getInstanceForInput(self, self.gameKeyFactory.DOWN)
             self.leftTriggerGameKeyEvent = GameKeyEventFactory.getInstance().getInstanceForInput(self, self.gameKeyFactory.KEY_NUM0)
             self.rightTriggerGameKeyEvent = GameKeyEventFactory.getInstance().getInstanceForInput(self, self.gameKeyFactory.KEY_NUM5)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)
     
@@ -99,7 +99,7 @@ class DirectionalAnalogLocationInputProcessor(object):
                 self.inputProcessorArray[self.leftTriggerGameKeyEvent.getKey()].processAnalog(allbinaryLayerManager, self.leftTriggerGameKeyEvent, leftTrigger)
             if rightTrigger > 0:
                 self.inputProcessorArray[self.rightTriggerGameKeyEvent.getKey()].processAnalog(allbinaryLayerManager, self.rightTriggerGameKeyEvent, rightTrigger)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put("Unable to process analog input", self, commonStrings.PROCESS, e)
     

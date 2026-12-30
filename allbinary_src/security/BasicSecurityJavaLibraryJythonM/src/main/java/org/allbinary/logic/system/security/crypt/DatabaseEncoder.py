@@ -45,7 +45,7 @@ class DatabaseEncoder(object):
                 if index < (_jw if [_jw for _jw in (len(array) - 1,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                     stringBuffer.append(CommonSeps.getInstance().SPACE)
             return unicode(stringBuffer)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             PreLogUtil.putOE(commonStrings.EXCEPTION, "DatabaseEncoder", "decode", e)
             return StringUtil.getInstance().EMPTY_STRING
@@ -71,7 +71,7 @@ class DatabaseEncoder(object):
                 byteOfData = vector.objectArray[index]
                 decode[index] = Byte.parseByte(byteOfData)
             return decode
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             PreLogUtil.putSE(commonStrings.EXCEPTION, "DatabaseEncoder", "decode", e)
             return NullUtil.getInstance().NULL_BYTE_ARRAY

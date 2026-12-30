@@ -54,6 +54,7 @@ class DemoCanvas(object):
         vars(self).setdefault("paintedSpecialAnimationInterface", None)
         vars(self).setdefault("fullScreenUtil", None)
         vars(self).setdefault("gameCanvas", None)
+        vars(self).setdefault("demoEnded", False)
         vars(self).setdefault("highScoresHelper", None)
         vars(self).setdefault("realHighScoresPaintable", None)
         vars(self).setdefault("highScoresPaintable", None)
@@ -119,6 +120,7 @@ class DemoCanvas(object):
         self.paintedSpecialAnimationInterface = SpecialAnimation.getInstance()
         self.fullScreenUtil = FullScreenUtil.getInstance()
         self.gameCanvas = NullGameCanvas.getInstance()
+        if "demoEnded" not in vars(self): self.demoEnded = False
         self.highScoresHelper = HighScoresHelper()
         self.realHighScoresPaintable = HighScoresPaintable()
         self.highScoresPaintable = NullPaintable.getInstance()
@@ -209,7 +211,7 @@ class DemoCanvas(object):
                 rectangle = self.formUtil.createFormRectangle()
                 scrollSelectionForm.init(rectangle, formType)
             self.overlayPaintable.init()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.canvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
     
 
@@ -248,7 +250,7 @@ class DemoCanvas(object):
                     commandList.add(gameCommandsFactory.DISPLAY_OPTIONS)
                     commandList.add(gameCommandsFactory.DISPLAY_LOAD_FORM)
                     commandList.add(GameInputMappingCanvas.DISPLAY)
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 pass
             commandList.add(gameCommandsFactory.DISPLAY_ABOUT)
             commandArray = commandList.toArray()
@@ -384,7 +386,7 @@ class DemoCanvas(object):
                 if self.lastKeyNotMapped != keyCode:
                     self.lastKeyNotMapped = keyCode
                     self.logUtil.putF(unicode(StringMaker().append(self.gameInputStrings.NO_KEY).appendint(keyCode)), self, self.gameInputStrings.ADD_KEY_EVENT)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put("Key Event Error", self, self.gameInputStrings.ADD_KEY_EVENT, e)
     
 
@@ -401,7 +403,7 @@ class DemoCanvas(object):
                 UpGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent)
             else:
                 self.logUtil.putF(unicode(StringMaker().append(self.gameInputStrings.NO_KEY).appendint(keyCode)), self, self.gameInputStrings.REMOVE_KEY_EVENT)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put("Key Event Error", self, self.gameInputStrings.REMOVE_KEY_EVENT, e)
     
 
@@ -714,7 +716,7 @@ class DemoCanvas(object):
                 currentDisplayableFactory.setMyCanvas(self)
             else:
                 self.runCanvasLoop()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
         self.logUtil.putF(self.commonStrings.END_RUNNABLE, self, self.commonStrings.RUN)
     
@@ -740,6 +742,9 @@ class DemoCanvas(object):
         from ab.org.allbinary.game.layer.SWTUtil import SWTUtil
         from ab.org.allbinary.graphics.opengles.CurrentDisplayableFactory import CurrentDisplayableFactory
         from ab.org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
+        if running:
+            with java_monitor(self):
+                self.demoEnded = False
         java_super_call(super(DemoCanvas, self), "setRunning", running)
         try:
             features = Features.getInstance()
@@ -751,7 +756,7 @@ class DemoCanvas(object):
                     currentDisplayableFactory = CurrentDisplayableFactory.getInstance()
                     currentDisplayableFactory.clearRunnable()
                     self.end()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.SET_RUNNING, e)
     
 
@@ -764,6 +769,10 @@ class DemoCanvas(object):
         from ab.org.allbinary.graphics.displayable.event.DisplayChangeEventHandler import DisplayChangeEventHandler
         from ab.org.allbinary.logic.string.StringMaker import StringMaker
         from ab.org.allbinary.string.CommonSeps import CommonSeps
+        with java_monitor(self):
+            if self.demoEnded:
+                return
+            self.demoEnded = True
         progressCanvas = ProgressCanvasFactory.getInstance()
         features = Features.getInstance()
         self.baseGameStatistics.add(unicode(StringMaker().append(DemoCanvas.BOT_GAME_STATS).append(unicode(self.baseGameStatistics)).append(CommonSeps.getInstance().NEW_LINE)))

@@ -47,7 +47,7 @@ class NumberStringHudFactory(object):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         try:
             return NumberStringHud(StringUtil.getInstance().EMPTY_STRING, 9, BasicHudFactory.getInstance().ABSOLUTE, 1, 0, BasicColorFactory.getInstance().NULL_COLOR)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             logUtil = LogUtil.getInstance()
             commonStrings = CommonStrings.getInstance()
             logUtil.put(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)

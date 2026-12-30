@@ -60,7 +60,7 @@ class SolarisOperatingSystemFactory(object):
                 else:
                     raise Exception("Specific Solaris OS Not Supported: " + (osName if osName is not None else "null"))
             return operatingSystemInterface
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
                 commonStrings = CommonStrings.getInstance()
                 self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)

@@ -68,7 +68,7 @@ class CellPositionFactory(object):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         try:
             return self.cellPositionArray[i_column][i_row]
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(unicode(StringMaker().append("columns: ").appendint(self.getColumns()).append(" rows: ").appendint(self.getRows()).append(" col: ").appendint(i_column).append(" row: ").appendint(i_row)), self, commonStrings.GET_INSTANCE, e)
             return self.NONE

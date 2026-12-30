@@ -51,7 +51,7 @@ class CompleteMotionGestureInputEvent(object):
         self.setName(name)
         try:
             self.setMotionGestureInput(motionGestureInput)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, "InputToGameKeyEventAction", e)
     

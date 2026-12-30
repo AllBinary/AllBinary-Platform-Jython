@@ -48,7 +48,7 @@ class GameGraphicsResourceUtil(object):
         GameGraphicsResourceUtil._init_fields(self)
         try:
             self.name = self.getString()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)
     

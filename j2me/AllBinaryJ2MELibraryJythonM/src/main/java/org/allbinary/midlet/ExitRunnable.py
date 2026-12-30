@@ -50,11 +50,11 @@ class ExitRunnable(object):
             self.midlet.notifyDestroyed()
             self.logUtil.putF(self.commonStrings.END_RUNNABLE, self, self.commonStrings.RUN)
             self.processor.process()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
             try:
                 self.processor.process()
-            except Exception as e2:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e2:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
 # from javax.microedition.lcdui.NullCanvas import NullCanvas
 # from org.allbinary.canvas.Processor import Processor

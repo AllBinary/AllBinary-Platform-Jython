@@ -110,7 +110,7 @@ class PersistentInputMapping(object):
         self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.INIT)
         try:
             self.inputPersistance.loadAll(abeClientInformation)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
             self.inputPersistance.deleteRecoreStore(abeClientInformation)
             self.setDefault(abeClientInformation)

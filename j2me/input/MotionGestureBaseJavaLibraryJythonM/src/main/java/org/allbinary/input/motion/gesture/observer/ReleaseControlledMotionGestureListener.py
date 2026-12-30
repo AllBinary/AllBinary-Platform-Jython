@@ -114,7 +114,7 @@ class ReleaseControlledMotionGestureListener(MotionGestureEventListener):
             self.isMouseGestureOccurring = False
             self.signed.onMotionGestureCompleted(self.motionGestureCollection)
             self.motionGestureCollection.clear()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(unicode(StringMaker().append(self.commonStrings.EXCEPTION_LABEL).append(StringUtil.getInstance().toString(ev.getMotionGesture()))), self, "release", e)
     
 

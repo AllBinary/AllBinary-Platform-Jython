@@ -107,7 +107,7 @@ class GameCommandCanvas(object):
             try:
                 self.initMenu()
                 self.repaintProcessor.process()
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 raise RuntimeError()
     
 
@@ -126,7 +126,7 @@ class GameCommandCanvas(object):
             rectangle = self.createRectangle(self.menuForm.size())
             self.menuForm.init(rectangle, FormTypeFactory.getInstance().VERTICAL_CENTER_FORM)
             self.update()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.canvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
         self.myFontProcessor = MyFontProcessor.getInstance()
     
@@ -275,7 +275,7 @@ class GameCommandCanvas(object):
                 self.downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
             else:
                 self.logUtil.putF(unicode(StringMaker().append(self.gameInputStrings.NO_KEY).appendint(keyCode)), self, self.gameInputStrings.ADD_KEY_EVENT)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put("Key Event Error", self, self.gameInputStrings.ADD_KEY_EVENT, e)
     
 
@@ -292,7 +292,7 @@ class GameCommandCanvas(object):
                 self.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
             else:
                 self.logUtil.putF(unicode(StringMaker().append(self.gameInputStrings.NO_KEY).appendint(keyCode)), self, self.gameInputStrings.REMOVE_KEY_EVENT)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put("Key Event Error", self, self.gameInputStrings.REMOVE_KEY_EVENT, e)
     
 

@@ -67,7 +67,7 @@ class SystemProperties(object):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         try:
             return System.getProperty("java.java.home")
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "getJavaHome()", e)
             return StringUtil.getInstance().NULL_STRING
     
@@ -77,7 +77,7 @@ class SystemProperties(object):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         try:
             return System.getProperty("java.io.tmpdir")
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "getTempDir()", e)
             return StringUtil.getInstance().NULL_STRING
     
@@ -87,7 +87,7 @@ class SystemProperties(object):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         try:
             return System.getProperty("java.library.path")
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "getLibraryPath()", e)
             return StringUtil.getInstance().NULL_STRING
     
@@ -97,7 +97,7 @@ class SystemProperties(object):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         try:
             return System.getProperty("java.class.path")
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "getClassPath()", e)
             return StringUtil.getInstance().NULL_STRING
     
@@ -107,7 +107,7 @@ class SystemProperties(object):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         try:
             return System.getProperty("user.home")
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "getUserHome()", e)
             return StringUtil.getInstance().NULL_STRING
     
@@ -117,7 +117,7 @@ class SystemProperties(object):
         from ab.org.allbinary.logic.string.StringUtil import StringUtil
         try:
             return System.getProperty("user.dir")
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "getUserDir()", e)
             return StringUtil.getInstance().NULL_STRING
     

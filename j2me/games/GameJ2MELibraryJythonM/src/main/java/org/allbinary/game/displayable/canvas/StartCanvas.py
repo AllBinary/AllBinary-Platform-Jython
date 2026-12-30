@@ -187,7 +187,7 @@ class StartCanvas(object):
                 rectangle = self.formUtil.createFormRectangle()
                 scrollSelectionForm.init(rectangle, formType)
             self.overlayPaintable.init()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.canvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
     
 
@@ -226,7 +226,7 @@ class StartCanvas(object):
                     commandList.add(gameCommandsFactory.DISPLAY_OPTIONS)
                     commandList.add(gameCommandsFactory.DISPLAY_LOAD_FORM)
                     commandList.add(GameInputMappingCanvas.DISPLAY)
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 pass
             commandList.add(gameCommandsFactory.DISPLAY_ABOUT)
             commandArray = commandList.toArray()
@@ -334,7 +334,7 @@ class StartCanvas(object):
                 DownGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent)
             else:
                 self.logUtil.putF(unicode(StringMaker().append(self.gameInputStrings.NO_KEY).appendint(keyCode)), self, self.gameInputStrings.ADD_KEY_EVENT)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put("Key Event Error", self, self.gameInputStrings.ADD_KEY_EVENT, e)
     
 
@@ -351,7 +351,7 @@ class StartCanvas(object):
                 UpGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent)
             else:
                 self.logUtil.putF(unicode(StringMaker().append(self.gameInputStrings.NO_KEY).appendint(keyCode)), self, self.gameInputStrings.REMOVE_KEY_EVENT)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put("Key Event Error", self, self.gameInputStrings.REMOVE_KEY_EVENT, e)
     
 
@@ -559,7 +559,7 @@ class StartCanvas(object):
                     self.processGame()
                     self.processLoopSleep()
                 self.end()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
         self.logUtil.putF(self.commonStrings.END_RUNNABLE, self, self.commonStrings.RUN)
     
@@ -574,7 +574,7 @@ class StartCanvas(object):
                 currentDisplayableFactory = CurrentDisplayableFactory.getInstance()
                 currentDisplayableFactory.clearRunnable()
                 self.end()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.SET_RUNNING, e)
     
 

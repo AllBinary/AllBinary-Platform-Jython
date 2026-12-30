@@ -55,7 +55,7 @@ class SingleKeyPressGameKeyFromMotionGestureEventListener(CompleteMotionGestureI
             gameKeyCompleteMotionGestureInputEvent = completeMotionGestureInputEvent
             gameKeyEvent = gameKeyCompleteMotionGestureInputEvent.getGameKeyEvent()
             PressGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, "onCompleteMotionGestureInputEvent", e)
 # from org.allbinary.game.input.CompleteMotionGestureInputEvent import CompleteMotionGestureInputEvent

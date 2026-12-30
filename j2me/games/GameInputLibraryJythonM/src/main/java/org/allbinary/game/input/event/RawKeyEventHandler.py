@@ -92,7 +92,7 @@ class RawKeyEventHandler(object):
             try:
                 eventListenerInterface = self.eventListenerInterfaceList.get(index)
                 self.process(keyCode, deviceId, repeated, eventListenerInterface)
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 commonStrings = CommonStrings.getInstance()
                 self.logUtil.put(commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
             index = index + 1 if index != 2147483647 else -2147483648
@@ -122,7 +122,7 @@ class RawKeyEventHandler(object):
                 eventListenerInterface = self.eventListenerInterfaceList.get(index)
                 stringBuffer.append(RawKeyEventHandler.LISTENER_LABEL)
                 stringBuffer.append(unicode(eventListenerInterface))
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 commonStrings = CommonStrings.getInstance()
                 self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.TOSTRING, e)
             index = index + 1 if index != 2147483647 else -2147483648

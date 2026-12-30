@@ -50,7 +50,7 @@ class WebCommandProcessor(object):
         try:
             if java_predicate(Desktop, "isDesktopSupported") and Desktop.getDesktop().isSupported(Desktop.Action.BROWSE):
                 Desktop.getDesktop().browse(URI(self.list_.removeAt(0)))
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.PROCESS, e)
 # from java.awt.Desktop import Desktop

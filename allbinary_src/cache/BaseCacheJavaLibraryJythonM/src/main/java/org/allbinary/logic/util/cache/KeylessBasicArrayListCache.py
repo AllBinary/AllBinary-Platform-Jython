@@ -49,7 +49,7 @@ class KeylessBasicArrayListCache(IndexedBasicArrayListCache):
                 self.addDefault()
             list_ = self.getAt((setattr(self, "index", _jo0 + 1 if [_jo0 for _jo0 in (self.index,)][0] < 1073741823 else (_jo0 + 1 if _jo0 != 2147483647 else -2147483648)) or _jo0))
             return list_
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.GET, e)
             return self.basicArrayListUtil.getImmutableInstance()
     

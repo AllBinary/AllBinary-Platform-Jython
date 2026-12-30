@@ -52,7 +52,7 @@ class GameFeatureItemCommandListener(ItemCommandListener):
             self.logUtil.putF(unicode(StringMaker().append(CommonLabels.getInstance().ITEM_LABEL).append(itemLabel)), self, MidletStrings.getInstance().COMMAND_ACTION)
             if isinstance(item, GameConfigurationGauge):
                 GameConfigurationUtil.getInstance().change(self.gameOptionsForm, item)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, MidletStrings.getInstance().COMMAND_ACTION, e)
 # from javax.microedition.lcdui.Command import Command

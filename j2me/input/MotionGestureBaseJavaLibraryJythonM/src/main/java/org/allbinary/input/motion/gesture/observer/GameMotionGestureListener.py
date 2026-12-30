@@ -102,7 +102,7 @@ class GameMotionGestureListener(MotionGestureEventListener):
             self.touchGestureCollection.add(ev.getMotionGesture())
             self.signed.onMotionGestureCompleted(self.touchGestureCollection)
             self.touchGestureCollection.clear()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             stringBuffer = StringMaker()
             stringBuffer.append(self.commonStrings.EXCEPTION_LABEL)
             stringBuffer.append(StringUtil.getInstance().toString(ev.getMotionGesture()))
@@ -131,7 +131,7 @@ class GameMotionGestureListener(MotionGestureEventListener):
                 self.signed.onMotionGestureCompleted(self.motionGestureCollection)
                 self.motionGestureCollection.clear()
                 self.touchGestureCollection.clear()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             stringBuffer = StringMaker()
             stringBuffer.append(self.commonStrings.EXCEPTION_LABEL)
             stringBuffer.append(StringUtil.getInstance().toString(ev.getMotionGesture()))

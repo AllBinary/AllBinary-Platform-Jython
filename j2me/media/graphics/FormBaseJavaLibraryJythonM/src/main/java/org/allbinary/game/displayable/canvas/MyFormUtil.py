@@ -57,7 +57,7 @@ class MyFormUtil(object):
         displayInfo = DisplayInfoSingleton.getInstance()
         features = Features.getInstance()
         isOpenGL = features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)
-        TOTAL_CHAR_WIDTH = (2 if java_predicate(SWTJOGLProcessor.getInstance(), "isJOGL") and isOpenGL else 3)
+        TOTAL_CHAR_WIDTH = (2 if (java_predicate(SWTJOGLProcessor.getInstance(), "isJOGL") and isOpenGL) or java_predicate(MyFontProcessor.getInstance(), "isFontLoaded") else 3)
         width = MyFontProcessor.defaultStringWidth(font, TOTAL_CHAR_WIDTH)
         pointFactory = PointFactory.getInstance()
         if displayInfo.getLastHeight() < 320:

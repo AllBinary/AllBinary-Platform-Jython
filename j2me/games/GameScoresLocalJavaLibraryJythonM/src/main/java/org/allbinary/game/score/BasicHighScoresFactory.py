@@ -57,7 +57,7 @@ class BasicHighScoresFactory(HighScoresBase):
         try:
             self.highScoresArray.__setitem__(0, RecordStoreHighScores.getInstance(self.abeClientInformation, gameInfo, self.TOP, self.PERSONAL_HIGH_SCORES, self.SCORES, ScoreComparator(True)))
             highScoresResultsListener.setHighScoresArray(self.highScoresArray)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.FETCH, e)
     
 

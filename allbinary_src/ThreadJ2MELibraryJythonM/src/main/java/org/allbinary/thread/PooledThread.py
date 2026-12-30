@@ -75,7 +75,7 @@ class PooledThread(JavaThread):
                 task2.run()
                 self.threadPool.completedTask(task2)
                 self.threadPool.runningTask = False
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 logUtil = LogUtil.getInstance()
                 logUtil.put(unicode(StringMaker().append(self.commonStrings.EXCEPTION_LABEL).append(StringUtil.getInstance().toString(task2))), self, self.commonStrings.RUN, e)
         self.threadPool.threadStopped()

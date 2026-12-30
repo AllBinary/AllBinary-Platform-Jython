@@ -126,7 +126,7 @@ class Features(object):
             self.addDefault(touchFeatureFactory.TOUCH_ENABLED)
             self.addDefault(MainFeatureFactory.getInstance().FULL_SCREEN)
             self.addDefault(MainFeatureFactory.getInstance().LOAD_ONDEMAND)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
     
 

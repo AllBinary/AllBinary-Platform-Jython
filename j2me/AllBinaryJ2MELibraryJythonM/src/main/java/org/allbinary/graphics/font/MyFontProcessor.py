@@ -23,6 +23,12 @@ from ab.java.lang.JavaRuntimeStatic import lazy_static
 
 class MyFontProcessor(object):
     instance = None
+
+    def _init_fields(self):
+        self.fontLoaded = False
+
+    def __init__(self):
+        MyFontProcessor._init_fields(self)
     
 
     @staticmethod
@@ -42,6 +48,15 @@ class MyFontProcessor(object):
     @staticmethod
     def getInstance():
         return MyFontProcessor.instance
+    
+
+    def isFontLoaded(self):
+        return self.fontLoaded
+    
+
+    @java_hints(fontLoaded="bool")
+    def setFontLoaded(self, fontLoaded):
+        self.fontLoaded = fontLoaded
     
 
     @java_hints(graphics="Graphics")

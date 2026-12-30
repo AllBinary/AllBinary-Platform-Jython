@@ -41,7 +41,7 @@ class WeakCrypt(object):
         WeakCrypt._init_fields(self)
         try:
             self.abCrypt.init(WeakCrypt.keys[key])
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             PreLogUtil.putOE(commonStrings.EXCEPTION, self, "SuperCrypt(key)", e)
     
@@ -54,7 +54,7 @@ class WeakCrypt(object):
         try:
             crypted = self.abCrypt.encrypt(self.tsUtil.getByteArray(value))
             return DatabaseEncoder.encode(crypted)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.putOE("Encrypt Failed", self, "encrypt", e)
             return StringUtil.getInstance().EMPTY_STRING
     
@@ -67,7 +67,7 @@ class WeakCrypt(object):
         try:
             decrypted = self.abCrypt.decrypt(DatabaseEncoder.decode(value))
             return java_new_string(decrypted)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.putOE("decrypt Failed", self, "decrypt", e)
             return StringUtil.getInstance().EMPTY_STRING
 # from org.allbinary.TsUtil import TsUtil

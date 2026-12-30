@@ -87,7 +87,7 @@ class HighScoreNamePersistanceSingleton(object):
             self.logUtil.putF(unicode(StringMaker().append("Deleting: ").appendint(deleteId)), self, self.commonStrings.delete)
             recordStore = RecordStore.openRecordStore(self.getRecordId(abeClientInformation), True)
             recordStore.deleteRecord(deleteId)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             raise e
         finally:
             if recordStore is not None:
@@ -136,7 +136,7 @@ class HighScoreNamePersistanceSingleton(object):
                     while inputStream.available() > 0:
                         self.name = inputStream.readUTF()
                     self.nameBasicArrayList.add(smallIntegerSingletonFactory.getAt(id))
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.save(abeClientInformation, gameInfo, self.name)
             self.logUtil.putF(unicode(StringMaker().append(self.commonStrings.EXCEPTION_LABEL).append(ExceptionUtil.getInstance().getStackTrace(e))), self, self.commonStrings.LOAD)
         finally:
@@ -170,7 +170,7 @@ class HighScoreNamePersistanceSingleton(object):
             savedGameBytes = byteArrayOutputStream.toByteArray()
             recordStore.addRecord(savedGameBytes, 0, len(savedGameBytes))
             self.name = name
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.SAVE, e)
         finally:
             try:

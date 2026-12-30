@@ -81,7 +81,7 @@ class LayerManagerEventHandler(BasicEventHandler):
             try:
                 layerManagerEventListener = self.list_.objectArray[index]
                 layerManagerEventListener.onCreateLayerManagerEvent(eventObject)
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
         java_super_call(super(LayerManagerEventHandler, self), "fireEvent", eventObject)
     
@@ -99,7 +99,7 @@ class LayerManagerEventHandler(BasicEventHandler):
                 try:
                     layerManagerEventListener = self.list_.objectArray[index]
                     layerManagerEventListener.onDeleteLayerManagerEvent(eventObject)
-                except Exception as e:
+                except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                     self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
             eventListenerInterfaceList = self.eventListenerInterfaceList
             eventListenerInterface = None
@@ -110,7 +110,7 @@ class LayerManagerEventHandler(BasicEventHandler):
                     eventListenerInterface = eventListenerInterfaceList.objectArray[listenerIndex]
                     layerManagerEventListenerInterface = (eventListenerInterface)
                     layerManagerEventListenerInterface.onDeleteLayerManagerEvent(eventObject)
-                except Exception as e:
+                except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                     self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
                 listenerIndex = listenerIndex + 1 if listenerIndex != 2147483647 else -2147483648
     

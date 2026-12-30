@@ -114,7 +114,7 @@ class GameConfigurationCentral(object):
                 self.SCALE.setValue(smallIntegerSingletonFactory.getAt(int(int(value))))
             else:
                 self.logUtil.putF("No Game Configuration To Load", self, commonStrings.LOAD)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.LOAD, e)
     
 

@@ -99,7 +99,7 @@ class DrawVerticalStringUtil(object):
         width = (graphics.getFont().substringWidth(string, offset, length) >> 1)
         try:
             graphics.drawSubstring(string, offset, length, (_jw if [_jw for _jw in (x - width,)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, self.anchor)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.put(unicode(StringMaker().append("Exception: stringLength: ").appendint(len(string)).append(" offset: ").appendint(offset).append(" currentLength: ").appendint(length)), self, "drawCenterString")
     
 

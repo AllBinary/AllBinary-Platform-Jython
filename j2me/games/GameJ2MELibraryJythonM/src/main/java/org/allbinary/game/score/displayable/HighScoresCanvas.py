@@ -128,7 +128,7 @@ class HighScoresCanvas(object):
     def executeUpdate(self):
         try:
             self.highScoresFactoryInterface.fetchHighScores(self.getGameInfo(), self)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.UPDATE, e)
     
 
@@ -149,7 +149,7 @@ class HighScoresCanvas(object):
             self.highScoresHelper.setHighScoresArray(highScoresArray)
             self.updateCommand(self.currentCommand)
             self.setPaintable(self.getHighScoresPaintable())
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.UPDATE, e)
     
 

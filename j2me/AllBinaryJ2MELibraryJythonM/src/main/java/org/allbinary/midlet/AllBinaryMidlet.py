@@ -134,7 +134,7 @@ class AllBinaryMidlet(object):
             self.logUtil.putF(self.commonStrings.START, self, METHOD_NAME)
             PreLogUtil.put(Memory.getInfo(), self, METHOD_NAME)
             self.setDestroyed(True)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, METHOD_NAME, e)
     
 

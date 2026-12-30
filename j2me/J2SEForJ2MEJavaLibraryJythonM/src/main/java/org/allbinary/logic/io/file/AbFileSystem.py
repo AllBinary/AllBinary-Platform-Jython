@@ -86,7 +86,7 @@ class AbFileSystem(object):
             size = idFile.read(bytes)
             if size > 0:
                 return java_new_string(bytes, 0, size)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "readAsString", e)
         finally:
             self.close(closeable)
@@ -106,7 +106,7 @@ class AbFileSystem(object):
                 inputStream = (closeable)
                 inputStream.close()
             return True
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CLOSE, e)
             return False
     

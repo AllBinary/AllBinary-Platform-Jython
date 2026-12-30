@@ -73,7 +73,7 @@ class FormInputProcessor(InputProcessor):
             input = self.inputFactory.getInstanceById(keyCode)
             gameKeyEvent = self.gameKeyEventFactory.getInstanceForInput(self.allBinaryGameCanvas, input)
             self.downKeyEventHandler.fireEventForGameKeyEvent(gameKeyEvent)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.ADD_KEY_EVENT, e)
     
 
@@ -97,7 +97,7 @@ class FormInputProcessor(InputProcessor):
                 gameKeyEvent = self.gameKeyEventFactory.getInstanceForInput(gameKeyEventSourceInterface, gameKey)
                 self.upGameKeyEventHandler.fireEvent(gameKeyEvent)
                 self.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.ADD_KEY_EVENT, e)
 # from javax.microedition.lcdui.Canvas import Canvas
 # from org.allbinary.game.input.GameKey import GameKey

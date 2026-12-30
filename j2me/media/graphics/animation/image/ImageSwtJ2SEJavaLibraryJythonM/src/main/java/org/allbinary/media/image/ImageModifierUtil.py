@@ -65,17 +65,18 @@ class ImageModifierUtil(object):
         r = basicColor.red
         g = basicColor.green
         b = basicColor.blue
-        width = image.getWidth()
-        height = image.getHeight()
         imageData = newBufferedImage.getImageData()
         if imageData.depth == 24:
+            width = imageData.width
+            height = imageData.height
+            bytesPerPixel = java_divide(imageData.depth, Byte.SIZE)
             rx = 0
             gx = 0
             bx = 0
             index3 = 0
             for index in range(0, width):
                 for index2 in range(0, height):
-                    index3 = (_jw if [_jw for _jw in ((index2 * imageData.bytesPerLine) + (index * 4),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    index3 = (_jw if [_jw for _jw in ((index2 * imageData.bytesPerLine) + (index * bytesPerPixel),)][0] <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     rx = (((((imageData.data[index3] & 0xFF)) << ((16) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)
                     gx = (((((imageData.data[index3 + 1] & 0xFF)) << ((8) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)
                     bx = (imageData.data[index3 + 2] & 0xFF)
@@ -179,7 +180,7 @@ class ImageModifierUtil(object):
                 image = self.imageCopyUtil.createImage(originalImage)
                 newImageArray[index] = image
             return newImageArray
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             PreLogUtil.putOE(commonStrings.EXCEPTION, self, "getImageArray", e)
             return originalImageArray

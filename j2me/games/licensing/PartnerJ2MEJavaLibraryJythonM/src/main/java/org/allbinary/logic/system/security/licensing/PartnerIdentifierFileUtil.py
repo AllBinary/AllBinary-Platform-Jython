@@ -55,7 +55,7 @@ class PartnerIdentifierFileUtil(object):
                 partnerString = "".join(chars[0:0 + size])
             inputStreamReader.close()
             return partnerString
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET, e)
             return StringUtil.getInstance().NULL_STRING

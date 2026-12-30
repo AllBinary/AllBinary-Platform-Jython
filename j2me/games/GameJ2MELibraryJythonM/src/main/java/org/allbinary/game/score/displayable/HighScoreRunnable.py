@@ -68,7 +68,7 @@ class HighScoreRunnable(ARunnable):
             stringMaker.delete(0, stringMaker.length())
             logUtil.putF(unicode(stringMaker.append("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ").appendlong(currentTimeMillis)), self, commonStrings.RUN)
             highScoresCanvas.executeUpdate()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
 # from org.allbinary.J2MEUtil import J2MEUtil
 # from org.allbinary.logic.ABSystemWrapper import ABSystemWrapper

@@ -233,7 +233,7 @@ class GameMidlet(object):
                 self.logUtil.putF("Midlet Managment Error: Midlet Should Only Be Destroyed Once", self, METHOD_NAME)
             java_super_call(super(GameMidlet, self), "destroyApp", True)
             PreLogUtil.put(self.commonStrings.END, self, METHOD_NAME)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, METHOD_NAME, e)
         self.logUtil.putF(self.commonStrings.END, self, METHOD_NAME)
     
@@ -258,7 +258,7 @@ class GameMidlet(object):
                     self.unPauseAppBackground(False)
                 else:
                     self.logUtil.putF("GameCanvasRunnableInterface is not current displayable", self, START_APP)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "startApp", e)
             self.destroyApp(False)
             self.notifyDestroyed()
@@ -512,7 +512,7 @@ class GameMidlet(object):
                     else:
                         self.features.addDefault(mainFeatureFactory.FULL_SCREEN)
                     self.updateFullScreen()
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(unicode(StringMaker().append(self.commonStrings.EXCEPTION_LABEL).append(command.getLabel())), self, self.midletStrings.COMMAND_ACTION, e)
                 if command is not GameCommandsFactory.getInstance().EXIT_COMMAND:
                     self.exitProgress(False)

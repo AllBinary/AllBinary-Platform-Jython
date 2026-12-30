@@ -43,7 +43,7 @@ class NoButtonsBuilder(BaseTouchInput):
             self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
             list_ = BasicArrayListUtil.getInstance().getImmutableInstance()
             return list_
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.GET_LIST, e)
             return BasicArrayListUtil.getInstance().getImmutableInstance()
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil

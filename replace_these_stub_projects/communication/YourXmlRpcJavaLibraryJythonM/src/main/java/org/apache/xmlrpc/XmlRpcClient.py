@@ -17,6 +17,7 @@ class XmlRpcClient(XmlRpcHandler):
 
     @java_hints(url="str")
     def __init__(self, url):
+        from ab.java.net.MalformedURLException import MalformedURLException
         from ab.java.net.URL import URL
         XmlRpcClient._init_fields(self)
         self.url = URL(url)

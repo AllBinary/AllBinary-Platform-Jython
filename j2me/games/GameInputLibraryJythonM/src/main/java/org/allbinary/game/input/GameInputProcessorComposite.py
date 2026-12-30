@@ -56,7 +56,7 @@ class GameInputProcessorComposite(PlayerGameInput):
             try:
                 list_ = self.getGameKeyEventList()
                 self.gameInputProcessorInterface.onInput(list_)
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.UPDATE, e)
     
 

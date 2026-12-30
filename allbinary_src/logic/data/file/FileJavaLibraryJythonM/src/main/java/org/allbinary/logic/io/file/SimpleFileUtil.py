@@ -88,7 +88,7 @@ class SimpleFileUtil(object):
             outputStream2 = ByteArrayOutputStream(max)
             byteArray = self.streamUtil.getByteArray(inputStream, outputStream2, byteArray1)
             self.streamUtil.close(inputStream)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.streamUtil.close(inputStream)
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
         if byteArray is None:

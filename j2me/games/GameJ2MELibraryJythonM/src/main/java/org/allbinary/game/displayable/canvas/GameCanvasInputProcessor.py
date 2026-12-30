@@ -81,7 +81,7 @@ class GameCanvasInputProcessor(InputProcessor):
             keyCodeAsInteger = self.smallIntegerSingletonFactory.getAtNoThrow(keyCode)
             self.downKeyEventHandler.fireEventI(keyCodeAsInteger)
             self.downKeyEventHandler.getInstanceForDevice(deviceId).fireEventI(keyCodeAsInteger)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put("Key Event Error", self, self.gameInputStrings.ADD_KEY_EVENT, e)
     
 
@@ -107,7 +107,7 @@ class GameCanvasInputProcessor(InputProcessor):
                 self.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
             else:
                 self.logUtil.putF(unicode(StringMaker().append(self.gameInputStrings.NO_KEY).appendint(keyCode)), self, self.gameInputStrings.REMOVE_KEY_EVENT)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put("Key Event Error", self, self.gameInputStrings.REMOVE_KEY_EVENT, e)
 # from javax.microedition.lcdui.Canvas import Canvas
 # from org.allbinary.game.input.GameKey import GameKey

@@ -61,7 +61,7 @@ class AbeClientInformation(ClientInformation):
                 self.setLicenseId(NONE)
             commonStrings = CommonStrings.getInstance()
             PreLogUtil.put(unicode(StringMaker().append("Special Name: ").append(self.getSpecialName())), self, commonStrings.CONSTRUCTOR)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             logUtil = LogUtil.getInstance()
             commonStrings = CommonStrings.getInstance()
             logUtil.put(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)

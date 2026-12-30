@@ -202,7 +202,7 @@ class ScrollCurrentSelectionForm(object):
                     deltaY = delta
                 else:
                     raise Exception(formTypeFactory.UNK)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.canvasStrings.PAINT, e)
 # from javax.microedition.lcdui.Graphics import Graphics
 # from org.allbinary.canvas.Processor import Processor

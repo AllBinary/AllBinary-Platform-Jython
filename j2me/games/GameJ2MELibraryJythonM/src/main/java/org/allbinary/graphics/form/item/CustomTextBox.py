@@ -98,7 +98,7 @@ class CustomTextBox(object):
                 self.submit()
             else:
                 self.textFieldItem.keyPressed(keyCode)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.KEY_PRESSED, e)
     
 

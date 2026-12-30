@@ -46,7 +46,7 @@ class NullGameCanvas(AllBinaryGameCanvas):
         from ab.org.allbinary.string.CommonStrings import CommonStrings
         try:
             return NullGameCanvas(AllBinaryGameLayerManager.getNullInstance())
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             LogUtil.getInstance().put(CommonStrings.getInstance().EXCEPTION, "NullGameCanvas", CommonStrings.getInstance().GET_INSTANCE, e)
             raise RuntimeError()
     
@@ -130,7 +130,7 @@ class NullGameCanvas(AllBinaryGameCanvas):
         try:
             self.logUtil.putF(self.commonStrings.START_RUNNABLE, self, self.commonStrings.RUN)
             self.logUtil.putF(self.commonStrings.END_RUNNABLE, self, self.commonStrings.RUN)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
     
 

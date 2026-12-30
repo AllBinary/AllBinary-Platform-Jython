@@ -46,7 +46,7 @@ class AbPath(object):
         try:
             EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING
             return AbPath(EMPTY_STRING, EMPTY_STRING)
-        except Exception as ex:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as ex:
             raise RuntimeError()
     
 

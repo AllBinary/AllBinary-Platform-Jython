@@ -126,6 +126,8 @@ class NullClip(Clip):
 
     def getLineInfo(self):
         from ab.org.allbinary.media.audio.NullAudioFormat import NullAudioFormat
+        from ab.javax.sound.sampled.DataLine import DataLine
+        Info = DataLine.Info
         return Info(type(self), NullAudioFormat.NULL_AUDIO_FORMAT)
     
 

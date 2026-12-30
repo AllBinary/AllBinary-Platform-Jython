@@ -52,7 +52,7 @@ class ReleaseTouchInputToGameKeyEventAction(GameKeyCompleteMotionGestureInputEve
         try:
             self.setGameKey(self.NONE)
             self.setGameKeyEvent(GameKeyEventFactory.getInstance().getInstanceForInput(self, self.NONE))
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)
     

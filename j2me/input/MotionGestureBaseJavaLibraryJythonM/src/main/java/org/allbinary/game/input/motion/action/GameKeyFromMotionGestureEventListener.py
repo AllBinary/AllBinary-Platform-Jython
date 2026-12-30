@@ -64,7 +64,7 @@ class GameKeyFromMotionGestureEventListener(CompleteMotionGestureInputEventListe
                 self.previousGameKeyEvent = gameKeyEvent
                 if gameKeyEvent is not None and gameKeyEvent is not GameKeyEvent.NONE:
                     DownGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, "onCompleteMotionGestureInputEvent", e)
 # from org.allbinary.game.input.CompleteMotionGestureInputEvent import CompleteMotionGestureInputEvent

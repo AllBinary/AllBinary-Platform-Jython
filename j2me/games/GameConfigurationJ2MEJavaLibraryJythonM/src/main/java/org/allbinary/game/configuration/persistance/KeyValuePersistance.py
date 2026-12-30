@@ -91,7 +91,7 @@ class KeyValuePersistance(BasicPersitance):
                         hashtable.put(name, value)
                     self.valueList.add(hashtable)
                     self.idList.add(smallIntegerSingletonFactory.getAt(id))
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             raise e
         finally:
             if recordStore is not None:
@@ -134,7 +134,7 @@ class KeyValuePersistance(BasicPersitance):
             tsUtil = TsUtil.getInstance()
             savedGameBytes = tsUtil.getByteArray(unicode(byteArrayOutputStream))
             recordStore.addRecord(savedGameBytes, 0, len(savedGameBytes))
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             raise e
         finally:
             if recordStore is not None:

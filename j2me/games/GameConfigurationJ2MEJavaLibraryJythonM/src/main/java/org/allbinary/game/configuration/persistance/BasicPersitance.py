@@ -75,7 +75,7 @@ class BasicPersitance(object):
             self.logUtil.putF(unicode(StringMaker().append(self.persistanceStrings.DELETING_WITH_ID).appendint(deleteId)), self, self.commonStrings.delete)
             recordStore = RecordStore.openRecordStore(self.getRecordId(abeClientInformation), True)
             recordStore.deleteRecord(deleteId)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             raise e
         finally:
             if recordStore is not None:

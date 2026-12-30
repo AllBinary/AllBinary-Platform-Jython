@@ -30,7 +30,7 @@ class ForcedLogUtil(object):
         from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         try:
             raise Exception(message)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.putOE(CommonStrings.getInstance().EXCEPTION, anyType, "log", e)
 # from org.allbinary.string.CommonStrings import CommonStrings
 # from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil

@@ -54,7 +54,7 @@ class InGameOptionsFormFactory(object):
             if self.SINGLETON is CommandForm.getNullCommandForm():
                 initInterface.init()
                 self.SINGLETON = InGameOptionsForm(commandListener, title, backgrounBasicColor, foregroundBasicColor)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.INIT, e)
     

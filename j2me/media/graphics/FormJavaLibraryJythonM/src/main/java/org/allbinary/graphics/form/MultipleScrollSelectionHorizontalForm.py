@@ -151,7 +151,7 @@ class MultipleScrollSelectionHorizontalForm(object):
                         self.logged = True
                         PreLogUtil.put(unicode(StringMaker().append("painting beyond maxx: ").appendint(int(self.rectangle.getMaxX()))), self, self.canvasStrings.PAINT)
                 dx = self.multipleScrollSelectionHorizontalFormTypeItemIndexPaintable.paint(graphics, index, item, dx, dy)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             PreLogUtil.put(self.commonStrings.EXCEPTION, self, self.canvasStrings.PAINT)
 # from javax.microedition.lcdui.Font import Font
 # from javax.microedition.lcdui.Graphics import Graphics

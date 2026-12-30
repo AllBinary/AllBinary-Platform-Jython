@@ -50,7 +50,7 @@ class EmulatorCustomRenderer(object):
                 while not (java_predicate(initEmulatorFactory, "isInitEmulator")):
                     PreLogUtil.put(WAIT_FOR_EMULATOR, self, self.renderStrings.ON_SURFACE_CREATED)
                     time.sleep((180) / 1000)
-            except Exception as e:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.renderStrings.ON_SURFACE_CREATED, e)
 # from javax.microedition.khronos.egl.EGLConfig import EGLConfig
 # from javax.microedition.khronos.opengles.GL10 import GL10

@@ -76,7 +76,7 @@ class BasicHud(UpdateMyFontInterface):
             self.hudGraphicsPosition = self.getHudGraphicsPositionWH(self.displayInfo.getLastWidth(), self.displayInfo.getLastHeight(), self.updateMaxWidth, self.updateMaxHeight)
             self.x = self.hudGraphicsPosition.getPoint().getX()
             self.setY(self.hudGraphicsPosition.getPoint().getY())
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, self.canvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
         self.myFontProcessor = MyFontProcessor.getInstance()

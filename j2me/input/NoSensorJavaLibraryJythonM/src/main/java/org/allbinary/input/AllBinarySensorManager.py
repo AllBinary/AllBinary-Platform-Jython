@@ -49,7 +49,7 @@ class AllBinarySensorManager(object):
         try:
             GyroSensorFactory.init()
             AccelerometerSensorFactory.init()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
     
 

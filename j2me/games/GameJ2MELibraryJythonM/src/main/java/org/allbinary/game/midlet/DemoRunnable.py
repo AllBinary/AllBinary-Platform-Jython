@@ -56,7 +56,7 @@ class DemoRunnable(object):
             self.demoGameMidlet.startGameCanvasRunnableInterface()
             self.demoGameMidlet.postDemoSetup()
             self.logUtil.putF(self.commonStrings.END_RUNNABLE, self, self.commonStrings.RUN)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
 # from org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
 # from org.allbinary.graphics.displayable.command.MyCommandsFactory import MyCommandsFactory

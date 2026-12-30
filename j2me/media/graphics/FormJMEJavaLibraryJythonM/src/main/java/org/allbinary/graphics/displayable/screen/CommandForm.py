@@ -68,7 +68,7 @@ class CommandForm(object):
         self.commandStack = StdUtil.getInstance().createStack()
         try:
             self.repaintProcessor.process()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
     
 

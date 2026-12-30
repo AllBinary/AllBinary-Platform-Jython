@@ -101,7 +101,7 @@ class PCClipWavPlayer(object):
                     bytes.write(buffer, 0, count)
                 self.samples = bytes.toByteArray()
                 self.clip = self.open(PCClipWavPlayer.NORMAL_RATE)
-        except Exception as failure:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as failure:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, failure)
     
 
@@ -130,7 +130,7 @@ class PCClipWavPlayer(object):
                     (opened.getControl(BooleanControl.Type.MUTE)).setValue(True)
                 opened.addLineListener(self)
                 return opened
-        except Exception as failure:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as failure:
             opened.close()
             raise failure
     
@@ -172,7 +172,7 @@ class PCClipWavPlayer(object):
                     self.nextStartMicros = 0
                     replacement.loop(self.clipRepeatCount())
                     replacement.start()
-            except Exception as failure:
+            except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as failure:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, failure)
             return self.rate
     
@@ -213,7 +213,7 @@ class PCClipWavPlayer(object):
                     from ab.org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
                     try:
                         _java_listener_owner.start2(token)
-                    except Exception as e:
+                    except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
                         PreLogUtil.putOE((self if hasattr(self, "commonStrings") else _java_listener_owner).commonStrings.EXCEPTION, self, (self if hasattr(self, "commonStrings") else _java_listener_owner).commonStrings.PROCESS, e)
             MusicThreadPool.getInstance().runTask(_JavaListenerN70545()
             )

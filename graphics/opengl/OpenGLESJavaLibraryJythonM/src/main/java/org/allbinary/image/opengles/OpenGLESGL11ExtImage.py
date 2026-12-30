@@ -58,7 +58,7 @@ class OpenGLESGL11ExtImage(OpenGLESImage):
         try:
             self.logUtil.putF(self.commonStrings.START, self, "onResize")
             self.a = DisplayInfoSingleton.getInstance().getLastHeight() - self.getHeight()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "onResize", e)
     
 

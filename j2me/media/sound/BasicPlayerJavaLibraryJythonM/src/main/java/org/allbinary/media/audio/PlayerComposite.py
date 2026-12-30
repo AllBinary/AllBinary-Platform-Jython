@@ -86,14 +86,14 @@ class PlayerComposite(object):
     def prefetch(self):
         try:
             self.player.prefetch()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "prefetch", e)
     
 
     def realize(self):
         try:
             self.player.realize()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "realize", e)
     
 
@@ -110,7 +110,7 @@ class PlayerComposite(object):
     def setMediaTime(self, now):
         try:
             return self.player.setMediaTime(now)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "setMediaTime", e)
             return -1
     
@@ -119,14 +119,14 @@ class PlayerComposite(object):
         try:
             if self.timeElapsedHelper.isTime(self.gameTickTimeDelayHelper.startTime):
                 self.player.start()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.START_METHOD_NAME, e)
     
 
     def stop(self):
         try:
             self.player.stop()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "stop", e)
     
 

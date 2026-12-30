@@ -90,7 +90,7 @@ class PopupMenuInputProcessor(BasicMenuInputProcessor):
                 return 1
             else:
                 return -1
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, GameInputStrings.getInstance().PROCESS_INPUT, e)
             return -1
     

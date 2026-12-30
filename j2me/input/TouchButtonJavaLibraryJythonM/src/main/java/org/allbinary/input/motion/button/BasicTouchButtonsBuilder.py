@@ -70,7 +70,7 @@ class BasicTouchButtonsBuilder(BaseTouchInput):
             list_.add(RIGHT)
             list_.add(DOWN)
             return list_
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.GET_LIST, e)
             return BasicArrayListUtil.getInstance().getImmutableInstance()
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil

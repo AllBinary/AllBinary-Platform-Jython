@@ -63,7 +63,7 @@ class StreamUtil(object):
         try:
             self.get(inputStream, outputStream, byteArray)
             return outputStream.toByteArray()
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             raise e
         finally:
             self.close(outputStream)
@@ -77,7 +77,7 @@ class StreamUtil(object):
             if closeable is not None:
                 closeable.close()
             return True
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             commonStrings = CommonStrings.getInstance()
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.CLOSE, e)
             return False

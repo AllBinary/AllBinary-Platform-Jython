@@ -133,7 +133,7 @@ class GameInputMappingCanvas(object):
             gameKey = self.inputToGameKeyMapping.getInstanceForCanvas(self, keyCode)
             input = self.inputFactory.getInstanceById(keyCode)
             self.processInputMapping(gameKey, input)
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put("Key Event Error", self, self.gameInputStrings.ADD_KEY_EVENT, e)
     
 

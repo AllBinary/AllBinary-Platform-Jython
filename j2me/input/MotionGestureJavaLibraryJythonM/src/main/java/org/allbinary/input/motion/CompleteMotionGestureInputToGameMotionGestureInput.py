@@ -85,7 +85,7 @@ class CompleteMotionGestureInputToGameMotionGestureInput(object):
             list_ = BasicArrayListD()
             list_.add(touchMotionGestureFactory.RELEASED)
             motionGestureConfiguration.addMotionGestureAction(list_, ReleaseTouchInputToGameKeyEventAction.getInstance())
-        except Exception as e:
+        except (Exception, __import__('java.lang', fromlist=['Exception']).Exception) as e:
             self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.INIT, e)
 # from org.allbinary.input.motion.gesture.TouchMotionGestureFactory import TouchMotionGestureFactory
 # from org.allbinary.input.motion.gesture.configuration.MotionGestureConfiguration import MotionGestureConfiguration
